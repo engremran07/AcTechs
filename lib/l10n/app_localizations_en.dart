@@ -2386,4 +2386,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectCompanyMonthTech => 'Select company, month, and technician';
+
+  @override
+  String get noClosedMonths =>
+      'No closed months. Close a company month in Settings → Companies to show pending invoices here.';
+
+  @override
+  String get settlementFilters => 'Settlement Filters';
+
+  @override
+  String get clearFilters => 'Clear Filters';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get selectAll => 'Select All';
+
+  @override
+  String get clearSelection => 'Clear Selection';
+
+  @override
+  String jobsDue(int count, String amount) {
+    return '$count jobs · $amount due';
+  }
 }

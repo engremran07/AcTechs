@@ -914,4 +914,12 @@
   "closeCompanyMonth": "إغلاق شهر الشركة",
   "closeMonthSuccess": "تم إغلاق الشهر بنجاح. سيتم احتساب الفواتير الجديدة ضمن الشهر التالي.",
   "selectCompanyMonthTech": "اختر الشركة والشهر والفني"
+  ,"noClosedMonths": "لا توجد أشهر مغلقة. أغلق شهر الشركة من الإعدادات ← الشركات لعرض الفواتير المعلقة هنا."
+  ,"settlementFilters": "فلاتر التسويات"
+  ,"clearFilters": "مسح الفلاتر"
+  ,"apply": "تطبيق"
+  ,"selectAll": "تحديد الكل"
+  ,"clearSelection": "إلغاء التحديد"
+  ,"jobsDue": "{count} مهمة · {amount} مستحقة"
+  ,"@jobsDue": {"placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}}}
 }

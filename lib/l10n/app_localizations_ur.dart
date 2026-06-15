@@ -2397,4 +2397,28 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get selectCompanyMonthTech => 'کمپنی، مہینہ اور ٹیکنیشن منتخب کریں';
+
+  @override
+  String get noClosedMonths =>
+      'کوئی بند مہینہ نہیں۔ یہاں زیر التواء انوائسز دیکھنے کے لیے ترتیبات → کمپنیاں میں کمپنی کا مہینہ بند کریں۔';
+
+  @override
+  String get settlementFilters => 'سیٹلمنٹ فلٹر';
+
+  @override
+  String get clearFilters => 'فلٹر صاف کریں';
+
+  @override
+  String get apply => 'لاگو کریں';
+
+  @override
+  String get selectAll => 'سب منتخب کریں';
+
+  @override
+  String get clearSelection => 'انتخاب صاف کریں';
+
+  @override
+  String jobsDue(int count, String amount) {
+    return '$count کام · $amount واجب الادا';
+  }
 }

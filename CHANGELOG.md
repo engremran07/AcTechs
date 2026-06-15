@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2.7.1+117
+
+- Feat: Invoice Settlements — pending jobs grouped by technician and month; each group header shows tri-state select-all checkbox, tech name, month, job count and SAR due
+- Feat: Mark as Paid dialog shows unit breakdown (splits, windows, brackets, delivery, total due) as a summary panel before payment fields
+- Fix: Reverted closed-month gate from `adminSettlementCandidatesProvider`; all pending jobs now visible regardless of month-closure status
+- Fix: Removed forced month filter from pending list; jobs from multiple months all visible simultaneously
+- UI: History tab unchanged; filter sheet simplified (month picker removed, company/tech/date-range remain)
+
 ## 2.7.0+116
 
 - Feat: Invoice OCR scan — "Scan Invoice" button on Submit Job screen (Android/iOS only); on-device ML Kit Latin recognizer auto-fills invoice number, client phone and client name from camera or gallery photo; fully offline, no paid cloud service

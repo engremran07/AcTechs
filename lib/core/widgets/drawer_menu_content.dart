@@ -174,6 +174,20 @@ class DrawerMenuContent extends ConsumerWidget {
         onTap: () => _navigate(context, '/admin/import'),
       ),
       _DrawerMenuItem(
+        icon: Icons.inventory_2_outlined,
+        label: l.deviceIntakeTitle,
+        isActive: location.startsWith('/admin/devices-intake'),
+        activeColor: cs.primary,
+        onTap: () => _navigate(context, '/admin/devices-intake'),
+      ),
+      _DrawerMenuItem(
+        icon: Icons.fact_check_outlined,
+        label: l.reconcileInvoices,
+        isActive: location.startsWith('/admin/received-invoices'),
+        activeColor: cs.primary,
+        onTap: () => _navigate(context, '/admin/received-invoices'),
+      ),
+      _DrawerMenuItem(
         icon: Icons.receipt_long_rounded,
         label: l.settlements,
         isActive: location.startsWith('/admin/settlements'),

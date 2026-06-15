@@ -910,5 +910,11 @@
   "aboutUs": "About Us"
   ,"closeCompanyMonth": "Close Company Month"
   ,"closeMonthSuccess": "Month closed successfully. New invoices will be tracked under the next month."
-  ,"selectCompanyMonthTech": "Select company, month, and technician"
-}
+  ,"selectCompanyMonthTech": "Select company, month, and technician"  ,"noClosedMonths": "No closed months. Close a company month in Settings → Companies to show pending invoices here."
+  ,"settlementFilters": "Settlement Filters"
+  ,"clearFilters": "Clear Filters"
+  ,"apply": "Apply"
+  ,"selectAll": "Select All"
+  ,"clearSelection": "Clear Selection"
+  ,"jobsDue": "{count} jobs · {amount} due"
+  ,"@jobsDue": {"placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}}}}

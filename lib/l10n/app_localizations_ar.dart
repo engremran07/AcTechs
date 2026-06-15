@@ -2381,4 +2381,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectCompanyMonthTech => 'اختر الشركة والشهر والفني';
+
+  @override
+  String get noClosedMonths =>
+      'لا توجد أشهر مغلقة. أغلق شهر الشركة من الإعدادات ← الشركات لعرض الفواتير المعلقة هنا.';
+
+  @override
+  String get settlementFilters => 'فلاتر التسويات';
+
+  @override
+  String get clearFilters => 'مسح الفلاتر';
+
+  @override
+  String get apply => 'تطبيق';
+
+  @override
+  String get selectAll => 'تحديد الكل';
+
+  @override
+  String get clearSelection => 'إلغاء التحديد';
+
+  @override
+  String jobsDue(int count, String amount) {
+    return '$count مهمة · $amount مستحقة';
+  }
 }

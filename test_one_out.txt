@@ -1,0 +1,11 @@
+00:00 +0: loading D:/AcTechs/test/unit/services/xlsx_reader_test.dart
+00:00 +0: D:/AcTechs/test/unit/services/xlsx_reader_test.dart: XlsxReader.tryDecode returns null for non-xlsx bytes instead of throwing
+00:00 +1: D:/AcTechs/test/unit/services/xlsx_reader_test.dart: XlsxReader.resolvedRows fills a vertically merged cell into the rows below the anchor
+00:00 +2: D:/AcTechs/test/unit/services/xlsx_reader_test.dart: XlsxReader.resolvedRows does not overwrite existing values
+00:00 +3: D:/AcTechs/test/unit/services/xlsx_reader_test.dart: XlsxReader.stringGrid westernizes digits and trims trailing empty rows
+00:00 +4: D:/AcTechs/test/unit/utils/job_share_test.dart: JobShare.extractLocation returns the delivery-note location tag when present
+00:00 +5: D:/AcTechs/test/unit/utils/job_share_test.dart: JobShare.extractLocation falls back to a maps link in the expense note
+00:00 +6: D:/AcTechs/test/unit/utils/job_share_test.dart: JobShare.extractLocation falls back to a maps link in the admin note
+00:00 +7: D:/AcTechs/test/unit/utils/job_share_test.dart: JobShare.extractLocation returns empty string when no location is available
+00:00 +8: D:/AcTechs/test/unit/utils/job_share_test.dart: JobShare.extractLocation prefers the location tag over an embedded maps link
+00:00 +9: All tests passed!

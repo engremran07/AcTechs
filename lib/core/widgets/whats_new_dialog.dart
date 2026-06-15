@@ -9,6 +9,23 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
+  '2.7.1': {
+    'en': [
+      'Improved: Invoice Settlements — pending jobs now show grouped by technician and month for clarity',
+      'Improved: Mark as Paid dialog now shows a breakdown summary (units, delivery, total due) before you confirm',
+      'Fixed: All pending jobs now visible regardless of month-closure status',
+    ],
+    'ur': [
+      'بہتر: انوائس سیٹلمنٹ — زیر التواء جابز اب ٹیکنیشن اور مہینے کے مطابق گروپ شدہ دکھتی ہیں',
+      'بہتر: ادائیگی کی نشاندہی ڈائیلاگ اب یونٹس، ڈیلیوری اور واجب الادا رقم کا خلاصہ دکھاتا ہے',
+      'درست: تمام زیر التواء جابز اب ماہ بندش کی حیثیت سے قطع نظر نظر آتی ہیں',
+    ],
+    'ar': [
+      'تحسين: تسويات الفواتير — تظهر المهام المعلّقة الآن مجمّعة حسب الفني والشهر بوضوح',
+      'تحسين: يعرض مربع حوار تحديد الدفع الآن ملخص التفاصيل (الوحدات والتسليم والمبلغ المستحق) قبل التأكيد',
+      'إصلاح: جميع المهام المعلّقة مرئية الآن بغض النظر عن حالة إغلاق الشهر',
+    ],
+  },
   '2.7.0': {
     'en': [
       'New: Invoice OCR — tap "Scan Invoice" on the Submit Job screen to auto-fill invoice number, client phone and name from a photo (camera or gallery)',

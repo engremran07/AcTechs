@@ -39,7 +39,6 @@ class _InvoiceSettlementsScreenState
   bool _isProcessing = false;
   String _companyFilter = '__all__';
   String _techFilter = '__all__';
-  DateTime _monthFilter = DateTime(DateTime.now().year, DateTime.now().month);
 
   @override
   void initState() {
@@ -83,15 +82,7 @@ class _InvoiceSettlementsScreenState
               _companyFilter == '__all__' || job.companyId == _companyFilter;
           final matchesTech =
               _techFilter == '__all__' || job.techId == _techFilter;
-          final matchesMonth =
-              job.date != null &&
-              job.date!.year == _monthFilter.year &&
-              job.date!.month == _monthFilter.month;
-          return matchesSearch &&
-              matchesDate &&
-              matchesCompany &&
-              matchesTech &&
-              matchesMonth;
+          return matchesSearch && matchesDate && matchesCompany && matchesTech;
         })
         .toList(growable: false);
   }
@@ -129,7 +120,13 @@ class _InvoiceSettlementsScreenState
   }
 
   Future<({double amount, String paymentMethod, String note})?>
-  _promptSettlementPaymentDetails(BuildContext context) async {
+  _promptSettlementPaymentDetails(
+    BuildContext context, {
+    SettlementBreakdown? breakdown,
+    String? techName,
+    DateTime? month,
+    int jobCount = 0,
+  }) async {
     final l = AppLocalizations.of(context)!;
     final amountController = TextEditingController();
     final methodController = TextEditingController();
@@ -141,38 +138,119 @@ class _InvoiceSettlementsScreenState
           context: context,
           builder: (dialogContext) => AlertDialog(
             title: Text(l.markAsPaid),
-            content: Form(
-              key: formKey,
+            content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  TextFormField(
-                    controller: amountController,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
+                  if (breakdown != null) ...[  
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (techName != null)
+                            Text(
+                              techName,
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                          if (month != null)
+                            Text(
+                              AppFormatters.monthLabel(l, month),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                    color: ArcticTheme.arcticTextSecondary,
+                                  ),
+                            ),
+                          const SizedBox(height: 6),
+                          Text(
+                            [
+                              if (breakdown.splitUnits > 0)
+                                '${l.splits}: ${breakdown.splitUnits}',
+                              if (breakdown.windowUnits > 0)
+                                '${l.windowAc}: ${breakdown.windowUnits}',
+                              if (breakdown.freestandingUnits > 0)
+                                '${l.standing}: ${breakdown.freestandingUnits}',
+                              if (breakdown.bracketCount > 0)
+                                '${l.acOutdoorBracket}: ${breakdown.bracketCount}',
+                            ].join('  ·  '),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          if (breakdown.deliveryAmount > 0)
+                            Text(
+                              '${l.deliveryCharge}: ${AppFormatters.currency(breakdown.deliveryAmount)}',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                    color: ArcticTheme.arcticTextSecondary,
+                                  ),
+                            ),
+                          const Divider(height: 12),
+                          Text(
+                            '${l.totalLabel}: ${AppFormatters.currency(breakdown.dueAmount)}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(
+                                  color: ArcticTheme.arcticSuccess,
+                                ),
+                          ),
+                        ],
+                      ),
                     ),
-                    inputFormatters: const [WesternDigitsInputFormatter()],
-                    decoration: InputDecoration(hintText: l.amountLabel),
-                    validator: (value) {
-                      final amount = double.tryParse(value?.trim() ?? '') ?? 0;
-                      return amount > 0 ? null : l.amountMustBePositive;
-                    },
-                  ),
-                  const SizedBox(height: 8),
-                  TextFormField(
-                    controller: methodController,
-                    decoration: InputDecoration(hintText: l.paymentMethod),
-                    validator: (value) =>
-                        (value == null || value.trim().isEmpty)
-                        ? l.required
-                        : null,
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: noteController,
-                    maxLines: 3,
-                    decoration: InputDecoration(
-                      hintText: l.settlementAdminNote,
+                    const SizedBox(height: 12),
+                  ],
+                  Form(
+                    key: formKey,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        TextFormField(
+                          controller: amountController,
+                          keyboardType:
+                              const TextInputType.numberWithOptions(
+                            decimal: true,
+                          ),
+                          inputFormatters: const [
+                            WesternDigitsInputFormatter(),
+                          ],
+                          decoration:
+                              InputDecoration(hintText: l.amountLabel),
+                          validator: (value) {
+                            final amount =
+                                double.tryParse(value?.trim() ?? '') ?? 0;
+                            return amount > 0 ? null : l.amountMustBePositive;
+                          },
+                        ),
+                        const SizedBox(height: 8),
+                        TextFormField(
+                          controller: methodController,
+                          decoration:
+                              InputDecoration(hintText: l.paymentMethod),
+                          validator: (value) =>
+                              (value == null || value.trim().isEmpty)
+                              ? l.required
+                              : null,
+                        ),
+                        const SizedBox(height: 8),
+                        TextField(
+                          controller: noteController,
+                          maxLines: 3,
+                          decoration: InputDecoration(
+                            hintText: l.settlementAdminNote,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -206,29 +284,6 @@ class _InvoiceSettlementsScreenState
     return value;
   }
 
-  Future<void> _pickRange() async {
-    final l = AppLocalizations.of(context)!;
-    final now = DateTime.now();
-    final picked = await showDateRangePicker(
-      context: context,
-      firstDate: DateTime(now.year - 2, 1, 1),
-      lastDate: now,
-      initialDateRange: _dateRange,
-      helpText: l.selectPdfDateRange,
-    );
-    if (picked == null) return;
-    setState(() {
-      _dateRange = DateTimeRange(
-        start: DateTime(
-          picked.start.year,
-          picked.start.month,
-          picked.start.day,
-        ),
-        end: DateTime(picked.end.year, picked.end.month, picked.end.day),
-      );
-    });
-  }
-
   Future<void> _markPaid(List<JobModel> selectedJobs) async {
     final l = AppLocalizations.of(context)!;
     if (selectedJobs.isEmpty) {
@@ -240,7 +295,18 @@ class _InvoiceSettlementsScreenState
       return;
     }
 
-    final settlementDetails = await _promptSettlementPaymentDetails(context);
+    final breakdown = SettlementBreakdown.fromJobs(selectedJobs);
+    final months = selectedJobs
+        .where((j) => j.date != null)
+        .map((j) => DateTime(j.date!.year, j.date!.month))
+        .toSet();
+    final settlementDetails = await _promptSettlementPaymentDetails(
+      context,
+      breakdown: breakdown,
+      techName: selectedJobs.first.techName,
+      month: months.length == 1 ? months.first : null,
+      jobCount: selectedJobs.length,
+    );
     if (!mounted) return;
     if (settlementDetails == null) return;
     final admin = ref.read(currentUserProvider).value;
@@ -381,6 +447,99 @@ class _InvoiceSettlementsScreenState
     }
   }
 
+  Color _statusColor(JobSettlementStatus status) {
+    switch (status) {
+      case JobSettlementStatus.unpaid:
+        return ArcticTheme.arcticTextSecondary;
+      case JobSettlementStatus.awaitingTechnician:
+        return ArcticTheme.arcticWarning;
+      case JobSettlementStatus.correctionRequired:
+        return ArcticTheme.arcticError;
+      case JobSettlementStatus.confirmed:
+        return ArcticTheme.arcticSuccess;
+      case JobSettlementStatus.disputedFinal:
+        return ArcticTheme.arcticError;
+    }
+  }
+
+  bool get _hasActiveFilters =>
+      _companyFilter != '__all__' ||
+      _techFilter != '__all__' ||
+      _dateRange != null;
+
+  List<_JobGroup> _groupJobs(List<JobModel> jobs) {
+    final map = <String, _JobGroup>{};
+    for (final job in jobs) {
+      if (job.date == null) continue;
+      final month = DateTime(job.date!.year, job.date!.month);
+      final key = '${job.techId}|${month.year}-${month.month}';
+      map.putIfAbsent(
+        key,
+        () => _JobGroup(techId: job.techId, techName: job.techName, month: month),
+      ).jobs.add(job);
+    }
+    final groups = map.values.toList();
+    groups.sort((a, b) {
+      final mc = b.month.compareTo(a.month);
+      return mc != 0 ? mc : a.techName.compareTo(b.techName);
+    });
+    return groups;
+  }
+
+  Future<void> _openFilterSheet(
+    BuildContext context,
+    List<CompanyModel> companies,
+    List<UserModel> technicians,
+    AppLocalizations l,
+  ) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (sheetContext) {
+        return _FilterSheet(
+          initialCompany: _companyFilter,
+          initialTech: _techFilter,
+          initialDateRange: _dateRange,
+          companies: companies,
+          technicians: technicians,
+          onApply: ({
+            required String company,
+            required String tech,
+            required DateTimeRange? dateRange,
+          }) {
+            setState(() {
+              _companyFilter = company;
+              _techFilter = tech;
+              _dateRange = dateRange;
+              _selected.clear();
+            });
+          },
+          onViewStatement: _techFilter == '__all__'
+              ? null
+              : () {
+                  final tech = technicians
+                      .where((t) => t.uid == _techFilter)
+                      .firstOrNull;
+                  if (tech == null) return;
+                  Navigator.of(sheetContext).pop();
+                  context.push(
+                    '/admin/statement',
+                    extra: MonthlyStatementArgs(
+                      techId: tech.uid,
+                      techName: tech.name,
+                      month: DateTime.now(),
+                      isAdminView: true,
+                    ),
+                  );
+                },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -392,7 +551,23 @@ class _InvoiceSettlementsScreenState
         ref.watch(activeCompaniesProvider).value ?? const <CompanyModel>[];
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.invoiceSettlements)),
+      appBar: AppBar(
+        title: Text(l.invoiceSettlements),
+        actions: [
+          settlementsAsync.whenOrNull(
+                data: (_) => Badge(
+                  isLabelVisible: _hasActiveFilters,
+                  child: IconButton(
+                    icon: const Icon(Icons.tune_rounded),
+                    tooltip: l.filter,
+                    onPressed: () =>
+                        _openFilterSheet(context, companies, technicians, l),
+                  ),
+                ),
+              ) ??
+              const SizedBox.shrink(),
+        ],
+      ),
       body: SafeArea(
         child: settlementsAsync.when(
           data: (jobs) {
@@ -413,88 +588,9 @@ class _InvoiceSettlementsScreenState
 
             return Column(
               children: [
+                // ── Scope tabs ──────────────────────────────────────────
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                  child: ArcticCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.monthlySummary,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          '${l.totalJobs}: ${filtered.length}',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        Text(
-                          '${l.totalLabel}: ${AppFormatters.currency(payoutBreakdown.totalAmount)}',
-                          style: Theme.of(context).textTheme.bodyMedium,
-                        ),
-                        Text(
-                          '${l.totalLabel}: ${AppFormatters.currency(payoutBreakdown.dueAmount)} due • ${AppFormatters.currency(payoutBreakdown.paidAmount)} paid',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            _SummaryChip(
-                              label: l.splits,
-                              value: payoutBreakdown.splitUnits,
-                            ),
-                            _SummaryChip(
-                              label: l.windowAc,
-                              value: payoutBreakdown.windowUnits,
-                            ),
-                            _SummaryChip(
-                              label: l.standing,
-                              value: payoutBreakdown.freestandingUnits,
-                            ),
-                            _SummaryChip(
-                              label: l.acOutdoorBracket,
-                              value: payoutBreakdown.bracketCount,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          '${l.deliveryCharge}: ${AppFormatters.currency(payoutBreakdown.deliveryAmount)}',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                // PER-001: warn when the 200-record cap was hit
-                if (jobs.length >= 200)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 4,
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.warning_amber_rounded,
-                          size: 14,
-                          color: ArcticTheme.arcticWarning,
-                        ),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            l.settlementCapWarning,
-                            style: Theme.of(context).textTheme.labelSmall
-                                ?.copyWith(color: ArcticTheme.arcticWarning),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 0),
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 16, 0),
                   child: Row(
                     children: [
                       ChoiceChip(
@@ -518,153 +614,163 @@ class _InvoiceSettlementsScreenState
                           });
                         },
                       ),
+                      const Spacer(),
+                      // Active-filter summary chips
+                      if (_companyFilter != '__all__')
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 4),
+                          child: InputChip(
+                            label: Text(
+                              companies
+                                      .where((c) => c.id == _companyFilter)
+                                      .firstOrNull
+                                      ?.name ??
+                                  '',
+                              style: Theme.of(context).textTheme.labelSmall,
+                            ),
+                            visualDensity: VisualDensity.compact,
+                            onDeleted: () => setState(() {
+                              _companyFilter = '__all__';
+                              _selected.clear();
+                            }),
+                          ),
+                        ),
+                      if (_techFilter != '__all__')
+                        InputChip(
+                          label: Text(
+                            technicians
+                                    .where((t) => t.uid == _techFilter)
+                                    .firstOrNull
+                                    ?.name
+                                    .split(' ')
+                                    .first ??
+                                '',
+                            style: Theme.of(context).textTheme.labelSmall,
+                          ),
+                          visualDensity: VisualDensity.compact,
+                          onDeleted: () => setState(() {
+                            _techFilter = '__all__';
+                            _selected.clear();
+                          }),
+                        ),
                     ],
                   ),
                 ),
+
+                // ── Search bar ──────────────────────────────────────────
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 8),
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 16, 0),
                   child: ArcticSearchBar(
                     hint: l.searchByTechClientInvoice,
                     onChanged: (value) => setState(() => _search = value),
-                    trailing: IconButton(
-                      onPressed: _pickRange,
-                      icon: const Icon(Icons.date_range_rounded),
-                      tooltip: l.filterByDateRange,
-                    ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: _companyFilter,
-                          decoration: InputDecoration(
-                            labelText: l.company,
-                            isDense: true,
-                          ),
-                          items: [
-                            DropdownMenuItem(
-                              value: '__all__',
-                              child: Text(l.all),
-                            ),
-                            ...companies.map(
-                              (company) => DropdownMenuItem(
-                                value: company.id,
-                                child: Text(company.name),
-                              ),
-                            ),
-                          ],
-                          onChanged: (value) => setState(
-                            () => _companyFilter = value ?? '__all__',
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: DropdownButtonFormField<String>(
-                          initialValue: _techFilter,
-                          decoration: InputDecoration(
-                            labelText: l.technician,
-                            isDense: true,
-                          ),
-                          items: [
-                            DropdownMenuItem(
-                              value: '__all__',
-                              child: Text(l.all),
-                            ),
-                            ...technicians.map(
-                              (tech) => DropdownMenuItem(
-                                value: tech.uid,
-                                child: Text(tech.name),
-                              ),
-                            ),
-                          ],
-                          onChanged: (value) =>
-                              setState(() => _techFilter = value ?? '__all__'),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      IconButton(
-                        tooltip: l.viewMonthlyStatement,
-                        onPressed: _techFilter == '__all__'
-                            ? null
-                            : () {
-                                final tech = technicians
-                                    .where((t) => t.uid == _techFilter)
-                                    .firstOrNull;
-                                if (tech == null) return;
-                                context.push(
-                                  '/admin/statement',
-                                  extra: MonthlyStatementArgs(
-                                    techId: tech.uid,
-                                    techName: tech.name,
-                                    month: _monthFilter,
-                                    isAdminView: true,
-                                  ),
-                                );
-                              },
-                        icon: const Icon(Icons.receipt_long_rounded),
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 6),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      l.selectCompanyMonthTech,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: ArcticTheme.arcticTextSecondary,
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: OutlinedButton.icon(
-                      onPressed: () async {
-                        final picked = await showDatePicker(
-                          context: context,
-                          initialDate: _monthFilter,
-                          firstDate: DateTime(DateTime.now().year - 2, 1, 1),
-                          lastDate: DateTime(DateTime.now().year + 1, 12, 31),
-                          initialDatePickerMode: DatePickerMode.year,
-                        );
-                        if (picked == null) return;
-                        setState(
-                          () => _monthFilter = DateTime(
-                            picked.year,
-                            picked.month,
-                          ),
-                        );
-                      },
-                      icon: const Icon(Icons.calendar_month_rounded),
-                      label: Text(AppFormatters.monthLabel(l, _monthFilter)),
-                    ),
-                  ),
-                ),
+
+                // ── Date range chip (if set) ──────────────────────────
                 if (_dateRange != null)
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 0),
                     child: Align(
                       alignment: AlignmentDirectional.centerStart,
-                      child: TextButton.icon(
-                        onPressed: () => setState(() => _dateRange = null),
-                        icon: const Icon(Icons.close_rounded),
+                      child: InputChip(
                         label: Text(
-                          '${AppFormatters.date(_dateRange!.start)} - ${AppFormatters.date(_dateRange!.end)}',
+                          '${AppFormatters.date(_dateRange!.start)} – ${AppFormatters.date(_dateRange!.end)}',
+                          style: Theme.of(context).textTheme.labelSmall,
                         ),
+                        onDeleted: () => setState(() => _dateRange = null),
+                        visualDensity: VisualDensity.compact,
                       ),
                     ),
                   ),
+
+                // ── Cap warning ────────────────────────────────────────
+                if (jobs.length >= 200)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.warning_amber_rounded,
+                          size: 14,
+                          color: ArcticTheme.arcticWarning,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            l.settlementCapWarning,
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(color: ArcticTheme.arcticWarning),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                // ── Compact stat bar ───────────────────────────────────
+                if (filtered.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                    child: Row(
+                      children: [
+                        Text(
+                          l.jobsDue(
+                            filtered.length,
+                            AppFormatters.currency(payoutBreakdown.dueAmount),
+                          ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodySmall?.copyWith(
+                            color: ArcticTheme.arcticTextSecondary,
+                          ),
+                        ),
+                        const Spacer(),
+                        if (_selected.isEmpty)
+                          TextButton(
+                            onPressed: () => setState(
+                              () => _selected.addAll(
+                                filtered.map((j) => j.id),
+                              ),
+                            ),
+                            style: TextButton.styleFrom(
+                              visualDensity: VisualDensity.compact,
+                              padding: EdgeInsets.zero,
+                            ),
+                            child: Text(
+                              l.selectAll,
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                  ),
+                            ),
+                          )
+                        else
+                          TextButton(
+                            onPressed: () =>
+                                setState(() => _selected.clear()),
+                            style: TextButton.styleFrom(
+                              visualDensity: VisualDensity.compact,
+                              padding: EdgeInsets.zero,
+                            ),
+                            child: Text(
+                              l.clearSelection,
+                              style: Theme.of(context).textTheme.labelSmall
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.primary,
+                                  ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+
+                // ── Bulk action bar ────────────────────────────────────
                 if (_selected.isNotEmpty)
                   Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 0),
                     child: BulkActionBar(
                       selectedCount: _selected.length,
                       isProcessing: _isProcessing,
@@ -694,6 +800,8 @@ class _InvoiceSettlementsScreenState
                       ],
                     ).animate().fadeIn(duration: 180.ms).slideY(begin: -0.05),
                   ),
+
+                // ── Jobs list ──────────────────────────────────────────
                 Expanded(
                   child: ArcticRefreshIndicator(
                     onRefresh: () async {
@@ -704,112 +812,32 @@ class _InvoiceSettlementsScreenState
                     child: filtered.isEmpty
                         ? ListView(
                             children: [
-                              const SizedBox(height: 80),
+                              const SizedBox(height: 64),
                               Center(
-                                child: Text(
-                                  l.noJobsForPeriod,
-                                  style: Theme.of(context).textTheme.bodyMedium,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 32,
+                                  ),
+                                  child: Text(
+                                    l.noJobsForPeriod,
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodyMedium?.copyWith(
+                                      color: ArcticTheme.arcticTextSecondary,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
                           )
-                        : ListView.builder(
-                            padding: const EdgeInsets.all(16),
-                            itemCount: filtered.length,
-                            itemBuilder: (context, index) {
-                              final job = filtered[index];
-                              final selected = _selected.contains(job.id);
-                              return ArcticCard(
-                                    margin: const EdgeInsets.only(bottom: 12),
-                                    child: CheckboxListTile(
-                                      value: selected,
-                                      contentPadding: EdgeInsets.zero,
-                                      controlAffinity:
-                                          ListTileControlAffinity.leading,
-                                      onChanged: (value) {
-                                        setState(() {
-                                          if (value ?? false) {
-                                            _selected.add(job.id);
-                                          } else {
-                                            _selected.remove(job.id);
-                                          }
-                                        });
-                                      },
-                                      title: Text(job.invoiceNumber),
-                                      subtitle: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            '${job.techName} • ${job.clientName}',
-                                          ),
-                                          Text(
-                                            '${AppFormatters.date(job.date)} • ${_statusLabel(l, job.settlementStatus)}',
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .bodySmall
-                                                ?.copyWith(
-                                                  color: ArcticTheme
-                                                      .arcticTextSecondary,
-                                                ),
-                                          ),
-                                          if (job.settlementTechnicianComment
-                                              .trim()
-                                              .isNotEmpty)
-                                            Text(
-                                              job.settlementTechnicianComment,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                    color: ArcticTheme
-                                                        .arcticWarning,
-                                                  ),
-                                            ),
-                                        ],
-                                      ),
-                                      secondary: Builder(
-                                        builder: (ctx) {
-                                          final techPhone = technicians
-                                              .firstWhere(
-                                                (u) => u.uid == job.techId,
-                                                orElse: () => const UserModel(
-                                                  uid: '',
-                                                  email: '',
-                                                  name: '',
-                                                  role: 'technician',
-                                                ),
-                                              )
-                                              .phone;
-                                          if (techPhone.trim().isEmpty) {
-                                            return const SizedBox.shrink();
-                                          }
-                                          return IconButton(
-                                            onPressed: () =>
-                                                WhatsAppLauncher.showChooser(
-                                                  ctx,
-                                                  techPhone,
-                                                ),
-                                            icon: const FaIcon(
-                                              FontAwesomeIcons.whatsapp,
-                                              color: ArcticTheme.arcticSuccess,
-                                              size: 18,
-                                            ),
-                                            visualDensity:
-                                                VisualDensity.compact,
-                                            tooltip: job.techName,
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  )
-                                  .animate(
-                                    delay: Duration(milliseconds: index * 60),
-                                  )
-                                  .fadeIn(duration: 220.ms)
-                                  .slideY(begin: 0.05);
-                            },
-                          ),
+                        : _scope == _scopePending
+                            ? _buildGroupedPendingList(
+                                filtered,
+                                technicians,
+                                l,
+                              )
+                            : _buildFlatList(filtered, technicians, l),
                   ),
                 ),
               ],
@@ -830,16 +858,444 @@ class _InvoiceSettlementsScreenState
       ),
     );
   }
+  Widget _buildGroupedPendingList(
+    List<JobModel> jobs,
+    List<UserModel> technicians,
+    AppLocalizations l,
+  ) {
+    final groups = _groupJobs(jobs);
+    final items = <Object>[];
+    for (final group in groups) {
+      items.add(group);
+      items.addAll(group.jobs);
+    }
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+      itemCount: items.length,
+      itemBuilder: (ctx, i) {
+        final item = items[i];
+        if (item is _JobGroup) {
+          return _buildGroupHeader(item, technicians, l);
+        }
+        return _buildJobCard(item as JobModel, l);
+      },
+    );
+  }
+
+  Widget _buildFlatList(
+    List<JobModel> jobs,
+    List<UserModel> technicians,
+    AppLocalizations l,
+  ) {
+    return ListView.builder(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      itemCount: jobs.length,
+      itemBuilder: (ctx, i) {
+        final job = jobs[i];
+        final phone = technicians
+            .firstWhere(
+              (u) => u.uid == job.techId,
+              orElse: () => const UserModel(
+                uid: '',
+                email: '',
+                name: '',
+                role: 'technician',
+              ),
+            )
+            .phone;
+        return _buildJobCard(job, l, showTechName: true, phone: phone);
+      },
+    );
+  }
+
+  Widget _buildGroupHeader(
+    _JobGroup group,
+    List<UserModel> technicians,
+    AppLocalizations l,
+  ) {
+    final allSelected = group.jobs.every((j) => _selected.contains(j.id));
+    final anySelected = group.jobs.any((j) => _selected.contains(j.id));
+    final bd = group.breakdown;
+    return Padding(
+      padding: const EdgeInsets.only(top: 14, bottom: 2),
+      child: Row(
+        children: [
+          Checkbox(
+            tristate: true,
+            value: allSelected ? true : (anySelected ? null : false),
+            onChanged: (_) {
+              setState(() {
+                if (allSelected) {
+                  for (final j in group.jobs) {
+                    _selected.remove(j.id);
+                  }
+                } else {
+                  for (final j in group.jobs) {
+                    _selected.add(j.id);
+                  }
+                }
+              });
+            },
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  group.techName,
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                Text(
+                  '${AppFormatters.monthLabel(l, group.month)}  \u00b7  '
+                  '${l.jobsDue(group.jobs.length, AppFormatters.currency(bd.dueAmount))}',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: ArcticTheme.arcticTextSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Builder(
+            builder: (ctx) {
+              final phone = technicians
+                  .firstWhere(
+                    (u) => u.uid == group.techId,
+                    orElse: () => const UserModel(
+                      uid: '',
+                      email: '',
+                      name: '',
+                      role: 'technician',
+                    ),
+                  )
+                  .phone;
+              if (phone.trim().isEmpty) return const SizedBox.shrink();
+              return IconButton(
+                onPressed: () => WhatsAppLauncher.showChooser(ctx, phone),
+                icon: const FaIcon(
+                  FontAwesomeIcons.whatsapp,
+                  color: ArcticTheme.arcticSuccess,
+                  size: 18,
+                ),
+                visualDensity: VisualDensity.compact,
+                tooltip: group.techName,
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildJobCard(
+    JobModel job,
+    AppLocalizations l, {
+    bool showTechName = false,
+    String phone = '',
+  }) {
+    final selected = _selected.contains(job.id);
+    final statusColor = _statusColor(job.settlementStatus);
+    return ArcticCard(
+          margin: const EdgeInsets.only(bottom: 8),
+          child: CheckboxListTile(
+            value: selected,
+            contentPadding: const EdgeInsetsDirectional.fromSTEB(4, 0, 8, 0),
+            dense: true,
+            controlAffinity: ListTileControlAffinity.leading,
+            onChanged: (v) {
+              setState(() {
+                if (v ?? false) {
+                  _selected.add(job.id);
+                } else {
+                  _selected.remove(job.id);
+                }
+              });
+            },
+            title: Text(
+              job.invoiceNumber,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  showTechName
+                      ? '${job.techName} \u00b7 ${job.clientName}'
+                      : job.clientName,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                Row(
+                  children: [
+                    Text(
+                      AppFormatters.date(job.date),
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: ArcticTheme.arcticTextSecondary,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: statusColor.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        _statusLabel(l, job.settlementStatus),
+                        style: Theme.of(context)
+                            .textTheme
+                            .labelSmall
+                            ?.copyWith(
+                              color: statusColor,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (job.settlementTechnicianComment.trim().isNotEmpty)
+                  Text(
+                    job.settlementTechnicianComment,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: ArcticTheme.arcticWarning,
+                    ),
+                  ),
+              ],
+            ),
+            secondary: phone.trim().isEmpty
+                ? null
+                : Builder(
+                    builder: (ctx) => IconButton(
+                      onPressed: () =>
+                          WhatsAppLauncher.showChooser(ctx, phone),
+                      icon: const FaIcon(
+                        FontAwesomeIcons.whatsapp,
+                        color: ArcticTheme.arcticSuccess,
+                        size: 18,
+                      ),
+                      visualDensity: VisualDensity.compact,
+                      tooltip: job.techName,
+                    ),
+                  ),
+          ),
+        )
+        .animate(delay: const Duration(milliseconds: 40))
+        .fadeIn(duration: 200.ms)
+        .slideY(begin: 0.04);
+  }
 }
 
-class _SummaryChip extends StatelessWidget {
-  const _SummaryChip({required this.label, required this.value});
+// ── Filter bottom sheet ────────────────────────────────────────────────────
+class _FilterSheet extends ConsumerStatefulWidget {
+  const _FilterSheet({
+    required this.initialCompany,
+    required this.initialTech,
+    required this.initialDateRange,
+    required this.companies,
+    required this.technicians,
+    required this.onApply,
+    this.onViewStatement,
+  });
 
-  final String label;
-  final int value;
+  final String initialCompany;
+  final String initialTech;
+  final DateTimeRange? initialDateRange;
+  final List<CompanyModel> companies;
+  final List<UserModel> technicians;
+  final void Function({
+    required String company,
+    required String tech,
+    required DateTimeRange? dateRange,
+  }) onApply;
+  final VoidCallback? onViewStatement;
+
+  @override
+  ConsumerState<_FilterSheet> createState() => _FilterSheetState();
+}
+
+class _FilterSheetState extends ConsumerState<_FilterSheet> {
+  late String _company;
+  late String _tech;
+  late DateTimeRange? _dateRange;
+
+  @override
+  void initState() {
+    super.initState();
+    _company = widget.initialCompany;
+    _tech = widget.initialTech;
+    _dateRange = widget.initialDateRange;
+  }
+
+  Future<void> _pickDateRange() async {
+    final l = AppLocalizations.of(context)!;
+    final now = DateTime.now();
+    final picked = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(now.year - 2, 1, 1),
+      lastDate: now,
+      initialDateRange: _dateRange,
+      helpText: l.selectPdfDateRange,
+    );
+    if (picked == null) return;
+    setState(
+      () => _dateRange = DateTimeRange(
+        start: DateTime(
+          picked.start.year,
+          picked.start.month,
+          picked.start.day,
+        ),
+        end: DateTime(picked.end.year, picked.end.month, picked.end.day),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Chip(label: Text('$label: $value'));
+    final l = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+
+    return Padding(
+      padding: EdgeInsets.only(
+        left: 20,
+        right: 20,
+        top: 20,
+        bottom: MediaQuery.of(context).viewInsets.bottom + 24,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // ── Header ──────────────────────────────────────────────────
+          Row(
+            children: [
+              Text(l.settlementFilters, style: theme.textTheme.titleMedium),
+              const Spacer(),
+              TextButton(
+                onPressed: () {
+                  setState(() {
+                    _company = '__all__';
+                    _tech = '__all__';
+                    _dateRange = null;
+                  });
+                },
+                child: Text(l.clearFilters),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+
+          // ── Company ──────────────────────────────────────────────────
+          DropdownButtonFormField<String>(
+            initialValue: _company,
+            decoration: InputDecoration(
+              labelText: l.company,
+              isDense: true,
+            ),
+            items: [
+              DropdownMenuItem(value: '__all__', child: Text(l.all)),
+              ...widget.companies.map(
+                (c) => DropdownMenuItem(value: c.id, child: Text(c.name)),
+              ),
+            ],
+            onChanged: (v) => setState(() => _company = v ?? '__all__'),
+          ),
+          const SizedBox(height: 12),
+
+          // ── Technician ───────────────────────────────────────────────
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: DropdownButtonFormField<String>(
+                  initialValue: _tech,
+                  decoration: InputDecoration(
+                    labelText: l.technician,
+                    isDense: true,
+                  ),
+                  items: [
+                    DropdownMenuItem(value: '__all__', child: Text(l.all)),
+                    ...widget.technicians.map(
+                      (t) => DropdownMenuItem(
+                        value: t.uid,
+                        child: Text(t.name),
+                      ),
+                    ),
+                  ],
+                  onChanged: (v) => setState(() => _tech = v ?? '__all__'),
+                ),
+              ),
+              if (_tech != '__all__')
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 8),
+                  child: IconButton(
+                    tooltip: l.viewMonthlyStatement,
+                    onPressed: widget.onViewStatement,
+                    icon: const Icon(Icons.receipt_long_rounded),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+
+          // ── Date range ───────────────────────────────────────────────
+          OutlinedButton.icon(
+            onPressed: _pickDateRange,
+            icon: const Icon(Icons.date_range_rounded),
+            label: Text(
+              _dateRange == null
+                  ? l.filterByDateRange
+                  : '${AppFormatters.date(_dateRange!.start)} – ${AppFormatters.date(_dateRange!.end)}',
+            ),
+          ),
+          if (_dateRange != null) ...[
+            const SizedBox(height: 4),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => setState(() => _dateRange = null),
+                icon: const Icon(Icons.close_rounded, size: 16),
+                label: Text(l.clearFilters),
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 20),
+
+          // ── Apply ────────────────────────────────────────────────────
+          FilledButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              widget.onApply(
+                company: _company,
+                tech: _tech,
+                dateRange: _dateRange,
+              );
+            },
+            child: Text(l.apply),
+          ),
+        ],
+      ),
+    );
   }
+}
+
+// ── Data helpers ──────────────────────────────────────────────────────────────────
+class _JobGroup {
+  _JobGroup({
+    required this.techId,
+    required this.techName,
+    required this.month,
+  }) : jobs = [];
+
+  final String techId;
+  final String techName;
+  final DateTime month;
+  final List<JobModel> jobs;
+
+  SettlementBreakdown get breakdown => SettlementBreakdown.fromJobs(jobs);
 }

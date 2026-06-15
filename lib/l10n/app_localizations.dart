@@ -4508,6 +4508,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select company, month, and technician'**
   String get selectCompanyMonthTech;
+
+  /// No description provided for @noClosedMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'No closed months. Close a company month in Settings → Companies to show pending invoices here.'**
+  String get noClosedMonths;
+
+  /// No description provided for @settlementFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement Filters'**
+  String get settlementFilters;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Filters'**
+  String get clearFilters;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get apply;
+
+  /// No description provided for @selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get selectAll;
+
+  /// No description provided for @clearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Selection'**
+  String get clearSelection;
+
+  /// No description provided for @jobsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} jobs · {amount} due'**
+  String jobsDue(int count, String amount);
 }
 
 class _AppLocalizationsDelegate

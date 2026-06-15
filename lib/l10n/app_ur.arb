@@ -914,4 +914,12 @@
   "closeCompanyMonth": "کمپنی کا مہینہ بند کریں",
   "closeMonthSuccess": "مہینہ کامیابی سے بند ہو گیا۔ نئی انوائسز اگلے مہینے میں شمار ہوں گی۔",
   "selectCompanyMonthTech": "کمپنی، مہینہ اور ٹیکنیشن منتخب کریں"
+  ,"noClosedMonths": "کوئی بند مہینہ نہیں۔ یہاں زیر التواء انوائسز دیکھنے کے لیے ترتیبات → کمپنیاں میں کمپنی کا مہینہ بند کریں۔"
+  ,"settlementFilters": "سیٹلمنٹ فلٹر"
+  ,"clearFilters": "فلٹر صاف کریں"
+  ,"apply": "لاگو کریں"
+  ,"selectAll": "سب منتخب کریں"
+  ,"clearSelection": "انتخاب صاف کریں"
+  ,"jobsDue": "{count} کام · {amount} واجب الادا"
+  ,"@jobsDue": {"placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}}}
 }

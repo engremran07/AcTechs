@@ -4,7 +4,7 @@
 
 - Project: AC Techs
 - Date: 2026-06-16
-- Current app version: 2.7.0+116
+- Current app version: 2.7.1+117
 - Release surfaces: Android APK and Flutter web
 - Backend: Firebase Auth, Cloud Firestore, Hosting, App Check
 
