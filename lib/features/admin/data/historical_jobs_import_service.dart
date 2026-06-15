@@ -2,7 +2,9 @@ import 'dart:typed_data';
 import 'package:excel/excel.dart' as excel_pkg;
 import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/core/models/models.dart';
+import 'package:ac_techs/core/services/xlsx_reader.dart';
 import 'package:ac_techs/core/utils/invoice_utils.dart';
+import 'package:ac_techs/core/utils/numeral_normalizer.dart';
 
 class HistoricalImportResult {
   const HistoricalImportResult({
@@ -259,8 +261,8 @@ class HistoricalJobsImportService {
     CompanyModel? targetCompany,
     String? technicianKeyword,
   }) {
-    final workbook = excel_pkg.Excel.decodeBytes(bytes);
-    if (workbook.tables.isEmpty) {
+    final workbook = XlsxReader.tryDecode(bytes);
+    if (workbook == null || workbook.tables.isEmpty) {
       return const HistoricalImportResult(
         jobs: [],
         skippedRows: 0,
@@ -724,7 +726,13 @@ class HistoricalJobsImportService {
   }
 
   static String _normalizeNumericText(String raw) {
-    final normalized = _normalizeCellText(raw).replaceAll(',', '');
+    // Convert Arabic-Indic / Urdu-Persian / full-width digits to Western 0-9
+    // BEFORE stripping non-numeric characters, otherwise Eastern numerals are
+    // discarded by the regex and the value silently parses as zero.
+    final westernized = NumeralNormalizer.normalizeForDisplay(
+      _normalizeCellText(raw),
+    );
+    final normalized = westernized.replaceAll(',', '');
     final direct = normalized.replaceAll(RegExp(r'[^0-9.\-+]'), '');
     if (direct.isNotEmpty) {
       return direct;
@@ -779,8 +787,10 @@ class HistoricalJobsImportService {
     Map<String, int> headerMap,
     List<String> keys,
   ) {
-    final raw = _value(row, headerMap, keys);
-    if (raw.isEmpty) return null;
+    final rawValue = _value(row, headerMap, keys);
+    if (rawValue.isEmpty) return null;
+    // Westernize digits so Eastern/Urdu dates and Excel serials parse correctly.
+    final raw = NumeralNormalizer.normalizeForDisplay(rawValue);
 
     final iso = DateTime.tryParse(raw);
     if (iso != null) return iso;

@@ -740,6 +740,7 @@ class _MonthlySummaryScreenState extends ConsumerState<MonthlySummaryScreen> {
         IconButton(
           onPressed: canPickFromData ? _prevMonth : null,
           icon: const Icon(Icons.chevron_left_rounded),
+          tooltip: MaterialLocalizations.of(context).previousPageTooltip,
           style: IconButton.styleFrom(
             backgroundColor: ArcticTheme.arcticSurface,
           ),
@@ -775,6 +776,7 @@ class _MonthlySummaryScreenState extends ConsumerState<MonthlySummaryScreen> {
         IconButton(
           onPressed: canPickFromData ? _nextMonth : null,
           icon: const Icon(Icons.chevron_right_rounded),
+          tooltip: MaterialLocalizations.of(context).nextPageTooltip,
           style: IconButton.styleFrom(
             backgroundColor: ArcticTheme.arcticSurface,
           ),

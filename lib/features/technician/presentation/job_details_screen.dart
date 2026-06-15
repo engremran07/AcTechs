@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
+import 'package:ac_techs/core/utils/job_share.dart';
 import 'package:ac_techs/core/utils/whatsapp_launcher.dart';
 import 'package:ac_techs/core/utils/secure_screen.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
@@ -75,7 +76,18 @@ class _JobDetailsScreenState extends ConsumerState<JobDetailsScreen> {
         : l.jobDetails;
 
     return Scaffold(
-      appBar: AppBar(leading: const BackButton(), title: Text(title)),
+      appBar: AppBar(
+        leading: const BackButton(),
+        title: Text(title),
+        actions: [
+          if (resolvedJob != null)
+            IconButton(
+              tooltip: l.shareViaWhatsApp,
+              icon: const Icon(Icons.share_rounded),
+              onPressed: () => JobShare.shareJob(context, resolvedJob),
+            ),
+        ],
+      ),
       body: SafeArea(
         child: jobsAsync.when(
           data: (jobs) {
@@ -425,6 +437,7 @@ class _JobDetailsScreenState extends ConsumerState<JobDetailsScreen> {
                                   context,
                                   job.clientContact,
                                 ),
+                                tooltip: 'WhatsApp',
                                 icon: const FaIcon(
                                   FontAwesomeIcons.whatsapp,
                                   color: ArcticTheme.arcticSuccess,

@@ -400,6 +400,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   : Icons.visibility_outlined,
                               color: ArcticTheme.arcticTextSecondary,
                             ),
+                            tooltip: _obscurePassword
+                                ? 'Show password'
+                                : 'Hide password',
                             onPressed: () {
                               setState(
                                 () => _obscurePassword = !_obscurePassword,

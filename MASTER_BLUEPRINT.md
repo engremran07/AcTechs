@@ -4,7 +4,7 @@
 
 - Project: AC Techs
 - Date: 2026-06-14
-- Current app version: 2.5.1+112
+- Current app version: 2.6.0+113
 - Release surfaces: Android APK and Flutter web
 - Backend: Firebase Auth, Cloud Firestore, Hosting, App Check
 
@@ -57,11 +57,12 @@ These domains are intentionally separate. Expense and earning data never live in
 
 ## Current implementation focus
 
-- v15 Ultimate Master Audit (28 domains, 247 findings) completed; 6 P0/P1 fixes applied
-- Sign-out state isolation patched: 4 new providers added to invalidation list (REG-019)
-- AppConstants.monthClosuresDocId constant added; hardcoded string eliminated (REG-020)
-- fetchInvoiceClaimsForCompany wrapped in try-catch for robust error propagation
-- CI .flutter-version file now used instead of hardcoded version string in ci.yml
+- v15 Ultimate Master Audit FULLY resolved: all P0/P1/P2 open findings closed
+- SETTLE-005 fixed: mounted check after dialog in settlement inbox (REG-021)
+- A11Y-003 fixed: all 47 IconButton instances now have tooltip parameters
+- PLAY-005 fixed: android:label now uses `@string/app_name` via strings.xml
+- GOV-007/008: month-closure and invoice-claims governance rule files created
+- Prior session: sign-out isolation (REG-019), AppConstants (REG-020), try-catch, CI version
 - Custom zoom drawer navigation integrated into both TechShell and AdminShell
 - Stale shared install cleanup feature added to admin dashboard
 - Comprehensive backend + security audits completed; all critical findings remediated

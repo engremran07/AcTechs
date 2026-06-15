@@ -6,6 +6,7 @@ import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/utils/secure_screen.dart';
+import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/utils/whatsapp_launcher.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/features/admin/providers/admin_providers.dart';
@@ -148,6 +149,7 @@ class _InvoiceSettlementsScreenState
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
+                    inputFormatters: const [WesternDigitsInputFormatter()],
                     decoration: InputDecoration(hintText: l.amountLabel),
                     validator: (value) {
                       final amount = double.tryParse(value?.trim() ?? '') ?? 0;

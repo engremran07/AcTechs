@@ -9,6 +9,7 @@ import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/utils/category_translator.dart';
+import 'package:ac_techs/core/utils/job_share.dart';
 import 'package:ac_techs/core/utils/whatsapp_launcher.dart';
 import 'package:ac_techs/core/utils/job_search_filter.dart';
 import 'package:ac_techs/core/utils/secure_screen.dart';
@@ -1541,6 +1542,7 @@ class _ApprovalCardState extends ConsumerState<_ApprovalCard> {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: widget.onTap,
+        onLongPress: () => JobShare.shareJob(context, job),
         child: ArcticCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1691,6 +1693,7 @@ class _ApprovalCardState extends ConsumerState<_ApprovalCard> {
                         context,
                         job.clientContact,
                       ),
+                      tooltip: 'WhatsApp',
                       icon: const FaIcon(
                         FontAwesomeIcons.whatsapp,
                         color: ArcticTheme.arcticSuccess,

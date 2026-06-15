@@ -1,5 +1,56 @@
 # SESSION_LOG
 
+## 2026-06-15 — v16 Plan: WhatsApp Job-Share + Excel Engine + Design Tokens — v2.6.0+113
+
+**Scope**: Merged v16 + Program B autonomous implementation pass (`go mode`)
+
+- **WhatsApp job-share** (F-004): new `lib/core/utils/job_share.dart` — `JobShare.shareJob()`
+  composes `*Job Details*` (client, invoice no., phone, company, technician, date, location)
+  via `AppFormatters.safeText()`, then a share sheet offers WhatsApp (`WhatsAppLauncher.shareText`)
+  or copy-to-clipboard. Location source priority: `job.charges.deliveryNote` (the add-job
+  location tag) → maps-link regex fallback from notes.
+  - Wired: tech dashboard `_JobCard`, history `_HistoryJobCard`, admin `_ApprovalCard` (onLongPress);
+    admin all-jobs list + job-details app bar (visible share action, long-press reserved for multi-select).
+- **Excel engine** (F-001/002/003): new `lib/core/services/xlsx_reader.dart` —
+  `tryDecode()` (REG-024 resilient decode), `resolvedRows()` (REG-023 merged-cell anchor fill),
+  `stringGrid()` (westernized). Wired into `invoice_reconciliation_screen.dart`,
+  `monthly_received_invoices_screen.dart` (now scans ALL sheets), and
+  `historical_jobs_import_service.dart` (tryDecode only — keeps raw rows to avoid horizontal spill).
+- **Numeral normalization** (REG-022): westernize before strip in numeric/date parsers.
+- **Design tokens**: new `lib/core/theme/design_tokens.dart` (`ArcticRadius`/`ArcticSpacing`/`ArcticMotion`);
+  `ArcticCard` gains `onLongPress` and consumes the tokens.
+- **l10n**: added `copyDetails`, `detailsCopied` (en/ur/ar); `flutter gen-l10n` EXIT 0.
+- **Tests**: `test/unit/utils/job_share_test.dart` (5), `test/unit/services/xlsx_reader_test.dart` (4) — pass.
+- **Governance**: CHANGELOG, whats_new_dialog `'2.6.0'`, REGRESSION_REGISTRY (REG-022/023/024),
+  `.claude/rules/numerals-and-excel.md`, MASTER_BLUEPRINT, `docs/audits/ultimate_master_audit_report_v16.md`.
+- **DELIBERATELY DEFERRED (REG-018)**: monolith decomposition / full visual redesign of
+  `tech_dashboard_screen.dart`, `approvals_screen.dart`, `submit_job_screen.dart`, `settings_screen.dart`.
+  These files were previously structurally corrupted by large patches; a visual overhaul cannot be
+  validated autonomously. Shipped the safe consumed pieces (tokens, share-sheet UX, ArcticCard onLongPress).
+
+## 2026-06-14 — v15 Remaining P1/P2 Fixes (SETTLE-005, A11Y-003, PLAY-005, GOV-007/008) — v2.5.1+112
+
+**Scope**: Remaining open v15 audit findings, full sign-off pipeline
+
+- **SETTLE-005 (REG-021)**: Added `if (!mounted) return` after `await _confirmReceipt()` dialog
+  in `settlement_inbox_screen.dart` — prevents use-after-free when widget disposed during dialog
+- **A11Y-003**: Added 5 missing `tooltip:` parameters to IconButton instances:
+  - `tech_dashboard_screen.dart`: menu hamburger → `openAppDrawerTooltip`, WhatsApp contact → `'WhatsApp'`
+  - `submit_job_screen.dart`: AC unit decrement/increment counters → volume down/up localized tooltips
+  - `historical_import_screen.dart`: refresh button → `refreshIndicatorSemanticLabel`
+- **PLAY-005**: Created `android/app/src/main/res/values/strings.xml` with `app_name` string;
+  updated `AndroidManifest.xml` `android:label` to `"@string/app_name"` (Play Store compliance)
+- **GOV-007**: Created `.claude/rules/month-closure.md` — Firestore structure, provider hierarchy,
+  AppConstants.monthClosuresDocId requirement, anti-patterns
+- **GOV-008**: Created `.claude/rules/invoice-claims.md` — normalization freeze contract,
+  error handling requirements, transactional reservation pattern, query limits
+- **REG-021**: Added to REGRESSION_REGISTRY for settlement mounted-check pattern
+- **Docs**: CHANGELOG, MASTER_BLUEPRINT, SESSION_LOG updated; REGRESSION_REGISTRY v21 row added
+- **Verified already fixed**: CI-011 (release.yml rules gate), CI-006 (coverage gate),
+  WEB-003 (CSP header), PERF-003 (settlement cap constant), PLAY-003 (network_security_config), PLAY-011 (ProGuard)
+- **Remaining open (lower priority)**: LISTENER-002 (admin 17 listeners), A11Y-001/002 (Semantics),
+  TC-001–004 (widget tests), WEB-001/005 (OG meta + 404), GOV-003, ERR-005/006, HCS-001–003
+
 ## 2026-06-14 — v15 Ultimate Master Audit + P0/P1 Fixes + Release — APK v2.5.0+111
 
 **Scope**: 28-domain exhaustive audit (247 findings), 6 P0/P1 fixes, full release sign-off

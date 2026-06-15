@@ -17,23 +17,23 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v4
 
       - name: Set up Java 21
-        uses: actions/setup-java@v4.7.1
+        uses: actions/setup-java@v4
         with:
           distribution: zulu
           java-version: '21'
 
       - name: Set up Flutter stable
-        uses: subosito/flutter-action@v2.18.0
+        uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
+          flutter-version-file: .flutter-version
           channel: stable
           cache: true
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4.4.0
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: npm
@@ -310,3 +310,33 @@ jobs:
             exit 1
           fi
           echo "✅ Firestore rules helpers use short-circuit evaluation (no analyser warnings)"
+
+      - name: Gate — Excel parsers use XlsxReader not raw decodeBytes
+        run: |
+          # All workbook parsers must decode through XlsxReader.tryDecode (REG-024)
+          # so corrupt/locked files cannot crash the compute() isolate.
+          VIOLATIONS=$(grep -rn "Excel.decodeBytes" lib/features lib/core/services \
+            --include="*.dart" 2>/dev/null \
+            | grep -v "lib/core/services/xlsx_reader.dart" || true)
+          if [ -n "$VIOLATIONS" ]; then
+            echo "❌ FAIL: a parser calls Excel.decodeBytes directly instead of XlsxReader.tryDecode"
+            echo "$VIOLATIONS"
+            exit 1
+          fi
+          echo "✅ All Excel parsers decode through XlsxReader.tryDecode (REG-024)"
+
+      - name: Gate — Single-column invoice parsers recover merged cells
+        run: |
+          # Reconcile + received-invoices intake must use XlsxReader.resolvedRows (REG-023)
+          # so vertically-merged invoice cells are recovered on line-item rows.
+          MISSING=0
+          for f in lib/features/admin/presentation/invoice_reconciliation_screen.dart \
+                   lib/features/admin/presentation/monthly_received_invoices_screen.dart; do
+            if ! grep -q "XlsxReader.resolvedRows" "$f" 2>/dev/null; then
+              echo "❌ FAIL: $f does not use XlsxReader.resolvedRows (merged-cell recovery)"
+              MISSING=1
+            fi
+          done
+          if [ "$MISSING" -eq 1 ]; then exit 1; fi
+          echo "✅ Single-column invoice parsers recover merged cells (REG-023)"
+

@@ -9,6 +9,29 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
+  '2.6.0': {
+    'en': [
+      'Feature: Long-press any job to share its full details to WhatsApp, or copy them',
+      'Feature: Job sharing includes the optional location tag, invoice no., names and phone',
+      'Improvement: Excel imports now recover values from merged cells and corrupt files no longer crash',
+      'Improvement: Received-invoices intake now scans every sheet in a company workbook',
+      'Quality: Universal Western-digit normalization and empty-not-zero export cells',
+    ],
+    'ur': [
+      'خصوصیت: کسی بھی جاب کو دبا کر رکھیں تاکہ مکمل تفصیلات واٹس ایپ پر شیئر یا کاپی کریں',
+      'خصوصیت: جاب شیئرنگ میں اختیاری مقام ٹیگ، انوائس نمبر، نام اور فون شامل',
+      'بہتری: ایکسل امپورٹ اب merged cells سے ویلیو بحال کرتا ہے اور خراب فائلیں کریش نہیں کرتیں',
+      'بہتری: موصولہ انوائس ان ٹیک اب کمپنی ورک بک کی ہر شیٹ اسکین کرتا ہے',
+      'معیار: عالمی مغربی ہندسے اور خالی-بجائے-صفر ایکسپورٹ سیلز',
+    ],
+    'ar': [
+      'ميزة: اضغط مطولاً على أي مهمة لمشاركة تفاصيلها كاملة عبر واتساب أو نسخها',
+      'ميزة: مشاركة المهمة تتضمن وسم الموقع الاختياري ورقم الفاتورة والأسماء والهاتف',
+      'تحسين: استيراد Excel يستعيد الآن القيم من الخلايا المدمجة والملفات التالفة لم تعد تتسبب بالتعطل',
+      'تحسين: إدخال الفواتير المستلمة يفحص الآن كل ورقة في مصنف الشركة',
+      'جودة: توحيد الأرقام الغربية عالميًا وخلايا تصدير فارغة بدلاً من صفر',
+    ],
+  },
   '2.5.0': {
     'en': [
       'Audit: 28-domain v15 master audit — 247 findings reviewed, 6 P0/P1 fixes applied',

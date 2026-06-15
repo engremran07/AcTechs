@@ -20,6 +20,9 @@ class AppConstants {
   static const String companyBrandingDocId = 'company_branding';
   static const String monthClosuresDocId = 'month_closures';
 
+  /// Maximum number of jobs returned in a single settlement batch query.
+  static const int settlementBatchCap = 200;
+
   static const String expenseTypeWork = 'work';
   static const String expenseTypeHome = 'home';
   static const String unitTypeSplitAc = 'Split AC';

@@ -1,5 +1,6 @@
 import 'package:ac_techs/l10n/app_localizations.dart';
 import 'package:ac_techs/core/utils/month_palette.dart';
+import 'package:ac_techs/core/utils/numeral_normalizer.dart';
 import 'package:flutter/material.dart';
 
 /// Centralized date/time formatting that respects locale.
@@ -30,10 +31,14 @@ class AppFormatters {
     return '${date(dt)}  $hh:$mm';
   }
 
-  /// Returns '' for null; strips newlines and trims whitespace.
+  /// Returns '' for null; strips newlines, trims whitespace, and converts any
+  /// Eastern/Urdu/full-width digits to Western `0-9` so imported or
+  /// user-entered text always renders with normal numbers in the UI, Excel
+  /// exports and PDF reports.
   static String safeText(String? value) {
     if (value == null) return '';
-    return value.replaceAll('\n', ' ').trim();
+    final trimmed = value.replaceAll('\n', ' ').trim();
+    return NumeralNormalizer.normalizeForDisplay(trimmed);
   }
 
   /// Returns true when the delivery/expense note indicates the customer paid

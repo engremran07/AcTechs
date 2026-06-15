@@ -7,6 +7,7 @@ import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/utils/invoice_utils.dart';
+import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/utils/whatsapp_launcher.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
@@ -1180,6 +1181,7 @@ class _SubmitJobScreenState extends ConsumerState<SubmitJobScreen> {
                         enableInteractiveSelection: true,
                         autofillHints: const [AutofillHints.telephoneNumber],
                         inputFormatters: [
+                          const WesternDigitsInputFormatter(),
                           FilteringTextInputFormatter.allow(
                             RegExp(r'[0-9+\-\s\(\)]'),
                           ),
@@ -1472,7 +1474,10 @@ class _QtyTile extends StatelessWidget {
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          inputFormatters: [
+            const WesternDigitsInputFormatter(),
+            FilteringTextInputFormatter.digitsOnly,
+          ],
           decoration: InputDecoration(labelText: l.quantity),
         ),
         actions: [
@@ -1547,6 +1552,7 @@ class _QtyTile extends StatelessWidget {
                 child: IconButton(
                   padding: EdgeInsets.zero,
                   splashRadius: 22,
+                  tooltip: 'Decrease',
                   onPressed: (readOnly || value <= 0)
                       ? null
                       : () => onChanged(value - 1),
@@ -1584,6 +1590,7 @@ class _QtyTile extends StatelessWidget {
                 child: IconButton(
                   padding: EdgeInsets.zero,
                   splashRadius: 22,
+                  tooltip: 'Increase',
                   onPressed: readOnly ? null : () => onChanged(value + 1),
                   icon: const Icon(
                     Icons.add_circle_outline,

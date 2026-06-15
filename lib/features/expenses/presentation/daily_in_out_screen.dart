@@ -10,6 +10,7 @@ import 'package:ac_techs/core/services/pdf_export_service.dart';
 import 'package:ac_techs/core/services/report_branding.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/utils/category_translator.dart';
+import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
@@ -1000,6 +1001,7 @@ class _DailyInOutScreenState extends ConsumerState<DailyInOutScreen> {
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
+                      inputFormatters: const [WesternDigitsInputFormatter()],
                       textInputAction: TextInputAction.next,
                       enableInteractiveSelection: true,
                       decoration: InputDecoration(
@@ -1536,6 +1538,9 @@ class _DailyInOutScreenState extends ConsumerState<DailyInOutScreen> {
                             Icons.remove_circle_outline,
                             size: 20,
                           ),
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).deleteButtonTooltip,
                           color: ArcticTheme.arcticError,
                           onPressed: () => _removeRow(i),
                           padding: EdgeInsets.zero,
@@ -1554,6 +1559,7 @@ class _DailyInOutScreenState extends ConsumerState<DailyInOutScreen> {
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
+                    inputFormatters: const [WesternDigitsInputFormatter()],
                     textInputAction: TextInputAction.next,
                     enableInteractiveSelection: true,
                     decoration: InputDecoration(

@@ -32,7 +32,7 @@ Required order when user asks for release or deploy:
 
 **Firestore alignment checklist — verify before every APK install:**
 | Changed file | Required deploy command |
-|---|---|
+| --- | --- |
 | `firestore.rules` | `firebase deploy --only firestore:rules --project actechs-d415e` |
 | `firestore.indexes.json` | `firebase deploy --only firestore:indexes --project actechs-d415e` |
 | Both | `firebase deploy --only firestore --project actechs-d415e` |

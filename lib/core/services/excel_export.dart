@@ -16,6 +16,20 @@ class ExcelExport {
     return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
   }
 
+  /// Returns a numeric cell, or a blank text cell when [value] is null or zero
+  /// so empty fields render as blank in Excel instead of a literal `0`.
+  static excel_pkg.CellValue _intCell(int? value) {
+    if (value == null || value == 0) return excel_pkg.TextCellValue('');
+    return excel_pkg.IntCellValue(value);
+  }
+
+  /// Returns a numeric cell, or a blank text cell when [value] is null or zero
+  /// so empty amounts render as blank in Excel instead of a literal `0`.
+  static excel_pkg.CellValue _doubleCell(double? value) {
+    if (value == null || value == 0) return excel_pkg.TextCellValue('');
+    return excel_pkg.DoubleCellValue(value);
+  }
+
   static void _centerRow(excel_pkg.Sheet sheet, int rowIndex) {
     if (rowIndex >= sheet.maxRows) return;
     for (final cell in sheet.rows[rowIndex]) {
@@ -203,53 +217,23 @@ class ExcelExport {
         excel_pkg.TextCellValue(statusLabel),
         excel_pkg.TextCellValue(isShared ? 'Yes' : 'No'),
         excel_pkg.TextCellValue(teamNames),
-        // Inv.Split — blank for solo
-        if (isShared)
-          excel_pkg.IntCellValue(job.sharedInvoiceSplitUnits)
-        else
-          excel_pkg.TextCellValue(''),
-        excel_pkg.IntCellValue(techSplit),
-        // Inv.Window — blank for solo
-        if (isShared)
-          excel_pkg.IntCellValue(job.sharedInvoiceWindowUnits)
-        else
-          excel_pkg.TextCellValue(''),
-        excel_pkg.IntCellValue(techWindow),
-        // Inv.Stand — blank for solo
-        if (isShared)
-          excel_pkg.IntCellValue(job.sharedInvoiceFreestandingUnits)
-        else
-          excel_pkg.TextCellValue(''),
-        excel_pkg.IntCellValue(techStand),
-        // Inv.Bracket — blank for solo
-        if (isShared)
-          excel_pkg.IntCellValue(job.sharedInvoiceBracketCount)
-        else
-          excel_pkg.TextCellValue(''),
-        excel_pkg.IntCellValue(techBracket),
-        // Inv.U.Split — blank for solo
-        if (isShared)
-          excel_pkg.IntCellValue(job.sharedInvoiceUninstallSplitUnits)
-        else
-          excel_pkg.TextCellValue(''),
-        excel_pkg.IntCellValue(techUninstallSplit),
-        // Inv.U.Window — blank for solo
-        if (isShared)
-          excel_pkg.IntCellValue(job.sharedInvoiceUninstallWindowUnits)
-        else
-          excel_pkg.TextCellValue(''),
-        excel_pkg.IntCellValue(techUninstallWindow),
-        // Inv.U.Stand — blank for solo
-        if (isShared)
-          excel_pkg.IntCellValue(job.sharedInvoiceUninstallFreestandingUnits)
-        else
-          excel_pkg.TextCellValue(''),
-        excel_pkg.IntCellValue(techUninstallStand),
-        excel_pkg.IntCellValue(uninstallOldQty),
-        if (deliveryAmount > 0)
-          excel_pkg.DoubleCellValue(deliveryAmount)
-        else
-          excel_pkg.TextCellValue(''),
+        // Inv.* columns — blank for solo jobs, and blank when the value is zero
+        _intCell(isShared ? job.sharedInvoiceSplitUnits : null),
+        _intCell(techSplit),
+        _intCell(isShared ? job.sharedInvoiceWindowUnits : null),
+        _intCell(techWindow),
+        _intCell(isShared ? job.sharedInvoiceFreestandingUnits : null),
+        _intCell(techStand),
+        _intCell(isShared ? job.sharedInvoiceBracketCount : null),
+        _intCell(techBracket),
+        _intCell(isShared ? job.sharedInvoiceUninstallSplitUnits : null),
+        _intCell(techUninstallSplit),
+        _intCell(isShared ? job.sharedInvoiceUninstallWindowUnits : null),
+        _intCell(techUninstallWindow),
+        _intCell(isShared ? job.sharedInvoiceUninstallFreestandingUnits : null),
+        _intCell(techUninstallStand),
+        _intCell(uninstallOldQty),
+        _doubleCell(deliveryAmount > 0 ? deliveryAmount : null),
         excel_pkg.TextCellValue(AppFormatters.safeText(job.clientContact)),
         excel_pkg.TextCellValue(AppFormatters.safeText(job.techName)),
         excel_pkg.TextCellValue(note),
@@ -267,20 +251,20 @@ class ExcelExport {
       excel_pkg.TextCellValue(''),                      // E Shared
       excel_pkg.TextCellValue(''),                      // F Team
       excel_pkg.TextCellValue(''),                      // G Inv.Split
-      excel_pkg.IntCellValue(totalTechSplit),           // H Tech.Split
+      _intCell(totalTechSplit),                         // H Tech.Split
       excel_pkg.TextCellValue(''),                      // I Inv.Window
-      excel_pkg.IntCellValue(totalTechWindow),          // J Tech.Window
+      _intCell(totalTechWindow),                        // J Tech.Window
       excel_pkg.TextCellValue(''),                      // K Inv.Stand
-      excel_pkg.IntCellValue(totalTechStand),           // L Tech.Stand
+      _intCell(totalTechStand),                         // L Tech.Stand
       excel_pkg.TextCellValue(''),                      // M Inv.Bracket
-      excel_pkg.IntCellValue(totalTechBracket),         // N Tech.Bracket
+      _intCell(totalTechBracket),                       // N Tech.Bracket
       excel_pkg.TextCellValue(''),                      // O Inv.U.Split
-      excel_pkg.IntCellValue(totalTechUninstallSplit),  // P Tech.U.Split
+      _intCell(totalTechUninstallSplit),                // P Tech.U.Split
       excel_pkg.TextCellValue(''),                      // Q Inv.U.Window
-      excel_pkg.IntCellValue(totalTechUninstallWindow), // R Tech.U.Window
+      _intCell(totalTechUninstallWindow),               // R Tech.U.Window
       excel_pkg.TextCellValue(''),                      // S Inv.U.Stand
-      excel_pkg.IntCellValue(totalTechUninstallStand),  // T Tech.U.Stand
-      excel_pkg.IntCellValue(totalUninstallOld),        // U U.Old
+      _intCell(totalTechUninstallStand),                // T Tech.U.Stand
+      _intCell(totalUninstallOld),                      // U U.Old
       excel_pkg.TextCellValue(''),                      // V Delivery
       excel_pkg.TextCellValue(''),                      // W Client
       excel_pkg.TextCellValue(''),                      // X Tech
@@ -322,7 +306,7 @@ class ExcelExport {
       sheet.appendRow([
         excel_pkg.TextCellValue(earning.techName),
         excel_pkg.TextCellValue(earning.category),
-        excel_pkg.DoubleCellValue(earning.amount),
+        _doubleCell(earning.amount),
         excel_pkg.TextCellValue(_formatDate(earning.date)),
         excel_pkg.TextCellValue(earning.note),
       ]);
@@ -333,7 +317,7 @@ class ExcelExport {
     sheet.appendRow([
       excel_pkg.TextCellValue('TOTAL'),
       excel_pkg.TextCellValue(''),
-      excel_pkg.DoubleCellValue(totalEarnings),
+      _doubleCell(totalEarnings),
       excel_pkg.TextCellValue(''),
       excel_pkg.TextCellValue(''),
     ]);
@@ -375,7 +359,7 @@ class ExcelExport {
       workSheet.appendRow([
         excel_pkg.TextCellValue(expense.techName),
         excel_pkg.TextCellValue(expense.category),
-        excel_pkg.DoubleCellValue(expense.amount),
+        _doubleCell(expense.amount),
         excel_pkg.TextCellValue(_formatDate(expense.date)),
         excel_pkg.TextCellValue(expense.note),
       ]);
@@ -386,7 +370,7 @@ class ExcelExport {
     workSheet.appendRow([
       excel_pkg.TextCellValue('TOTAL'),
       excel_pkg.TextCellValue(''),
-      excel_pkg.DoubleCellValue(workTotal),
+      _doubleCell(workTotal),
       excel_pkg.TextCellValue(''),
       excel_pkg.TextCellValue(''),
     ]);
@@ -416,7 +400,7 @@ class ExcelExport {
       homeSheet.appendRow([
         excel_pkg.TextCellValue(expense.techName),
         excel_pkg.TextCellValue(expense.category),
-        excel_pkg.DoubleCellValue(expense.amount),
+        _doubleCell(expense.amount),
         excel_pkg.TextCellValue(_formatDate(expense.date)),
         excel_pkg.TextCellValue(expense.note),
       ]);
@@ -427,7 +411,7 @@ class ExcelExport {
     homeSheet.appendRow([
       excel_pkg.TextCellValue('TOTAL'),
       excel_pkg.TextCellValue(''),
-      excel_pkg.DoubleCellValue(homeTotal),
+      _doubleCell(homeTotal),
       excel_pkg.TextCellValue(''),
       excel_pkg.TextCellValue(''),
     ]);
@@ -467,20 +451,20 @@ class ExcelExport {
     _centerRow(summarySheet, summarySheet.maxRows - 1);
     summarySheet.appendRow([
       excel_pkg.TextCellValue('Work Expenses'),
-      excel_pkg.DoubleCellValue(todaysWork),
-      excel_pkg.DoubleCellValue(workTotal),
+      _doubleCell(todaysWork),
+      _doubleCell(workTotal),
     ]);
     _centerRow(summarySheet, summarySheet.maxRows - 1);
     summarySheet.appendRow([
       excel_pkg.TextCellValue('Home Expenses'),
-      excel_pkg.DoubleCellValue(todaysHome),
-      excel_pkg.DoubleCellValue(homeTotal),
+      _doubleCell(todaysHome),
+      _doubleCell(homeTotal),
     ]);
     _centerRow(summarySheet, summarySheet.maxRows - 1);
     summarySheet.appendRow([
       excel_pkg.TextCellValue('TOTAL'),
-      excel_pkg.DoubleCellValue(todaysWork + todaysHome),
-      excel_pkg.DoubleCellValue(workTotal + homeTotal),
+      _doubleCell(todaysWork + todaysHome),
+      _doubleCell(workTotal + homeTotal),
     ]);
     _centerRow(summarySheet, summarySheet.maxRows - 1);
 
@@ -565,7 +549,7 @@ class ExcelExport {
     for (final e in earnings) {
       earningsSheet.appendRow([
         excel_pkg.TextCellValue(e.category),
-        excel_pkg.DoubleCellValue(e.amount),
+        _doubleCell(e.amount),
         excel_pkg.TextCellValue(e.status.name),
         excel_pkg.TextCellValue(_formatDate(e.date)),
         excel_pkg.TextCellValue(e.note),
@@ -575,7 +559,7 @@ class ExcelExport {
     final totalEarnings = earnings.fold<double>(0, (s, e) => s + e.amount);
     earningsSheet.appendRow([
       excel_pkg.TextCellValue('TOTAL'),
-      excel_pkg.DoubleCellValue(totalEarnings),
+      _doubleCell(totalEarnings),
       excel_pkg.TextCellValue(''),
       excel_pkg.TextCellValue(''),
       excel_pkg.TextCellValue(''),
@@ -603,7 +587,7 @@ class ExcelExport {
     for (final e in workExpenses) {
       workSheet.appendRow([
         excel_pkg.TextCellValue(e.category),
-        excel_pkg.DoubleCellValue(e.amount),
+        _doubleCell(e.amount),
         excel_pkg.TextCellValue(_formatDate(e.date)),
         excel_pkg.TextCellValue(e.note),
       ]);
@@ -612,7 +596,7 @@ class ExcelExport {
     final totalWork = workExpenses.fold<double>(0, (s, e) => s + e.amount);
     workSheet.appendRow([
       excel_pkg.TextCellValue('TOTAL'),
-      excel_pkg.DoubleCellValue(totalWork),
+      _doubleCell(totalWork),
       excel_pkg.TextCellValue(''),
       excel_pkg.TextCellValue(''),
     ]);
@@ -639,7 +623,7 @@ class ExcelExport {
     for (final e in homeExpenses) {
       homeSheet.appendRow([
         excel_pkg.TextCellValue(e.category),
-        excel_pkg.DoubleCellValue(e.amount),
+        _doubleCell(e.amount),
         excel_pkg.TextCellValue(_formatDate(e.date)),
         excel_pkg.TextCellValue(e.note),
       ]);
@@ -648,7 +632,7 @@ class ExcelExport {
     final totalHome = homeExpenses.fold<double>(0, (s, e) => s + e.amount);
     homeSheet.appendRow([
       excel_pkg.TextCellValue('TOTAL'),
-      excel_pkg.DoubleCellValue(totalHome),
+      _doubleCell(totalHome),
       excel_pkg.TextCellValue(''),
       excel_pkg.TextCellValue(''),
     ]);
@@ -669,28 +653,28 @@ class ExcelExport {
     _centerRow(summarySheet, summarySheet.maxRows - 1);
     summarySheet.appendRow([
       excel_pkg.TextCellValue('Total Income'),
-      excel_pkg.DoubleCellValue(totalEarnings),
+      _doubleCell(totalEarnings),
     ]);
     _centerRow(summarySheet, summarySheet.maxRows - 1);
     summarySheet.appendRow([
       excel_pkg.TextCellValue('Work Expenses'),
-      excel_pkg.DoubleCellValue(totalWork),
+      _doubleCell(totalWork),
     ]);
     _centerRow(summarySheet, summarySheet.maxRows - 1);
     summarySheet.appendRow([
       excel_pkg.TextCellValue('Home Expenses'),
-      excel_pkg.DoubleCellValue(totalHome),
+      _doubleCell(totalHome),
     ]);
     _centerRow(summarySheet, summarySheet.maxRows - 1);
     final totalExpenses = totalWork + totalHome;
     summarySheet.appendRow([
       excel_pkg.TextCellValue('Total Expenses'),
-      excel_pkg.DoubleCellValue(totalExpenses),
+      _doubleCell(totalExpenses),
     ]);
     _centerRow(summarySheet, summarySheet.maxRows - 1);
     summarySheet.appendRow([
       excel_pkg.TextCellValue('Net Balance'),
-      excel_pkg.DoubleCellValue(totalEarnings - totalExpenses),
+      _doubleCell(totalEarnings - totalExpenses),
     ]);
     _centerRow(summarySheet, summarySheet.maxRows - 1);
 
@@ -756,9 +740,9 @@ class ExcelExport {
         excel_pkg.TextCellValue(_formatDate(job.date)),
         excel_pkg.TextCellValue(AppFormatters.safeText(job.invoiceNumber)),
         excel_pkg.TextCellValue(AppFormatters.safeText(job.techName)),
-        excel_pkg.IntCellValue(totalUnits),
+        _intCell(totalUnits),
         excel_pkg.TextCellValue(statusLabel),
-        excel_pkg.DoubleCellValue(job.settlementAmount),
+        _doubleCell(job.settlementAmount),
         excel_pkg.TextCellValue(
           AppFormatters.safeText(job.settlementPaymentMethod),
         ),
@@ -773,7 +757,7 @@ class ExcelExport {
       excel_pkg.TextCellValue(''),
       excel_pkg.TextCellValue(''),
       excel_pkg.TextCellValue(''),
-      excel_pkg.DoubleCellValue(totalSettled),
+      _doubleCell(totalSettled),
       excel_pkg.TextCellValue(''),
     ]);
     _centerRow(sheet, sheet.maxRows - 1);

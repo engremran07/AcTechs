@@ -20,7 +20,7 @@ new month-closure/invoice-claims domain, localization stragglers, and release au
 ## Wave summary
 
 | Wave | Domains | Grouped | Instances | Worst | Headline |
-|------|---------|---------|-----------|-------|----------|
+| --- | --- | --- | --- | --- | --- |
 | W1 Architecture | D01–D05 | 18 | 412 | P1 | 3 files >1200 lines; 12 non-const EdgeInsets; layering clean |
 | W2 State | D06–D10 | 16 | 387 | P2 | 40-provider graph sound; 2 non-autoDispose config streams; listener budget at risk on admin tab-switch |
 | W3 Data | D11–D15 | 50 | 391 | P2 | Repos/models/indexes near-perfect; Excel per-cell guards missing |
@@ -38,12 +38,12 @@ new month-closure/invoice-claims domain, localization stragglers, and release au
 ## P0/P1 register and remediation log
 
 | ID | Sev | Finding | Status |
-|----|-----|---------|--------|
+| --- | --- | --- | --- |
 | D46-001 | P0 | MASTER_BLUEPRINT version 2.3.10+109 vs pubspec 2.4.0+110 | ✅ FIXED — synced to 2.4.0+110 |
 | D42-003 | P0 | No-rollback comment missing at shared-install archive site | ✅ FALSE POSITIVE — comment exists at job_repository.dart archiveJob |
 | D27-001..005 | P1 | 15 hardcoded user-visible strings (received-invoices labels, Open Correction, tech rail nav, profile language tiles, WhatsApp tooltip) | ✅ FIXED — l10n keys added en/ur/ar; all call sites converted |
 | D36-002 | P1 | Coverage threshold conflict: ci.yml 80% vs audit.yml 60% | ✅ FIXED — audit.yml unified at 80% |
-| D38-002 | P1 | whats_new _changelog missing 2.4.0 entry | ✅ FIXED — tri-lingual 2.4.0 entry added |
+| D38-002 | P1 | `whats_new` `_changelog` missing 2.4.0 entry | ✅ FIXED — tri-lingual 2.4.0 entry added |
 | D45-001 | P1 | fetchInvoiceClaimsForCompany filters by createdAt not billing period | ✅ DOCUMENTED — intent doc-comment added; historical reconciliation screen covers period-based flows |
 | D45-007 | P1 | Unmounted-context risk in intake screen | ✅ ALREADY GUARDED — mounted checks verified present |
 | D48-002 | P1 | Dashboard corruption incident unfiled | ✅ FIXED — REG-018 added + corruption-sentinel guidance |
@@ -108,6 +108,7 @@ automated reports (Cloud Functions), job photo attachments at scale (Storage gro
 
 Every fix in this audit follows the loop: fix → rule (.claude/rules) → gate (audit.yml)
 → test (test/) → registry (REGRESSION_REGISTRY.md). New this cycle:
+
 - REG-018 (file corruption via repeated large patches) + small-edit protocol rule
 - Coverage gate unification (single 80% source of truth)
 - ZERO_TOLERANCE_SIGNOFF.md as the release contract — no step skippable

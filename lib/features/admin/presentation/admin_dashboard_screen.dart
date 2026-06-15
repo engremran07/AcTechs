@@ -90,12 +90,14 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.menu_rounded),
+            tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
             onPressed: () => ZoomDrawerScope.of(context).toggle(),
           ),
           title: Text(l.adminPanel),
           actions: [
             IconButton(
               icon: const Icon(Icons.settings_rounded),
+              tooltip: l.settings,
               onPressed: () => context.push('/admin/settings'),
             ),
           ],

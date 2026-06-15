@@ -850,6 +850,36 @@ abstract class AppLocalizations {
   /// **'Job Details'**
   String get jobDetails;
 
+  /// No description provided for @shareViaWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share via WhatsApp'**
+  String get shareViaWhatsApp;
+
+  /// No description provided for @copyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy details'**
+  String get copyDetails;
+
+  /// No description provided for @detailsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Job details copied.'**
+  String get detailsCopied;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @nothingToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'No job details available to share.'**
+  String get nothingToShare;
+
   /// No description provided for @submitJob.
   ///
   /// In en, this message translates to:

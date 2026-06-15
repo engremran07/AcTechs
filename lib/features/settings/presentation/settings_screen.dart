@@ -126,7 +126,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           const SizedBox(height: 24),
 
           if (user?.isAdmin ?? false) ...[
-            _SectionTitle(title: l.lockRecordsBefore),
+            _SectionTitle(title: l.closeCompanyMonth),
             const SizedBox(height: 8),
             ArcticCard(
               child: Column(
@@ -450,33 +450,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             _toggleTechTransferRequiresApproval(value),
                       ),
                     ],
-                    const Divider(height: 1),
-                    ListTile(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                      title: Text(l.lockRecordsBefore),
-                      subtitle: Text(
-                        config.lockedBeforeDate == null
-                            ? l.noPeriodLock
-                            : '${MaterialLocalizations.of(context).formatMediumDate(config.lockedBeforeDate!)} • ${l.lockedPeriodDescription}',
-                      ),
-                      trailing: Wrap(
-                        spacing: 4,
-                        children: [
-                          if (config.lockedBeforeDate != null)
-                            IconButton(
-                              onPressed: _clearLockedBeforeDate,
-                              icon: const Icon(Icons.lock_open_rounded),
-                              tooltip: l.clearPeriodLock,
-                            ),
-                          IconButton(
-                            onPressed: () =>
-                                _editLockedBeforeDate(config.lockedBeforeDate),
-                            icon: const Icon(Icons.event_busy_rounded),
-                            tooltip: l.lockRecordsBefore,
-                          ),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
                 loading: () => const Padding(
@@ -813,43 +786,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
-  Future<void> _editLockedBeforeDate(DateTime? initialValue) async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initialValue ?? DateTime.now(),
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2100),
-    );
-    if (picked == null) return;
-
-    final normalized = DateTime(picked.year, picked.month, picked.day);
-    try {
-      await ref
-          .read(approvalConfigRepositoryProvider)
-          .setLockedBeforeDate(normalized);
-    } on Exception {
-      if (!mounted) return;
-      ErrorSnackbar.show(
-        context,
-        message: AppLocalizations.of(context)!.couldNotExport,
-      );
-    }
-  }
-
-  Future<void> _clearLockedBeforeDate() async {
-    try {
-      await ref
-          .read(approvalConfigRepositoryProvider)
-          .setLockedBeforeDate(null);
-    } on Exception {
-      if (!mounted) return;
-      ErrorSnackbar.show(
-        context,
-        message: AppLocalizations.of(context)!.couldNotExport,
-      );
-    }
-  }
-
   Future<void> _handlePasswordReset(String email) async {
     final l = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).languageCode;
@@ -1080,7 +1016,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: Text(l.lockRecordsBefore),
+          title: Text(l.closeCompanyMonth),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

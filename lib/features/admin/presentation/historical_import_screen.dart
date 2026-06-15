@@ -608,6 +608,9 @@ class _HistoricalImportScreenState
                               ? null
                               : _loadTechnicians,
                           icon: const Icon(Icons.refresh_rounded),
+                          tooltip: MaterialLocalizations.of(
+                            context,
+                          ).refreshIndicatorSemanticLabel,
                         ),
                       ],
                     ),

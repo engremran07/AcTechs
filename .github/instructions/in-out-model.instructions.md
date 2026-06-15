@@ -7,7 +7,7 @@ applyTo: lib/features/expenses/**,lib/features/technician/presentation/job_histo
 ## ⚠️ Three Separate Domains — NEVER Cross-Wire
 
 | Domain | Collection | Model | providers file |
-|--------|-----------|-------|---------------|
+| --- | --- | --- | --- |
 | Jobs | `jobs/` | `JobModel` | `job_providers.dart` |
 | **In/Out** | `expenses/` + `earnings/` | `ExpenseModel` + `EarningModel` | **`expense_providers.dart`** |
 | AC Installs | `ac_installs/` | `AcInstallModel` | own providers |

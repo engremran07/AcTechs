@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # full history for changelog generation
 
@@ -130,9 +130,9 @@ jobs:
           java-version: '17'
 
       - name: Set up Flutter stable
-        uses: subosito/flutter-action@v2.18.0
+        uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
+          flutter-version-file: .flutter-version
           channel: 'stable'
           cache: true
 
@@ -296,6 +296,31 @@ jobs:
           name: ac-techs-${{ steps.app_version.outputs.full }}-web
           path: build/web
           retention-days: 30
+
+      # ── CI-011: Gate — Firestore rules deployed before APK build ───────────
+      # An APK shipped against undeployed rules causes silent PERMISSION_DENIED.
+      # If rules changed vs the previous release tag, deploy before building.
+      - name: Gate — Firestore rules deployed before APK build
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ACTECHS_D415E }}
+        run: |
+          PREV_TAG=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
+          if [ -z "$PREV_TAG" ] || git diff --quiet "${PREV_TAG}" HEAD -- firestore.rules firestore.indexes.json 2>/dev/null; then
+            echo "\u2705 firestore.rules/indexes unchanged since ${PREV_TAG:-initial} \u2014 no deploy needed"
+            exit 0
+          fi
+          echo "\u26a0\ufe0f  firestore.rules or indexes changed since ${PREV_TAG}"
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "\u274c FAIL: Firestore rules changed but FIREBASE_SERVICE_ACCOUNT_ACTECHS_D415E secret not set."
+            echo "   Deploy manually: firebase deploy --only \"firestore:rules,firestore:indexes\" --project actechs-d415e"
+            echo "   Then re-run this workflow."
+            exit 1
+          fi
+          echo "Service account available \u2014 deploying Firestore rules and indexes..."
+          echo "$FIREBASE_SERVICE_ACCOUNT" | base64 --decode > /tmp/sa.json
+          cd scripts && GOOGLE_APPLICATION_CREDENTIALS=/tmp/sa.json npx firebase deploy --only "firestore:rules,firestore:indexes" --project actechs-d415e --non-interactive
+          rm -f /tmp/sa.json
+          echo "\u2705 Firestore rules and indexes deployed before APK build"
 
       # ── Build APKs ─────────────────────────────────────────────────────────
       - name: Build release APK

@@ -64,6 +64,9 @@ class _ArcticSearchBarState extends State<ArcticSearchBar> {
                   if (value.text.isEmpty) return const SizedBox.shrink();
                   return IconButton(
                     icon: const Icon(Icons.close, size: 18),
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
                     onPressed: () {
                       _controller.clear();
                       widget.onChanged?.call('');
@@ -173,6 +176,7 @@ class BulkActionBar extends StatelessWidget {
           children: [
             IconButton(
               icon: const Icon(Icons.close, size: 20),
+              tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
               onPressed: onClear,
             ),
             Text(

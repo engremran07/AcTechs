@@ -20,7 +20,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### Verdict by Domain
 
 | Category | Overall Grade | Status |
-|---|---|---|
+| --- | --- | --- |
 | Firestore Security Rules | A+ | All collections fail-closed; tier separation correct |
 | Authentication & RBAC | A | Error propagation present; sign-out isolation patched |
 | State Management | B+ | Sign-out list patched; listener budget marginal for admin |
@@ -42,7 +42,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 1 — Firestore Security Rules (52 findings checked)
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SEC-001 | LOW | companies + app_settings use `isActiveUser()` | ✓ COMPLIANT |
 | SEC-002 | MEDIUM | shared_install_aggregates list uses `teamMemberIds.hasAny()` | ✓ COMPLIANT |
 | SEC-003 | LOW | invoice_claims list restricted to admin only | ✓ COMPLIANT |
@@ -52,7 +52,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 2 — Authentication & Auth State
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | AUTH-001 | HIGH | `Stream.value(null)` for logged-out state (not an error — correct) | ✓ COMPLIANT; `Stream.error(e,st)` at line 37 |
 | AUTH-002 | LOW | App Check activated for Android + ReCaptcha web | ✓ COMPLIANT |
 | AUTH-003 | LOW | All FirebaseExceptions wrapped in AppException | ✓ COMPLIANT |
@@ -61,7 +61,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 3 — Route Guards & RBAC
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | RBAC-001 | N/A | Deactivated users blocked at guard level | ✓ COMPLIANT |
 | RBAC-002 | N/A | Bi-directional role redirect present | ✓ COMPLIANT |
 | RBAC-003 | N/A | All detail routes use `context.push()` | ✓ COMPLIANT |
@@ -69,7 +69,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 4 — Android Security
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ANDROID-001 | MEDIUM | MainActivity exported without intent filter scope restriction | Open — Low risk, mitigated by Auth |
 | ANDROID-002 | N/A | compileSdk == targetSdk == 36 | ✓ COMPLIANT |
 | ANDROID-003 | N/A | minSdk 29 (Android 10) | ✓ COMPLIANT |
@@ -79,7 +79,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 5 — Data Validation & Input Sanitization
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **INPUT-001** | **MEDIUM** | **`'month_closures'` hardcoded literal in month_closure_repository.dart** | **→ FIXED: AppConstants.monthClosuresDocId** |
 | INPUT-002 | N/A | All other collection paths use AppConstants | ✓ COMPLIANT |
 | INPUT-003–010 | N/A | Amount caps, date types, size limits enforced in rules | ✓ COMPLIANT |
@@ -87,7 +87,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 6 — Provider Patterns & Dead Code
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | STATE-001 | CRITICAL | `monthlyTechnicianStatsProvider` family not invalidated on sign-out | → FIXED |
 | STATE-002 | CRITICAL | `unreadMonthClosureProvider` not invalidated on sign-out | → FIXED |
 | STATE-003 | HIGH | `monthClosuresProvider` + `latestMonthClosureProvider` not in sign-out list | → FIXED |
@@ -97,38 +97,38 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 7 — Firestore Listener Budget
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | LISTENER-001 | MEDIUM | Tech session: ~10 listeners (1 over 9-budget) | Open P2 — monitor |
 | LISTENER-002 | HIGH | Admin session: ~17 listeners (8 over budget) | Open P1 — plan consolidation |
 
 ### DOMAIN 8 — Sign-Out State Isolation
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **SIGNOUT-001** | **CRITICAL** | **5 providers missing from sign-out invalidation list** | **→ FIXED: all 4 new providers added** |
 
 ### DOMAIN 9 — Domain Isolation
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | DOMAIN-001 | INFO | Expense screens import job_providers (intentional for reports) | ✓ Documented in code |
 
 ### DOMAIN 10 — Code Generation Completeness
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | CODEGEN-001 | N/A | All models have current .g.dart + .freezed.dart files | ✓ COMPLIANT |
 
 ### DOMAIN 11 — Localization (i18n) Completeness
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | L10N-001 | N/A | ~700 keys, all present in en/ur/ar, placeholders match | ✓ A+ GRADE |
 
 ### DOMAIN 12 — Hardcoded User-Visible Strings
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | HCS-001 | MAJOR | Inline `TextStyle()` in `admin_all_jobs_screen.dart` ~20 instances | Open P3 |
 | HCS-002 | MAJOR | Inline `TextStyle()` in `approvals_screen.dart` status badges | Open P3 |
 | HCS-003 | MAJOR | Inline `TextStyle()` in `settlement_inbox_screen.dart` | Open P3 |
@@ -136,13 +136,13 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 13 — RTL/LTR Layout
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | RTL-001–005 | N/A | No `EdgeInsets.only(left/right)`, PDF RTL correct, Material3 auto-flips | ✓ COMPLIANT |
 
 ### DOMAIN 14 — Accessibility
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A11Y-001 | MAJOR | Only 3 Semantics wrappers in entire codebase | Open P2 |
 | A11Y-002 | MAJOR | 24 InkWell/GestureDetector missing semantic labels | Open P2 |
 | A11Y-003 | MAJOR | 15 IconButton instances missing `tooltip` parameter | Open P2 |
@@ -153,7 +153,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 15 — Web Surface
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | WEB-001 | MEDIUM | Missing OG meta tags (og:title, og:description, og:image, og:url) | Open P3 |
 | WEB-002 | LOW | manifest.json missing `scope` field | Open P4 |
 | WEB-003 | HIGH | No `Content-Security-Policy` header in firebase.json | Open P2 |
@@ -165,7 +165,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 16 — Material 3 Theme Compliance
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | M3-001 | N/A | `useMaterial3: true` in all 3 theme builders | ✓ COMPLIANT |
 | M3-002 | LOW | WhatsApp brand color `Color(0xFF25D366)` in whatsapp_launcher.dart | Acceptable for brand |
 | M3-003 | N/A | All color palette entries in ArcticTheme | ✓ COMPLIANT |
@@ -175,7 +175,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 17 — Test Coverage Gaps
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | TC-001 | P2 | AnalyticsScreen (~1000 LOC) has zero widget test | Open |
 | TC-002 | P2 | TeamScreen has zero widget test | Open |
 | TC-003 | P2 | CompaniesScreen has zero widget test | Open |
@@ -191,7 +191,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 18 — CI/CD Pipeline
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **CI-001** | **P0** | **ci.yml ↔ audit.yml coverage threshold could drift (both now 80%)** | **Monitored — currently in sync** |
 | **CI-007** | **P1** | **Hardcoded `flutter-version: '3.44.0'` in ci.yml analyse + test jobs** | **→ FIXED: now uses `.flutter-version` file** |
 | CI-002 | P2 | dart-format should be early job dependency | Open P3 |
@@ -208,13 +208,13 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 19 — Version Consistency
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | VER-001–006 | All checked | pubspec/BLUEPRINT/CHANGELOG/SESSION_LOG/whats_new all = 2.4.0+110 | ✓ IN SYNC |
 
 ### DOMAIN 20 — Governance Docs Freshness
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | GOV-001 | P2 | REG-018 protocol should be clarified as project-wide (not just dashboard) | Open |
 | GOV-002 | P3 | REGRESSION_REGISTRY missing v15 session entries | → Updated this session |
 | GOV-003 | P1 | CLAUDE.md bottom nav not auto-validated in CI | Open |
@@ -227,7 +227,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 21 — Play Store Readiness
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | PLAY-001 | N/A | versionCode 110 > 45 minimum | ✓ COMPLIANT |
 | PLAY-002 | N/A | compileSdk == targetSdk == 36 | ✓ COMPLIANT |
 | PLAY-003 | P2 | Verify network_security_config.xml exists | Open — verify file |
@@ -243,7 +243,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 22 — Performance & Load
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | PERF-001 | P3 | Monthly expense `.get()` — use derived provider pattern | Open |
 | PERF-002 | P3 | All-jobs query missing `.limit()` pagination | Open |
 | PERF-003 | P2 | Settlement query hard-coded 200 cap — expose as AppConstants | Open |
@@ -259,7 +259,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 23 — Error Handling
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ERR-001–004 | N/A | submitJob, expense, earning, AC install all properly wrapped | ✓ COMPLIANT |
 | ERR-005 | P2 | `approveJob` missing `permission-denied` branch | Open |
 | ERR-006 | P2 | `confirmSettlementBatch` conflates permission-denied with saveFailed | Open |
@@ -273,7 +273,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 24 — Model Completeness
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | MODEL-001–009 | N/A | All models: @Default, fromFirestore, toFirestore correct | ✓ COMPLIANT |
 | MODEL-010 | MEDIUM | `charges: InvoiceCharges?` nullable without @Default | Open P3 |
 | MODEL-011–015 | N/A | Timestamp converters, copyWith, null safety all correct | ✓ COMPLIANT |
@@ -284,7 +284,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 25 — Repository Patterns
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | REPO-001–011 | N/A | AppConstants used everywhere; soft-delete filters; transactions correct | ✓ COMPLIANT |
 | REPO-012 | N/A | `_fetchInvoiceClaim` design is correct (re-fetch in tx) | ✓ COMPLIANT |
 | REPO-013 | N/A | `_reserveInvoiceClaim` is transactional | ✓ COMPLIANT |
@@ -295,7 +295,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 26 — AppConstants Completeness
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **CONST-001–007** | N/A | All collections, unit types, categories defined | ✓ COMPLIANT |
 | **CONST-001-A** | **MEDIUM** | **monthClosuresDocId missing** | **→ FIXED: added** |
 | CONST-008 | MEDIUM | `noCompanyKey = 'no-company'` alignment with rules | Open P3 |
@@ -305,7 +305,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 27 — Settlement & Invoice Correctness
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SETTLE-001–004 | N/A | Status transitions, transactions, settlement logic all correct | ✓ COMPLIANT |
 | SETTLE-005 | P2 | Missing mounted check after dialog in settlement_inbox_screen | Open |
 | SETTLE-006–007 | N/A | Admin settlement screen + selection state correct | ✓ COMPLIANT |
@@ -318,7 +318,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ### DOMAIN 28 — Shared Install System
 
 | ID | Severity | Finding | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SHARED-001–007 | All | teamMemberIds[0], max 10, consumed counters, conflict guard all correct | ✓ ALL COMPLIANT |
 
 ---
@@ -326,7 +326,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ## P0 Findings Fixed This Session
 
 | ID | Finding | Fix Applied |
-|---|---|---|
+| --- | --- | --- |
 | SEC-005 / INPUT-001 | `'month_closures'` hardcoded literal | `AppConstants.monthClosuresDocId` added + used |
 | SIGNOUT-001 / STATE-001 | `monthlyTechnicianStatsProvider` not in sign-out list | Added to sign-out invalidation |
 | SIGNOUT-001 / STATE-002 | `unreadMonthClosureProvider` not in sign-out list | Added to sign-out invalidation |
@@ -337,7 +337,7 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ## P1 Findings Open (Next Sprint)
 
 | ID | Finding | Priority |
-|---|---|---|
+| --- | --- | --- |
 | CI-011 | release.yml never deploys Firestore rules before APK build | P0 — Add to next sprint |
 | CI-006 | deploy-web.yml missing coverage enforcement | P1 |
 | LISTENER-002 | Admin session opens ~17 Firestore listeners (budget 9) | P1 |
@@ -353,13 +353,13 @@ freshness, CI pipeline completeness, and accessibility tooling.
 ## Play Store Sign-Off Status
 
 | Gate | Status | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `flutter analyze` clean | ✓ | Zero issues |
 | `flutter test` 435/435 pass | ✓ | All tests pass |
 | versionCode > 45 | ✓ | 110 |
 | compileSdk == targetSdk == 36 | ✓ | Both 36 |
 | Firestore rules deployed | ✓ | Deployed 2026-06-12 |
-| Hosting deployed | ✓ | https://actechs-d415e.web.app |
+| Hosting deployed | ✓ | <https://actechs-d415e.web.app> |
 | APK arm64-v8a installed to device | ✓ | R5GL22RGT9V |
 | APK copied to phone Downloads | ✓ | AcTechs-v2.4.0+110-arm64-v8a.apk |
 | Privacy policy accessible | ⚠️ | Verify in incognito browser |

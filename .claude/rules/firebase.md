@@ -26,7 +26,7 @@ paths:
 Three completely separate Firestore collection groups — NEVER query across domains:
 
 | Collection | Owned By | Repository |
-|-----------|---------|-----------|
+| --- | --- | --- |
 | `jobs/` | JobModel | JobRepository |
 | `expenses/` | ExpenseModel | ExpenseRepository |
 | `earnings/` | EarningModel | EarningRepository |

@@ -160,6 +160,7 @@ class _SettlementInboxScreenState extends ConsumerState<SettlementInboxScreen> {
     final l = AppLocalizations.of(context)!;
     final comment = await _promptComment(context);
     if (comment == null || comment.isEmpty) return;
+    if (!mounted) return;
 
     setState(() => _processingBatchIds.add(batchId));
     try {
@@ -359,6 +360,7 @@ class _SettlementInboxScreenState extends ConsumerState<SettlementInboxScreen> {
                                               batchId,
                                               items,
                                             );
+                                            if (!mounted) return;
                                             if (ok == true) {
                                               await _confirmBatch(batchId);
                                             }

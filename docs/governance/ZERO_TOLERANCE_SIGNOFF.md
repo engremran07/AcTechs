@@ -67,6 +67,7 @@ This is the highest-frequency historical failure mode (see REG-018 context).
 ## Editing discipline (REG-018 protocol)
 
 For any file > 800 lines:
+
 - One logical block per edit; never multi-hunk structural patches.
 - Run `get_errors` after EVERY edit; a single error stops further edits until fixed.
 - If a file accumulates ≥ 3 failed patches, STOP: `git checkout HEAD -- <file>` and

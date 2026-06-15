@@ -1,43 +1,49 @@
 import 'dart:typed_data';
 
-import 'package:excel/excel.dart' as excel_pkg;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
+import 'package:ac_techs/core/services/xlsx_reader.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/utils/invoice_utils.dart';
+import 'package:ac_techs/core/utils/numeral_normalizer.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/features/admin/providers/company_providers.dart';
 import 'package:ac_techs/features/jobs/data/job_repository.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
 List<String> _parseInvoiceSheet(Uint8List bytes) {
-  final workbook = excel_pkg.Excel.decodeBytes(bytes);
-  if (workbook.tables.isEmpty) return [];
-
-  final rows = workbook.tables.values.first.rows;
-  if (rows.length < 2) return [];
-
-  final header = rows.first;
-  var invoiceCol = 0;
-  for (var i = 0; i < header.length; i++) {
-    final value = header[i]?.value?.toString().toLowerCase() ?? '';
-    if (value.contains('invoice') || value.contains('inv')) {
-      invoiceCol = i;
-      break;
-    }
-  }
+  final workbook = XlsxReader.tryDecode(bytes);
+  if (workbook == null || workbook.tables.isEmpty) return [];
 
   final invoices = <String>[];
-  for (final row in rows.skip(1)) {
-    if (invoiceCol >= row.length) continue;
-    final raw = row[invoiceCol]?.value?.toString().trim() ?? '';
-    if (raw.isEmpty) continue;
-    final normalized = InvoiceUtils.normalize(raw);
-    if (normalized.isNotEmpty) invoices.add(normalized);
+  // Company workbooks often split months across multiple tabs — scan them all.
+  for (final sheet in workbook.tables.values) {
+    final rows = XlsxReader.resolvedRows(sheet);
+    if (rows.length < 2) continue;
+
+    final header = rows.first;
+    var invoiceCol = 0;
+    for (var i = 0; i < header.length; i++) {
+      final value = header[i]?.value?.toString().toLowerCase() ?? '';
+      if (value.contains('invoice') || value.contains('inv')) {
+        invoiceCol = i;
+        break;
+      }
+    }
+
+    for (final row in rows.skip(1)) {
+      if (invoiceCol >= row.length) continue;
+      final raw = NumeralNormalizer.normalizeForDisplay(
+        row[invoiceCol]?.value?.toString().trim() ?? '',
+      );
+      if (raw.isEmpty) continue;
+      final normalized = InvoiceUtils.normalize(raw);
+      if (normalized.isNotEmpty) invoices.add(normalized);
+    }
   }
   return invoices;
 }

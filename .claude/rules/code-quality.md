@@ -201,7 +201,7 @@ If yes to any: refactor before merging.
 The following patterns indicate vibe-coded technical debt has crept in:
 
 | Signal | Action Required |
-|--------|----------------|
+| --- | --- |
 | Provider defined but only used in `ref.invalidate()` | Remove provider + invalidation |
 | Widget class with 0 usages in `lib/features/` | Remove widget |
 | `.collection('literal-string')` anywhere in `lib/` | Replace with `AppConstants.*` |

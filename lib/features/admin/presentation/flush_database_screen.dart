@@ -573,6 +573,9 @@ class _Step2View extends StatelessWidget {
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
                     ),
+                    tooltip: obscurePassword
+                        ? 'Show password'
+                        : 'Hide password',
                     onPressed: onToggleObscure,
                   ),
                 ),

@@ -10,6 +10,7 @@ import 'package:ac_techs/features/admin/providers/admin_providers.dart';
 import 'package:ac_techs/features/jobs/providers/job_providers.dart';
 import 'package:ac_techs/features/jobs/data/job_repository.dart';
 import 'package:ac_techs/core/utils/job_search_filter.dart';
+import 'package:ac_techs/core/utils/job_share.dart';
 import 'package:ac_techs/core/utils/secure_screen.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
@@ -604,13 +605,22 @@ class _AllJobTile extends StatelessWidget {
             context,
           ).textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
         ),
-        trailing: onTransfer == null
-            ? null
-            : IconButton(
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              tooltip: l.shareViaWhatsApp,
+              icon: const Icon(Icons.share_rounded),
+              onPressed: () => JobShare.shareJob(context, job),
+            ),
+            if (onTransfer != null)
+              IconButton(
                 tooltip: l.transferJob,
                 icon: const Icon(Icons.swap_horiz_rounded),
                 onPressed: onTransfer,
               ),
+          ],
+        ),
       ),
     );
   }

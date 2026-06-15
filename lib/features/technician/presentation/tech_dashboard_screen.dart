@@ -7,6 +7,7 @@ import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
+import 'package:ac_techs/core/utils/job_share.dart';
 import 'package:ac_techs/core/utils/whatsapp_launcher.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 import 'package:ac_techs/features/admin/providers/company_providers.dart';
@@ -108,6 +109,7 @@ class _TechDashboardScreenState extends ConsumerState<TechDashboardScreen>
         appBar: AppBar(
           leading: IconButton(
             icon: const Icon(Icons.menu_rounded),
+            tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
             onPressed: () => ZoomDrawerScope.of(context).toggle(),
           ),
           title: Text(l.appName),
@@ -752,6 +754,7 @@ class _JobCard extends StatelessWidget {
         : null;
     return ArcticCard(
       onTap: onTap,
+      onLongPress: () => JobShare.shareJob(context, job),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -851,6 +854,7 @@ class _JobCard extends StatelessWidget {
                 IconButton(
                   onPressed: () =>
                       WhatsAppLauncher.showChooser(context, job.clientContact),
+                  tooltip: 'WhatsApp',
                   icon: const FaIcon(
                     FontAwesomeIcons.whatsapp,
                     size: 16,

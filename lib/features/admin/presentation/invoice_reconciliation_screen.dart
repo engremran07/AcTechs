@@ -1,14 +1,16 @@
 import 'dart:typed_data';
 
-import 'package:excel/excel.dart' as excel_pkg;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
+import 'package:ac_techs/core/services/xlsx_reader.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/utils/invoice_utils.dart';
+import 'package:ac_techs/core/utils/numeral_normalizer.dart';
+import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/features/admin/providers/company_providers.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
@@ -18,11 +20,13 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 
 // Top-level function for compute() isolate — must be top-level for Flutter compute
 List<String> _parseExcelForReconcile(Uint8List bytes) {
-  final workbook = excel_pkg.Excel.decodeBytes(bytes);
-  if (workbook.tables.isEmpty) return [];
+  final workbook = XlsxReader.tryDecode(bytes);
+  if (workbook == null || workbook.tables.isEmpty) return [];
 
   final sheet = workbook.tables.values.first;
-  final rows = sheet.rows;
+  // Resolve merged cells so vertically-merged invoice numbers are not lost on
+  // the line-item rows beneath the anchor.
+  final rows = XlsxReader.resolvedRows(sheet);
   if (rows.length < 2) return [];
 
   // Detect invoice column from header row by looking for "invoice"/"inv" keyword
@@ -44,7 +48,9 @@ List<String> _parseExcelForReconcile(Uint8List bytes) {
     if (row.isEmpty || colIndex >= row.length) continue;
     final cell = row[colIndex];
     if (cell == null) continue;
-    final val = cell.value?.toString().trim() ?? '';
+    final val = NumeralNormalizer.normalizeForDisplay(
+      cell.value?.toString().trim() ?? '',
+    );
     if (val.isEmpty) continue;
     final normalized = InvoiceUtils.normalize(val);
     if (normalized.isNotEmpty) invoices.add(normalized);
@@ -123,6 +129,7 @@ class _InvoiceReconciliationScreenState
         content: TextField(
           controller: controller,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: const [WesternDigitsInputFormatter()],
           decoration: InputDecoration(hintText: l.amountLabel),
         ),
         actions: [
@@ -313,6 +320,7 @@ class _InvoiceReconciliationScreenState
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
+                    inputFormatters: const [WesternDigitsInputFormatter()],
                     decoration: InputDecoration(hintText: l.amountLabel),
                     validator: (value) {
                       final amount = double.tryParse(value?.trim() ?? '') ?? 0;

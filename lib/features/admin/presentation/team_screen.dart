@@ -503,6 +503,7 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
           leading: _selectMode
               ? IconButton(
                   icon: const Icon(Icons.close),
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: _clearSelection,
                 )
               : null,

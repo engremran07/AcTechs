@@ -399,6 +399,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get jobDetails => 'Job Details';
 
   @override
+  String get shareViaWhatsApp => 'Share via WhatsApp';
+
+  @override
+  String get copyDetails => 'Copy details';
+
+  @override
+  String get detailsCopied => 'Job details copied.';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get nothingToShare => 'No job details available to share.';
+
+  @override
   String get submitJob => 'Submit Job';
 
   @override

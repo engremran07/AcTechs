@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/utils/base64_image_codec.dart';
+import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/features/admin/data/company_repository.dart';
 import 'package:ac_techs/features/admin/providers/company_providers.dart';
@@ -201,6 +202,7 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
                             prefixIcon: const Icon(Icons.calendar_today),
                           ),
                           inputFormatters: [
+                            const WesternDigitsInputFormatter(),
                             FilteringTextInputFormatter.digitsOnly,
                           ],
                           validator: (value) {
@@ -223,6 +225,7 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
                             prefixIcon: const Icon(Icons.calendar_month),
                           ),
                           inputFormatters: [
+                            const WesternDigitsInputFormatter(),
                             FilteringTextInputFormatter.digitsOnly,
                           ],
                           validator: (value) {

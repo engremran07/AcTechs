@@ -1,8 +1,27 @@
 # CHANGELOG
 
+## 2.6.0+113
+
+- Feat: WhatsApp job-share — long-press any job tile (tech dashboard, history, admin approvals) or tap the share action (admin all-jobs list, job details) to share full job details; share sheet offers WhatsApp or copy-to-clipboard
+- Feat: Shared job message composes client name, invoice no., phone, company, technician, date and the optional location tag (`charges.deliveryNote`, with maps-link fallback from notes)
+- Feat: `XlsxReader` Excel engine — resilient decode (corrupt/locked files return empty instead of crashing the isolate) and merged-cell anchor recovery (vertically-merged invoice numbers no longer lost on line-item rows)
+- Improvement: Received-invoices intake now scans every sheet in a multi-tab company workbook, not just the first
+- Improvement: Reconciliation and historical import wired through the resilient reader
+- Feat: `ArcticRadius`/`ArcticSpacing`/`ArcticMotion` design tokens added and consumed by `ArcticCard`; `onLongPress` added to `ArcticCard`
+- Quality: Universal Western-digit numeral normalization and empty-not-zero Excel export cells (carried from v16 plan)
+- Gov: REG-022/REG-023/REG-024 added to REGRESSION_REGISTRY; v16 audit artifact written to `docs/audits/ultimate_master_audit_report_v16.md`
+- Note: Bold modernization monolith decomposition (tech_dashboard/approvals/submit_job/settings) deliberately deferred per REG-018 large-file protocol to avoid structural corruption
+
 ## 2.5.1+112
 
 - Chore: pre-commit hook auto-bumped version from 2.5.0+111 → 2.5.1+112 (monotonicity guard)
+- Fix: SETTLE-005 — `if (!mounted) return` added after `_confirmReceipt` dialog in settlement inbox (REG-021)
+- Fix: A11Y-003 — 5 remaining IconButton instances now have tooltip: menu, WhatsApp client, +/- counters, refresh
+- Fix: PLAY-005 — `android:label` now references `@string/app_name` via new `strings.xml` resource
+- Gov: GOV-007 — `.claude/rules/month-closure.md` created (Firestore structure, provider hierarchy, anti-patterns)
+- Gov: GOV-008 — `.claude/rules/invoice-claims.md` created (normalization freeze, error handling, query limits)
+- Gov: REG-021 added to REGRESSION_REGISTRY for settlement dialog mounted-check pattern
+- Note: ERR-010/PERF-003/WEB-003/CI-011/CI-006 verified already fixed in prior session pass
 
 ## 2.5.0+111
 

@@ -268,4 +268,37 @@ class WhatsAppLauncher {
       return false;
     }
   }
+
+  // ── Share arbitrary text to WhatsApp (recipient chosen in WhatsApp) ────────
+
+  /// Opens WhatsApp with [text] pre-filled and lets the user pick any contact
+  /// to send it to. Use this to "share" composed details (e.g. a job summary)
+  /// rather than messaging a specific stored number.
+  ///
+  /// Prefers the native MethodChannel (reliable on Samsung One UI / OEM skins);
+  /// falls back to the universal `https://wa.me/?text=` link, which opens the
+  /// WhatsApp contact picker with the text ready to send.
+  static Future<bool> shareText(String text) async {
+    if (text.trim().isEmpty) return false;
+    if (!kIsWeb && Platform.isAndroid) {
+      try {
+        final shared = await _channel.invokeMethod<bool>('shareWhatsAppText', {
+          'message': text,
+        });
+        if (shared == true) return true;
+      } on PlatformException {
+        // Fall through to universal link.
+      } on MissingPluginException {
+        // Test environment — fall through.
+      }
+    }
+    try {
+      return await launchUrl(
+        Uri.parse('https://wa.me/?text=${Uri.encodeComponent(text)}'),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      return false;
+    }
+  }
 }

@@ -400,6 +400,22 @@ class AppLocalizationsUr extends AppLocalizations {
   String get jobDetails => 'کام کی تفصیل';
 
   @override
+  String get shareViaWhatsApp => 'واٹس ایپ پر شیئر کریں';
+
+  @override
+  String get copyDetails => 'تفصیلات کاپی کریں';
+
+  @override
+  String get detailsCopied => 'کام کی تفصیلات کاپی ہو گئیں۔';
+
+  @override
+  String get location => 'مقام';
+
+  @override
+  String get nothingToShare =>
+      'شیئر کرنے کے لیے کام کی کوئی تفصیل دستیاب نہیں۔';
+
+  @override
   String get submitJob => 'کام جمع کریں';
 
   @override

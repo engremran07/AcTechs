@@ -68,7 +68,7 @@ Fail condition: file missing.
 After all gates:
 ```
 | Gate | Name                        | Status |
-|------|-----------------------------|--------|
+| --- | --- | --- |
 | 1    | Flutter Analyse             | ✅/❌  |
 | 2    | Unit Tests                  | ✅/❌  |
 | 3    | Firestore Rules Lint        | ✅/❌  |

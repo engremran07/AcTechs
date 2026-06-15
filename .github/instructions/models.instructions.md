@@ -56,7 +56,7 @@ Maximum team size is 10. Guard this in both rules (`teamMemberIds.size() <= 10`)
 There are THREE completely separate model domains. NEVER add fields from one domain to another:
 
 | Domain | Models | Firestore Collection |
-|--------|--------|---------------------|
+| --- | --- | --- |
 | **Jobs** | `JobModel` | `jobs/` |
 | **In/Out** | `ExpenseModel`, `EarningModel` | `expenses/`, `earnings/` |
 | **AC Installs** | `AcInstallModel` | `ac_installs/` |

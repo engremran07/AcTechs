@@ -82,6 +82,41 @@ class MainActivity : FlutterActivity() {
                     }
                 }
 
+                // ── SHARE TEXT TO WHATSAPP (recipient picked in WhatsApp) ───
+                // Sends an ACTION_SEND text intent constrained to WhatsApp so
+                // the user picks any contact/group to forward the composed
+                // details to. Falls back (returns false) when WhatsApp is not
+                // installed, so Dart can use the wa.me universal link instead.
+                "shareWhatsAppText" -> {
+                    val message = call.argument<String>("message") ?: ""
+                    if (message.isEmpty()) {
+                        result.error("INVALID_ARG", "message is required", null)
+                        return@setMethodCallHandler
+                    }
+                    try {
+                        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_TEXT, message)
+                            setPackage("com.whatsapp")
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        try {
+                            startActivity(sendIntent)
+                            result.success(true)
+                        } catch (e: ActivityNotFoundException) {
+                            // Regular WhatsApp not present — try Business.
+                            sendIntent.setPackage("com.whatsapp.w4b")
+                            startActivity(sendIntent)
+                            result.success(true)
+                        }
+                    } catch (e: ActivityNotFoundException) {
+                        result.success(false)
+                    } catch (e: Exception) {
+                        Log.w("AC_TECHS_WA", "shareWhatsAppText failed: ${e.message}")
+                        result.success(false)
+                    }
+                }
+
                 "setSecureScreen" -> {
                     val secure = call.argument<Boolean>("secure") ?: false
                     if (secure) {

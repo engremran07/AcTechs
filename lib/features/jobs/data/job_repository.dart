@@ -282,10 +282,14 @@ class JobRepository {
   Future<Map<String, dynamic>?> _fetchInvoiceClaim(
     String normalizedInvoice,
   ) async {
-    final claimSnap = await _invoiceClaimsRef
-        .doc(_invoiceClaimDocId(normalizedInvoice))
-        .get();
-    return claimSnap.data();
+    try {
+      final claimSnap = await _invoiceClaimsRef
+          .doc(_invoiceClaimDocId(normalizedInvoice))
+          .get();
+      return claimSnap.data();
+    } on FirebaseException catch (_) {
+      throw JobException.saveFailed();
+    }
   }
 
   /// Fetches invoice claims for [companyId], optionally filtered to claims

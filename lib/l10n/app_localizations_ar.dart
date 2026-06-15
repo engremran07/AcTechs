@@ -398,6 +398,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get jobDetails => 'تفاصيل العمل';
 
   @override
+  String get shareViaWhatsApp => 'مشاركة عبر واتساب';
+
+  @override
+  String get copyDetails => 'نسخ التفاصيل';
+
+  @override
+  String get detailsCopied => 'تم نسخ تفاصيل العمل.';
+
+  @override
+  String get location => 'الموقع';
+
+  @override
+  String get nothingToShare => 'لا توجد تفاصيل عمل متاحة للمشاركة.';
+
+  @override
   String get submitJob => 'إرسال عمل';
 
   @override
