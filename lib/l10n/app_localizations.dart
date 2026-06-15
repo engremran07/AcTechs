@@ -412,6 +412,162 @@ abstract class AppLocalizations {
   /// **'Client Phone Number'**
   String get clientPhone;
 
+  /// No description provided for @scanInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Invoice'**
+  String get scanInvoice;
+
+  /// No description provided for @scanWithCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get scanWithCamera;
+
+  /// No description provided for @scanFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get scanFromGallery;
+
+  /// No description provided for @scanningInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading invoice…'**
+  String get scanningInvoice;
+
+  /// No description provided for @scanInvoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan Invoice'**
+  String get scanInvoiceTitle;
+
+  /// No description provided for @scanInvoiceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-fill invoice number, phone and name from a photo.'**
+  String get scanInvoiceSubtitle;
+
+  /// No description provided for @scanSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice scanned — please verify the details.'**
+  String get scanSuccess;
+
+  /// No description provided for @scanNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the invoice. Please enter the details manually.'**
+  String get scanNoText;
+
+  /// No description provided for @scanUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning is only available on the mobile app.'**
+  String get scanUnsupported;
+
+  /// No description provided for @scanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan failed. Please enter the details manually.'**
+  String get scanFailed;
+
+  /// No description provided for @deviceIntakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Devices Intake'**
+  String get deviceIntakeTitle;
+
+  /// No description provided for @deviceIntakeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a company\'s expected jobs for a day, then reconcile against technician submissions.'**
+  String get deviceIntakeSubtitle;
+
+  /// No description provided for @deviceIntakeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intake date'**
+  String get deviceIntakeDate;
+
+  /// No description provided for @deviceIntakeUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload company sheet'**
+  String get deviceIntakeUpload;
+
+  /// No description provided for @deviceIntakeRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh reconciliation'**
+  String get deviceIntakeRefresh;
+
+  /// No description provided for @deviceIntakeUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Intake saved and reconciled.'**
+  String get deviceIntakeUploaded;
+
+  /// No description provided for @deviceIntakeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Record updated.'**
+  String get deviceIntakeUpdated;
+
+  /// No description provided for @deviceIntakeNoRows.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid rows found in the sheet. Check the invoice column.'**
+  String get deviceIntakeNoRows;
+
+  /// No description provided for @deviceIntakeInstalledLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed rows are matched to a job and can\'t be edited.'**
+  String get deviceIntakeInstalledLocked;
+
+  /// No description provided for @deviceIntakeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciliation Summary'**
+  String get deviceIntakeSummary;
+
+  /// No description provided for @deviceIntakeExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get deviceIntakeExpected;
+
+  /// No description provided for @deviceIntakeInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get deviceIntakeInstalled;
+
+  /// No description provided for @deviceIntakePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get deviceIntakePending;
+
+  /// No description provided for @deviceIntakeUnsuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsuccessful'**
+  String get deviceIntakeUnsuccessful;
+
+  /// No description provided for @deviceIntakeRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks'**
+  String get deviceIntakeRemarks;
+
+  /// No description provided for @deviceIntakeExtraJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra jobs (not in sheet)'**
+  String get deviceIntakeExtraJobs;
+
   /// No description provided for @acUnits.
   ///
   /// In en, this message translates to:

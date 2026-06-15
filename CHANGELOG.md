@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2.7.0+116
+
+- Feat: Invoice OCR scan — "Scan Invoice" button on Submit Job screen (Android/iOS only); on-device ML Kit Latin recognizer auto-fills invoice number, client phone and client name from camera or gallery photo; fully offline, no paid cloud service
+- Feat: Al Amoudi invoice pattern recognition — `InvoiceOcrParser` learns both thermal-receipt and A4-tax-invoice formats; handles Eastern-digit normalization and 966→05 phone conversion; 13 unit tests
+- Feat: Daily Devices Intake — admin uploads a company's Excel sheet of expected daily jobs; records stored under `device_intake` Firestore collection (admin-only); deterministic doc ID `{companyId}-{normalizedInvoice}`
+- Feat: Intake reconciliation — `DeviceIntakeReconciler` (pure, no Firestore) matches intake rows against technician job submissions by normalized invoice; marks rows installed/pending/unsuccessful; persists matched outcomes back to Firestore so results survive reloads
+- Feat: Admin dashboard card for "Daily Devices Intake" at `/admin/devices-intake`; admin can tap rows to set outcome + add remarks via a bottom sheet
+- Quality: 11 reconciler + model serialization unit tests; total test count 500, all pass
+- Rules: `match /device_intake/{intakeId}` block (admin-only read/write) deployed
+- Index: composite `companyId ASC + intakeDate ASC` index for `device_intake` deployed
+
 ## 2.6.2+115
 
 - Feat: Monthly Statement — a per-technician, per-month installation statement that both the technician (self-view) and admin (verification view) can open; shows install stats (unit/bracket/uninstall counts + settled amount) and every job grouped by payment / reconciliation status (Pending payment → Awaiting confirmation → Correction required → Paid → Disputed → Not yet approved)

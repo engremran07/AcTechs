@@ -7,6 +7,7 @@ import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/utils/invoice_utils.dart';
+import 'package:ac_techs/core/services/invoice_ocr_service.dart';
 import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/utils/whatsapp_launcher.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
@@ -35,6 +36,9 @@ class _SubmitJobScreenState extends ConsumerState<SubmitJobScreen> {
   final _deliveryAmountController = TextEditingController();
   final _deliveryNoteController = TextEditingController();
   final _descriptionController = TextEditingController();
+
+  final _ocrService = InvoiceOcrService();
+  bool _isScanning = false;
 
   DateTime _selectedDate = DateTime.now();
   bool _isSubmitting = false;
@@ -97,6 +101,7 @@ class _SubmitJobScreenState extends ConsumerState<SubmitJobScreen> {
     _deliveryAmountController.dispose();
     _deliveryNoteController.dispose();
     _descriptionController.dispose();
+    _ocrService.dispose();
     super.dispose();
   }
 
@@ -356,6 +361,83 @@ class _SubmitJobScreenState extends ConsumerState<SubmitJobScreen> {
     final digitsOnly = trimmed.replaceAll(RegExp(r'[^0-9]'), '');
     if (digitsOnly.isEmpty) return '';
     return hasLeadingPlus ? '+$digitsOnly' : digitsOnly;
+  }
+
+  /// Opens a camera/gallery chooser, runs on-device OCR, and pre-fills the
+  /// invoice number, phone, and (best-effort) client name. Android/iOS only —
+  /// the scan button is hidden on web where [InvoiceOcrService.isSupported]
+  /// is false, so this is never reached there.
+  Future<void> _scanInvoice() async {
+    final l = AppLocalizations.of(context)!;
+    final source = await showModalBottomSheet<InvoiceImageSource>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                child: Text(
+                  l.scanInvoiceTitle,
+                  style: Theme.of(sheetContext).textTheme.titleMedium,
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_camera_outlined),
+                title: Text(l.scanWithCamera),
+                onTap: () =>
+                    Navigator.of(sheetContext).pop(InvoiceImageSource.camera),
+              ),
+              ListTile(
+                leading: const Icon(Icons.photo_library_outlined),
+                title: Text(l.scanFromGallery),
+                onTap: () =>
+                    Navigator.of(sheetContext).pop(InvoiceImageSource.gallery),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ),
+        );
+      },
+    );
+    if (source == null || !mounted) return;
+
+    setState(() => _isScanning = true);
+    final outcome = await _ocrService.scan(
+      source: source,
+      companyHint: _selectedCompanyName.isNotEmpty
+          ? _selectedCompanyName
+          : null,
+    );
+    if (!mounted) return;
+    setState(() => _isScanning = false);
+
+    switch (outcome.status) {
+      case InvoiceOcrStatus.success:
+        final r = outcome.result!;
+        setState(() {
+          if (r.invoiceNumber.isNotEmpty) {
+            _invoiceController.text = r.invoiceNumber;
+          }
+          if (r.clientPhone.isNotEmpty) {
+            _clientContactController.text = r.clientPhone;
+          }
+          if (r.clientName.isNotEmpty) {
+            _clientNameController.text = r.clientName;
+          }
+        });
+        AppFeedback.success(context, message: l.scanSuccess);
+      case InvoiceOcrStatus.noText:
+        AppFeedback.error(context, message: l.scanNoText);
+      case InvoiceOcrStatus.unsupported:
+        AppFeedback.error(context, message: l.scanUnsupported);
+      case InvoiceOcrStatus.error:
+        AppFeedback.error(context, message: l.scanFailed);
+      case InvoiceOcrStatus.cancelled:
+        break;
+    }
   }
 
   void _resetForm() {
@@ -1136,6 +1218,34 @@ class _SubmitJobScreenState extends ConsumerState<SubmitJobScreen> {
                           .animate()
                           .fadeIn(delay: 100.ms),
                       const SizedBox(height: 16),
+                      // ── Scan invoice (on-device OCR, Android/iOS only) ──
+                      if (InvoiceOcrService.isSupported && !_fromAggregate) ...[
+                        OutlinedButton.icon(
+                          onPressed: _isScanning ? null : _scanInvoice,
+                          icon: _isScanning
+                              ? const SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              : const Icon(Icons.document_scanner_outlined),
+                          label: Text(
+                            _isScanning ? l.scanningInvoice : l.scanInvoice,
+                          ),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size.fromHeight(48),
+                            foregroundColor: ArcticTheme.arcticBlue,
+                            side: BorderSide(
+                              color: ArcticTheme.arcticBlue.withValues(
+                                alpha: 0.5,
+                              ),
+                            ),
+                          ),
+                        ).animate().fadeIn(delay: 110.ms),
+                        const SizedBox(height: 12),
+                      ],
                       TextFormField(
                         controller: _invoiceController,
                         textInputAction: TextInputAction.next,

@@ -1,5 +1,43 @@
 # SESSION_LOG
 
+## 2026-06-17 — Invoice OCR Scan + Daily Devices Intake — v2.7.0+116
+
+**Scope**: Free on-device OCR that scans invoices (camera/gallery) and auto-populates Submit Job
+screen (invoice#, phone, client name); daily devices intake for admin (upload Excel → compare
+against technician submissions → installed/pending/unsuccessful reconciliation).
+
+- **InvoiceOcrParser** (`lib/core/services/invoice_ocr_parser.dart`): Pure parser, no Flutter deps.
+  Extracts invoice number (labelled keyword OR 10-digit run OR longest run), Saudi phone
+  (00966/+966/0 prefix → normalized 05XXXXXXXX), client name (keyword-priority + noise filter),
+  company hint (Al Amoudi pattern). Eastern-digit normalization via NumeralNormalizer. 13 unit tests.
+- **InvoiceOcrService** (`lib/core/services/invoice_ocr_service.dart`): Wraps ImagePicker +
+  google_mlkit_text_recognition (free, offline, on-device). `isSupported` = !kIsWeb && Android/iOS.
+  `InvoiceImageSource {camera, gallery}`, `InvoiceOcrStatus {success, cancelled, noText, unsupported, error}`.
+- **Submit Job screen wiring**: Scan button (camera/gallery bottom sheet), `_isScanning` guard,
+  OCR result auto-fills invoice#, phone, name fields. Gated by `isSupported && !_fromAggregate`.
+- **AndroidManifest**: Added optional `<uses-feature>` for camera + camera.autofocus.
+- **DeviceIntakeModel** (`lib/core/models/device_intake_model.dart`): Status enum
+  (pending/installed/unsuccessful), deterministic Firestore ID `{companyId}-{normalizedInvoice}`.
+- **DeviceIntakeRepository** (`lib/features/admin/data/device_intake_repository.dart`):
+  `saveIntakeBatch` (400-chunk batch write with merge), `fetchIntakeForCompany`, `updateIntakeOutcome`,
+  `archiveIntake` (soft delete). Wrapped in DeviceIntakeException.
+- **DeviceIntakeReconciler** (`lib/features/admin/data/device_intake_reconciler.dart`): Pure engine.
+  `DeviceIntakeReconciledRow`, `DeviceIntakeReconciliation` (installed/pending/unsuccessful/extraJobs).
+  Matches by normalized invoice; real job overrides admin-set status; deleted jobs ignored. 11 unit tests.
+- **DeviceIntakeScreen** (`lib/features/admin/presentation/device_intake_screen.dart`): Upload Excel
+  (compute isolate, multi-sheet, auto-detects columns, westernizes digits) → save batch → reconcile.
+  Refresh, per-row edit (SegmentedButton status + remarks). Summary cards + row cards.
+- **Routes + dashboard**: `/admin/devices-intake` added; Admin Dashboard card for device intake.
+- **Firestore**: rules + composite index (companyId + intakeDate) deployed.
+- **l10n**: 27 new keys (10 scan + 17 device intake) in en/ur/ar. `flutter gen-l10n` EXIT 0.
+- **ProGuard fix**: Added ML Kit keep rules to `android/app/proguard-rules.pro` — resolved R8 minification failure.
+- **Validation**: `flutter analyze` 0 issues; 500/500 tests green; web built + hosting deployed.
+- **APK**: `app-arm64-v8a-release.apk` (45.1 MB) built, installed on R5GL22RGT9V (SM-A576B),
+  pushed to /sdcard/Download/AcTechs-v2.7.0+116-arm64.apk.
+- **Governance**: CHANGELOG, whats_new_dialog `'2.7.0'`, MASTER_BLUEPRINT updated.
+
+---
+
 ## 2026-06-16 — Monthly Statement + Company Month Closure — v2.6.2+115
 
 **Scope**: Autonomous implementation pass (`go mode`) — per-technician monthly statement,

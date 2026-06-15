@@ -1,4 +1,4 @@
-# Ultimate Master Audit Report — v16
+adb -s R5GL22RGT9V install -r build\app\outputs\flutter-apk\app-arm64-v8a-release.apkadb -s R5GL22RGT9V install -r build\app\outputs\flutter-apk\app-arm64-v8a-release.apk# Ultimate Master Audit Report — v16
 
 **Date**: 2026-06-15
 **Audited Version**: 2.5.1+112 → 2.6.1+114

@@ -9,6 +9,26 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
+  '2.7.0': {
+    'en': [
+      'New: Invoice OCR — tap "Scan Invoice" on the Submit Job screen to auto-fill invoice number, client phone and name from a photo (camera or gallery)',
+      'New: On-device free OCR, no cloud service needed — works fully offline; learns Al Amoudi invoice formats',
+      'New: Daily Devices Intake — admins upload a company\'s expected jobs for a day from Excel, then reconcile against technician submissions to get installed / pending / unsuccessful results',
+      'New: Intake reconciliation persists outcomes so matched rows stay green after a page refresh; admin can mark rows unsuccessful and add remarks',
+    ],
+    'ur': [
+      'نیا: انوائس OCR — جاب جمع کروانے کی اسکرین پر "انوائس اسکین کریں" دبائیں تاکہ تصویر سے انوائس نمبر، فون اور نام خودکار بھریں',
+      'نیا: مفت آن ڈیوائس OCR، کوئی کلاؤڈ سروس نہیں — مکمل آف لائن کام کرتا ہے؛ Al Amoudi انوائس فارمیٹس سیکھتا ہے',
+      'نیا: روزانہ ڈیوائس انٹیک — ایڈمن ایکسل سے کمپنی کے دن کی متوقع جابز اپ لوڈ کرے، پھر ٹیکنیشن جمع کروائی جابز سے موازنہ کرے',
+      'نیا: انٹیک موازنہ نتائج محفوظ رکھتا ہے؛ ایڈمن قطاروں کو ناکام نشان زد اور ریمارکس شامل کر سکتا ہے',
+    ],
+    'ar': [
+      'جديد: مسح الفاتورة ضوئيًا — اضغط "مسح الفاتورة" في شاشة تقديم المهمة لملء رقم الفاتورة والهاتف والاسم تلقائيًا من صورة',
+      'جديد: مسح ضوئي مجاني على الجهاز، لا خدمة سحابية — يعمل بالكامل دون إنترنت؛ يتعلم تنسيقات فواتير العمودي',
+      'جديد: استلام الأجهزة اليومي — يرفع المسؤول مهام الشركة المتوقعة لليوم من Excel ثم يطابقها مع مهام الفنيين للحصول على نتائج مثبّتة / معلّقة / غير ناجحة',
+      'جديد: تحتفظ المطابقة بالنتائج؛ يمكن للمسؤول تحديد الصفوف كغير ناجحة وإضافة ملاحظات',
+    ],
+  },
   '2.6.2': {
     'en': [
       'New: Monthly Statement — see a technician’s install stats for any month plus every job grouped by payment status (pending, awaiting, paid, disputed)',

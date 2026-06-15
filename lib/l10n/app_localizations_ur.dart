@@ -169,6 +169,90 @@ class AppLocalizationsUr extends AppLocalizations {
   String get clientPhone => 'کلائنٹ فون نمبر';
 
   @override
+  String get scanInvoice => 'انوائس اسکین کریں';
+
+  @override
+  String get scanWithCamera => 'تصویر لیں';
+
+  @override
+  String get scanFromGallery => 'گیلری سے منتخب کریں';
+
+  @override
+  String get scanningInvoice => 'انوائس پڑھی جا رہی ہے…';
+
+  @override
+  String get scanInvoiceTitle => 'انوائس اسکین کریں';
+
+  @override
+  String get scanInvoiceSubtitle =>
+      'تصویر سے انوائس نمبر، فون اور نام خودکار بھریں۔';
+
+  @override
+  String get scanSuccess =>
+      'انوائس اسکین ہو گئی — براہ کرم تفصیلات کی تصدیق کریں۔';
+
+  @override
+  String get scanNoText =>
+      'انوائس نہیں پڑھی جا سکی۔ براہ کرم تفصیلات دستی درج کریں۔';
+
+  @override
+  String get scanUnsupported => 'اسکیننگ صرف موبائل ایپ پر دستیاب ہے۔';
+
+  @override
+  String get scanFailed => 'اسکین ناکام۔ براہ کرم تفصیلات دستی درج کریں۔';
+
+  @override
+  String get deviceIntakeTitle => 'روزانہ ڈیوائس انٹیک';
+
+  @override
+  String get deviceIntakeSubtitle =>
+      'کسی دن کے لیے کمپنی کی متوقع جابز اپ لوڈ کریں، پھر ٹیکنیشن کی جمع کرائی گئی جابز سے ملان کریں۔';
+
+  @override
+  String get deviceIntakeDate => 'انٹیک تاریخ';
+
+  @override
+  String get deviceIntakeUpload => 'کمپنی شیٹ اپ لوڈ کریں';
+
+  @override
+  String get deviceIntakeRefresh => 'دوبارہ ملان کریں';
+
+  @override
+  String get deviceIntakeUploaded => 'انٹیک محفوظ اور ملان ہو گیا۔';
+
+  @override
+  String get deviceIntakeUpdated => 'ریکارڈ اپ ڈیٹ ہو گیا۔';
+
+  @override
+  String get deviceIntakeNoRows =>
+      'شیٹ میں کوئی درست قطار نہیں ملی۔ انوائس کالم چیک کریں۔';
+
+  @override
+  String get deviceIntakeInstalledLocked =>
+      'انسٹال شدہ قطاریں جاب سے منسلک ہیں اور ترمیم نہیں ہو سکتیں۔';
+
+  @override
+  String get deviceIntakeSummary => 'ملان کا خلاصہ';
+
+  @override
+  String get deviceIntakeExpected => 'متوقع';
+
+  @override
+  String get deviceIntakeInstalled => 'انسٹال شدہ';
+
+  @override
+  String get deviceIntakePending => 'زیر التواء';
+
+  @override
+  String get deviceIntakeUnsuccessful => 'ناکام';
+
+  @override
+  String get deviceIntakeRemarks => 'ریمارکس';
+
+  @override
+  String get deviceIntakeExtraJobs => 'اضافی جابز (شیٹ میں نہیں)';
+
+  @override
   String get acUnits => 'اے سی یونٹس';
 
   @override

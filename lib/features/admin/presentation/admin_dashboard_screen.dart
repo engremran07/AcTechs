@@ -199,6 +199,14 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
                                 context.push('/admin/received-invoices'),
                           ),
                           const SizedBox(height: 12),
+                          _DashCard(
+                            title: l.deviceIntakeTitle,
+                            value: l.deviceIntakeSummary,
+                            icon: Icons.inventory_2_outlined,
+                            color: ArcticTheme.arcticBlue,
+                            onTap: () => context.push('/admin/devices-intake'),
+                          ),
+                          const SizedBox(height: 12),
                           Row(
                             children: [
                               Expanded(

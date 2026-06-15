@@ -169,6 +169,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clientPhone => 'Client Phone Number';
 
   @override
+  String get scanInvoice => 'Scan Invoice';
+
+  @override
+  String get scanWithCamera => 'Take Photo';
+
+  @override
+  String get scanFromGallery => 'Choose from Gallery';
+
+  @override
+  String get scanningInvoice => 'Reading invoice…';
+
+  @override
+  String get scanInvoiceTitle => 'Scan Invoice';
+
+  @override
+  String get scanInvoiceSubtitle =>
+      'Auto-fill invoice number, phone and name from a photo.';
+
+  @override
+  String get scanSuccess => 'Invoice scanned — please verify the details.';
+
+  @override
+  String get scanNoText =>
+      'Couldn\'t read the invoice. Please enter the details manually.';
+
+  @override
+  String get scanUnsupported => 'Scanning is only available on the mobile app.';
+
+  @override
+  String get scanFailed => 'Scan failed. Please enter the details manually.';
+
+  @override
+  String get deviceIntakeTitle => 'Daily Devices Intake';
+
+  @override
+  String get deviceIntakeSubtitle =>
+      'Upload a company\'s expected jobs for a day, then reconcile against technician submissions.';
+
+  @override
+  String get deviceIntakeDate => 'Intake date';
+
+  @override
+  String get deviceIntakeUpload => 'Upload company sheet';
+
+  @override
+  String get deviceIntakeRefresh => 'Refresh reconciliation';
+
+  @override
+  String get deviceIntakeUploaded => 'Intake saved and reconciled.';
+
+  @override
+  String get deviceIntakeUpdated => 'Record updated.';
+
+  @override
+  String get deviceIntakeNoRows =>
+      'No valid rows found in the sheet. Check the invoice column.';
+
+  @override
+  String get deviceIntakeInstalledLocked =>
+      'Installed rows are matched to a job and can\'t be edited.';
+
+  @override
+  String get deviceIntakeSummary => 'Reconciliation Summary';
+
+  @override
+  String get deviceIntakeExpected => 'Expected';
+
+  @override
+  String get deviceIntakeInstalled => 'Installed';
+
+  @override
+  String get deviceIntakePending => 'Pending';
+
+  @override
+  String get deviceIntakeUnsuccessful => 'Unsuccessful';
+
+  @override
+  String get deviceIntakeRemarks => 'Remarks';
+
+  @override
+  String get deviceIntakeExtraJobs => 'Extra jobs (not in sheet)';
+
+  @override
   String get acUnits => 'AC Units';
 
   @override

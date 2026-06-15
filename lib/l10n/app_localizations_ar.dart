@@ -169,6 +169,88 @@ class AppLocalizationsAr extends AppLocalizations {
   String get clientPhone => 'رقم هاتف العميل';
 
   @override
+  String get scanInvoice => 'مسح الفاتورة';
+
+  @override
+  String get scanWithCamera => 'التقاط صورة';
+
+  @override
+  String get scanFromGallery => 'اختيار من المعرض';
+
+  @override
+  String get scanningInvoice => 'جارٍ قراءة الفاتورة…';
+
+  @override
+  String get scanInvoiceTitle => 'مسح الفاتورة';
+
+  @override
+  String get scanInvoiceSubtitle =>
+      'تعبئة رقم الفاتورة والهاتف والاسم تلقائيًا من صورة.';
+
+  @override
+  String get scanSuccess => 'تم مسح الفاتورة — يرجى التحقق من التفاصيل.';
+
+  @override
+  String get scanNoText => 'تعذّرت قراءة الفاتورة. يرجى إدخال التفاصيل يدويًا.';
+
+  @override
+  String get scanUnsupported => 'المسح متاح فقط على تطبيق الجوال.';
+
+  @override
+  String get scanFailed => 'فشل المسح. يرجى إدخال التفاصيل يدويًا.';
+
+  @override
+  String get deviceIntakeTitle => 'استلام الأجهزة اليومي';
+
+  @override
+  String get deviceIntakeSubtitle =>
+      'ارفع المهام المتوقعة للشركة ليوم معين، ثم طابقها مع ما أرسله الفنيون.';
+
+  @override
+  String get deviceIntakeDate => 'تاريخ الاستلام';
+
+  @override
+  String get deviceIntakeUpload => 'رفع ملف الشركة';
+
+  @override
+  String get deviceIntakeRefresh => 'إعادة المطابقة';
+
+  @override
+  String get deviceIntakeUploaded => 'تم حفظ الاستلام والمطابقة.';
+
+  @override
+  String get deviceIntakeUpdated => 'تم تحديث السجل.';
+
+  @override
+  String get deviceIntakeNoRows =>
+      'لم يتم العثور على صفوف صالحة في الملف. تحقق من عمود الفاتورة.';
+
+  @override
+  String get deviceIntakeInstalledLocked =>
+      'الصفوف المثبتة مرتبطة بمهمة ولا يمكن تعديلها.';
+
+  @override
+  String get deviceIntakeSummary => 'ملخص المطابقة';
+
+  @override
+  String get deviceIntakeExpected => 'متوقع';
+
+  @override
+  String get deviceIntakeInstalled => 'مثبّت';
+
+  @override
+  String get deviceIntakePending => 'قيد الانتظار';
+
+  @override
+  String get deviceIntakeUnsuccessful => 'غير ناجح';
+
+  @override
+  String get deviceIntakeRemarks => 'ملاحظات';
+
+  @override
+  String get deviceIntakeExtraJobs => 'مهام إضافية (ليست في الملف)';
+
+  @override
   String get acUnits => 'وحدات التكييف';
 
   @override
