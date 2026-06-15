@@ -9,7 +9,7 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
-  '2.6.0': {
+  '2.6.1': {
     'en': [
       'Feature: Long-press any job to share its full details to WhatsApp, or copy them',
       'Feature: Job sharing includes the optional location tag, invoice no., names and phone',

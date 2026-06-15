@@ -1,7 +1,8 @@
 # CHANGELOG
 
-## 2.6.0+113
+## 2.6.1+114
 
+- Chore: pre-commit hook auto-bumped version from 2.6.0+113 → 2.6.1+114 (monotonicity guard)
 - Feat: WhatsApp job-share — long-press any job tile (tech dashboard, history, admin approvals) or tap the share action (admin all-jobs list, job details) to share full job details; share sheet offers WhatsApp or copy-to-clipboard
 - Feat: Shared job message composes client name, invoice no., phone, company, technician, date and the optional location tag (`charges.deliveryNote`, with maps-link fallback from notes)
 - Feat: `XlsxReader` Excel engine — resilient decode (corrupt/locked files return empty instead of crashing the isolate) and merged-cell anchor recovery (vertically-merged invoice numbers no longer lost on line-item rows)
