@@ -7,10 +7,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/utils/base64_image_codec.dart';
+import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/features/admin/data/company_repository.dart';
 import 'package:ac_techs/features/admin/providers/company_providers.dart';
+import 'package:ac_techs/features/auth/providers/auth_providers.dart';
+import 'package:ac_techs/features/settings/data/month_closure_repository.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
 class CompaniesScreen extends ConsumerStatefulWidget {
@@ -322,6 +325,77 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
     }
   }
 
+  Future<void> _showCloseCompanyMonthDialog(CompanyModel company) async {
+    final l = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).languageCode;
+    DateTime selectedMonth = DateTime(
+      DateTime.now().year,
+      DateTime.now().month,
+    );
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text(l.closeCompanyMonth),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(company.name, style: Theme.of(ctx).textTheme.titleSmall),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  final picked = await showDatePicker(
+                    context: ctx,
+                    initialDate: selectedMonth,
+                    firstDate: DateTime(DateTime.now().year - 2, 1, 1),
+                    lastDate: DateTime(DateTime.now().year + 1, 12, 31),
+                    initialDatePickerMode: DatePickerMode.year,
+                  );
+                  if (picked == null) return;
+                  setDialogState(() {
+                    selectedMonth = DateTime(picked.year, picked.month);
+                  });
+                },
+                icon: const Icon(Icons.calendar_month_rounded),
+                label: Text(AppFormatters.monthLabel(l, selectedMonth)),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(l.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(l.closeThisMonth),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+    try {
+      final admin = ref.read(currentUserProvider).value;
+      if (admin == null) return;
+      await ref
+          .read(monthClosureRepositoryProvider)
+          .closeCompanyMonth(
+            company: company,
+            month: selectedMonth,
+            adminUid: admin.uid,
+          );
+      if (!mounted) return;
+      AppFeedback.success(context, message: l.closeMonthSuccess);
+    } on AppException catch (error) {
+      if (!mounted) return;
+      AppFeedback.error(context, message: error.message(locale));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -393,6 +467,13 @@ class _CompaniesScreenState extends ConsumerState<CompaniesScreen> {
                                   ),
                                 ],
                               ),
+                            ),
+                            IconButton(
+                              tooltip: l.closeThisMonth,
+                              icon: const Icon(Icons.event_busy_rounded),
+                              color: ArcticTheme.arcticWarning,
+                              onPressed: () =>
+                                  _showCloseCompanyMonthDialog(company),
                             ),
                             Switch(
                               value: company.isActive,

@@ -2,6 +2,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/utils/secure_screen.dart';
 import 'package:ac_techs/core/models/models.dart';
@@ -16,6 +17,7 @@ import 'package:ac_techs/features/expenses/data/earning_repository.dart';
 import 'package:ac_techs/features/expenses/data/expense_repository.dart';
 import 'package:ac_techs/features/jobs/data/job_repository.dart';
 import 'package:ac_techs/features/jobs/providers/job_providers.dart';
+import 'package:ac_techs/features/jobs/presentation/monthly_statement_screen.dart';
 import 'package:ac_techs/features/admin/providers/admin_providers.dart';
 import 'package:ac_techs/features/admin/providers/company_providers.dart';
 import 'package:ac_techs/features/settings/providers/app_branding_provider.dart';
@@ -907,6 +909,29 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                 ),
               ];
             },
+          ),
+          IconButton(
+            tooltip: l.viewMonthlyStatement,
+            icon: const Icon(Icons.receipt_long_rounded),
+            onPressed: _technicianFilter == 'all'
+                ? null
+                : () {
+                    final users = usersAsync.value ?? const <UserModel>[];
+                    final tech = users
+                        .where((u) => u.uid == _technicianFilter)
+                        .firstOrNull;
+                    if (tech == null) return;
+                    final now = DateTime.now();
+                    context.push(
+                      '/admin/statement',
+                      extra: MonthlyStatementArgs(
+                        techId: tech.uid,
+                        techName: tech.name,
+                        month: DateTime(now.year, now.month),
+                        isAdminView: true,
+                      ),
+                    );
+                  },
           ),
           PopupMenuButton<String>(
             tooltip: l.selectDate,

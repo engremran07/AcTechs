@@ -18,17 +18,11 @@ void main() {
     test('fills a vertically merged cell into the rows below the anchor', () {
       final excel = Excel.createExcel();
       final sheet = excel['Sheet1'];
-      sheet.updateCell(
-        CellIndex.indexByString('A1'),
-        TextCellValue('INV-100'),
-      );
+      sheet.updateCell(CellIndex.indexByString('A1'), TextCellValue('INV-100'));
       sheet.updateCell(CellIndex.indexByString('B1'), TextCellValue('Split'));
       sheet.updateCell(CellIndex.indexByString('B2'), TextCellValue('Window'));
       // Merge A1:A2 (invoice spans two line-item rows).
-      sheet.merge(
-        CellIndex.indexByString('A1'),
-        CellIndex.indexByString('A2'),
-      );
+      sheet.merge(CellIndex.indexByString('A1'), CellIndex.indexByString('A2'));
 
       final rows = XlsxReader.resolvedRows(sheet);
       expect(rows.length, greaterThanOrEqualTo(2));

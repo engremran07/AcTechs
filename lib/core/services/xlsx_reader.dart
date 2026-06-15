@@ -43,9 +43,7 @@ class XlsxReader {
     if (rows.isEmpty) return rows;
 
     // Mutable copy so we can fill spanned cells without mutating package state.
-    final grid = [
-      for (final row in rows) List<excel_pkg.Data?>.from(row),
-    ];
+    final grid = [for (final row in rows) List<excel_pkg.Data?>.from(row)];
 
     for (final span in sheet.spannedItems) {
       final bounds = _spanBounds(span);

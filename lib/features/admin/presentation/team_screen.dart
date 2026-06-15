@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/core/models/models.dart';
@@ -10,6 +11,7 @@ import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/core/utils/whatsapp_launcher.dart';
 import 'package:ac_techs/features/admin/providers/admin_providers.dart';
 import 'package:ac_techs/features/admin/data/user_repository.dart';
+import 'package:ac_techs/features/jobs/presentation/monthly_statement_screen.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
 class TeamScreen extends ConsumerStatefulWidget {
@@ -654,11 +656,30 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
     );
   }
 
+  Future<void> _openStatement(UserModel tech) async {
+    final now = DateTime.now();
+    await context.push(
+      '/admin/statement',
+      extra: MonthlyStatementArgs(
+        techId: tech.uid,
+        techName: tech.name,
+        month: DateTime(now.year, now.month),
+        isAdminView: true,
+      ),
+    );
+  }
+
   Widget _buildTechItem(UserModel tech) {
     final isSelected = _selectedIds.contains(tech.uid);
     final l = AppLocalizations.of(context)!;
     return ContextMenuRegion(
       menuItems: [
+        ContextMenuItem(
+          id: 'statement',
+          label: l.viewMonthlyStatement,
+          icon: Icons.receipt_long_rounded,
+          color: ArcticTheme.arcticBlue,
+        ),
         ContextMenuItem(
           id: 'edit',
           label: l.editTechnician,
@@ -689,7 +710,9 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
         ),
       ],
       onSelected: (action) {
-        if (action == 'edit') {
+        if (action == 'statement') {
+          _openStatement(tech);
+        } else if (action == 'edit') {
           _showEditDialog(tech);
         } else if (action == 'resetPassword') {
           _handlePasswordReset(tech);

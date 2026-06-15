@@ -1937,6 +1937,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genericError => 'Something went wrong. Please try again.';
 
   @override
+  String get monthlyStatement => 'Monthly Statement';
+
+  @override
+  String get viewMonthlyStatement => 'View monthly statement';
+
+  @override
+  String get installStatsTitle => 'Installation stats';
+
+  @override
+  String get pendingPaymentReconciliation => 'Pending payment & reconciliation';
+
+  @override
+  String get paidConfirmed => 'Paid & confirmed';
+
+  @override
+  String get disputed => 'Disputed';
+
+  @override
+  String get notYetApproved => 'Not yet approved';
+
+  @override
+  String get noJobsForMonth => 'No jobs recorded for this month.';
+
+  @override
+  String get brackets => 'Brackets';
+
+  @override
+  String get settledAmount => 'Settled amount';
+
+  @override
+  String get closeThisMonth => 'Close this month';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
   String get permanentlyDeleteJob => 'Permanently Delete Job';
 
   @override

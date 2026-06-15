@@ -71,9 +71,7 @@ class JobShare {
     // Header line only → nothing useful to share.
     if (!message.contains('\n')) {
       final messenger = ScaffoldMessenger.maybeOf(context);
-      messenger?.showSnackBar(
-        SnackBar(content: Text(l.nothingToShare)),
-      );
+      messenger?.showSnackBar(SnackBar(content: Text(l.nothingToShare)));
       return;
     }
 
@@ -94,8 +92,7 @@ class JobShare {
               ListTile(
                 leading: const Icon(Icons.copy_rounded),
                 title: Text(l.copyDetails),
-                onTap: () =>
-                    Navigator.of(sheetContext).pop(_ShareAction.copy),
+                onTap: () => Navigator.of(sheetContext).pop(_ShareAction.copy),
               ),
             ],
           ),
@@ -111,9 +108,9 @@ class JobShare {
       case _ShareAction.copy:
         await Clipboard.setData(ClipboardData(text: message));
         if (context.mounted) {
-          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            SnackBar(content: Text(l.detailsCopied)),
-          );
+          ScaffoldMessenger.maybeOf(
+            context,
+          )?.showSnackBar(SnackBar(content: Text(l.detailsCopied)));
         }
     }
   }

@@ -28,22 +28,28 @@ void main() {
       expect(apply('١٢٫٥').text, '12.5');
     });
 
-    test('leaves Western input unchanged and keeps the same value instance', () {
-      const original = TextEditingValue(
-        text: '789',
-        selection: TextSelection.collapsed(offset: 3),
-      );
-      final result = formatter.formatEditUpdate(
-        const TextEditingValue(text: '78'),
-        original,
-      );
-      expect(result, same(original));
-    });
+    test(
+      'leaves Western input unchanged and keeps the same value instance',
+      () {
+        const original = TextEditingValue(
+          text: '789',
+          selection: TextSelection.collapsed(offset: 3),
+        );
+        final result = formatter.formatEditUpdate(
+          const TextEditingValue(text: '78'),
+          original,
+        );
+        expect(result, same(original));
+      },
+    );
 
     test('keeps caret within bounds after conversion', () {
       final result = apply('٩');
       expect(result.text, '9');
-      expect(result.selection.baseOffset, lessThanOrEqualTo(result.text.length));
+      expect(
+        result.selection.baseOffset,
+        lessThanOrEqualTo(result.text.length),
+      );
     });
   });
 }

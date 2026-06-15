@@ -31,7 +31,9 @@ void main() {
     });
 
     test('falls back to a maps link in the expense note', () {
-      final job = buildJob(expenseNote: 'Drop at https://maps.app.goo.gl/abc123 please');
+      final job = buildJob(
+        expenseNote: 'Drop at https://maps.app.goo.gl/abc123 please',
+      );
       expect(JobShare.extractLocation(job), 'https://maps.app.goo.gl/abc123');
     });
 

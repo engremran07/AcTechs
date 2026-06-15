@@ -2,6 +2,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
@@ -14,6 +15,7 @@ import 'package:ac_techs/features/admin/providers/company_providers.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/features/jobs/data/job_repository.dart';
 import 'package:ac_techs/features/jobs/providers/job_providers.dart';
+import 'package:ac_techs/features/jobs/presentation/monthly_statement_screen.dart';
 import 'package:ac_techs/features/jobs/utils/settlement_breakdown.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
@@ -582,6 +584,28 @@ class _InvoiceSettlementsScreenState
                           onChanged: (value) =>
                               setState(() => _techFilter = value ?? '__all__'),
                         ),
+                      ),
+                      const SizedBox(width: 8),
+                      IconButton(
+                        tooltip: l.viewMonthlyStatement,
+                        onPressed: _techFilter == '__all__'
+                            ? null
+                            : () {
+                                final tech = technicians
+                                    .where((t) => t.uid == _techFilter)
+                                    .firstOrNull;
+                                if (tech == null) return;
+                                context.push(
+                                  '/admin/statement',
+                                  extra: MonthlyStatementArgs(
+                                    techId: tech.uid,
+                                    techName: tech.name,
+                                    month: _monthFilter,
+                                    isAdminView: true,
+                                  ),
+                                );
+                              },
+                        icon: const Icon(Icons.receipt_long_rounded),
                       ),
                     ],
                   ),

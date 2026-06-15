@@ -178,12 +178,15 @@ class ExcelExport {
       final techSplit = isShared ? job.techSplitShare : soloSplitQty;
       final techWindow = isShared ? job.techWindowShare : soloWindowQty;
       final techStand = isShared ? job.techFreestandingShare : soloStandQty;
-      final techBracket =
-          isShared ? job.techBracketShare : (job.charges?.bracketCount ?? 0);
-      final techUninstallSplit =
-          isShared ? job.techUninstallSplitShare : soloUninstallSplitQty;
-      final techUninstallWindow =
-          isShared ? job.techUninstallWindowShare : soloUninstallWindowQty;
+      final techBracket = isShared
+          ? job.techBracketShare
+          : (job.charges?.bracketCount ?? 0);
+      final techUninstallSplit = isShared
+          ? job.techUninstallSplitShare
+          : soloUninstallSplitQty;
+      final techUninstallWindow = isShared
+          ? job.techUninstallWindowShare
+          : soloUninstallWindowQty;
       final techUninstallStand = isShared
           ? job.techUninstallFreestandingShare
           : soloUninstallStandQty;
@@ -244,31 +247,31 @@ class ExcelExport {
     // Summary row — totals aligned to Tech columns (H J L N P R T) and U.Old (U)
     sheet.appendRow([excel_pkg.TextCellValue('')]);
     sheet.appendRow([
-      excel_pkg.TextCellValue('SUMMARY'),               // A
-      excel_pkg.TextCellValue(''),                      // B Company
-      excel_pkg.TextCellValue(''),                      // C Invoice
-      excel_pkg.TextCellValue(''),                      // D Status
-      excel_pkg.TextCellValue(''),                      // E Shared
-      excel_pkg.TextCellValue(''),                      // F Team
-      excel_pkg.TextCellValue(''),                      // G Inv.Split
-      _intCell(totalTechSplit),                         // H Tech.Split
-      excel_pkg.TextCellValue(''),                      // I Inv.Window
-      _intCell(totalTechWindow),                        // J Tech.Window
-      excel_pkg.TextCellValue(''),                      // K Inv.Stand
-      _intCell(totalTechStand),                         // L Tech.Stand
-      excel_pkg.TextCellValue(''),                      // M Inv.Bracket
-      _intCell(totalTechBracket),                       // N Tech.Bracket
-      excel_pkg.TextCellValue(''),                      // O Inv.U.Split
-      _intCell(totalTechUninstallSplit),                // P Tech.U.Split
-      excel_pkg.TextCellValue(''),                      // Q Inv.U.Window
-      _intCell(totalTechUninstallWindow),               // R Tech.U.Window
-      excel_pkg.TextCellValue(''),                      // S Inv.U.Stand
-      _intCell(totalTechUninstallStand),                // T Tech.U.Stand
-      _intCell(totalUninstallOld),                      // U U.Old
-      excel_pkg.TextCellValue(''),                      // V Delivery
-      excel_pkg.TextCellValue(''),                      // W Client
-      excel_pkg.TextCellValue(''),                      // X Tech
-      excel_pkg.TextCellValue(''),                      // Y Note
+      excel_pkg.TextCellValue('SUMMARY'), // A
+      excel_pkg.TextCellValue(''), // B Company
+      excel_pkg.TextCellValue(''), // C Invoice
+      excel_pkg.TextCellValue(''), // D Status
+      excel_pkg.TextCellValue(''), // E Shared
+      excel_pkg.TextCellValue(''), // F Team
+      excel_pkg.TextCellValue(''), // G Inv.Split
+      _intCell(totalTechSplit), // H Tech.Split
+      excel_pkg.TextCellValue(''), // I Inv.Window
+      _intCell(totalTechWindow), // J Tech.Window
+      excel_pkg.TextCellValue(''), // K Inv.Stand
+      _intCell(totalTechStand), // L Tech.Stand
+      excel_pkg.TextCellValue(''), // M Inv.Bracket
+      _intCell(totalTechBracket), // N Tech.Bracket
+      excel_pkg.TextCellValue(''), // O Inv.U.Split
+      _intCell(totalTechUninstallSplit), // P Tech.U.Split
+      excel_pkg.TextCellValue(''), // Q Inv.U.Window
+      _intCell(totalTechUninstallWindow), // R Tech.U.Window
+      excel_pkg.TextCellValue(''), // S Inv.U.Stand
+      _intCell(totalTechUninstallStand), // T Tech.U.Stand
+      _intCell(totalUninstallOld), // U U.Old
+      excel_pkg.TextCellValue(''), // V Delivery
+      excel_pkg.TextCellValue(''), // W Client
+      excel_pkg.TextCellValue(''), // X Tech
+      excel_pkg.TextCellValue(''), // Y Note
     ]);
     _centerRow(sheet, sheet.maxRows - 1);
 

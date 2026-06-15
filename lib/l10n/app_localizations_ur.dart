@@ -1945,6 +1945,45 @@ class AppLocalizationsUr extends AppLocalizations {
   String get genericError => 'کچھ غلط ہو گیا۔ براہے کرم دوبارہ کوشش کریں۔';
 
   @override
+  String get monthlyStatement => 'ماہانہ گوشوارہ';
+
+  @override
+  String get viewMonthlyStatement => 'ماہانہ گوشوارہ دیکھیں';
+
+  @override
+  String get installStatsTitle => 'تنصیب کے اعداد و شمار';
+
+  @override
+  String get pendingPaymentReconciliation => 'زیر التواء ادائیگی اور مطابقت';
+
+  @override
+  String get paidConfirmed => 'ادا شدہ اور تصدیق شدہ';
+
+  @override
+  String get disputed => 'متنازعہ';
+
+  @override
+  String get notYetApproved => 'ابھی منظور نہیں ہوا';
+
+  @override
+  String get noJobsForMonth => 'اس مہینے کے لیے کوئی کام درج نہیں۔';
+
+  @override
+  String get brackets => 'بریکٹس';
+
+  @override
+  String get settledAmount => 'طے شدہ رقم';
+
+  @override
+  String get closeThisMonth => 'یہ مہینہ بند کریں';
+
+  @override
+  String get previousMonth => 'پچھلا مہینہ';
+
+  @override
+  String get nextMonth => 'اگلا مہینہ';
+
+  @override
   String get permanentlyDeleteJob => 'کام مستقل حذف کریں';
 
   @override

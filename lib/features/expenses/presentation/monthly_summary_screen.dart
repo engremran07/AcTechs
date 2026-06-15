@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
 import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/services/pdf_generator.dart';
@@ -17,6 +18,7 @@ import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/features/settings/providers/app_branding_provider.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 import 'package:ac_techs/features/jobs/providers/job_providers.dart';
+import 'package:ac_techs/features/jobs/presentation/monthly_statement_screen.dart';
 import 'package:ac_techs/features/expenses/providers/expense_providers.dart';
 import 'package:ac_techs/features/technician/providers/technician_summary_providers.dart';
 
@@ -598,6 +600,22 @@ class _MonthlySummaryScreenState extends ConsumerState<MonthlySummaryScreen> {
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.monthlySummary),
         actions: [
+          IconButton(
+            onPressed: () {
+              final user = ref.read(currentUserProvider).value;
+              if (user == null) return;
+              context.push(
+                '/tech/statement',
+                extra: MonthlyStatementArgs(
+                  techId: user.uid,
+                  techName: user.name,
+                  month: _selectedMonth,
+                ),
+              );
+            },
+            tooltip: AppLocalizations.of(context)!.viewMonthlyStatement,
+            icon: const Icon(Icons.receipt_long_rounded),
+          ),
           IconButton(
             onPressed: _pickPdfDateRange,
             tooltip: AppLocalizations.of(context)!.selectPdfDateRange,

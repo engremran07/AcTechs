@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2.6.2+115
+
+- Feat: Monthly Statement — a per-technician, per-month installation statement that both the technician (self-view) and admin (verification view) can open; shows install stats (unit/bracket/uninstall counts + settled amount) and every job grouped by payment / reconciliation status (Pending payment → Awaiting confirmation → Correction required → Paid → Disputed → Not yet approved)
+- Feat: Tech entry point — Monthly Summary app bar now has a "View monthly statement" action
+- Feat: Admin verification entry points — open any technician's statement from Invoice Settlements (per selected tech), Analytics (per selected tech), Team (per-tech menu) and the Admin dashboard (tech-picker)
+- Feat: Company-level month closure — close a past/forgotten month directly from the Companies list (per-company "Close this month" with a year-first month picker), reusing the existing closure repository
+- Quality: Extracted a pure `StatementBuckets.fromJobs` classifier (ignores soft-deleted jobs; sums only confirmed settlement amounts); unit-tested (6 cases)
+- Reuse: Statement reads existing `monthlyJobsProvider` (tech) / `filteredAdminJobsProvider` (admin) — zero new Firestore listeners (Spark-tier safe)
+- Fix: removed a duplicate `uninstalls` localization key (en/ur/ar)
+- Gov: v17 audit artifact written to `docs/audits/ultimate_master_audit_report_v17.md` (chartered-accountant money-trail review)
+
 ## 2.6.1+114
 
 - Chore: pre-commit hook auto-bumped version from 2.6.0+113 → 2.6.1+114 (monotonicity guard)

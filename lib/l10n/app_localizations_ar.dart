@@ -1936,6 +1936,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get genericError => 'حدث خطأ ما. حاول مرة أخرى.';
 
   @override
+  String get monthlyStatement => 'كشف شهري';
+
+  @override
+  String get viewMonthlyStatement => 'عرض الكشف الشهري';
+
+  @override
+  String get installStatsTitle => 'إحصائيات التركيب';
+
+  @override
+  String get pendingPaymentReconciliation => 'دفع ومطابقة معلّقة';
+
+  @override
+  String get paidConfirmed => 'مدفوع ومؤكد';
+
+  @override
+  String get disputed => 'متنازع عليه';
+
+  @override
+  String get notYetApproved => 'لم تتم الموافقة بعد';
+
+  @override
+  String get noJobsForMonth => 'لا توجد أعمال مسجلة لهذا الشهر.';
+
+  @override
+  String get brackets => 'الحوامل';
+
+  @override
+  String get settledAmount => 'المبلغ المسوّى';
+
+  @override
+  String get closeThisMonth => 'إغلاق هذا الشهر';
+
+  @override
+  String get previousMonth => 'الشهر السابق';
+
+  @override
+  String get nextMonth => 'الشهر التالي';
+
+  @override
   String get permanentlyDeleteJob => 'حذف العمل نهائياً';
 
   @override

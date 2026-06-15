@@ -3693,6 +3693,84 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get genericError;
 
+  /// No description provided for @monthlyStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Statement'**
+  String get monthlyStatement;
+
+  /// No description provided for @viewMonthlyStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'View monthly statement'**
+  String get viewMonthlyStatement;
+
+  /// No description provided for @installStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Installation stats'**
+  String get installStatsTitle;
+
+  /// No description provided for @pendingPaymentReconciliation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending payment & reconciliation'**
+  String get pendingPaymentReconciliation;
+
+  /// No description provided for @paidConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid & confirmed'**
+  String get paidConfirmed;
+
+  /// No description provided for @disputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disputed'**
+  String get disputed;
+
+  /// No description provided for @notYetApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet approved'**
+  String get notYetApproved;
+
+  /// No description provided for @noJobsForMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs recorded for this month.'**
+  String get noJobsForMonth;
+
+  /// No description provided for @brackets.
+  ///
+  /// In en, this message translates to:
+  /// **'Brackets'**
+  String get brackets;
+
+  /// No description provided for @settledAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled amount'**
+  String get settledAmount;
+
+  /// No description provided for @closeThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this month'**
+  String get closeThisMonth;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
   /// No description provided for @permanentlyDeleteJob.
   ///
   /// In en, this message translates to:

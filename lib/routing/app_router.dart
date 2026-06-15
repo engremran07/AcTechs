@@ -14,6 +14,7 @@ import 'package:ac_techs/features/technician/presentation/submit_job_screen.dart
 import 'package:ac_techs/features/technician/presentation/job_history_screen.dart';
 import 'package:ac_techs/features/technician/presentation/job_details_screen.dart';
 import 'package:ac_techs/features/jobs/presentation/job_type_filter_screen.dart';
+import 'package:ac_techs/features/jobs/presentation/monthly_statement_screen.dart';
 import 'package:ac_techs/features/technician/presentation/tech_profile_screen.dart';
 import 'package:ac_techs/features/technician/presentation/reports_hub_screen.dart';
 import 'package:ac_techs/features/technician/presentation/settlement_inbox_screen.dart';
@@ -274,6 +275,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ),
           GoRoute(
+            path: '/tech/statement',
+            pageBuilder: (context, state) => _slideFadePage(
+              pageKey: state.pageKey,
+              child: MonthlyStatementScreen(
+                args: state.extra as MonthlyStatementArgs,
+              ),
+            ),
+          ),
+          GoRoute(
             path: '/tech/job/:jobId',
             pageBuilder: (context, state) {
               final initialJob = state.extra is JobModel
@@ -378,6 +388,15 @@ final routerProvider = Provider<GoRouter>((ref) {
             pageBuilder: (context, state) => _slideFadePage(
               pageKey: state.pageKey,
               child: const CompaniesScreen(),
+            ),
+          ),
+          GoRoute(
+            path: '/admin/statement',
+            pageBuilder: (context, state) => _slideFadePage(
+              pageKey: state.pageKey,
+              child: MonthlyStatementScreen(
+                args: state.extra as MonthlyStatementArgs,
+              ),
             ),
           ),
           GoRoute(

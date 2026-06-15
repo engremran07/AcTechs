@@ -9,6 +9,26 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
+  '2.6.2': {
+    'en': [
+      'New: Monthly Statement — see a technician’s install stats for any month plus every job grouped by payment status (pending, awaiting, paid, disputed)',
+      'New: Open a technician’s statement from Invoice Settlements, Analytics, Team or the dashboard to cross-check before marking paid',
+      'New: Technicians can open their own monthly statement from the Monthly Summary screen',
+      'New: Close a past or forgotten month for a company straight from the Companies list',
+    ],
+    'ur': [
+      'نیا: ماہانہ اسٹیٹمنٹ — کسی بھی مہینے کے لیے ٹیکنیشن کے انسٹال اعداد و شمار اور ہر جاب ادائیگی کی حیثیت کے مطابق گروپ شدہ دیکھیں',
+      'نیا: ادائیگی سے پہلے کراس چیک کے لیے انوائس سیٹلمنٹ، اینالیٹکس، ٹیم یا ڈیش بورڈ سے ٹیکنیشن کا اسٹیٹمنٹ کھولیں',
+      'نیا: ٹیکنیشن اب ماہانہ سمری اسکرین سے اپنا ماہانہ اسٹیٹمنٹ کھول سکتے ہیں',
+      'نیا: کمپنیز فہرست سے کسی کمپنی کا گزرا یا بھولا ہوا مہینہ بند کریں',
+    ],
+    'ar': [
+      'جديد: كشف شهري — اطّلع على إحصائيات تركيب الفني لأي شهر وكل مهمة مجمّعة حسب حالة الدفع (معلّقة، بانتظار، مدفوعة، متنازع عليها)',
+      'جديد: افتح كشف الفني من تسويات الفواتير أو التحليلات أو الفريق أو لوحة التحكم للمراجعة قبل وضع علامة مدفوع',
+      'جديد: يمكن للفنيين فتح كشفهم الشهري من شاشة الملخص الشهري',
+      'جديد: أغلق شهراً سابقاً أو منسياً لشركة مباشرة من قائمة الشركات',
+    ],
+  },
   '2.6.1': {
     'en': [
       'Feature: Long-press any job to share its full details to WhatsApp, or copy them',

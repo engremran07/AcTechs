@@ -1,5 +1,33 @@
 # SESSION_LOG
 
+## 2026-06-16 — Monthly Statement + Company Month Closure — v2.6.2+115
+
+**Scope**: Autonomous implementation pass (`go mode`) — per-technician monthly statement,
+settlement cross-check entry points, company-level month closure.
+
+- **MonthlyStatementScreen** (F-001): new `lib/features/jobs/presentation/monthly_statement_screen.dart`.
+  `MonthlyStatementArgs {techId, techName, month, isAdminView}` via `state.extra`. Month nav
+  (no future), `TechnicianJobSummary`-backed stats card (unit/bracket/uninstall counts + settled
+  amount), jobs grouped by settlement status. Tech self-view → `monthlyJobsProvider`; admin view →
+  `filteredAdminJobsProvider(AdminJobsQuery)`. ZERO new Firestore listeners (Spark-tier safe).
+- **Routes**: `/tech/statement` + `/admin/statement` (`app_router.dart`).
+- **Tech entry point**: Monthly Summary app bar action (`monthly_summary_screen.dart`).
+- **Admin entry points** (F-004): Invoice Settlements (per-tech), Analytics (per-tech), Team
+  (per-tech context menu), Admin dashboard (tech-picker bottom sheet) — all push `/admin/statement`
+  with `isAdminView: true`.
+- **Company month closure** (F-003): per-company "Close this month" action on the Companies list
+  (`companies_screen.dart`), year-first month picker, reuses
+  `monthClosureRepositoryProvider.closeCompanyMonth(...)`.
+- **Pure classifier** (F-002): `StatementBuckets.fromJobs` extracted (ignores `isDeleted`; sums only
+  confirmed settlement amounts). Tested in `test/unit/jobs/monthly_statement_buckets_test.dart` (6).
+- **l10n**: 13 net-new keys (en/ur/ar); removed duplicate `uninstalls` (F-005); `flutter gen-l10n` EXIT 0.
+- **Validation**: `flutter analyze` clean (0 issues); full suite 476/476 green.
+- **Governance**: CHANGELOG, whats_new_dialog `'2.6.2'`, MASTER_BLUEPRINT,
+  `docs/audits/ultimate_master_audit_report_v17.md` (chartered-accountant money-trail review).
+- **Reuse note**: past-month closure (Settings `_showCloseMonthDialog`), admin per-tech settlement
+  filtering/summary, and the tech dispute/correction flow ALREADY EXISTED — this cycle surfaces and
+  unifies them rather than duplicating.
+
 ## 2026-06-15 — v16 Plan: WhatsApp Job-Share + Excel Engine + Design Tokens — v2.6.0+113
 
 **Scope**: Merged v16 + Program B autonomous implementation pass (`go mode`)

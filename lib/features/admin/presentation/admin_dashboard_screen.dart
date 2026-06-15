@@ -12,6 +12,7 @@ import 'package:ac_techs/features/admin/providers/company_providers.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/features/jobs/providers/job_providers.dart';
 import 'package:ac_techs/features/jobs/data/job_repository.dart';
+import 'package:ac_techs/features/jobs/presentation/monthly_statement_screen.dart';
 import 'package:ac_techs/features/jobs/providers/shared_install_providers.dart';
 import 'package:ac_techs/features/admin/providers/admin_providers.dart';
 
@@ -47,6 +48,47 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
     SecureScreen.disable();
     _fadeController.dispose();
     super.dispose();
+  }
+
+  Future<void> _openStatementPicker(List<UserModel> techs) async {
+    final l = AppLocalizations.of(context)!;
+    final now = DateTime.now();
+    final sorted = [...techs]..sort((a, b) => a.name.compareTo(b.name));
+    final selected = await showModalBottomSheet<UserModel>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Text(
+                l.viewMonthlyStatement,
+                style: Theme.of(ctx).textTheme.titleMedium,
+              ),
+            ),
+            ...sorted.map(
+              (tech) => ListTile(
+                leading: const Icon(Icons.person_outline_rounded),
+                title: Text(tech.name),
+                onTap: () => Navigator.of(ctx).pop(tech),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (selected == null || !mounted || !context.mounted) return;
+    await context.push(
+      '/admin/statement',
+      extra: MonthlyStatementArgs(
+        techId: selected.uid,
+        techName: selected.name,
+        month: DateTime(now.year, now.month),
+        isAdminView: true,
+      ),
+    );
   }
 
   String _sharedTechnicianNames(JobModel job, List<JobModel> pendingJobs) {
@@ -292,6 +334,14 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
                             icon: Icons.people_outline,
                             color: ArcticTheme.arcticBlue,
                             onTap: () => context.push('/admin/team'),
+                          ),
+                          const SizedBox(height: 12),
+                          _DashCard(
+                            title: l.monthlyStatement,
+                            value: l.viewMonthlyStatement,
+                            icon: Icons.receipt_long_rounded,
+                            color: ArcticTheme.arcticPurple,
+                            onTap: () => _openStatementPicker(techs),
                           ),
                           const SizedBox(height: 12),
                           companies.when(
