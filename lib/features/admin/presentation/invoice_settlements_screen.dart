@@ -133,150 +133,136 @@ class _InvoiceSettlementsScreenState
     final noteController = TextEditingController();
     final formKey = GlobalKey<FormState>();
 
-    final value =
-        await showDialog<({double amount, String paymentMethod, String note})>(
-          context: context,
-          builder: (dialogContext) => AlertDialog(
-            title: Text(l.markAsPaid),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (breakdown != null) ...[  
-                    Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context)
-                            .colorScheme
-                            .surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (techName != null)
-                            Text(
-                              techName,
-                              style: Theme.of(context).textTheme.titleSmall,
-                            ),
-                          if (month != null)
-                            Text(
-                              AppFormatters.monthLabel(l, month),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                    color: ArcticTheme.arcticTextSecondary,
-                                  ),
-                            ),
-                          const SizedBox(height: 6),
-                          Text(
-                            [
-                              if (breakdown.splitUnits > 0)
-                                '${l.splits}: ${breakdown.splitUnits}',
-                              if (breakdown.windowUnits > 0)
-                                '${l.windowAc}: ${breakdown.windowUnits}',
-                              if (breakdown.freestandingUnits > 0)
-                                '${l.standing}: ${breakdown.freestandingUnits}',
-                              if (breakdown.bracketCount > 0)
-                                '${l.acOutdoorBracket}: ${breakdown.bracketCount}',
-                            ].join('  ·  '),
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                          if (breakdown.deliveryAmount > 0)
-                            Text(
-                              '${l.deliveryCharge}: ${AppFormatters.currency(breakdown.deliveryAmount)}',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                    color: ArcticTheme.arcticTextSecondary,
-                                  ),
-                            ),
-                          const Divider(height: 12),
-                          Text(
-                            '${l.totalLabel}: ${AppFormatters.currency(breakdown.dueAmount)}',
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleSmall
-                                ?.copyWith(
-                                  color: ArcticTheme.arcticSuccess,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-                  Form(
-                    key: formKey,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        TextFormField(
-                          controller: amountController,
-                          keyboardType:
-                              const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          inputFormatters: const [
-                            WesternDigitsInputFormatter(),
-                          ],
-                          decoration:
-                              InputDecoration(hintText: l.amountLabel),
-                          validator: (value) {
-                            final amount =
-                                double.tryParse(value?.trim() ?? '') ?? 0;
-                            return amount > 0 ? null : l.amountMustBePositive;
-                          },
-                        ),
-                        const SizedBox(height: 8),
-                        TextFormField(
-                          controller: methodController,
-                          decoration:
-                              InputDecoration(hintText: l.paymentMethod),
-                          validator: (value) =>
-                              (value == null || value.trim().isEmpty)
-                              ? l.required
-                              : null,
-                        ),
-                        const SizedBox(height: 8),
-                        TextField(
-                          controller: noteController,
-                          maxLines: 3,
-                          decoration: InputDecoration(
-                            hintText: l.settlementAdminNote,
-                          ),
-                        ),
-                      ],
-                    ),
+    final value = await showDialog<({double amount, String paymentMethod, String note})>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l.markAsPaid),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (breakdown != null) ...[
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Theme.of(
+                      context,
+                    ).colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(8),
                   ),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(),
-                child: Text(l.cancel),
-              ),
-              FilledButton(
-                onPressed: () {
-                  if (!(formKey.currentState?.validate() ?? false)) return;
-                  final amount =
-                      double.tryParse(amountController.text.trim()) ?? 0;
-                  Navigator.of(dialogContext).pop((
-                    amount: amount,
-                    paymentMethod: methodController.text.trim(),
-                    note: noteController.text.trim(),
-                  ));
-                },
-                child: Text(l.save),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (techName != null)
+                        Text(
+                          techName,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      if (month != null)
+                        Text(
+                          AppFormatters.monthLabel(l, month),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: ArcticTheme.arcticTextSecondary,
+                              ),
+                        ),
+                      const SizedBox(height: 6),
+                      Text(
+                        [
+                          if (breakdown.splitUnits > 0)
+                            '${l.splits}: ${breakdown.splitUnits}',
+                          if (breakdown.windowUnits > 0)
+                            '${l.windowAc}: ${breakdown.windowUnits}',
+                          if (breakdown.freestandingUnits > 0)
+                            '${l.standing}: ${breakdown.freestandingUnits}',
+                          if (breakdown.bracketCount > 0)
+                            '${l.acOutdoorBracket}: ${breakdown.bracketCount}',
+                        ].join('  ·  '),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      if (breakdown.deliveryAmount > 0)
+                        Text(
+                          '${l.deliveryCharge}: ${AppFormatters.currency(breakdown.deliveryAmount)}',
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: ArcticTheme.arcticTextSecondary,
+                              ),
+                        ),
+                      const Divider(height: 12),
+                      Text(
+                        '${l.totalLabel}: ${AppFormatters.currency(breakdown.dueAmount)}',
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: ArcticTheme.arcticSuccess,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
+              Form(
+                key: formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextFormField(
+                      controller: amountController,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      inputFormatters: const [WesternDigitsInputFormatter()],
+                      decoration: InputDecoration(hintText: l.amountLabel),
+                      validator: (value) {
+                        final amount =
+                            double.tryParse(value?.trim() ?? '') ?? 0;
+                        return amount > 0 ? null : l.amountMustBePositive;
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    TextFormField(
+                      controller: methodController,
+                      decoration: InputDecoration(hintText: l.paymentMethod),
+                      validator: (value) =>
+                          (value == null || value.trim().isEmpty)
+                          ? l.required
+                          : null,
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: noteController,
+                      maxLines: 3,
+                      decoration: InputDecoration(
+                        hintText: l.settlementAdminNote,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
-        );
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (!(formKey.currentState?.validate() ?? false)) return;
+              final amount = double.tryParse(amountController.text.trim()) ?? 0;
+              Navigator.of(dialogContext).pop((
+                amount: amount,
+                paymentMethod: methodController.text.trim(),
+                note: noteController.text.trim(),
+              ));
+            },
+            child: Text(l.save),
+          ),
+        ],
+      ),
+    );
 
     amountController.dispose();
     methodController.dispose();
@@ -473,10 +459,17 @@ class _InvoiceSettlementsScreenState
       if (job.date == null) continue;
       final month = DateTime(job.date!.year, job.date!.month);
       final key = '${job.techId}|${month.year}-${month.month}';
-      map.putIfAbsent(
-        key,
-        () => _JobGroup(techId: job.techId, techName: job.techName, month: month),
-      ).jobs.add(job);
+      map
+          .putIfAbsent(
+            key,
+            () => _JobGroup(
+              techId: job.techId,
+              techName: job.techName,
+              month: month,
+            ),
+          )
+          .jobs
+          .add(job);
     }
     final groups = map.values.toList();
     groups.sort((a, b) {
@@ -505,18 +498,19 @@ class _InvoiceSettlementsScreenState
           initialDateRange: _dateRange,
           companies: companies,
           technicians: technicians,
-          onApply: ({
-            required String company,
-            required String tech,
-            required DateTimeRange? dateRange,
-          }) {
-            setState(() {
-              _companyFilter = company;
-              _techFilter = tech;
-              _dateRange = dateRange;
-              _selected.clear();
-            });
-          },
+          onApply:
+              ({
+                required String company,
+                required String tech,
+                required DateTimeRange? dateRange,
+              }) {
+                setState(() {
+                  _companyFilter = company;
+                  _techFilter = tech;
+                  _dateRange = dateRange;
+                  _selected.clear();
+                });
+              },
           onViewStatement: _techFilter == '__all__'
               ? null
               : () {
@@ -717,19 +711,16 @@ class _InvoiceSettlementsScreenState
                             filtered.length,
                             AppFormatters.currency(payoutBreakdown.dueAmount),
                           ),
-                          style: Theme.of(
-                            context,
-                          ).textTheme.bodySmall?.copyWith(
-                            color: ArcticTheme.arcticTextSecondary,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: ArcticTheme.arcticTextSecondary,
+                              ),
                         ),
                         const Spacer(),
                         if (_selected.isEmpty)
                           TextButton(
                             onPressed: () => setState(
-                              () => _selected.addAll(
-                                filtered.map((j) => j.id),
-                              ),
+                              () => _selected.addAll(filtered.map((j) => j.id)),
                             ),
                             style: TextButton.styleFrom(
                               visualDensity: VisualDensity.compact,
@@ -747,8 +738,7 @@ class _InvoiceSettlementsScreenState
                           )
                         else
                           TextButton(
-                            onPressed: () =>
-                                setState(() => _selected.clear()),
+                            onPressed: () => setState(() => _selected.clear()),
                             style: TextButton.styleFrom(
                               visualDensity: VisualDensity.compact,
                               padding: EdgeInsets.zero,
@@ -821,23 +811,21 @@ class _InvoiceSettlementsScreenState
                                   child: Text(
                                     l.noJobsForPeriod,
                                     textAlign: TextAlign.center,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.bodyMedium?.copyWith(
-                                      color: ArcticTheme.arcticTextSecondary,
-                                    ),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(
+                                          color:
+                                              ArcticTheme.arcticTextSecondary,
+                                        ),
                                   ),
                                 ),
                               ),
                             ],
                           )
                         : _scope == _scopePending
-                            ? _buildGroupedPendingList(
-                                filtered,
-                                technicians,
-                                l,
-                              )
-                            : _buildFlatList(filtered, technicians, l),
+                        ? _buildGroupedPendingList(filtered, technicians, l)
+                        : _buildFlatList(filtered, technicians, l),
                   ),
                 ),
               ],
@@ -858,6 +846,7 @@ class _InvoiceSettlementsScreenState
       ),
     );
   }
+
   Widget _buildGroupedPendingList(
     List<JobModel> jobs,
     List<UserModel> technicians,
@@ -1012,9 +1001,9 @@ class _InvoiceSettlementsScreenState
             },
             title: Text(
               job.invoiceNumber,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
             ),
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1045,13 +1034,10 @@ class _InvoiceSettlementsScreenState
                       ),
                       child: Text(
                         _statusLabel(l, job.settlementStatus),
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelSmall
-                            ?.copyWith(
-                              color: statusColor,
-                              fontWeight: FontWeight.w600,
-                            ),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: statusColor,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
@@ -1069,8 +1055,7 @@ class _InvoiceSettlementsScreenState
                 ? null
                 : Builder(
                     builder: (ctx) => IconButton(
-                      onPressed: () =>
-                          WhatsAppLauncher.showChooser(ctx, phone),
+                      onPressed: () => WhatsAppLauncher.showChooser(ctx, phone),
                       icon: const FaIcon(
                         FontAwesomeIcons.whatsapp,
                         color: ArcticTheme.arcticSuccess,
@@ -1109,7 +1094,8 @@ class _FilterSheet extends ConsumerStatefulWidget {
     required String company,
     required String tech,
     required DateTimeRange? dateRange,
-  }) onApply;
+  })
+  onApply;
   final VoidCallback? onViewStatement;
 
   @override
@@ -1190,10 +1176,7 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
           // ── Company ──────────────────────────────────────────────────
           DropdownButtonFormField<String>(
             initialValue: _company,
-            decoration: InputDecoration(
-              labelText: l.company,
-              isDense: true,
-            ),
+            decoration: InputDecoration(labelText: l.company, isDense: true),
             items: [
               DropdownMenuItem(value: '__all__', child: Text(l.all)),
               ...widget.companies.map(
@@ -1218,10 +1201,8 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
                   items: [
                     DropdownMenuItem(value: '__all__', child: Text(l.all)),
                     ...widget.technicians.map(
-                      (t) => DropdownMenuItem(
-                        value: t.uid,
-                        child: Text(t.name),
-                      ),
+                      (t) =>
+                          DropdownMenuItem(value: t.uid, child: Text(t.name)),
                     ),
                   ],
                   onChanged: (v) => setState(() => _tech = v ?? '__all__'),
@@ -1286,11 +1267,8 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
 
 // ── Data helpers ──────────────────────────────────────────────────────────────────
 class _JobGroup {
-  _JobGroup({
-    required this.techId,
-    required this.techName,
-    required this.month,
-  }) : jobs = [];
+  _JobGroup({required this.techId, required this.techName, required this.month})
+    : jobs = [];
 
   final String techId;
   final String techName;

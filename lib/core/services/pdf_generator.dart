@@ -259,15 +259,15 @@ class PdfGenerator {
     final names = _sharedInstallerNames(job, sharedInstallerNamesByGroup);
     if (names.isEmpty) {
       return locale == 'ur'
-          ? 'Ù…Ø´ØªØ±Ú©Û Ø§Ù†Ø³Ù¹Ø§Ù„ Ù¹ÛŒÙ…'
+          ? 'مشترکہ انسٹال ٹیم'
           : locale == 'ar'
-          ? 'ÙØ±ÙŠÙ‚ Ø§Ù„ØªØ±ÙƒÙŠØ¨ Ø§Ù„Ù…Ø´ØªØ±Ùƒ'
+          ? 'فريق التركيب المشترك'
           : 'Shared Install Team';
     }
     final label = locale == 'ur'
-        ? 'Ù…Ø´ØªØ±Ú©Û Ø§Ù†Ø³Ù¹Ø§Ù„ Ù¹ÛŒÙ…'
+        ? 'مشترکہ انسٹال ٹیم'
         : locale == 'ar'
-        ? 'ÙØ±ÙŠÙ‚ Ø§Ù„ØªØ±ÙƒÙŠØ¨ Ø§Ù„Ù…Ø´ØªØ±Ùƒ'
+        ? 'فريق التركيب المشترك'
         : 'Shared Install Team';
     return '$label: ${names.join(', ')}';
   }
@@ -283,65 +283,65 @@ class PdfGenerator {
   static String _translateCategoryForPdf(String locale, String key) {
     if (locale == 'ar') {
       return switch (key) {
-        'Installed Bracket' => 'ØªØ±ÙƒÙŠØ¨ Ø­Ø§Ù…Ù„',
-        'Installed Extra Pipe' => 'ØªØ±ÙƒÙŠØ¨ Ø£Ù†Ø¨ÙˆØ¨ Ø¥Ø¶Ø§ÙÙŠ',
-        'Old AC Removal' => 'Ø¥Ø²Ø§Ù„Ø© Ù…ÙƒÙŠÙ Ù‚Ø¯ÙŠÙ…',
-        'Old AC Installation' => 'ØªØ±ÙƒÙŠØ¨ Ù…ÙƒÙŠÙ Ù‚Ø¯ÙŠÙ…',
-        'Sold Old AC' => 'Ø¨ÙŠØ¹ Ù…ÙƒÙŠÙ Ù‚Ø¯ÙŠÙ…',
-        'Sold Scrap' => 'Ø¨ÙŠØ¹ Ø®Ø±Ø¯Ø©',
-        'Food' => 'Ø·Ø¹Ø§Ù…',
-        'Petrol' => 'ÙˆÙ‚ÙˆØ¯',
-        'Pipes' => 'Ø£Ù†Ø§Ø¨ÙŠØ¨',
-        'Tools' => 'Ø£Ø¯ÙˆØ§Øª',
-        'Tape' => 'Ø´Ø±ÙŠØ·',
-        'Insulation' => 'Ø¹Ø²Ù„',
-        'Gas' => 'ØºØ§Ø²',
-        'Other Consumables' => 'Ù…Ø³ØªÙ‡Ù„ÙƒØ§Øª Ø£Ø®Ø±Ù‰',
-        'House Rent' => 'Ø¥ÙŠØ¬Ø§Ø± Ø§Ù„Ù…Ù†Ø²Ù„',
-        'Other' => 'Ø£Ø®Ø±Ù‰',
-        'Bread/Roti' => 'Ø®Ø¨Ø²/Ø±ÙˆØªÙŠ',
-        'Meat' => 'Ù„Ø­Ù…',
-        'Chicken' => 'Ø¯Ø¬Ø§Ø¬',
-        'Tea' => 'Ø´Ø§ÙŠ',
-        'Sugar' => 'Ø³ÙƒØ±',
-        'Rice' => 'Ø£Ø±Ø²',
-        'Vegetables' => 'Ø®Ø¶Ø±ÙˆØ§Øª',
-        'Cooking Oil' => 'Ø²ÙŠØª Ø·Ø¨Ø®',
-        'Milk' => 'Ø­Ù„ÙŠØ¨',
-        'Spices' => 'Ø¨Ù‡Ø§Ø±Ø§Øª',
-        'Other Groceries' => 'Ø¨Ù‚Ø§Ù„Ø© Ø£Ø®Ø±Ù‰',
+        'Installed Bracket' => 'تثبيت حامل',
+        'Installed Extra Pipe' => 'تثبيت أنبوب إضافي',
+        'Old AC Removal' => 'إزالة مكيف قديم',
+        'Old AC Installation' => 'تثبيت مكيف قديم',
+        'Sold Old AC' => 'بيع مكيف قديم',
+        'Sold Scrap' => 'بيع خردة',
+        'Food' => 'طعام',
+        'Petrol' => 'وقود',
+        'Pipes' => 'أنابيب',
+        'Tools' => 'أدوات',
+        'Tape' => 'شريط',
+        'Insulation' => 'عزل',
+        'Gas' => 'غاز',
+        'Other Consumables' => 'مستهلكات أخرى',
+        'House Rent' => 'إيجار المنزل',
+        'Other' => 'أخرى',
+        'Bread/Roti' => 'خبز/روتي',
+        'Meat' => 'لحم',
+        'Chicken' => 'دجاج',
+        'Tea' => 'شاي',
+        'Sugar' => 'سكر',
+        'Rice' => 'أرز',
+        'Vegetables' => 'خضروات',
+        'Cooking Oil' => 'زيت طبخ',
+        'Milk' => 'حليب',
+        'Spices' => 'بهارات',
+        'Other Groceries' => 'بقالة أخرى',
         _ => key,
       };
     }
     if (locale == 'ur') {
       return switch (key) {
-        'Installed Bracket' => 'Ø¨Ø±ÛŒÚ©Ù¹ Ø§Ù†Ø³Ù¹Ø§Ù„',
-        'Installed Extra Pipe' => 'Ø§Ø¶Ø§ÙÛŒ Ù¾Ø§Ø¦Ù¾ Ø§Ù†Ø³Ù¹Ø§Ù„',
-        'Old AC Removal' => 'Ù¾Ø±Ø§Ù†Ø§ Ø§Û’ Ø³ÛŒ ÛÙ¹Ø§ÛŒØ§',
-        'Old AC Installation' => 'Ù¾Ø±Ø§Ù†Ø§ Ø§Û’ Ø³ÛŒ Ø§Ù†Ø³Ù¹Ø§Ù„',
-        'Sold Old AC' => 'Ù¾Ø±Ø§Ù†Ø§ Ø§Û’ Ø³ÛŒ ÙØ±ÙˆØ®Øª',
-        'Sold Scrap' => 'Ø³Ú©Ø±ÛŒÙ¾ ÙØ±ÙˆØ®Øª',
-        'Food' => 'Ú©Ú¾Ø§Ù†Ø§',
-        'Petrol' => 'Ù¾ÛŒÙ¹Ø±ÙˆÙ„',
-        'Pipes' => 'Ù¾Ø§Ø¦Ù¾Ø³',
-        'Tools' => 'Ø§ÙˆØ²Ø§Ø±',
-        'Tape' => 'Ù¹ÛŒÙ¾',
-        'Insulation' => 'Ø§Ù†Ø³ÙˆÙ„ÛŒØ´Ù†',
-        'Gas' => 'Ú¯ÛŒØ³',
-        'Other Consumables' => 'Ø¯ÛŒÚ¯Ø± Ú©Ù†Ø²ÛŒÙˆÙ… Ø§ÛŒØ¨Ù„Ø²',
-        'House Rent' => 'Ú¯Ú¾Ø± Ú©Ø§ Ú©Ø±Ø§ÛŒÛ',
-        'Other' => 'Ø¯ÛŒÚ¯Ø±',
-        'Bread/Roti' => 'Ø±ÙˆÙ¹ÛŒ',
-        'Meat' => 'Ú¯ÙˆØ´Øª',
-        'Chicken' => 'Ú†Ú©Ù†',
-        'Tea' => 'Ú†Ø§Ø¦Û’',
-        'Sugar' => 'Ú†ÛŒÙ†ÛŒ',
-        'Rice' => 'Ú†Ø§ÙˆÙ„',
-        'Vegetables' => 'Ø³Ø¨Ø²ÛŒØ§Úº',
-        'Cooking Oil' => 'Ú©ÙˆÚ©Ù†Ú¯ Ø¢Ø¦Ù„',
-        'Milk' => 'Ø¯ÙˆØ¯Ú¾',
-        'Spices' => 'Ù…ØµØ§Ù„Ø­Û',
-        'Other Groceries' => 'Ø¯ÛŒÚ¯Ø± Ú©Ø±ÛŒØ§Ù†Û',
+        'Installed Bracket' => 'بریکٹ انسٹال',
+        'Installed Extra Pipe' => 'اضافی پائپ انسٹال',
+        'Old AC Removal' => 'پرانا اے سی ہٹایا',
+        'Old AC Installation' => 'پرانا اے سی انسٹال',
+        'Sold Old AC' => 'پرانا اے سی فروخت',
+        'Sold Scrap' => 'سکریپ فروخت',
+        'Food' => 'کھانا',
+        'Petrol' => 'پٹرول',
+        'Pipes' => 'پائپس',
+        'Tools' => 'اوزار',
+        'Tape' => 'ٹیپ',
+        'Insulation' => 'انسولیشن',
+        'Gas' => 'گیس',
+        'Other Consumables' => 'دوسرے کنزیوم ایبلز',
+        'House Rent' => 'گھر کا کرایہ',
+        'Other' => 'دیگر',
+        'Bread/Roti' => 'روٹی',
+        'Meat' => 'گوشت',
+        'Chicken' => 'چکن',
+        'Tea' => 'چائے',
+        'Sugar' => 'چینی',
+        'Rice' => 'چاول',
+        'Vegetables' => 'سبزیاں',
+        'Cooking Oil' => 'کوکنگ آئل',
+        'Milk' => 'دودھ',
+        'Spices' => 'مصالحہ',
+        'Other Groceries' => 'دیگر کریانہ',
         _ => key,
       };
     }
@@ -775,19 +775,19 @@ class PdfGenerator {
 
   static Map<String, String> _statusLabels(String locale) => {
     'pending': locale == 'ur'
-        ? 'Ø²ÛŒØ± ØºÙˆØ±'
+        ? 'زیر غور'
         : locale == 'ar'
-        ? 'Ù‚ÙŠØ¯ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±'
+        ? 'قيد الانتظار'
         : 'Pending',
     'approved': locale == 'ur'
-        ? 'Ù…Ù†Ø¸ÙˆØ±'
+        ? 'منظور'
         : locale == 'ar'
-        ? 'Ù…ÙˆØ§ÙÙ‚ Ø¹Ù„ÙŠÙ‡'
+        ? 'موافق عليه'
         : 'Approved',
     'rejected': locale == 'ur'
-        ? 'Ù…Ø³ØªØ±Ø¯'
+        ? 'مسترد'
         : locale == 'ar'
-        ? 'Ù…Ø±ÙÙˆØ¶'
+        ? 'مرفوض'
         : 'Rejected',
   };
 
@@ -829,23 +829,23 @@ class PdfGenerator {
 
     final tableHeaders = locale == 'ur'
         ? [
-            'Ø§Ù†ÙˆØ§Ø¦Ø³',
-            'Ù¹ÛŒÚ©Ù†ÛŒØ´Ù†',
-            'Ú©Ù„Ø§Ø¦Ù†Ù¹',
-            'ØªØ§Ø±ÛŒØ®',
-            'ÛŒÙˆÙ†Ù¹Ø³',
-            'Ø§Ø®Ø±Ø§Ø¬Ø§Øª',
-            'Ø­Ø§Ù„Øª',
+            'انوائس',
+            'ٹیکنیشن',
+            'کلائنٹ',
+            'تاریخ',
+            'یونٹس',
+            'اخراجات',
+            'حالت',
           ]
         : locale == 'ar'
         ? [
-            'ÙØ§ØªÙˆØ±Ø©',
-            'ÙÙ†ÙŠ',
-            'Ø¹Ù…ÙŠÙ„',
-            'ØªØ§Ø±ÙŠØ®',
-            'ÙˆØ­Ø¯Ø§Øª',
-            'Ù…ØµØ§Ø±ÙŠÙ',
-            'Ø­Ø§Ù„Ø©',
+            'فاتورة',
+            'فني',
+            'عميل',
+            'تاريخ',
+            'وحدات',
+            'مصاريف',
+            'حالة',
           ]
         : [
             'Invoice',
@@ -865,14 +865,14 @@ class PdfGenerator {
 
     final totalExpenses = jobs.fold<double>(0, (s, j) => s + j.expenses);
     final totalExpensesLabel = locale == 'ur'
-        ? 'Ú©Ù„ Ø§Ø®Ø±Ø§Ø¬Ø§Øª'
+        ? 'کل اخراجات'
         : locale == 'ar'
-        ? 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…ØµØ±ÙˆÙØ§Øª'
+        ? 'إجمالي المصروفات'
         : 'Total Expenses';
     final totalJobsLabel = locale == 'ur'
-        ? 'Ú©Ù„ Ù…Ù„Ø§Ø²Ù…ØªÛŒÚº: ${jobs.length}'
+        ? 'کل ملازمتیں: ${jobs.length}'
         : locale == 'ar'
-        ? 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„ÙˆØ¸Ø§Ø¦Ù: ${jobs.length}'
+        ? 'إجمالي الوظائف: ${jobs.length}'
         : 'Total Jobs: ${jobs.length}';
     final totalUnits = jobs.fold<int>(0, (sum, job) => sum + job.totalUnits);
 
@@ -908,14 +908,14 @@ class PdfGenerator {
           // KPI summary box
           _statsBox(
             firstLabel: locale == 'ur'
-                ? 'Ú©Ù„ Ø¬Ø§Ø¨Ø²'
+                ? 'کل جابز'
                 : locale == 'ar'
-                ? 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„ÙˆØ¸Ø§Ø¦Ù'
+                ? 'إجمالي الوظائف'
                 : 'Total Jobs',
             secondLabel: locale == 'ur'
-                ? 'Ú©Ù„ ÛŒÙˆÙ†Ù¹Ø³'
+                ? 'کل یونٹس'
                 : locale == 'ar'
-                ? 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„ÙˆØ­Ø¯Ø§Øª'
+                ? 'إجمالي الوحدات'
                 : 'Total Units',
             thirdLabel: totalExpensesLabel,
             firstValue: '${jobs.length}',
@@ -971,9 +971,9 @@ class PdfGenerator {
               ),
               pw.Text(
                 locale == 'ur'
-                    ? 'Ú©Ù„ Ø§Ø®Ø±Ø§Ø¬Ø§Øª: ${AppFormatters.currency(totalExpenses)}'
+                    ? 'کل اخراجات: ${AppFormatters.currency(totalExpenses)}'
                     : locale == 'ar'
-                    ? 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…ØµØ§Ø±ÙŠÙ: ${AppFormatters.currency(totalExpenses)}'
+                    ? 'إجمالي المصاريف: ${AppFormatters.currency(totalExpenses)}'
                     : 'Total Expenses: ${AppFormatters.currency(totalExpenses)}',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
@@ -1021,44 +1021,44 @@ class PdfGenerator {
 
     // i18n labels
     final earningsLabel = locale == 'ur'
-        ? 'Ø¢Ù…Ø¯Ù†ÛŒ (IN)'
+        ? 'آمدنی (IN)'
         : locale == 'ar'
-        ? 'Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª (Ø§Ù„Ø¯Ø®Ù„)'
+        ? 'الإيرادات (الدخل)'
         : 'Earnings (IN)';
     final expensesLabel = locale == 'ur'
-        ? 'Ø§Ø®Ø±Ø§Ø¬Ø§Øª (OUT)'
+        ? 'اخراجات (OUT)'
         : locale == 'ar'
-        ? 'Ø§Ù„Ù…ØµØ±ÙˆÙØ§Øª (Ø§Ù„Ø®Ø±ÙˆØ¬)'
+        ? 'المصروفات (الخروج)'
         : 'Expenses (OUT)';
     final totalEarningsLabel = locale == 'ur'
-        ? 'Ú©Ù„ Ø¢Ù…Ø¯Ù†ÛŒ'
+        ? 'کل آمدنی'
         : locale == 'ar'
-        ? 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ø¥ÙŠØ±Ø§Ø¯Ø§Øª'
+        ? 'إجمالي الإيرادات'
         : 'Total Earnings';
     final totalExpensesLabel = locale == 'ur'
-        ? 'Ú©Ù„ Ø§Ø®Ø±Ø§Ø¬Ø§Øª'
+        ? 'کل اخراجات'
         : locale == 'ar'
-        ? 'Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù…ØµØ±ÙˆÙØ§Øª'
+        ? 'إجمالي المصروفات'
         : 'Total Expenses';
     final netLabel = locale == 'ur'
-        ? 'Ø®Ø§Ù„Øµ Ù…Ù†Ø§ÙØ¹'
+        ? 'خالص منافع'
         : locale == 'ar'
-        ? 'ØµØ§ÙÙŠ Ø§Ù„Ø±Ø¨Ø­'
+        ? 'صافي الربح'
         : 'Net Profit';
     final earningsHeaders = locale == 'ur'
-        ? ['Ø²Ù…Ø±Û', 'Ø±Ù‚Ù…', 'ØªØ§Ø±ÛŒØ®', 'Ù†ÙˆÙ¹']
+        ? ['زمہ', 'رقم', 'تاریخ', 'نوٹ']
         : locale == 'ar'
-        ? ['Ø§Ù„ÙØ¦Ø©', 'Ø§Ù„Ù…Ø¨Ù„Øº', 'Ø§Ù„ØªØ§Ø±ÙŠØ®', 'Ù…Ù„Ø§Ø­Ø¸Ø©']
+        ? ['الفئة', 'المبلغ', 'التاريخ', 'ملاحظة']
         : ['Category', 'Amount (SAR)', 'Date', 'Note'];
     final expensesHeaders = locale == 'ur'
-        ? ['Ù†ÙˆØ¹', 'Ø²Ù…Ø±Û', 'Ø±Ù‚Ù…', 'ØªØ§Ø±ÛŒØ®', 'Ù†ÙˆÙ¹']
+        ? ['نوع', 'زمرہ', 'رقم', 'تاریخ', 'نوٹ']
         : locale == 'ar'
         ? [
-            'Ø§Ù„Ù†ÙˆØ¹',
-            'Ø§Ù„ÙØ¦Ø©',
-            'Ø§Ù„Ù…Ø¨Ù„Øº',
-            'Ø§Ù„ØªØ§Ø±ÙŠØ®',
-            'Ù…Ù„Ø§Ø­Ø¸Ø©',
+            'النوع',
+            'الفئة',
+            'المبلغ',
+            'التاريخ',
+            'ملاحظة',
           ]
         : ['Type', 'Category', 'Amount (SAR)', 'Date', 'Note'];
 
@@ -1262,104 +1262,104 @@ class PdfGenerator {
 
     // i18n field labels
     final invoiceLabel = locale == 'ur'
-        ? 'Ø§Ù†ÙˆØ§Ø¦Ø³ Ù†Ù…Ø¨Ø±'
+        ? 'انوائس نمبر'
         : locale == 'ar'
-        ? 'Ø±Ù‚Ù… Ø§Ù„ÙØ§ØªÙˆØ±Ø©'
+        ? 'رقم الفاتورة'
         : 'Invoice No.';
     final dateLabel = locale == 'ur'
-        ? 'ØªØ§Ø±ÛŒØ®'
+        ? 'تاریخ'
         : locale == 'ar'
-        ? 'Ø§Ù„ØªØ§Ø±ÙŠØ®'
+        ? 'التاريخ'
         : 'Date';
     final clientLabel = locale == 'ur'
-        ? 'Ú©Ù„Ø§Ø¦Ù†Ù¹'
+        ? 'کلائنٹ'
         : locale == 'ar'
-        ? 'Ø§Ù„Ø¹Ù…ÙŠÙ„'
+        ? 'العميل'
         : 'Client';
     final contactLabel = locale == 'ur'
-        ? 'Ø±Ø§Ø¨Ø·Û'
+        ? 'رابطہ'
         : locale == 'ar'
-        ? 'Ø§Ù„ØªÙˆØ§ØµÙ„'
+        ? 'التواصل'
         : 'Contact';
     final techLabel = locale == 'ur'
-        ? 'Ù¹ÛŒÚ©Ù†ÛŒØ´Ù†'
+        ? 'ٹیکنیشن'
         : locale == 'ar'
-        ? 'Ø§Ù„ÙÙ†ÙŠ'
+        ? 'الفني'
         : 'Technician';
     final statusLabel = locale == 'ur'
-        ? 'Ø­Ø§Ù„Øª'
+        ? 'حالت'
         : locale == 'ar'
-        ? 'Ø§Ù„Ø­Ø§Ù„Ø©'
+        ? 'الحالة'
         : 'Status';
     final companyLabel = locale == 'ur'
-        ? 'Ú©Ù…Ù¾Ù†ÛŒ'
+        ? 'کمپنی'
         : locale == 'ar'
-        ? 'Ø§Ù„Ø´Ø±ÙƒØ©'
+        ? 'الشركة'
         : 'Company';
     final unitsLabel = locale == 'ur'
-        ? 'Ø§Û’ Ø³ÛŒ ÛŒÙˆÙ†Ù¹Ø³'
+        ? 'ای سی یونٹس'
         : locale == 'ar'
-        ? 'ÙˆØ­Ø¯Ø§Øª Ø§Ù„ØªÙƒÙŠÙŠÙ'
+        ? 'وحدات التكييف'
         : 'AC Units';
     final chargesLabel = locale == 'ur'
-        ? 'Ø§Ø¶Ø§ÙÛŒ Ú†Ø§Ø±Ø¬Ø²'
+        ? 'اضافی چارجز'
         : locale == 'ar'
-        ? 'Ø±Ø³ÙˆÙ… Ø¥Ø¶Ø§ÙÙŠØ©'
+        ? 'رسوم إضافية'
         : 'Additional Charges';
     final expensesLabel = locale == 'ur'
-        ? 'Ø§Ø®Ø±Ø§Ø¬Ø§Øª'
+        ? 'اخراجات'
         : locale == 'ar'
-        ? 'Ø§Ù„Ù…ØµØ§Ø±ÙŠÙ'
+        ? 'المصروفات'
         : 'Job Expenses';
     final totalLabel = locale == 'ur'
-        ? 'Ú©Ù„'
+        ? 'کل'
         : locale == 'ar'
-        ? 'Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ'
+        ? 'الإجمالي'
         : 'Total';
     final sigLabel = locale == 'ur'
-        ? 'Ø¯Ø³ØªØ®Ø·'
+        ? 'دستخط'
         : locale == 'ar'
-        ? 'Ø§Ù„ØªÙˆÙ‚ÙŠØ¹'
+        ? 'التوقيع'
         : 'Signature';
     final stampLabel = locale == 'ur'
-        ? 'Ù…ÛØ±'
+        ? 'مہر'
         : locale == 'ar'
-        ? 'Ø§Ù„Ø®ØªÙ…'
+        ? 'الختم'
         : 'Stamp';
     final unitTypeLabel = locale == 'ur'
-        ? 'Ù‚Ø³Ù…'
+        ? 'قسم'
         : locale == 'ar'
-        ? 'Ø§Ù„Ù†ÙˆØ¹'
+        ? 'النوع'
         : 'Type';
     final qtyLabel = locale == 'ur'
-        ? 'ØªØ¹Ø¯Ø§Ø¯'
+        ? 'تعداد'
         : locale == 'ar'
-        ? 'Ø§Ù„ÙƒÙ…ÙŠØ©'
+        ? 'الكمية'
         : 'Qty';
     final bracketLabel = locale == 'ur'
-        ? 'Ø¨Ø±ÛŒÚ©Ù¹'
+        ? 'بریکٹ'
         : locale == 'ar'
-        ? 'Ø§Ù„Ø­Ø§Ù…Ù„'
+        ? 'الحامل'
         : 'Bracket';
     final deliveryLabel = locale == 'ur'
-        ? 'ÚˆÛŒÙ„ÛŒÙˆØ±ÛŒ'
+        ? 'ڈیلیوری'
         : locale == 'ar'
-        ? 'Ø§Ù„ØªÙˆØµÙŠÙ„'
+        ? 'التوصيل'
         : 'Delivery';
     final yesLabel = locale == 'ur'
-        ? 'ÛØ§Úº'
+        ? 'ہاں'
         : locale == 'ar'
-        ? 'Ù†Ø¹Ù…'
+        ? 'نعم'
         : 'Yes';
     final noLabel = locale == 'ur'
-        ? 'Ù†ÛÛŒÚº'
+        ? 'نہیں'
         : locale == 'ar'
-        ? 'Ù„Ø§'
+        ? 'لا'
         : 'No';
     final invoiceTitle = locale == 'ur'
-        ? 'Ø³Ø±ÙˆØ³ Ø§Ù†ÙˆØ§Ø¦Ø³'
+        ? 'سروس انووائس'
         : locale == 'ar'
-        ? 'ÙØ§ØªÙˆØ±Ø© Ø§Ù„Ø®Ø¯Ù…Ø©'
+        ? 'فاتورة الخدمة'
         : 'Service Invoice';
 
     final statusText =
@@ -1548,19 +1548,19 @@ class PdfGenerator {
             pw.TableHelper.fromTextArray(
               headers: _shapeRowForPdf(locale, [
                 locale == 'ur'
-                    ? 'Ø¢Ø¦Ù¹Ù…'
+                    ? 'آئٹم'
                     : locale == 'ar'
-                    ? 'Ø§Ù„Ø¨Ù†Ø¯'
+                    ? 'البند'
                     : 'Item',
                 locale == 'ur'
-                    ? 'Ø´Ø§Ù…Ù„'
+                    ? 'شامل'
                     : locale == 'ar'
-                    ? 'Ù…Ø¶Ù…Ù†'
+                    ? 'مضمن'
                     : 'Included',
                 locale == 'ur'
-                    ? 'Ø±Ù‚Ù…'
+                    ? 'رقم'
                     : locale == 'ar'
-                    ? 'Ø§Ù„Ù…Ø¨Ù„Øº'
+                    ? 'المبلغ'
                     : 'Amount (SAR)',
               ]),
               data: [
@@ -1649,9 +1649,9 @@ class PdfGenerator {
               ),
               child: pw.Text(
                 '${locale == "ur"
-                    ? "Ø§ÛŒÚˆÙ…Ù† Ù†ÙˆÙ¹"
+                    ? "ایڈمن نوٹ"
                     : locale == "ar"
-                    ? "Ù…Ù„Ø§Ø­Ø¸Ø© Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©"
+                    ? "ملاحظة الإدارة"
                     : "Admin Note"}: ${job.adminNote}',
                 style: cellStyle.copyWith(color: PdfColors.orange900),
                 textDirection: dir,
@@ -1669,9 +1669,9 @@ class PdfGenerator {
               _signatureBox(stampLabel, font, dir, width: 100),
               _signatureBox(
                 '${locale == "ur"
-                    ? "Ú©Ù„Ø§Ø¦Ù†Ù¹"
+                    ? "کلائنٹ"
                     : locale == "ar"
-                    ? "Ø§Ù„Ø¹Ù…ÙŠÙ„"
+                    ? "العميل"
                     : "Client"}  $sigLabel',
                 font,
                 dir,
@@ -1745,31 +1745,31 @@ class PdfGenerator {
 
     final tableHeaders = locale == 'ur'
         ? [
-            'ØªØ§Ø±ÛŒØ®',
-            'Ø§Ù†ÙˆØ§Ø¦Ø³ Ù†Ù…Ø¨Ø±',
-            'Ø±Ø§Ø¨Ø·Û',
-            'Ø³Ù¾Ù„Ù¹',
-            'ÙˆÙ†ÚˆÙˆ',
-            'Ø§ÙŽÙ† Ø§Ù†Ø³Ù¹Ø§Ù„',
-            'Ø¯ÙˆÙ„Ø§Ø¨',
-            'Ø¨Ø±ÛŒÚ©Ù¹',
-            'ÚˆÛŒÙ„ÛŒÙˆØ±ÛŒ',
-            'Ù¹ÛŒÚ©Ù†ÛŒØ´Ù†',
-            'ØªÙØµÛŒÙ„',
+            'تاریخ',
+            'انوائس نمبر',
+            'رابطہ',
+            'سپلٹ',
+            'ونڈو',
+            'ان انسٹال',
+            'دوبار',
+            'برَکیٹ',
+            'ڈلیوری',
+            'ٹیکنیشن',
+            'تفصیل',
           ]
         : locale == 'ar'
         ? [
-            'Ø§Ù„ØªØ§Ø±ÙŠØ®',
-            'Ø±Ù‚Ù… Ø§Ù„ÙØ§ØªÙˆØ±Ø©',
-            'Ø§Ù„Ø§ØªØµØ§Ù„',
-            'Ø³Ø¨Ù„ÙŠØª',
-            'Ø´Ø¨Ø§Ùƒ',
-            'ÙÙƒ ØªØ±ÙƒÙŠØ¨',
-            'Ø¯ÙˆÙ„Ø§Ø¨',
-            'Ø§Ù„Ø­Ø§Ù…Ù„',
-            'Ø§Ù„ØªÙˆØµÙŠÙ„',
-            'Ø§Ù„ÙÙ†ÙŠ',
-            'Ø§Ù„ÙˆØµÙ',
+            'التاريخ',
+            'رقم الفاتورة',
+            'الاتصال',
+            'سبليت',
+            'شباك',
+            'فك تركيب',
+            'دوباب',
+            'الحامل',
+            'التوصيل',
+            'الفني',
+            'الوصف',
           ]
         : [
             'Date',
@@ -2001,112 +2001,112 @@ class PdfGenerator {
             children: [
               pw.Text(
                 '${locale == "ur"
-                    ? "Ú©Ù„"
+                    ? "کل"
                     : locale == "ar"
-                    ? "Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ"
+                    ? "الإجمالي"
                     : "Total"}: ${jobs.length} ${locale == "ur"
-                    ? "Ù…Ù„Ø§Ø²Ù…Øª"
+                    ? "ملازمت"
                     : locale == "ar"
-                    ? "ÙˆØ¸Ø§Ø¦Ù"
+                    ? "وظائف"
                     : "jobs"}',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "Ú©Ù„ ÛŒÙˆÙ†Ù¹Ø³"
+                    ? "کل یونٹس"
                     : locale == "ar"
-                    ? "Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„ÙˆØ­Ø¯Ø§Øª"
+                    ? "إجمالي الوحدات"
                     : "Total Units"}: $totalUnits',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "Ø³Ù¾Ù„Ù¹ ÛŒÙˆÙ†Ù¹Ø³"
+                    ? "سپلٹ یونٹس"
                     : locale == "ar"
-                    ? "ÙˆØ­Ø¯Ø§Øª Ø³Ø¨Ù„ÙŠØª"
+                    ? "وحدات سبليت"
                     : "Split Units"}: $totalSplitUnits',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "ÙˆÙ†ÚˆÙˆ ÛŒÙˆÙ†Ù¹Ø³"
+                    ? "ونڈو یونٹس"
                     : locale == "ar"
-                    ? "ÙˆØ­Ø¯Ø§Øª Ø§Ù„Ø´Ø¨Ø§Ùƒ"
+                    ? "وحدات الشباك"
                     : "Window Units"}: $totalWindowUnits',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "Ø¯ÙˆÙ„Ø§Ø¨ ÛŒÙˆÙ†Ù¹Ø³"
+                    ? "دوباب یونٹس"
                     : locale == "ar"
-                    ? "ÙˆØ­Ø¯Ø§Øª Ø§Ù„Ø¯ÙˆÙ„Ø§Ø¨"
+                    ? "وحدات الدوباب"
                     : "Free Standing Units"}: $totalFreestandingUnits',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "Ú©Ù„ Ø§ÙŽÙ† Ø§Ù†Ø³Ù¹Ø§Ù„"
+                    ? "کل انسٹال"
                     : locale == "ar"
-                    ? "Ø¥Ø¬Ù…Ø§Ù„ÙŠ ÙÙƒ Ø§Ù„ØªØ±ÙƒÙŠØ¨"
+                    ? "إجمالي فك التركيب"
                     : "Total Uninstallations"}: $totalUninstallations',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "Ø§Ù†Ø³Ù¹Ø§Ù„ Ø¨Ø±ÛŒÚ©Ù¹Ø³"
+                    ? "انسٹال بریکٹس"
                     : locale == "ar"
-                    ? "Ø§Ù„Ø­ÙˆØ§Ù…Ù„ Ø§Ù„Ù…Ø±ÙƒØ¨Ø©"
+                    ? "الحوامل المركبة"
                     : "Brackets Installed"}: $totalInstalledBrackets',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "ÚˆÛŒÙ„ÛŒÙˆØ±ÛŒ Ú†Ø§Ø±Ø¬Ø²"
+                    ? "ڈیلیوری چارجز"
                     : locale == "ar"
-                    ? "Ø±Ø³ÙˆÙ… Ø§Ù„ØªÙˆØµÙŠÙ„"
+                    ? "رسوم التوصيل"
                     : "Delivery Charges"}: ${_plainAmount(totalDeliveryCharges)}',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "Ø³ÙˆÙ„Ùˆ Ø§Ù†Ø³Ù¹Ø§Ù„"
+                    ? "سولو انسٹال"
                     : locale == "ar"
-                    ? "ØªØ±ÙƒÙŠØ¨Ø§Øª ÙØ±Ø¯ÙŠØ©"
+                    ? "تركيبات فردية"
                     : "Solo Installs"}: $soloJobsCount',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "Ø´ÛŒØ¦Ø±Úˆ Ø§Ù†Ø³Ù¹Ø§Ù„"
+                    ? "شیئرڈ انسٹال"
                     : locale == "ar"
-                    ? "ØªØ±ÙƒÙŠØ¨Ø§Øª Ù…Ø´ØªØ±ÙƒØ©"
+                    ? "تركيبات مشتركة"
                     : "Shared Installs"}: $sharedJobsCount',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "Ø´ÛŒØ¦Ø±Úˆ ÛŒÙˆÙ†Ù¹Ø³"
+                    ? "شیئرڈ یونٹس"
                     : locale == "ar"
-                    ? "ÙˆØ­Ø¯Ø§Øª Ù…Ø´ØªØ±ÙƒØ©"
+                    ? "وحدات مشتركة"
                     : "Shared Units"}: $sharedUnitsTotal',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
               ),
               pw.Text(
                 '${locale == "ur"
-                    ? "Ø³ÙˆÙ„Ùˆ ÛŒÙˆÙ†Ù¹Ø³"
+                    ? "سولو یونٹس"
                     : locale == "ar"
-                    ? "ÙˆØ­Ø¯Ø§Øª ÙØ±Ø¯ÙŠØ©"
+                    ? "وحدات فردية"
                     : "Solo Units"}: $soloUnitsTotal',
                 style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                 textDirection: dir,
@@ -2117,9 +2117,9 @@ class PdfGenerator {
           if (sharedByTechnician.isNotEmpty) ...[
             _sectionBanner(
               locale == 'ur'
-                  ? 'Ø´ÛŒØ¦Ø±Úˆ Ø§Ù†Ø³Ù¹Ø§Ù„ Ú©Ø§ ØªÙØµÛŒÙ„'
+                  ? 'شیئرڈ انسٹال کا تفصیل'
                   : locale == 'ar'
-                  ? 'ØªÙØ§ØµÙŠÙ„ Ø§Ù„ØªØ±ÙƒÙŠØ¨Ø§Øª Ø§Ù„Ù…Ø´ØªØ±ÙƒØ©'
+                  ? 'تفاصيل التركيبات المشتركة'
                   : 'Shared Installation Breakdown',
               font,
               pw.TextStyle(
@@ -2137,15 +2137,15 @@ class PdfGenerator {
                 locale,
                 locale == 'ur'
                     ? [
-                        'Ù¹ÛŒÚ©Ù†ÛŒØ´Ù†',
-                        'Ø´ÛŒØ¦Ø±Úˆ Ø¬Ø§Ø¨Ø²',
-                        'Ø´ÛŒØ¦Ø±Úˆ ÛŒÙˆÙ†Ù¹Ø³',
+                        'ٹیکنیشن',
+                        'شیئرڈ جابز',
+                        'شیئرڈ یونٹس',
                       ]
                     : locale == 'ar'
                     ? [
-                        'Ø§Ù„ÙÙ†ÙŠ',
-                        'Ø§Ù„Ø£Ø¹Ù…Ø§Ù„ Ø§Ù„Ù…Ø´ØªØ±ÙƒØ©',
-                        'Ø§Ù„ÙˆØ­Ø¯Ø§Øª Ø§Ù„Ù…Ø´ØªØ±ÙƒØ©',
+                        'الفني',
+                        'الأعمال المشتركة',
+                        'الوحدات المشتركة',
                       ]
                     : ['Technician', 'Shared Jobs', 'Shared Units'],
               ),
@@ -2185,9 +2185,9 @@ class PdfGenerator {
           ],
           _sectionBanner(
             locale == 'ur'
-                ? 'Ø§ÙŽÙ† Ø§Ù†Ø³Ù¹Ø§Ù„ Ú©Ø§ ØªÙØµÛŒÙ„'
+                ? 'ان انسٹال کا تفصیل'
                 : locale == 'ar'
-                ? 'ØªÙØ§ØµÙŠÙ„ ÙÙƒ Ø§Ù„ØªØ±ÙƒÙŠØ¨'
+                ? 'تفاصيل فك التركيب'
                 : 'Uninstallation Breakdown',
             font,
             pw.TextStyle(
@@ -2206,9 +2206,9 @@ class PdfGenerator {
                 children: [
                   pw.Text(
                     locale == 'ur'
-                        ? 'Ø³Ù¾Ù„Ù¹ Ø§ÙŽÙ† Ø§Ù†Ø³Ù¹Ø§Ù„'
+                        ? 'سپلٹ ان انسٹال'
                         : locale == 'ar'
-                        ? 'ÙÙƒ ØªØ±ÙƒÙŠØ¨ Ø³Ø¨Ù„ÙŠØª'
+                        ? 'فك تركيب سبليت'
                         : 'Split Uninstallations',
                     style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                     textDirection: dir,
@@ -2228,9 +2228,9 @@ class PdfGenerator {
                 children: [
                   pw.Text(
                     locale == 'ur'
-                        ? 'Ø¯ÙˆÙ„Ø§Ø¨ Ø§ÙŽÙ† Ø§Ù†Ø³Ù¹Ø§Ù„'
+                        ? 'دوباب ان انسٹال'
                         : locale == 'ar'
-                        ? 'ÙÙƒ ØªØ±ÙƒÙŠØ¨ Ø¯ÙˆÙ„Ø§Ø¨'
+                        ? 'فك تركيب دوباب'
                         : 'Free Standing Uninstallations',
                     style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                     textDirection: dir,
@@ -2250,9 +2250,9 @@ class PdfGenerator {
                 children: [
                   pw.Text(
                     locale == 'ur'
-                        ? 'ÙˆÙ†ÚˆÙˆ Ø§ÙŽÙ† Ø§Ù†Ø³Ù¹Ø§Ù„'
+                        ? 'ونڈو ان انسٹال'
                         : locale == 'ar'
-                        ? 'ÙÙƒ ØªØ±ÙƒÙŠØ¨ Ø§Ù„Ù†Ø§ÙØ°Ø©'
+                        ? 'فك تركيب النافذة'
                         : 'Window Uninstallations',
                     style: cellStyle.copyWith(fontWeight: pw.FontWeight.bold),
                     textDirection: dir,
@@ -2341,9 +2341,9 @@ class PdfGenerator {
     final summaryStyle = cellStyle.copyWith(fontWeight: pw.FontWeight.bold);
 
     final earningsHeaders = locale == 'ur'
-        ? ['Ø²Ù…Ø±Û', 'Ø±Ù‚Ù…', 'ØªØ§Ø±ÛŒØ®', 'Ù†ÙˆÙ¹']
+        ? ['زمرہ', 'رقم', 'تاریخ', 'نوٹ']
         : locale == 'ar'
-        ? ['Ø§Ù„ÙØ¦Ø©', 'Ø§Ù„Ù…Ø¨Ù„Øº', 'Ø§Ù„ØªØ§Ø±ÙŠØ®', 'Ù…Ù„Ø§Ø­Ø¸Ø©']
+        ? ['الفئة', 'المبلغ', 'التاريخ', 'ملاحظة']
         : ['Category', 'Amount (SAR)', 'Date', 'Note'];
 
     final totalEarningsAmt = earnings.fold<double>(0, (s, e) => s + e.amount);
@@ -2406,9 +2406,9 @@ class PdfGenerator {
                   children: [
                     pw.Text(
                       locale == 'ur'
-                          ? 'Ø¢Ø¬ Ú©ÛŒ Ú©Ù…Ø§Ø¦ÛŒ'
+                          ? 'آج کی کمائی'
                           : locale == 'ar'
-                          ? 'Ø£Ø±Ø¨Ø§Ø­ Ø§Ù„ÙŠÙˆÙ…'
+                          ? 'أرباح اليوم'
                           : 'Today Earned',
                       style: subStyle,
                       textDirection: dir,
@@ -2425,9 +2425,9 @@ class PdfGenerator {
                   children: [
                     pw.Text(
                       locale == 'ur'
-                          ? 'Ù…Ø§Û Ú©ÛŒ Ú©Ù…Ø§Ø¦ÛŒ'
+                          ? 'ماہ کی کمائی'
                           : locale == 'ar'
-                          ? 'Ø£Ø±Ø¨Ø§Ø­ Ø§Ù„Ø´Ù‡Ø±'
+                          ? 'أرباح الشهر'
                           : 'Month Earned',
                       style: subStyle,
                       textDirection: dir,
@@ -2477,9 +2477,9 @@ class PdfGenerator {
           else
             pw.Text(
               locale == 'ur'
-                  ? 'Ú©ÙˆØ¦ÛŒ Ú©Ù…Ø§Ø¦ÛŒ Ù†ÛÛŒÚº'
+                  ? 'کوئی کمائی نہیں'
                   : locale == 'ar'
-                  ? 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø£Ø±Ø¨Ø§Ø­'
+                  ? 'لا أرباح'
                   : 'No earnings',
               style: cellStyle,
               textDirection: dir,
@@ -2520,15 +2520,15 @@ class PdfGenerator {
     final summaryStyle = cellStyle.copyWith(fontWeight: pw.FontWeight.bold);
 
     final workHeaders = locale == 'ur'
-        ? ['Ø²Ù…Ø±Û', 'Ø±Ù‚Ù…', 'ØªØ§Ø±ÛŒØ®', 'Ù†ÙˆÙ¹']
+        ? ['زمرہ', 'رقم', 'تاریخ', 'نوٹ']
         : locale == 'ar'
-        ? ['Ø§Ù„ÙØ¦Ø©', 'Ø§Ù„Ù…Ø¨Ù„Øº', 'Ø§Ù„ØªØ§Ø±ÙŠØ®', 'Ù…Ù„Ø§Ø­Ø¸Ø©']
+        ? ['الفئة', 'المبلغ', 'التاريخ', 'ملاحظة']
         : ['Category', 'Amount (SAR)', 'Date', 'Note'];
 
     final homeHeaders = locale == 'ur'
-        ? ['Ø³Ø§Ù…Ø§Ù†', 'Ø±Ù‚Ù…', 'ØªØ§Ø±ÛŒØ®', 'Ù†ÙˆÙ¹']
+        ? ['سامان', 'رقم', 'تاریخ', 'نوٹ']
         : locale == 'ar'
-        ? ['Ø§Ù„Ø¨Ù†Ø¯', 'Ø§Ù„Ù…Ø¨Ù„Øº', 'Ø§Ù„ØªØ§Ø±ÙŠØ®', 'Ù…Ù„Ø§Ø­Ø¸Ø©']
+        ? ['البند', 'المبلغ', 'التاريخ', 'ملاحظة']
         : ['Item', 'Amount (SAR)', 'Date', 'Note'];
 
     final workExpenses = expenses
@@ -2609,9 +2609,9 @@ class PdfGenerator {
                 // Today summary
                 pw.Text(
                   locale == 'ur'
-                      ? 'Ø¢Ø¬ Ú©Û’ Ø§Ø®Ø±Ø§Ø¬Ø§Øª'
+                      ? 'آج کے اخراجات'
                       : locale == 'ar'
-                      ? 'Ù†ÙÙ‚Ø§Øª Ø§Ù„ÙŠÙˆÙ…'
+                      ? 'نفقات اليوم'
                       : 'Today Expenses',
                   style: sectionStyle,
                   textDirection: dir,
@@ -2622,18 +2622,18 @@ class PdfGenerator {
                   children: [
                     pw.Text(
                       '${locale == "ur"
-                          ? "Ú©Ø§Ù…"
+                          ? "کام"
                           : locale == "ar"
-                          ? "Ø¹Ù…Ù„"
+                          ? "عمل"
                           : "Work"}: ${AppFormatters.currency(todaysWorkTotal)}',
                       style: cellStyle,
                       textDirection: dir,
                     ),
                     pw.Text(
                       '${locale == "ur"
-                          ? "Ú¯Ú¾Ø±"
+                          ? "گھر"
                           : locale == "ar"
-                          ? "Ù…Ù†Ø²Ù„"
+                          ? "منزل"
                           : "Home"}: ${AppFormatters.currency(todaysHomeTotal)}',
                       style: cellStyle,
                       textDirection: dir,
@@ -2649,9 +2649,9 @@ class PdfGenerator {
                 // Month summary
                 pw.Text(
                   locale == 'ur'
-                      ? 'Ù…Ø§Û Ú©Û’ Ø§Ø®Ø±Ø§Ø¬Ø§Øª'
+                      ? 'ماہ کے اخراجات'
                       : locale == 'ar'
-                      ? 'Ù†ÙÙ‚Ø§Øª Ø§Ù„Ø´Ù‡Ø±'
+                      ? 'نفقات الشهر'
                       : 'Month Expenses',
                   style: sectionStyle,
                   textDirection: dir,
@@ -2662,18 +2662,18 @@ class PdfGenerator {
                   children: [
                     pw.Text(
                       '${locale == "ur"
-                          ? "Ú©Ø§Ù…"
+                          ? "کام"
                           : locale == "ar"
-                          ? "Ø¹Ù…Ù„"
+                          ? "عمل"
                           : "Work"}: ${AppFormatters.currency(monthWorkTotal)}',
                       style: cellStyle,
                       textDirection: dir,
                     ),
                     pw.Text(
                       '${locale == "ur"
-                          ? "Ú¯Ú¾Ø±"
+                          ? "گھر"
                           : locale == "ar"
-                          ? "Ù…Ù†Ø²Ù„"
+                          ? "منزل"
                           : "Home"}: ${AppFormatters.currency(monthHomeTotal)}',
                       style: cellStyle,
                       textDirection: dir,
@@ -2701,9 +2701,9 @@ class PdfGenerator {
               ),
               child: pw.Text(
                 locale == 'ur'
-                    ? 'Ú©Ø§Ù… Ú©Û’ Ø§Ø®Ø±Ø§Ø¬Ø§Øª'
+                    ? 'کام کے اخراجات'
                     : locale == 'ar'
-                    ? 'Ù†ÙÙ‚Ø§Øª Ø§Ù„Ø¹Ù…Ù„'
+                    ? 'نفقات العمل'
                     : 'Work Expenses',
                 style: sectionStyle,
                 textDirection: dir,
@@ -2755,9 +2755,9 @@ class PdfGenerator {
               ),
               child: pw.Text(
                 locale == 'ur'
-                    ? 'Ú¯Ú¾Ø± Ú©Û’ Ø§Ø®Ø±Ø§Ø¬Ø§Øª'
+                    ? 'گھر کے اخراجات'
                     : locale == 'ar'
-                    ? 'Ù†ÙÙ‚Ø§Øª Ø§Ù„Ù…Ù†Ø²Ù„'
+                    ? 'نفقات المنزل'
                     : 'Home Expenses',
                 style: sectionStyle,
                 textDirection: dir,
@@ -2889,9 +2889,9 @@ class PdfGenerator {
     if (!context.mounted) return;
 
     final reportTitle = locale == 'ur'
-        ? 'Ù…Ù„Ø§Ø²Ù…ØªÙˆÚº Ú©ÛŒ Ø±Ù¾ÙˆØ±Ù¹'
+        ? 'ملازمتوں کی رپورٹ'
         : locale == 'ar'
-        ? 'ØªÙ‚Ø±ÙŠØ± Ø§Ù„ÙˆØ¸Ø§Ø¦Ù'
+        ? 'تقرير الوظائف'
         : 'Jobs Report';
 
     Uint8List bytes;

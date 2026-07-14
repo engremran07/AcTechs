@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ac_techs/core/models/country_dial_code.dart';
+import 'package:ac_techs/core/utils/numeral_normalizer.dart';
+import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
 /// Full-featured phone input with country code picker.
@@ -77,7 +79,9 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
   }
 
   String get _e164 {
-    final local = _ctrl.text.trim().replaceAll(RegExp(r'[\s\-\(\)\.]+'), '');
+    final local = NumeralNormalizer.normalizeForDisplay(
+      _ctrl.text.trim().replaceAll(RegExp(r'[\s\-\(\)\.]+'), ''),
+    );
     if (local.isEmpty) return '';
     // PHN-002: strip ALL leading zeros, not just one
     final stripped = local.replaceFirst(RegExp(r'^0+'), '');
@@ -136,6 +140,7 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
             autofocus: widget.autofocus,
             keyboardType: TextInputType.phone,
             autofillHints: const [AutofillHints.telephoneNumber],
+            inputFormatters: const [WesternDigitsInputFormatter()],
             onChanged: (_) => _notifyChanged(),
             decoration: InputDecoration(
               labelText: widget.labelText ?? l.phone,
