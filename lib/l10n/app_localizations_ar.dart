@@ -226,6 +226,69 @@ class AppLocalizationsAr extends AppLocalizations {
       'لم يتم العثور على صفوف صالحة في الملف. تحقق من عمود الفاتورة.';
 
   @override
+  String get dailyDispatchTitle => 'توزيع الفواتير اليومية';
+
+  @override
+  String get dailyDispatchCreate => 'إضافة فاتورة يومية';
+
+  @override
+  String get dailyRequestType => 'نوع الطلب';
+
+  @override
+  String get requestInstallation => 'تركيب';
+
+  @override
+  String get requestServicing => 'خدمة';
+
+  @override
+  String get requestMaintenance => 'صيانة';
+
+  @override
+  String get dailyAssignment => 'التكليف';
+
+  @override
+  String get unassigned => 'غير مكلّف';
+
+  @override
+  String get registeredTechnician => 'فني مسجل';
+
+  @override
+  String get nameOnlyTechnician => 'فني بالاسم فقط';
+
+  @override
+  String get assigned => 'مكلّف';
+
+  @override
+  String get accepted => 'مقبول';
+
+  @override
+  String get inProgress => 'قيد التنفيذ';
+
+  @override
+  String get completed => 'مكتمل';
+
+  @override
+  String get unableToComplete => 'تعذر الإكمال';
+
+  @override
+  String get cancelled => 'ملغى';
+
+  @override
+  String get disputed => 'متنازع عليه';
+
+  @override
+  String get closed => 'مغلق';
+
+  @override
+  String get assignedDailyInvoices => 'تكليفاتي اليومية';
+
+  @override
+  String get updateStatus => 'تحديث الحالة';
+
+  @override
+  String get statusNote => 'ملاحظة الحالة';
+
+  @override
   String get deviceIntakeInstalledLocked =>
       'الصفوف المثبتة مرتبطة بمهمة ولا يمكن تعديلها.';
 
@@ -481,6 +544,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareViaWhatsApp => 'مشاركة عبر واتساب';
+
+  @override
+  String get shareAsImage => 'مشاركة كصورة';
 
   @override
   String get copyDetails => 'نسخ التفاصيل';
@@ -2031,9 +2097,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paidConfirmed => 'مدفوع ومؤكد';
-
-  @override
-  String get disputed => 'متنازع عليه';
 
   @override
   String get notYetApproved => 'لم تتم الموافقة بعد';

@@ -1288,6 +1288,7 @@ class _HistoryJobCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: Column(
@@ -1298,25 +1299,36 @@ class _HistoryJobCard extends StatelessWidget {
                       style: Theme.of(context).textTheme.titleMedium,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Text(
-                      '${job.invoiceNumber} • ${AppFormatters.date(job.date)}',
+                      '${job.companyName.trim().isEmpty ? l.noCompany : job.companyName} • ${job.invoiceNumber} • ${AppFormatters.date(job.date)}',
                       style: Theme.of(context).textTheme.bodySmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ],
                 ),
               ),
-              StatusBadge(status: job.status.name),
+              const SizedBox(width: 8),
+              StatusBadge(status: job.status.name, fontSize: 11),
               if (onEdit != null)
                 IconButton(
                   onPressed: onEdit,
                   icon: const Icon(Icons.edit_outlined),
                   tooltip: l.save,
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(
+                    minWidth: 32,
+                    minHeight: 32,
+                  ),
                 ),
             ],
           ),
-          const SizedBox(height: 12),
-          Row(
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 12,
+            runSpacing: 4,
             children: [
               _InfoChip(
                 icon: Icons.ac_unit_rounded,
@@ -1328,26 +1340,17 @@ class _HistoryJobCard extends StatelessWidget {
                       : job.totalUnits,
                 ),
               ),
-              const SizedBox(width: 12),
               if (job.expenses > 0)
-                Flexible(
-                  child: _InfoChip(
-                    icon: Icons.payments_outlined,
-                    label: AppFormatters.currency(job.expenses),
-                    color: ArcticTheme.arcticWarning,
-                  ),
+                _InfoChip(
+                  icon: Icons.payments_outlined,
+                  label: AppFormatters.currency(job.expenses),
+                  color: ArcticTheme.arcticWarning,
                 ),
-              const SizedBox(width: 12),
               _InfoChip(
                 icon: Icons.calendar_month_rounded,
                 label: AppFormatters.monthLabel(l, job.date ?? DateTime.now()),
                 color: ArcticTheme.arcticBlue,
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
               _InfoChip(
                 icon: Icons.payments_outlined,
                 label: job.isSettlementConfirmed

@@ -551,3 +551,36 @@ class DeviceIntakeException extends AppException {
     'تعذر تحديث سجل استلام الأجهزة. حاول مرة أخرى.',
   );
 }
+
+class DailyInvoiceAssignmentException extends AppException {
+  const DailyInvoiceAssignmentException(
+    super.code,
+    super.messageEn,
+    super.messageUr,
+    super.messageAr,
+  );
+
+  factory DailyInvoiceAssignmentException.saveFailed() =>
+      const DailyInvoiceAssignmentException(
+        'daily_invoice_assignment_save_failed',
+        "Couldn't save the daily invoice assignment. Please try again.",
+        'روزانہ انوائس اسائنمنٹ محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+        'تعذر حفظ تكليف الفاتورة اليومية. حاول مرة أخرى.',
+      );
+
+  factory DailyInvoiceAssignmentException.loadFailed() =>
+      const DailyInvoiceAssignmentException(
+        'daily_invoice_assignment_load_failed',
+        "Couldn't load the daily invoice assignments. Please try again.",
+        'روزانہ انوائس اسائنمنٹس لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔',
+        'تعذر تحميل تكليفات الفواتير اليومية. حاول مرة أخرى.',
+      );
+
+  factory DailyInvoiceAssignmentException.updateFailed() =>
+      const DailyInvoiceAssignmentException(
+        'daily_invoice_assignment_update_failed',
+        "Couldn't update the daily invoice assignment. Please try again.",
+        'روزانہ انوائس اسائنمنٹ اپ ڈیٹ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+        'تعذر تحديث تكليف الفاتورة اليومية. حاول مرة أخرى.',
+      );
+}

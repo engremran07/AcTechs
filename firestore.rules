@@ -1118,6 +1118,184 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ─── Daily Invoice Assignments ───
+    // Separate dispatch workflow for servicing, maintenance, and installation
+    // requests. Name-only assignees have no Firebase identity and remain
+    // admin-controlled; registered assignees may update outcomes only.
+    match /daily_invoice_assignments/{assignmentId} {
+      allow read: if isAdmin() ||
+        (isActiveUser() &&
+          resource.data.get('assignedTechId', '') == request.auth.uid);
+
+      allow create: if isAdmin() &&
+        request.resource.data.keys().hasOnly([
+          'companyId',
+          'companyName',
+          'invoiceNumber',
+          'customerName',
+          'customerPhone',
+          'location',
+          'description',
+          'requestType',
+          'scheduledDate',
+          'assignmentMode',
+          'assignedTechId',
+          'assignedTechName',
+          'assignedTechPhone',
+          'status',
+          'failureReason',
+          'statusNote',
+          'rescheduledDate',
+          'linkedJobId',
+          'createdBy',
+          'createdByName',
+          'createdAt',
+          'updatedBy',
+          'updatedByName',
+          'updatedAt',
+          'acceptedAt',
+          'startedAt',
+          'completedAt',
+          'isDeleted',
+          'deletedAt'
+        ]) &&
+        request.resource.data.companyId is string &&
+        request.resource.data.invoiceNumber is string &&
+        request.resource.data.requestType in ['installation', 'servicing', 'maintenance'] &&
+        request.resource.data.assignmentMode in ['unassigned', 'registered', 'name_only'] &&
+        request.resource.data.status in [
+          'unassigned',
+          'assigned',
+          'accepted',
+          'in_progress',
+          'completed',
+          'unable_to_complete',
+          'cancelled',
+          'disputed',
+          'closed'
+        ] &&
+        request.resource.data.scheduledDate is timestamp &&
+        request.resource.data.createdBy == request.auth.uid &&
+        request.resource.data.isDeleted == false &&
+        ((request.resource.data.assignmentMode == 'registered' &&
+            request.resource.data.assignedTechId is string &&
+            request.resource.data.assignedTechId.size() > 0) ||
+          (request.resource.data.assignmentMode == 'name_only' &&
+            request.resource.data.assignedTechId == '' &&
+            request.resource.data.assignedTechName is string &&
+            request.resource.data.assignedTechName.size() > 0) ||
+          (request.resource.data.assignmentMode == 'unassigned' &&
+            request.resource.data.assignedTechId == ''));
+
+      allow update: if isAdmin() &&
+        request.resource.data.keys().hasOnly([
+          'companyId',
+          'companyName',
+          'invoiceNumber',
+          'customerName',
+          'customerPhone',
+          'location',
+          'description',
+          'requestType',
+          'scheduledDate',
+          'assignmentMode',
+          'assignedTechId',
+          'assignedTechName',
+          'assignedTechPhone',
+          'status',
+          'failureReason',
+          'statusNote',
+          'rescheduledDate',
+          'linkedJobId',
+          'createdBy',
+          'createdByName',
+          'createdAt',
+          'updatedBy',
+          'updatedByName',
+          'updatedAt',
+          'acceptedAt',
+          'startedAt',
+          'completedAt',
+          'isDeleted',
+          'deletedAt'
+        ]) &&
+        request.resource.data.companyId is string &&
+        request.resource.data.invoiceNumber is string &&
+        request.resource.data.requestType in ['installation', 'servicing', 'maintenance'] &&
+        request.resource.data.assignmentMode in ['unassigned', 'registered', 'name_only'] &&
+        request.resource.data.status in [
+          'unassigned',
+          'assigned',
+          'accepted',
+          'in_progress',
+          'completed',
+          'unable_to_complete',
+          'cancelled',
+          'disputed',
+          'closed'
+        ] &&
+        request.resource.data.scheduledDate is timestamp &&
+        request.resource.data.createdBy == resource.data.createdBy &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        ((request.resource.data.assignmentMode == 'registered' &&
+            request.resource.data.assignedTechId is string &&
+            request.resource.data.assignedTechId.size() > 0) ||
+          (request.resource.data.assignmentMode == 'name_only' &&
+            request.resource.data.assignedTechId == '' &&
+            request.resource.data.assignedTechName is string &&
+            request.resource.data.assignedTechName.size() > 0) ||
+          (request.resource.data.assignmentMode == 'unassigned' &&
+            request.resource.data.assignedTechId == '')) ||
+        (isActiveUser() &&
+          resource.data.get('assignedTechId', '') == request.auth.uid &&
+          request.resource.data.get('assignedTechId', '') == resource.data.get('assignedTechId', '') &&
+          request.resource.data.get('companyId', '') == resource.data.get('companyId', '') &&
+          request.resource.data.get('invoiceNumber', '') == resource.data.get('invoiceNumber', '') &&
+          request.resource.data.get('scheduledDate', null) == resource.data.get('scheduledDate', null) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status',
+            'failureReason',
+            'statusNote',
+            'rescheduledDate',
+            'updatedBy',
+            'updatedByName',
+            'updatedAt',
+            'acceptedAt',
+            'startedAt',
+            'completedAt'
+          ]) &&
+          request.resource.data.status in [
+            'assigned',
+            'accepted',
+            'in_progress',
+            'completed',
+            'unable_to_complete',
+            'disputed'
+          ] &&
+          ((resource.data.status == 'assigned' &&
+              request.resource.data.status in [
+                'accepted',
+                'in_progress',
+                'unable_to_complete'
+              ]) ||
+            (resource.data.status == 'accepted' &&
+              request.resource.data.status in [
+                'in_progress',
+                'unable_to_complete'
+              ]) ||
+            (resource.data.status == 'in_progress' &&
+              request.resource.data.status in [
+                'completed',
+                'unable_to_complete',
+                'disputed'
+              ])) &&
+          (request.resource.data.status != 'unable_to_complete' ||
+            (request.resource.data.get('failureReason', '') is string &&
+              request.resource.data.get('failureReason', '').size() > 0)));
+
+      allow delete: if false;
+    }
+
     // ─── Expenses ───
     match /expenses/{expenseId} {
       match /history/{historyId} {

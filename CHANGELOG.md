@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2.7.4+120
+
+- Security: Hardened daily invoice dispatch updates with schema, assignment, and technician lifecycle validation.
+- Fix: Dispatch screens validate required assignment data and no longer expose raw provider errors.
+- Quality: Added full daily dispatch audit coverage and documented remaining release risks.
+
+## 2.7.3+119
+
+- Fix: Jobs Excel export now includes client name, client phone, location tag, and description in dedicated columns; the previous Client column incorrectly contained the phone number.
+- Feat: Job sharing now offers WhatsApp text, copy, or a rendered PNG image through the platform share sheet.
+- Quality: Added regression coverage for the expanded Jobs workbook fields and synchronized English, Urdu, and Arabic labels.
+
 ## 2.7.1+117
 
 - Feat: Invoice Settlements — pending jobs grouped by technician and month; each group header shows tri-state select-all checkbox, tech name, month, job count and SAR due

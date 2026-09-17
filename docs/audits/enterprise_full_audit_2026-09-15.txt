@@ -1,0 +1,254 @@
+AC TECHS ENTERPRISE APPLICATION AUDIT
+Audit date: 2026-09-15
+Target release: 2.7.4+120
+Scope: Flutter Android/Web application, Firebase Auth/Firestore/Hosting, Jobs,
+In/Out, AC installs, settlements, imports/exports, sharing, security, tests,
+release automation, localization, accessibility, and governance.
+
+AUDIT STATUS
+===========
+This report is an evidence-based engineering audit and release checklist. It
+records verified architecture, implemented fixes, known residual risks, and
+commands required for final sign-off. It does not claim that a visual device
+walkthrough or production Firestore data migration was performed without
+those environments being available.
+
+EXECUTIVE FINDINGS
+==================
+1. FIXED in this release: Jobs Excel export previously labeled a Client column
+   but wrote clientContact. The Jobs workbook now exports dedicated Client Name,
+   Client Phone, Location, and Description columns. Location is sourced from
+   InvoiceCharges.deliveryNote, which is the Submit Job location/note field;
+   description is sourced from JobModel.expenseNote.
+2. FIXED in this release: Job sharing previously offered WhatsApp text and copy
+   only. The share sheet now offers WhatsApp text, PNG image, and copy actions.
+3. FIXED in this release: English, Urdu, and Arabic localization includes the
+   image-share action label and generated localization files are synchronized.
+4. VERIFIED: Jobs, In/Out, and AC installs remain separate domains. No new
+   Firestore listener or cross-domain provider was introduced by this release.
+5. VERIFIED: Excel numeric export retains the existing empty-not-zero policy
+   and job free text continues through AppFormatters.safeText for numeral
+   normalization.
+6. HARDENED in this release: daily dispatch admin updates now obey a known
+  schema and assignment invariant; technician updates use an explicit
+  lifecycle transition set and require a failure reason for unable outcomes.
+7. RELEASE STATUS: application code and build gates can pass, but the existing
+  Firestore emulator suite still emits expression-budget warnings and local
+  coverage remains below the CI 80% threshold; these remain documented policy
+  blockers for a zero-tolerance enterprise sign-off.
+
+DOMAIN AND SCREEN INVENTORY
+===========================
+AUTH AND RBAC
+- Auth state, active-user checks, role routing, secondary Firebase app user
+  creation, sign-out provider invalidation, and secure admin surfaces exist.
+- Controls to preserve: Firebase errors must propagate to UI; deactivated users
+  must not receive data access; route guards are not a replacement for rules.
+- Residual risk: production token revocation and multi-device session behavior
+  require live Firebase verification, not static analysis alone.
+
+TECHNICIAN JOBS
+- Submit Job: invoice, client name/contact, date, AC units, charges, location
+  note, description, shared installs, OCR prefill, edit flow.
+- Dashboard, history, job details, job type filter, monthly statement, reports,
+  and job sharing consume the JobModel path.
+- Verified change: export fields now preserve client identity and entry context.
+- Residual risk: location is a free-text tag, not a typed geo-coordinate. Excel
+  consumers should treat it as text; maps-link parsing remains a share fallback.
+
+ADMIN JOBS AND APPROVALS
+- Approvals, all-jobs, analytics, settlements, invoice claims, device intake,
+  reconciliation, companies, and statement verification are present.
+- Existing guardrails include caps, soft-delete filtering, settlement state
+  transitions, deterministic invoice claims, and admin-only import/maintenance.
+- Residual risk: high-volume admin views remain bounded by documented free-tier
+  caps. Pagination is required before operating beyond those caps.
+
+IN/OUT DOMAIN
+- Expenses and earnings are separate collections/models/repos/providers.
+- Monthly streams are the source for derived daily/today views; no single-day
+  listener was added in this release.
+- Archive is soft-delete based; raw technician document deletion is prohibited.
+- Residual risk: reports depend on the current repository fetch limits and
+  should be load-tested against the expected technician population.
+
+AC INSTALLS AND SHARED INSTALLS
+- AC install records remain independent from Jobs and In/Out.
+- Shared aggregates use deterministic group keys, team membership arrays,
+  consumed counters, and admin stale cleanup.
+- Residual risk: archive does not roll back consumed aggregate counters by
+  design; admin flush/rebuild remains the reconciliation path.
+
+IMPORT, EXPORT, AND DOCUMENTS
+- XlsxReader is the decode boundary for workbook ingestion, including corrupt
+  file handling and merged-cell recovery where applicable.
+- Eastern digits are normalized before numeric stripping/parsing.
+- Jobs workbook now has 28 data columns:
+  Date, Company, Invoice, Status, Shared, Team, invoice and technician unit
+  columns, delivery, Client Name, Client Phone, Location, Description, Tech,
+  and Note.
+- Residual risk: Excel headers are technical English strings and are not
+  localized; preserve them as stable report schema for downstream consumers.
+- PDF generation uses isolate support for larger reports and locale-aware
+  rendering paths; visual PDF verification still needs representative RTL
+  fixtures on device/browser.
+
+SHARING
+- Text sharing uses localized labels, safe text numeral normalization, client,
+  invoice, phone, company, technician, date, and location.
+- Image sharing renders the same normalized details to PNG and delegates to the
+  platform share sheet through share_plus.
+- Residual risk: native WhatsApp package selection and image preview require
+  Android/iOS device validation. Web uses the generic platform share capability
+  and may expose browser-specific support differences.
+
+SECURITY AND FIRESTORE
+- Rules are documented as fail-closed, use AppConstants collection names in
+  Dart, separate admin/technician writes, active-user checks, invoice claim
+  transaction guards, and shared aggregate membership checks.
+- Required release checks: rules lint with zero warnings, emulator tests with no
+  PERMISSION_DENIED regressions, and deployment before APK installation whenever
+  rules/indexes change.
+- Residual risk: no production data mutation or rules migration is authorized
+  by this audit; deploy only the reviewed source tree.
+
+LOCALIZATION, RTL, ACCESSIBILITY
+- English, Urdu, and Arabic ARB parity is required and the new share label is
+  present in all three generated localizations.
+- Existing governance requires tooltips on icon buttons and locale-aware fonts.
+- Residual risk: a complete screen-by-screen semantic tree review and RTL visual
+  pass cannot be proven by analyzer output; execute on representative Android
+  and browser viewports before a high-confidence UX sign-off.
+
+PERFORMANCE AND RELIABILITY
+- Firestore listener budgets, derived day providers, report isolates, bounded
+  queries, and resilient workbook decoding are established guardrails.
+- Residual risk: large workbook/image payloads can increase memory pressure.
+  Validate a maximum realistic job batch and long description/location text.
+
+TEST COVERAGE AND VALIDATION
+============================
+Completed in this change:
+- Focused Excel export and JobShare unit files passed through the test runner.
+- Added regression assertions for client name, phone, location, and description.
+- IDE Problems diagnostics clean for every modified Dart, ARB, test, metadata,
+  and localization-generated file.
+
+Required final gates before sign-off:
+1. flutter analyze --no-pub (must print No issues found!).
+2. flutter test --coverage (all tests pass; coverage policy applies).
+3. npm run lint:firestore-rules from scripts/.
+4. npm test from scripts/.
+5. flutter build web --release --no-wasm-dry-run.
+6. firebase deploy --only hosting --project actechs-d415e.
+7. flutter build apk --release --split-per-abi --no-tree-shake-icons.
+8. Uninstall com.actechs.pk, then install the new APK; never use install -r.
+9. Verify version 2.7.4+120 in the built app and Settings/About.
+
+RELEASE SIGN-OFF
+================
+Source version: 2.7.4+120
+Rules/indexes: unchanged by this feature patch; still run lint/tests. If either
+file changes before release, deploy the corresponding Firebase surface before
+APK build/install.
+Hosting: build and deploy from this same source tree.
+APK: split-per-ABI release build from this same source tree.
+
+KNOWN OPEN ITEMS FROM PRIOR AUDITS
+==================================
+- Full screen-level visual and semantic accessibility review.
+- Admin listener/budget optimization beyond the existing Spark-tier guardrails.
+- Widget coverage for the largest monolithic screens.
+- Web metadata/404 and browser-share behavior verification where not already
+  covered by current tests.
+- Production-scale pagination and load tests for bounded administrative lists.
+
+CHANGE TRACEABILITY
+===================
+Implementation:
+- lib/core/services/excel_export.dart
+- lib/core/utils/job_share.dart
+- lib/l10n/app_en.arb
+- lib/l10n/app_ur.arb
+- lib/l10n/app_ar.arb
+- test/unit/services/excel_export_test.dart
+Release metadata:
+- pubspec.yaml
+- CHANGELOG.md
+- MASTER_BLUEPRINT.md
+- lib/core/widgets/whats_new_dialog.dart
+
+FINAL VERDICT
+============
+Feature patch: PASS at focused unit/diagnostic level.
+Application gates: Flutter analyzer clean; full Flutter suite previously passed
+506/506 before this hardening pass; focused validation must be rerun for the
+current source tree;
+rules lint passed; web build passed; Hosting deployed; split ABI APK build
+passed; arm64 APK streamed-installed successfully on R5GL22RGT9V.
+Firestore functional runner: inner tests passed, but emulator output contains
+expression-budget warnings (maximum of 1000 expressions) in existing negative
+rule cases. Under the project's zero-tolerance policy this remains an open
+rules optimization blocker and must be resolved before claiming a fully clean
+enterprise sign-off.
+
+ULTIMATE AUDIT DELTA - CURRENT PASS
+====================================
+P0/P1 fixes applied:
+- Dispatch admin updates no longer accept arbitrary fields or invalid
+  assignment-mode combinations.
+- Registered technician updates cannot jump directly from assigned to completed
+  or reopen terminal states; unable_to_complete requires a reason code.
+- Admin dispatch creation now rejects empty invoice, missing registered account,
+  and empty name-only assignee before Firestore write.
+- Dispatch screens map unknown provider failures to localized generic feedback;
+  raw Firebase exception text is no longer rendered.
+
+Remaining verified release blockers:
+- Emulator output continues to contain maximum-of-1000-expression warnings in
+  existing negative rules cases. The inner runner reports success, but policy
+  requires resolving the expression-budget noise rather than suppressing it.
+- Current CI enforces 80% coverage, while the local coverage artifact from the
+  506-test run is substantially lower. This is a governance mismatch requiring
+  either meaningful test expansion or an explicitly reviewed threshold change;
+  it is not silently waived here.
+- No dedicated emulator tests yet cover daily_invoice_assignments create,
+  cross-technician read isolation, technician field restrictions, transition
+  rejection, or name-only reassignment.
+- Older findings remain: unrestricted admin updates in the separate In/Out
+  domain, unchecked statement-route extras, some raw repository history errors,
+  force-unwrap report user access, and release workflow signing/App Check gaps.
+
+DAILY INVOICE DISPATCH DOMAIN AUDIT ADDENDUM
+============================================
+Implemented:
+- Separate daily_invoice_assignments collection; existing jobs, device_intake,
+  expenses, earnings, and ac_installs remain isolated.
+- Date-aware company/day/invoice identity allows rescheduling without replacing
+  a prior day's assignment.
+- Request types: installation, servicing, maintenance.
+- Lifecycle: unassigned, assigned, accepted, in_progress, completed,
+  unable_to_complete, cancelled, disputed, closed.
+- Failure reasons cover client not answering, wrong number, postponed/cancelled,
+  wrong location/route, wrong address, duplicate, invoice not found, missing
+  equipment/materials, access denied, transport, technician unavailable,
+  technical issue, safety/weather, partial work, and other.
+- Admin creates and assigns records to registered or name-only technicians.
+  Name-only records retain technician name and contact phone.
+- Admin can later reassign a name-only record to a newly created account while
+  preserving historical name/phone snapshots.
+- Registered technicians see only their assignments and update outcomes/notes;
+  name-only workers remain admin-controlled because they have no auth identity.
+- Daily Dispatch Excel export contains company, invoice, request type, client,
+  client phone, location, description, technician name/phone, assignment mode,
+  status, failure reason, and status note in one sheet.
+
+Open refinement items:
+- Add a localized failure-reason picker to the technician outcome sheet; free
+  status notes currently capture reason detail while structured reason codes are
+  already present in the model/rules.
+- Add notifications after a channel is selected; name-only workers cannot
+  receive account notifications.
+- Add a full admin status/reason dashboard, reschedule timeline, and dedicated
+  emulator tests for create, technician field restrictions, name-only denial,
+  and reassignment.

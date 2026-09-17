@@ -55,4 +55,19 @@ void main() {
       expect(JobShare.extractLocation(job), 'Villa 12');
     });
   });
+
+  group('JobShare.imageFileName', () {
+    test('includes invoice and client name in the PNG filename', () {
+      final job = buildJob();
+      expect(JobShare.imageFileName(job), 'INV-1 - Client.png');
+    });
+
+    test('removes filesystem-unsafe characters and supplies fallbacks', () {
+      final job = buildJob().copyWith(
+        invoiceNumber: 'INV/2:*?',
+        clientName: '  ',
+      );
+      expect(JobShare.imageFileName(job), 'INV2 - client.png');
+    });
+  });
 }

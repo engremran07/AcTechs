@@ -85,8 +85,8 @@ class ExcelExport {
     DateTime? generatedAt,
   }) {
     final excelFile = excel_pkg.Excel.createExcel();
-    excelFile.delete('Sheet1');
     final sheet = excelFile['Jobs'];
+    excelFile.delete('Sheet1');
     final reportTime = generatedAt ?? DateTime.now();
 
     _appendReportBrandingHeader(
@@ -96,10 +96,11 @@ class ExcelExport {
       reportBranding: reportBranding,
     );
 
-    // 25 columns: A=Date B=Company C=Invoice D=Status E=Shared F=Team
+    // 28 columns: A=Date B=Company C=Invoice D=Status E=Shared F=Team
     // G=Inv.Split H=Tech.Split I=Inv.Window J=Tech.Window K=Inv.Stand L=Tech.Stand
     // M=Inv.Bracket N=Tech.Bracket O=Inv.U.Split P=Tech.U.Split Q=Inv.U.Window R=Tech.U.Window
-    // S=Inv.U.Stand T=Tech.U.Stand U=U.Old V=Delivery W=Client X=Tech Y=Note
+    // S=Inv.U.Stand T=Tech.U.Stand U=U.Old V=Delivery W=ClientName X=ClientPhone
+    // Y=Location Z=Description AA=Tech AB=Note
     sheet.appendRow([
       excel_pkg.TextCellValue('Date'),
       excel_pkg.TextCellValue('Company'),
@@ -123,7 +124,10 @@ class ExcelExport {
       excel_pkg.TextCellValue('Tech.U.Stand'),
       excel_pkg.TextCellValue('U.Old'),
       excel_pkg.TextCellValue('Delivery'),
-      excel_pkg.TextCellValue('Client'),
+      excel_pkg.TextCellValue('Client Name'),
+      excel_pkg.TextCellValue('Client Phone'),
+      excel_pkg.TextCellValue('Location'),
+      excel_pkg.TextCellValue('Description'),
       excel_pkg.TextCellValue('Tech'),
       excel_pkg.TextCellValue('Note'),
     ]);
@@ -207,12 +211,6 @@ class ExcelExport {
           ? job.charges!.deliveryAmount
           : 0.0;
 
-      final note = job.expenseNote.isNotEmpty
-          ? AppFormatters.safeText(job.expenseNote)
-          : (job.charges != null
-                ? AppFormatters.safeText(job.charges!.deliveryNote)
-                : '');
-
       sheet.appendRow([
         excel_pkg.TextCellValue(_formatDate(job.date)),
         excel_pkg.TextCellValue(AppFormatters.safeText(job.companyName)),
@@ -237,9 +235,14 @@ class ExcelExport {
         _intCell(techUninstallStand),
         _intCell(uninstallOldQty),
         _doubleCell(deliveryAmount > 0 ? deliveryAmount : null),
+        excel_pkg.TextCellValue(AppFormatters.safeText(job.clientName)),
         excel_pkg.TextCellValue(AppFormatters.safeText(job.clientContact)),
+        excel_pkg.TextCellValue(
+          AppFormatters.safeText(job.charges?.deliveryNote ?? ''),
+        ),
+        excel_pkg.TextCellValue(AppFormatters.safeText(job.expenseNote)),
         excel_pkg.TextCellValue(AppFormatters.safeText(job.techName)),
-        excel_pkg.TextCellValue(note),
+        excel_pkg.TextCellValue(AppFormatters.safeText(job.adminNote)),
       ]);
       _centerRow(sheet, sheet.maxRows - 1);
     }
@@ -269,13 +272,86 @@ class ExcelExport {
       _intCell(totalTechUninstallStand), // T Tech.U.Stand
       _intCell(totalUninstallOld), // U U.Old
       excel_pkg.TextCellValue(''), // V Delivery
-      excel_pkg.TextCellValue(''), // W Client
-      excel_pkg.TextCellValue(''), // X Tech
-      excel_pkg.TextCellValue(''), // Y Note
+      excel_pkg.TextCellValue(''), // W Client Name
+      excel_pkg.TextCellValue(''), // X Client Phone
+      excel_pkg.TextCellValue(''), // Y Location
+      excel_pkg.TextCellValue(''), // Z Description
+      excel_pkg.TextCellValue(''), // AA Tech
+      excel_pkg.TextCellValue(''), // AB Note
     ]);
     _centerRow(sheet, sheet.maxRows - 1);
 
     return excelFile;
+  }
+
+  static excel_pkg.Excel buildDailyAssignmentsWorkbook({
+    required List<DailyInvoiceAssignmentModel> assignments,
+    DateTime? generatedAt,
+  }) {
+    final excelFile = excel_pkg.Excel.createExcel();
+    final sheet = excelFile['Daily Dispatch'];
+    excelFile.delete('Sheet1');
+    _appendReportBrandingHeader(
+      sheet: sheet,
+      reportTitle: 'Daily Invoice Dispatch',
+      generatedAt: generatedAt ?? DateTime.now(),
+    );
+    sheet.appendRow([
+      excel_pkg.TextCellValue('Date'),
+      excel_pkg.TextCellValue('Company'),
+      excel_pkg.TextCellValue('Invoice'),
+      excel_pkg.TextCellValue('Request Type'),
+      excel_pkg.TextCellValue('Client'),
+      excel_pkg.TextCellValue('Client Phone'),
+      excel_pkg.TextCellValue('Location'),
+      excel_pkg.TextCellValue('Description'),
+      excel_pkg.TextCellValue('Technician'),
+      excel_pkg.TextCellValue('Technician Phone'),
+      excel_pkg.TextCellValue('Assignment'),
+      excel_pkg.TextCellValue('Status'),
+      excel_pkg.TextCellValue('Failure Reason'),
+      excel_pkg.TextCellValue('Status Note'),
+    ]);
+    _centerRow(sheet, sheet.maxRows - 1);
+    for (final assignment in assignments) {
+      sheet.appendRow([
+        excel_pkg.TextCellValue(_formatDate(assignment.scheduledDate)),
+        excel_pkg.TextCellValue(AppFormatters.safeText(assignment.companyName)),
+        excel_pkg.TextCellValue(
+          AppFormatters.safeText(assignment.invoiceNumber),
+        ),
+        excel_pkg.TextCellValue(assignment.requestType.firestoreValue),
+        excel_pkg.TextCellValue(
+          AppFormatters.safeText(assignment.customerName),
+        ),
+        excel_pkg.TextCellValue(
+          AppFormatters.safeText(assignment.customerPhone),
+        ),
+        excel_pkg.TextCellValue(AppFormatters.safeText(assignment.location)),
+        excel_pkg.TextCellValue(AppFormatters.safeText(assignment.description)),
+        excel_pkg.TextCellValue(
+          AppFormatters.safeText(assignment.assignedTechName),
+        ),
+        excel_pkg.TextCellValue(
+          AppFormatters.safeText(assignment.assignedTechPhone),
+        ),
+        excel_pkg.TextCellValue(assignment.assignmentMode.firestoreValue),
+        excel_pkg.TextCellValue(assignment.status.firestoreValue),
+        excel_pkg.TextCellValue(assignment.failureReason?.firestoreValue ?? ''),
+        excel_pkg.TextCellValue(AppFormatters.safeText(assignment.statusNote)),
+      ]);
+      _centerRow(sheet, sheet.maxRows - 1);
+    }
+    return excelFile;
+  }
+
+  static Future<void> exportDailyAssignmentsToExcel({
+    required List<DailyInvoiceAssignmentModel> assignments,
+  }) async {
+    await _shareExcelFile(
+      buildDailyAssignmentsWorkbook(assignments: assignments),
+      'daily_dispatch',
+    );
   }
 
   static excel_pkg.Excel buildEarningsWorkbook({
@@ -284,8 +360,8 @@ class ExcelExport {
     DateTime? generatedAt,
   }) {
     final excelFile = excel_pkg.Excel.createExcel();
-    excelFile.delete('Sheet1');
     final sheet = excelFile['Earnings'];
+    excelFile.delete('Sheet1');
     final reportTime = generatedAt ?? DateTime.now();
 
     _appendReportBrandingHeader(
@@ -335,7 +411,6 @@ class ExcelExport {
     DateTime? generatedAt,
   }) {
     final excelFile = excel_pkg.Excel.createExcel();
-    excelFile.delete('Sheet1');
     final reportTime = generatedAt ?? DateTime.now();
 
     final workSheet = excelFile['Work Expenses'];
@@ -421,6 +496,7 @@ class ExcelExport {
     _centerRow(homeSheet, homeSheet.maxRows - 1);
 
     final summarySheet = excelFile['Summary'];
+    excelFile.delete('Sheet1');
     _appendReportBrandingHeader(
       sheet: summarySheet,
       reportTitle: 'Expenses Summary',
@@ -529,12 +605,12 @@ class ExcelExport {
     DateTime? generatedAt,
   }) {
     final excelFile = excel_pkg.Excel.createExcel();
-    excelFile.delete('Sheet1');
     final reportTime = generatedAt ?? DateTime.now();
     final title = dailyMode ? 'Daily In/Out Report' : 'Monthly In/Out Report';
 
     // ── Earnings sheet ──────────────────────────────────────────────────
     final earningsSheet = excelFile['Earnings'];
+    excelFile.delete('Sheet1');
     _appendReportBrandingHeader(
       sheet: earningsSheet,
       reportTitle: title,
@@ -710,8 +786,8 @@ class ExcelExport {
     DateTime? generatedAt,
   }) {
     final excelFile = excel_pkg.Excel.createExcel();
-    excelFile.delete('Sheet1');
     final sheet = excelFile['Settlements'];
+    excelFile.delete('Sheet1');
     final reportTime = generatedAt ?? DateTime.now();
 
     _appendReportBrandingHeader(

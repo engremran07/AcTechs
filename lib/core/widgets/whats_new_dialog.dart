@@ -9,6 +9,34 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
+  '2.7.4': {
+    'en': [
+      'Security: Daily invoice dispatch now validates assignments and technician status transitions',
+      'Fix: Dispatch errors are localized and required assignment details are validated before saving',
+    ],
+    'ur': [
+      'سیکیورٹی: روزانہ انوائس ڈسپیچ اب اسائنمنٹس اور ٹیکنیشن کی حیثیت کی تبدیلیوں کی تصدیق کرتا ہے',
+      'درستگی: ڈسپیچ کی غلطیاں مقامی زبان میں ہیں اور محفوظ کرنے سے پہلے ضروری تفصیلات کی تصدیق ہوتی ہے',
+    ],
+    'ar': [
+      'أمان: يتحقق توزيع الفواتير اليومية الآن من التكليفات وانتقالات حالة الفني',
+      'إصلاح: أخطاء التوزيع مترجمة ويتم التحقق من التفاصيل المطلوبة قبل الحفظ',
+    ],
+  },
+  '2.7.3': {
+    'en': [
+      'Fix: Jobs Excel export now includes client name, phone, location and description in separate columns',
+      'New: Share job details as WhatsApp text, copied text, or a PNG image',
+    ],
+    'ur': [
+      'درستگی: جاب ایکسل ایکسپورٹ میں کلائنٹ کا نام، فون، مقام اور تفصیل الگ کالمز میں شامل ہیں',
+      'نیا: جاب کی تفصیلات واٹس ایپ متن، کاپی شدہ متن یا PNG تصویر کے طور پر شیئر کریں',
+    ],
+    'ar': [
+      'إصلاح: يتضمن تصدير المهام إلى Excel اسم العميل والهاتف والموقع والوصف في أعمدة منفصلة',
+      'جديد: شارك تفاصيل المهمة كنص عبر واتساب أو كنص منسوخ أو صورة PNG',
+    ],
+  },
   '2.7.1': {
     'en': [
       'Improved: Invoice Settlements — pending jobs now show grouped by technician and month for clarity',

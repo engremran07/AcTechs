@@ -228,6 +228,69 @@ class AppLocalizationsUr extends AppLocalizations {
       'شیٹ میں کوئی درست قطار نہیں ملی۔ انوائس کالم چیک کریں۔';
 
   @override
+  String get dailyDispatchTitle => 'روزانہ انوائس ڈسپیچ';
+
+  @override
+  String get dailyDispatchCreate => 'روزانہ انوائس شامل کریں';
+
+  @override
+  String get dailyRequestType => 'درخواست کی قسم';
+
+  @override
+  String get requestInstallation => 'تنصیب';
+
+  @override
+  String get requestServicing => 'سروس';
+
+  @override
+  String get requestMaintenance => 'دیکھ بھال';
+
+  @override
+  String get dailyAssignment => 'اسائنمنٹ';
+
+  @override
+  String get unassigned => 'غیر تفویض شدہ';
+
+  @override
+  String get registeredTechnician => 'رجسٹرڈ ٹیکنیشن';
+
+  @override
+  String get nameOnlyTechnician => 'صرف نام والا ٹیکنیشن';
+
+  @override
+  String get assigned => 'تفویض شدہ';
+
+  @override
+  String get accepted => 'قبول شدہ';
+
+  @override
+  String get inProgress => 'جاری ہے';
+
+  @override
+  String get completed => 'مکمل';
+
+  @override
+  String get unableToComplete => 'مکمل نہیں ہو سکا';
+
+  @override
+  String get cancelled => 'منسوخ';
+
+  @override
+  String get disputed => 'متنازعہ';
+
+  @override
+  String get closed => 'بند';
+
+  @override
+  String get assignedDailyInvoices => 'میری روزانہ اسائنمنٹس';
+
+  @override
+  String get updateStatus => 'حیثیت اپ ڈیٹ کریں';
+
+  @override
+  String get statusNote => 'حیثیت کا نوٹ';
+
+  @override
   String get deviceIntakeInstalledLocked =>
       'انسٹال شدہ قطاریں جاب سے منسلک ہیں اور ترمیم نہیں ہو سکتیں۔';
 
@@ -485,6 +548,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get shareViaWhatsApp => 'واٹس ایپ پر شیئر کریں';
+
+  @override
+  String get shareAsImage => 'تصویر کے طور پر شیئر کریں';
 
   @override
   String get copyDetails => 'تفصیلات کاپی کریں';
@@ -2042,9 +2108,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get paidConfirmed => 'ادا شدہ اور تصدیق شدہ';
-
-  @override
-  String get disputed => 'متنازعہ';
 
   @override
   String get notYetApproved => 'ابھی منظور نہیں ہوا';

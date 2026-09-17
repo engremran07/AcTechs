@@ -28,16 +28,16 @@ $CompanyModelCopyWith<CompanyModel> get copyWith => _$CompanyModelCopyWithImpl<C
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CompanyModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.invoicePrefix, invoicePrefix) || other.invoicePrefix == invoicePrefix)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.logoBase64, logoBase64) || other.logoBase64 == logoBase64)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CompanyModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.invoicePrefix, invoicePrefix) || other.invoicePrefix == invoicePrefix)&&(identical(other.invoicePeriodStartDay, invoicePeriodStartDay) || other.invoicePeriodStartDay == invoicePeriodStartDay)&&(identical(other.invoicePeriodEndDay, invoicePeriodEndDay) || other.invoicePeriodEndDay == invoicePeriodEndDay)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.logoBase64, logoBase64) || other.logoBase64 == logoBase64)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,invoicePrefix,isActive,logoBase64,createdAt);
+int get hashCode => Object.hash(runtimeType,id,name,invoicePrefix,invoicePeriodStartDay,invoicePeriodEndDay,isActive,logoBase64,createdAt);
 
 @override
 String toString() {
-  return 'CompanyModel(id: $id, name: $name, invoicePrefix: $invoicePrefix, isActive: $isActive, logoBase64: $logoBase64, createdAt: $createdAt)';
+  return 'CompanyModel(id: $id, name: $name, invoicePrefix: $invoicePrefix, invoicePeriodStartDay: $invoicePeriodStartDay, invoicePeriodEndDay: $invoicePeriodEndDay, isActive: $isActive, logoBase64: $logoBase64, createdAt: $createdAt)';
 }
 
 

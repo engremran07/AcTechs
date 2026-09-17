@@ -1,5 +1,8 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'package:ac_techs/core/models/job_model.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
@@ -35,6 +38,21 @@ class JobShare {
       if (match != null) return match.group(0)!.trim();
     }
     return '';
+  }
+
+  /// Returns a filesystem-safe PNG name containing the invoice and client.
+  static String imageFileName(JobModel job) {
+    String cleanPart(String value, String fallback) {
+      final normalized = AppFormatters.safeText(value)
+          .replaceAll(RegExp(r'[<>:"/\\|?*]'), '')
+          .replaceAll(RegExp(r'\s+'), ' ')
+          .trim();
+      return normalized.isEmpty ? fallback : normalized;
+    }
+
+    final invoice = cleanPart(job.invoiceNumber, 'job');
+    final client = cleanPart(job.clientName, 'client');
+    return '$invoice - $client.png';
   }
 
   /// Composes the shareable multi-line message for [job] using localized
@@ -90,6 +108,11 @@ class JobShare {
                     Navigator.of(sheetContext).pop(_ShareAction.whatsapp),
               ),
               ListTile(
+                leading: const Icon(Icons.image_rounded),
+                title: Text(l.shareAsImage),
+                onTap: () => Navigator.of(sheetContext).pop(_ShareAction.image),
+              ),
+              ListTile(
                 leading: const Icon(Icons.copy_rounded),
                 title: Text(l.copyDetails),
                 onTap: () => Navigator.of(sheetContext).pop(_ShareAction.copy),
@@ -105,6 +128,20 @@ class JobShare {
     switch (action) {
       case _ShareAction.whatsapp:
         await WhatsAppLauncher.shareText(message);
+      case _ShareAction.image:
+        final imageBytes = await _renderImage(message);
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [
+              XFile.fromData(
+                imageBytes,
+                name: imageFileName(job),
+                mimeType: 'image/png',
+              ),
+            ],
+            text: l.jobDetails,
+          ),
+        );
       case _ShareAction.copy:
         await Clipboard.setData(ClipboardData(text: message));
         if (context.mounted) {
@@ -114,6 +151,38 @@ class JobShare {
         }
     }
   }
+
+  static Future<Uint8List> _renderImage(String message) async {
+    const width = 1200.0;
+    const horizontalPadding = 56.0;
+    final textPainter = TextPainter(
+      text: TextSpan(
+        text: message.replaceAll('*', ''),
+        style: const TextStyle(color: Colors.black, fontSize: 42, height: 1.35),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout(maxWidth: width - horizontalPadding * 2);
+    final height = textPainter.height + horizontalPadding * 2;
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    canvas.drawRect(
+      const Rect.fromLTWH(0, 0, width, 12000),
+      Paint()..color = Colors.white,
+    );
+    textPainter.paint(
+      canvas,
+      const Offset(horizontalPadding, horizontalPadding),
+    );
+    final image = await recorder.endRecording().toImage(
+      width.toInt(),
+      height.ceil(),
+    );
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    if (data == null) {
+      throw StateError('Unable to render job details image');
+    }
+    return data.buffer.asUint8List();
+  }
 }
 
-enum _ShareAction { whatsapp, copy }
+enum _ShareAction { whatsapp, image, copy }

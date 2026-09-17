@@ -520,6 +520,132 @@ abstract class AppLocalizations {
   /// **'No valid rows found in the sheet. Check the invoice column.'**
   String get deviceIntakeNoRows;
 
+  /// No description provided for @dailyDispatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Invoice Dispatch'**
+  String get dailyDispatchTitle;
+
+  /// No description provided for @dailyDispatchCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add daily invoice'**
+  String get dailyDispatchCreate;
+
+  /// No description provided for @dailyRequestType.
+  ///
+  /// In en, this message translates to:
+  /// **'Request type'**
+  String get dailyRequestType;
+
+  /// No description provided for @requestInstallation.
+  ///
+  /// In en, this message translates to:
+  /// **'Installation'**
+  String get requestInstallation;
+
+  /// No description provided for @requestServicing.
+  ///
+  /// In en, this message translates to:
+  /// **'Servicing'**
+  String get requestServicing;
+
+  /// No description provided for @requestMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get requestMaintenance;
+
+  /// No description provided for @dailyAssignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignment'**
+  String get dailyAssignment;
+
+  /// No description provided for @unassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get unassigned;
+
+  /// No description provided for @registeredTechnician.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered technician'**
+  String get registeredTechnician;
+
+  /// No description provided for @nameOnlyTechnician.
+  ///
+  /// In en, this message translates to:
+  /// **'Name-only technician'**
+  String get nameOnlyTechnician;
+
+  /// No description provided for @assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get assigned;
+
+  /// No description provided for @accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get accepted;
+
+  /// No description provided for @inProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get inProgress;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @unableToComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to complete'**
+  String get unableToComplete;
+
+  /// No description provided for @cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get cancelled;
+
+  /// No description provided for @disputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disputed'**
+  String get disputed;
+
+  /// No description provided for @closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get closed;
+
+  /// No description provided for @assignedDailyInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'My Daily Assignments'**
+  String get assignedDailyInvoices;
+
+  /// No description provided for @updateStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Update status'**
+  String get updateStatus;
+
+  /// No description provided for @statusNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Status note'**
+  String get statusNote;
+
   /// No description provided for @deviceIntakeInstalledLocked.
   ///
   /// In en, this message translates to:
@@ -1011,6 +1137,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share via WhatsApp'**
   String get shareViaWhatsApp;
+
+  /// No description provided for @shareAsImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as image'**
+  String get shareAsImage;
 
   /// No description provided for @copyDetails.
   ///
@@ -3878,12 +4010,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid & confirmed'**
   String get paidConfirmed;
-
-  /// No description provided for @disputed.
-  ///
-  /// In en, this message translates to:
-  /// **'Disputed'**
-  String get disputed;
 
   /// No description provided for @notYetApproved.
   ///

@@ -132,6 +132,13 @@ class DrawerMenuContent extends ConsumerWidget {
         onTap: () => _navigate(context, '/tech/settlements'),
       ),
       _DrawerMenuItem(
+        icon: Icons.assignment_outlined,
+        label: l.assignedDailyInvoices,
+        isActive: location.startsWith('/tech/daily-assignments'),
+        activeColor: cs.primary,
+        onTap: () => _navigate(context, '/tech/daily-assignments'),
+      ),
+      _DrawerMenuItem(
         icon: Icons.settings_rounded,
         label: l.settings,
         isActive: location.startsWith('/tech/settings'),
@@ -179,6 +186,13 @@ class DrawerMenuContent extends ConsumerWidget {
         isActive: location.startsWith('/admin/devices-intake'),
         activeColor: cs.primary,
         onTap: () => _navigate(context, '/admin/devices-intake'),
+      ),
+      _DrawerMenuItem(
+        icon: Icons.assignment_turned_in_outlined,
+        label: l.dailyDispatchTitle,
+        isActive: location.startsWith('/admin/daily-assignments'),
+        activeColor: cs.primary,
+        onTap: () => _navigate(context, '/admin/daily-assignments'),
       ),
       _DrawerMenuItem(
         icon: Icons.fact_check_outlined,

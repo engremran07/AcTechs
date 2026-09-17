@@ -227,6 +227,69 @@ class AppLocalizationsEn extends AppLocalizations {
       'No valid rows found in the sheet. Check the invoice column.';
 
   @override
+  String get dailyDispatchTitle => 'Daily Invoice Dispatch';
+
+  @override
+  String get dailyDispatchCreate => 'Add daily invoice';
+
+  @override
+  String get dailyRequestType => 'Request type';
+
+  @override
+  String get requestInstallation => 'Installation';
+
+  @override
+  String get requestServicing => 'Servicing';
+
+  @override
+  String get requestMaintenance => 'Maintenance';
+
+  @override
+  String get dailyAssignment => 'Assignment';
+
+  @override
+  String get unassigned => 'Unassigned';
+
+  @override
+  String get registeredTechnician => 'Registered technician';
+
+  @override
+  String get nameOnlyTechnician => 'Name-only technician';
+
+  @override
+  String get assigned => 'Assigned';
+
+  @override
+  String get accepted => 'Accepted';
+
+  @override
+  String get inProgress => 'In progress';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get unableToComplete => 'Unable to complete';
+
+  @override
+  String get cancelled => 'Cancelled';
+
+  @override
+  String get disputed => 'Disputed';
+
+  @override
+  String get closed => 'Closed';
+
+  @override
+  String get assignedDailyInvoices => 'My Daily Assignments';
+
+  @override
+  String get updateStatus => 'Update status';
+
+  @override
+  String get statusNote => 'Status note';
+
+  @override
   String get deviceIntakeInstalledLocked =>
       'Installed rows are matched to a job and can\'t be edited.';
 
@@ -483,6 +546,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareViaWhatsApp => 'Share via WhatsApp';
+
+  @override
+  String get shareAsImage => 'Share as image';
 
   @override
   String get copyDetails => 'Copy details';
@@ -2033,9 +2099,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paidConfirmed => 'Paid & confirmed';
-
-  @override
-  String get disputed => 'Disputed';
 
   @override
   String get notYetApproved => 'Not yet approved';

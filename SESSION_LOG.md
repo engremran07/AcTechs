@@ -1,5 +1,43 @@
 # SESSION_LOG
 
+## 2026-09-15 - Final master audit hardening v2.7.4+120
+
+- Hardened daily dispatch rules against arbitrary admin writes and invalid
+  technician lifecycle transitions.
+- Added required-input validation and localized non-raw provider errors.
+- Full audit identified remaining pre-existing risks: Firestore expression-budget
+  warnings, low local coverage versus the CI 80% threshold, and several older
+  repository/UI hardening gaps documented in the audit artifact.
+
+## 2026-09-15 - Enterprise audit fixes and release v2.7.3+119
+
+- Jobs Excel export now includes dedicated client name, client phone, location,
+  and description columns; regression coverage added.
+- Job sharing now offers WhatsApp text, copied text, or PNG image. PNG names use
+  the invoice and client name with filesystem-safe normalization.
+- Full Flutter suite passed 500/500 and analyzer reported no issues.
+- Firestore rules lint passed; emulator runner reported inner success but still
+  emitted expression-budget warnings, recorded as an open zero-tolerance item.
+- Web built and deployed to Hosting; split ABI APKs built and arm64 was
+  uninstall/install verified on R5GL22RGT9V.
+
+## 2026-09-15 - Daily invoice dispatch domain
+
+- Added separate daily invoice assignment model, repository, providers, admin
+  board, technician assigned view, routes, drawer entries, rules, and indexes.
+- Supports installation, servicing, and maintenance request types plus a broad
+  failure-reason taxonomy and operational status lifecycle.
+- Supports registered and name-only technicians with name/phone snapshots;
+  admins can later reassign name-only records to created accounts.
+- Added one-sheet Daily Dispatch Excel export containing both technician modes.
+- Added model, export, and serialization regression tests; analyzer clean.
+- Firestore rules lint passes. Emulator inner tests pass but existing suite
+  still emits expression-budget warnings that remain a release blocker.
+- Full Flutter suite passed 506/506; Firestore rules and indexes deployed.
+- Current hardening release v2.7.4+120: analyzer clean; 506/506 tests passed;
+  rules/indexes and Hosting deployed; split APKs built; arm64 streamed-installed
+  on R5GL22RGT9V and copied to /sdcard/Download/AcTechs-v2.7.4+120-arm64.apk.
+
 ## 2026-06-17 — Invoice OCR Scan + Daily Devices Intake — v2.7.0+116
 
 **Scope**: Free on-device OCR that scans invoices (camera/gallery) and auto-populates Submit Job

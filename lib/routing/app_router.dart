@@ -17,6 +17,7 @@ import 'package:ac_techs/features/jobs/presentation/job_type_filter_screen.dart'
 import 'package:ac_techs/features/jobs/presentation/monthly_statement_screen.dart';
 import 'package:ac_techs/features/technician/presentation/tech_profile_screen.dart';
 import 'package:ac_techs/features/technician/presentation/reports_hub_screen.dart';
+import 'package:ac_techs/features/technician/presentation/assigned_daily_invoices_screen.dart';
 import 'package:ac_techs/features/technician/presentation/settlement_inbox_screen.dart';
 import 'package:ac_techs/features/admin/presentation/admin_shell.dart';
 import 'package:ac_techs/features/admin/presentation/admin_dashboard_screen.dart';
@@ -25,6 +26,7 @@ import 'package:ac_techs/features/admin/presentation/analytics_screen.dart';
 import 'package:ac_techs/features/admin/presentation/invoice_settlements_screen.dart';
 import 'package:ac_techs/features/admin/presentation/invoice_reconciliation_screen.dart';
 import 'package:ac_techs/features/admin/presentation/device_intake_screen.dart';
+import 'package:ac_techs/features/admin/presentation/daily_invoice_assignments_screen.dart';
 import 'package:ac_techs/features/admin/presentation/monthly_received_invoices_screen.dart';
 import 'package:ac_techs/features/admin/presentation/companies_screen.dart';
 import 'package:ac_techs/features/admin/presentation/team_screen.dart';
@@ -324,6 +326,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ),
           GoRoute(
+            path: '/tech/daily-assignments',
+            pageBuilder: (context, state) => _slideFadePage(
+              pageKey: state.pageKey,
+              child: const AssignedDailyInvoicesScreen(),
+            ),
+          ),
+          GoRoute(
             path: '/tech/settings',
             pageBuilder: (context, state) => _slideFadePage(
               pageKey: state.pageKey,
@@ -375,6 +384,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             pageBuilder: (context, state) => _slideFadePage(
               pageKey: state.pageKey,
               child: const DeviceIntakeScreen(),
+            ),
+          ),
+          GoRoute(
+            path: '/admin/daily-assignments',
+            pageBuilder: (context, state) => _slideFadePage(
+              pageKey: state.pageKey,
+              child: const DailyInvoiceAssignmentsScreen(),
             ),
           ),
           GoRoute(
