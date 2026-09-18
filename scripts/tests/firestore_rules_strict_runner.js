@@ -1,13 +1,14 @@
 const { spawn } = require('child_process');
 
 const command =
-  'firebase emulators:exec --config ../firebase.json --only firestore --project demo-actechs-rules-test "node tests/firestore_rules_test.js && node tests/firestore_rules_settlement_shared_test.js"';
+  'firebase emulators:exec --config ../firebase.json --only firestore --project demo-actechs-rules-test "node tests/firestore_rules_test.js && node tests/firestore_rules_settlement_shared_test.js && node tests/daily_operations_rules_test.js"';
 
 // `firebase emulators:exec` prints this exact line when the inner script exits 0.
 // We use it as the authoritative success signal instead of the outer process exit code
 // because the emulator subprocess may receive SIGINT during shutdown on Windows,
 // causing the outer process to exit non-zero even though all tests passed.
 const SCRIPT_SUCCESS_PATTERN = /Script exited successfully \(code 0\)/;
+const EXPRESSION_BUDGET_PATTERN = /maximum of 1000 expressions|expression limit/i;
 
 const child = spawn(command, {
   shell: true,
@@ -43,6 +44,13 @@ child.on('close', (code) => {
     // Inner script genuinely failed — propagate failure.
     process.exitCode = code || 1;
     return;
+  }
+
+  if (EXPRESSION_BUDGET_PATTERN.test(output)) {
+    console.error(
+      'Firestore rules evaluation exceeded the 1000-expression budget.',
+    );
+    process.exit(1);
   }
 
   console.log('Strict Firestore rules runner passed: inner script reported success.');

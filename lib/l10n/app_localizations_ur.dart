@@ -215,6 +215,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get deviceIntakeUpload => 'کمپنی شیٹ اپ لوڈ کریں';
 
   @override
+  String get deviceIntakeManualAdd => 'انوائس دستی طور پر شامل کریں';
+
+  @override
+  String get deviceIntakeManualSaved => 'دستی انوائس محفوظ اور ملان ہو گئی۔';
+
+  @override
   String get deviceIntakeRefresh => 'دوبارہ ملان کریں';
 
   @override

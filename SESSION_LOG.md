@@ -1,5 +1,25 @@
 # SESSION_LOG
 
+## 2026-09-18 - Scoped quality release hardening v2.7.6+122
+
+- Added manifest-driven coverage scopes and offline Firebase test isolation.
+- Enabled strict Dart analysis with fatal infos and fixed resulting type errors.
+- Added PDF, custom painter, technician form, In/Out, and month-closure tests.
+- Hardened Firestore rule diagnostics and reduced repeated auth/config evaluations.
+- Release proceeds with scoped coverage and Firestore expression-budget gaps explicitly tracked for the next audit cycle.
+
+## 2026-09-18 - Governance and manual intake implementation v2.7.5+121
+
+- Added the deterministic governance synchronization checker and fail-fast
+  `npm run check:governance` script.
+- Added manual one-row Device Intake with client phone, first-class location,
+  device description, date, and reconciliation refresh.
+- Hardened Device Intake Firestore schema/status/soft-delete rules.
+- Added missing desktop admin navigation for Device Intake, Daily Dispatch, and
+  Received Invoices.
+- Analyzer and focused model/export/intake tests pass; full release gates remain
+  subject to the current coverage and emulator-warning policy.
+
 ## 2026-09-15 - Final master audit hardening v2.7.4+120
 
 - Hardened daily dispatch rules against arbitrary admin writes and invalid

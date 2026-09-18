@@ -9,6 +9,40 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
+  '2.7.6': {
+    'en': [
+      'Quality: Scoped coverage and offline Firebase test protections are now enforced in CI',
+      'Fix: Invalid technician job entries keep their input and show inline validation',
+      'Tests: Added report, In/Out, painter, and month-closure regression coverage',
+    ],
+    'ur': [
+      'معیار: اسکوپ شدہ کوریج اور آف لائن فائر بیس ٹیسٹ تحفظات اب CI میں نافذ ہیں',
+      'درستگی: غلط ٹیکنیشن جاب اندراجات کا ڈیٹا برقرار رہتا ہے اور اندرونی تصدیق دکھائی جاتی ہے',
+      'ٹیسٹ: رپورٹ، اِن/آؤٹ، پینٹر اور ماہ بندش کے ریگریشن ٹیسٹ شامل کیے گئے',
+    ],
+    'ar': [
+      'جودة: يتم الآن فرض تغطية النطاق وحماية اختبارات Firebase غير المتصلة في CI',
+      'إصلاح: يحتفظ إدخال مهمة الفني غير الصحيح بالبيانات ويعرض التحقق داخل النموذج',
+      'اختبارات: تمت إضافة اختبارات التقارير والدخل/المصروفات والرسوم وإغلاق الشهر',
+    ],
+  },
+  '2.7.5': {
+    'en': [
+      'New: Add daily Device Intake invoices manually with client contact, location, and device details',
+      'Fix: Desktop admin navigation now exposes Device Intake, Daily Dispatch, and Received Invoices',
+      'Quality: Governance synchronization now detects release-document drift automatically',
+    ],
+    'ur': [
+      'نیا: کلائنٹ رابطہ، مقام اور ڈیوائس تفصیلات کے ساتھ روزانہ ڈیوائس انٹیک انوائس دستی شامل کریں',
+      'درستگی: ڈیسک ٹاپ ایڈمن نیویگیشن میں ڈیوائس انٹیک، روزانہ ڈسپیچ اور موصولہ انوائسز شامل ہیں',
+      'معیار: گورننس ہم آہنگی اب ریلیز دستاویزات کے فرق کو خودکار طور پر پکڑتی ہے',
+    ],
+    'ar': [
+      'جديد: أضف فواتير استلام الأجهزة اليومية يدويًا مع هاتف العميل والموقع وتفاصيل الجهاز',
+      'إصلاح: يعرض تنقل المسؤول على سطح المكتب استلام الأجهزة والتوزيع اليومي والفواتير المستلمة',
+      'جودة: تتحقق مزامنة الحوكمة الآن تلقائيًا من اختلاف مستندات الإصدار',
+    ],
+  },
   '2.7.4': {
     'en': [
       'Security: Daily invoice dispatch now validates assignments and technician status transitions',

@@ -20,7 +20,7 @@ Project: `actechs-d415e` · Package: `com.actechs.pk` · Surfaces: Android APK +
 | # | Gate | Command | Pass criterion |
 | --- | ------ | ------- | ---------------- |
 | 5 | Full suite | `flutter test --coverage` | 100% pass |
-| 6 | Coverage floor | lcov summary on `coverage/lcov.info` | ≥ 80% lines (single source of truth — ci.yml AND audit.yml) |
+| 6 | Scoped coverage contract | `node scripts/tests/coverage_gate.js` | 100% domain/data/state and 85% presentation/shared UI, as defined in `scripts/coverage_scope.json`; missing files, parse errors, unassigned sources, and scope overlap fail |
 | 7 | Rules emulator | `cd scripts; npm test` | all pass; no expression-limit evaluator messages |
 | 8 | Codegen freshness | `dart run build_runner build --delete-conflicting-outputs` (if models changed) | exit 0, no diff surprises |
 | 9 | L10n sync | `flutter gen-l10n` (if ARB changed) + key-parity check en/ur/ar | exit 0; identical key sets |

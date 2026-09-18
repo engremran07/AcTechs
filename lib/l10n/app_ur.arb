@@ -69,6 +69,8 @@
   "deviceIntakeSubtitle": "کسی دن کے لیے کمپنی کی متوقع جابز اپ لوڈ کریں، پھر ٹیکنیشن کی جمع کرائی گئی جابز سے ملان کریں۔",
   "deviceIntakeDate": "انٹیک تاریخ",
   "deviceIntakeUpload": "کمپنی شیٹ اپ لوڈ کریں",
+  "deviceIntakeManualAdd": "انوائس دستی طور پر شامل کریں",
+  "deviceIntakeManualSaved": "دستی انوائس محفوظ اور ملان ہو گئی۔",
   "deviceIntakeRefresh": "دوبارہ ملان کریں",
   "deviceIntakeUploaded": "انٹیک محفوظ اور ملان ہو گیا۔",
   "deviceIntakeUpdated": "ریکارڈ اپ ڈیٹ ہو گیا۔",

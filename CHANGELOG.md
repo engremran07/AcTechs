@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2.7.6+122
+
+- Quality: Added scoped coverage enforcement for domain/state and presentation layers.
+- Security: Added offline Firebase test isolation checks and hardened Firestore rule evaluation diagnostics.
+- Fix: Technician job forms now retain invalid input and display inline validation for missing or malformed data.
+- Tests: Added PDF, painter, In/Out, technician form, and month-closure regression coverage.
+- Release note: Overall coverage and Firestore expression-budget remediation remain tracked for the next hardening cycle.
+
+## 2.7.5+121
+
+- Feat: Daily Device Intake now supports one-by-one manual invoice entry with client phone, location, device description, and date.
+- Fix: Desktop admin navigation now exposes Device Intake, Daily Dispatch, and Received Invoices.
+- Security: Device Intake writes validate schema, identity fields, statuses, and soft-delete behavior in Firestore rules.
+- Quality: Added governance synchronization checks to detect release-document drift before future audits and releases.
+
 ## 2.7.4+120
 
 - Security: Hardened daily invoice dispatch updates with schema, assignment, and technician lifecycle validation.

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/services/pdf_generator.dart';
@@ -275,5 +277,122 @@ void main() {
       expect(bytes, isNotEmpty);
       expect(bytes.length, greaterThan(1000));
     });
+
+    test(
+      'renders every public report shape with representative data',
+      () async {
+        final job = JobModel(
+          id: 'job-1',
+          techId: 'tech-1',
+          techName: 'Tech One',
+          companyId: 'company-1',
+          companyName: 'Company One',
+          invoiceNumber: 'INV-123',
+          clientName: 'Client One',
+          clientContact: '0501234567',
+          acUnits: const [
+            AcUnit(type: 'Split AC', quantity: 2),
+            AcUnit(type: 'Window AC', quantity: 1),
+            AcUnit(type: 'Uninstall Split AC', quantity: 1),
+          ],
+          expenseNote: 'Installation note',
+          isSharedInstall: true,
+          sharedInvoiceSplitUnits: 2,
+          sharedInvoiceWindowUnits: 1,
+          sharedInvoiceBracketCount: 1,
+          sharedDeliveryTeamCount: 2,
+          sharedInvoiceDeliveryAmount: 100,
+          sharedInstallGroupKey: 'company-1-123',
+          charges: const InvoiceCharges(
+            acBracket: true,
+            bracketCount: 1,
+            bracketAmount: 50,
+            deliveryCharge: true,
+            deliveryAmount: 100,
+            deliveryNote: 'Riyadh',
+          ),
+          date: DateTime(2026, 4, 4),
+          status: JobStatus.approved,
+        );
+        final earning = EarningModel(
+          id: 'earning-1',
+          techId: 'tech-1',
+          techName: 'Tech One',
+          category: 'Bracket',
+          amount: 150,
+          note: 'Bonus',
+          date: DateTime(2026, 4, 4),
+        );
+        final expense = ExpenseModel(
+          id: 'expense-1',
+          techId: 'tech-1',
+          techName: 'Tech One',
+          category: 'Petrol',
+          amount: 80,
+          expenseType: 'work',
+          note: 'Fuel',
+          date: DateTime(2026, 4, 4),
+        );
+
+        final reports = <Future<Uint8List>>[
+          PdfGenerator.generateJobsReport(
+            jobs: [job],
+            title: 'Jobs',
+            locale: 'en',
+            technicianName: 'Tech One',
+            fromDate: DateTime(2026, 4, 1),
+            toDate: DateTime(2026, 4, 30),
+          ),
+          PdfGenerator.generateJobsDetailsReport(
+            jobs: [job],
+            title: 'Details',
+            locale: 'ar',
+            sharedInstallerNamesByGroup: const {
+              'company-1-123': ['Tech One', 'Tech Two'],
+            },
+            maxPages: 10,
+          ),
+          PdfGenerator.generateJobInvoice(job: job, locale: 'ur'),
+          PdfGenerator.generateTodayCompanyInvoicesReport(
+            jobs: [job],
+            locale: 'en',
+            reportTitle: 'Invoices',
+            periodLabel: 'April 2026',
+          ),
+          PdfGenerator.generateExpensesReport(
+            earnings: [earning],
+            expenses: [expense],
+            title: 'In Out',
+            locale: 'ar',
+            technicianName: 'Tech One',
+          ),
+          PdfGenerator.generateTodayInOutReport(
+            earnings: [earning],
+            expenses: [expense],
+            locale: 'ur',
+            technicianName: 'Tech One',
+            reportDate: DateTime(2026, 4, 4),
+            monthlyMode: true,
+          ),
+          PdfGenerator.generateEarningsReport(
+            earnings: [earning],
+            title: 'Earnings',
+            locale: 'en',
+            fromDate: DateTime(2026, 4, 1),
+            toDate: DateTime(2026, 4, 30),
+          ),
+          PdfGenerator.generateExpensesDetailedReport(
+            expenses: [expense],
+            title: 'Expenses',
+            locale: 'ar',
+            fromDate: DateTime(2026, 4, 1),
+            toDate: DateTime(2026, 4, 30),
+          ),
+        ];
+
+        final bytes = await Future.wait(reports);
+        expect(bytes, everyElement(isNotEmpty));
+      },
+    );
   });
 }

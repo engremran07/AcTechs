@@ -37,7 +37,7 @@ Current focus: P0 emergency fixes (data removal, CI gate enforcement) + P1 navig
 - JobSearchFilter / UserSearchFilter (phone + job ID search)
 - Tech transfer UI on job_details_screen
 - What's New dialog (once per version, locale-aware)
-- CI: 80% coverage gate, version-drift gate, _changelog gate, Colors.white gate, App Check gate
+- CI: manifest-driven scoped LCOV gate (100% domain/data/state, 85% presentation/shared UI), offline Firebase test guard, version-drift gate, _changelog gate, Colors.white gate, App Check gate
 - Pre-commit hook: skips version bump on docs-only commits
 - docs/PRD.md + docs/ADR.md (10 architecture decisions)
 - 7 new Dart lint rules in analysis_options.yaml
@@ -106,7 +106,7 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 
 ### Priority 2 — Test coverage expansion
 
-Current baseline: 423 tests at ~60% line coverage. Coverage gate enforced at 60% in CI.
+Current baseline: the repository must raise its auditable production Dart scope to 100% line coverage. The centralized `scripts/tests/coverage_gate.js` fails closed on missing files, LCOV parse errors, exclusion drift, and coverage below 100%.
 Areas with low coverage: admin flows, settlement state machine, shared install conflict resolution.
 
 ### Priority 3 — Web surface smoke test

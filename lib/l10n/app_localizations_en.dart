@@ -214,6 +214,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deviceIntakeUpload => 'Upload company sheet';
 
   @override
+  String get deviceIntakeManualAdd => 'Add invoice manually';
+
+  @override
+  String get deviceIntakeManualSaved => 'Manual invoice saved and reconciled.';
+
+  @override
   String get deviceIntakeRefresh => 'Refresh reconciliation';
 
   @override

@@ -213,6 +213,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deviceIntakeUpload => 'رفع ملف الشركة';
 
   @override
+  String get deviceIntakeManualAdd => 'إضافة فاتورة يدويًا';
+
+  @override
+  String get deviceIntakeManualSaved => 'تم حفظ الفاتورة اليدوية ومطابقتها.';
+
+  @override
   String get deviceIntakeRefresh => 'إعادة المطابقة';
 
   @override

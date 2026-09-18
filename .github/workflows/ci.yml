@@ -31,7 +31,6 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -45,6 +44,9 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+
+      - name: Governance synchronization check
+        run: node scripts/tests/governance_sync_check.js
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -66,7 +68,7 @@ jobs:
         run: dart format --output=none --set-exit-if-changed lib/ test/
 
       - name: Flutter analyse
-        run: flutter analyze --no-pub
+        run: flutter analyze --no-pub --fatal-infos
 
   # ── Unit Tests ─────────────────────────────────────────────────────────────
   test:
@@ -88,6 +90,9 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Verify tests are offline isolated
+        run: node scripts/tests/test_environment_guard.js
 
       - name: Create firebase_options stub (for tests)
         run: echo "Ly8gaWdub3JlX2Zvcl9maWxlOiBsaW5lc19sb25nZXJfdGhhbl84MF9jaGFycywgYXZvaWRfY2xhc3Nlc193aXRoX29ubHlfc3RhdGljX21lbWJlcnMKLy8gQ0kgc3R1YiAtIG5vdCB1c2VkIGF0IHJ1bnRpbWUuCmltcG9ydCAncGFja2FnZTpmaXJlYmFzZV9jb3JlL2ZpcmViYXNlX2NvcmUuZGFydCcgc2hvdyBGaXJlYmFzZU9wdGlvbnM7CgpjbGFzcyBEZWZhdWx0RmlyZWJhc2VPcHRpb25zIHsKICBzdGF0aWMgRmlyZWJhc2VPcHRpb25zIGdldCBjdXJyZW50UGxhdGZvcm0gPT4KICAgICAgdGhyb3cgVW5zdXBwb3J0ZWRFcnJvcignQ0kgc3R1YiBvbmx5LicpOwp9Cg==" | base64 --decode > lib/firebase_options.dart
@@ -112,23 +117,8 @@ jobs:
           path: coverage/lcov.info
           retention-days: 7
 
-      - name: Enforce coverage threshold (80%)
-        run: |
-          if ! command -v lcov &> /dev/null; then
-            sudo apt-get install -y lcov --quiet
-          fi
-          SUMMARY=$(lcov --summary coverage/lcov.info 2>&1)
-          COVERAGE=$(echo "$SUMMARY" | grep -oP '[0-9]+\.[0-9]+(?=%)' | head -1)
-          echo "Line coverage: ${COVERAGE}%"
-          if [ -z "$COVERAGE" ]; then
-            echo "ERROR: Could not parse coverage from lcov summary."
-            exit 1
-          fi
-          if (( $(echo "$COVERAGE < 80" | bc -l) )); then
-            echo "FAIL: Line coverage ${COVERAGE}% is below the 80% threshold."
-            exit 1
-          fi
-          echo "PASS: Coverage ${COVERAGE}% meets the 80% threshold."
+      - name: Enforce scoped coverage contract
+        run: node scripts/tests/coverage_gate.js
 
   firestore-rules:
     name: Firestore Rules Tests

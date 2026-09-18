@@ -69,6 +69,8 @@
   "deviceIntakeSubtitle": "ارفع المهام المتوقعة للشركة ليوم معين، ثم طابقها مع ما أرسله الفنيون.",
   "deviceIntakeDate": "تاريخ الاستلام",
   "deviceIntakeUpload": "رفع ملف الشركة",
+  "deviceIntakeManualAdd": "إضافة فاتورة يدويًا",
+  "deviceIntakeManualSaved": "تم حفظ الفاتورة اليدوية ومطابقتها.",
   "deviceIntakeRefresh": "إعادة المطابقة",
   "deviceIntakeUploaded": "تم حفظ الاستلام والمطابقة.",
   "deviceIntakeUpdated": "تم تحديث السجل.",

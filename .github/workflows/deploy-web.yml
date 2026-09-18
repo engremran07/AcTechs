@@ -85,20 +85,8 @@ jobs:
       - name: Flutter test with coverage
         run: flutter test --coverage
 
-      - name: Enforce coverage threshold (80%)
-        run: |
-          sudo apt-get install -y lcov --quiet 2>/dev/null || true
-          COVERAGE=$(lcov --summary coverage/lcov.info 2>&1 | grep -oE '[0-9]+\.[0-9]+%' | head -1 | tr -d '%')
-          if [ -z "$COVERAGE" ]; then
-            echo "❌ Could not parse coverage from lcov.info"
-            exit 1
-          fi
-          echo "Line coverage: ${COVERAGE}%"
-          if (( $(echo "$COVERAGE < 80" | bc -l) )); then
-            echo "❌ Coverage ${COVERAGE}% is below the 80% threshold"
-            exit 1
-          fi
-          echo "✅ Coverage ${COVERAGE}% meets the 80% threshold"
+      - name: Enforce scoped coverage contract
+        run: node scripts/tests/coverage_gate.js
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

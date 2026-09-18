@@ -33,13 +33,14 @@ class AuthRepository {
   final FirebaseAuth auth;
   final FirebaseFirestore firestore;
 
-  Stream<User?> get authStateChanges =>
-      auth.userChanges().asyncMap((user) async {
-        if (user != null && await _shouldSyncProfile(user.uid)) {
-          await _syncProfileFromAuth(user);
-        }
-        return user;
-      });
+  Stream<User?> get authStateChanges => auth.userChanges().map((user) {
+    if (user != null) {
+      // Do not block the auth stream on a profile sync. On web, a stalled
+      // Firestore request must not keep the router on the splash screen.
+      unawaited(_syncProfileIfDue(user));
+    }
+    return user;
+  });
 
   User? get currentUser => auth.currentUser;
 
@@ -129,6 +130,16 @@ class AuthRepository {
       debugPrint('profile sync Firestore error: ${e.code} — ${e.message}');
     } catch (e) {
       debugPrint('profile sync unknown error: $e');
+    }
+  }
+
+  Future<void> _syncProfileIfDue(User user) async {
+    try {
+      if (await _shouldSyncProfile(user.uid)) {
+        await _syncProfileFromAuth(user);
+      }
+    } catch (error) {
+      debugPrint('profile sync scheduling error: $error');
     }
   }
 
@@ -413,7 +424,7 @@ class AuthRepository {
               unawaited(_forceSessionSignOut());
             }
           },
-          onError: (error, stackTrace) {
+          onError: (Object error, StackTrace stackTrace) {
             if (error is FirebaseException &&
                 error.code == 'permission-denied') {
               debugPrint('userStream permission denied for uid=$uid');

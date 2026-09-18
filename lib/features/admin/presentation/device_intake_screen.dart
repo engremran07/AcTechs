@@ -150,6 +150,106 @@ class _DeviceIntakeScreenState extends ConsumerState<DeviceIntakeScreen> {
     AppFeedback.error(context, message: message);
   }
 
+  Future<void> _addManualIntake() async {
+    final l = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).languageCode;
+    final company = _selectedCompany;
+    if (company == null) {
+      _showError(l.selectCompany);
+      return;
+    }
+    final invoiceController = TextEditingController();
+    final nameController = TextEditingController();
+    final phoneController = TextEditingController();
+    final locationController = TextEditingController();
+    final deviceController = TextEditingController();
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l.deviceIntakeManualAdd),
+        scrollable: true,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: invoiceController,
+              decoration: InputDecoration(labelText: l.invoiceNumber),
+            ),
+            TextField(
+              controller: nameController,
+              decoration: InputDecoration(labelText: l.clientName),
+            ),
+            TextField(
+              controller: phoneController,
+              keyboardType: TextInputType.phone,
+              decoration: InputDecoration(labelText: l.clientContact),
+            ),
+            TextField(
+              controller: locationController,
+              decoration: InputDecoration(labelText: l.location),
+            ),
+            TextField(
+              controller: deviceController,
+              decoration: InputDecoration(labelText: l.descriptionLabel),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l.cancel),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (invoiceController.text.trim().isEmpty) return;
+              Navigator.pop(dialogContext, true);
+            },
+            child: Text(l.save),
+          ),
+        ],
+      ),
+    );
+    if (saved != true || !mounted) {
+      invoiceController.dispose();
+      nameController.dispose();
+      phoneController.dispose();
+      locationController.dispose();
+      deviceController.dispose();
+      return;
+    }
+
+    try {
+      final user = ref.read(currentUserProvider).value;
+      await ref
+          .read(deviceIntakeRepositoryProvider)
+          .saveManualIntake(
+            DeviceIntakeModel(
+              companyId: company.id,
+              companyName: company.name,
+              invoiceNumber: InvoiceUtils.normalize(invoiceController.text),
+              customerName: nameController.text.trim(),
+              customerPhone: phoneController.text.trim(),
+              location: locationController.text.trim(),
+              deviceInfo: deviceController.text.trim(),
+              intakeDate: _dayStart,
+              createdBy: user?.uid ?? '',
+              createdAt: DateTime.now(),
+            ),
+          );
+      if (!mounted) return;
+      AppFeedback.success(context, message: l.deviceIntakeManualSaved);
+      await _runReconciliation();
+    } on AppException catch (e) {
+      _showError(e.message(locale));
+    } finally {
+      invoiceController.dispose();
+      nameController.dispose();
+      phoneController.dispose();
+      locationController.dispose();
+      deviceController.dispose();
+    }
+  }
+
   Future<void> _uploadIntake() async {
     final l = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).languageCode;
@@ -440,6 +540,12 @@ class _DeviceIntakeScreenState extends ConsumerState<DeviceIntakeScreen> {
             ),
           ),
           const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: _loading ? null : _addManualIntake,
+            icon: const Icon(Icons.add_task_outlined),
+            label: Text(l.deviceIntakeManualAdd),
+          ),
+          const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: _loading ? null : _uploadIntake,
             icon: _loading
@@ -593,6 +699,11 @@ class _IntakeRowCard extends StatelessWidget {
                 if (intake.customerPhone.isNotEmpty)
                   Text(
                     intake.customerPhone,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                if (intake.location.isNotEmpty)
+                  Text(
+                    intake.location,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 if (intake.deviceInfo.isNotEmpty)

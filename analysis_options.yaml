@@ -11,8 +11,14 @@ include: package:flutter_lints/flutter.yaml
 
 analyzer:
   # Promote critical async violation to error so `flutter analyze` hard-fails on dropped awaits.
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
   errors:
     unawaited_futures: error
+    missing_required_param: error
+    missing_return: error
   # Exclude directories that are not part of the app source.
   exclude:
     - docs/**

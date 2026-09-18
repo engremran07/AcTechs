@@ -29,10 +29,10 @@ class MonthClosureRepository {
   Stream<List<MonthClosureEvent>> watchMonthClosures() {
     return _monthClosuresDoc.snapshots().map((doc) {
       final data = doc.data() ?? const <String, dynamic>{};
-      final entries = (data['entries'] as List?) ?? const [];
+      final entries = (data['entries'] as List<dynamic>?) ?? const <dynamic>[];
       final parsed =
           entries
-              .whereType<Map>()
+              .whereType<Map<Object?, Object?>>()
               .map(
                 (entry) => MonthClosureEvent.fromMap(
                   entry.map((key, value) => MapEntry(key.toString(), value)),

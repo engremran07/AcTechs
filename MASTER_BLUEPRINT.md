@@ -4,7 +4,7 @@
 
 - Project: AC Techs
 - Date: 2026-09-15
-- Current app version: 2.7.4+120
+- Current app version: 2.7.6+122
 - Release surfaces: Android APK and Flutter web
 - Backend: Firebase Auth, Cloud Firestore, Hosting, App Check
 
@@ -20,7 +20,7 @@ These domains are intentionally separate. Expense and earning data never live in
 
 ## Navigation model
 
-- Technician shell routes are root tabs: `/tech`, `/tech/submit`, `/tech/inout`, `/tech/history`, `/tech/settings`
+- Technician shell routes are root tabs: `/tech`, `/tech/submit`, `/tech/inout`, `/tech/history`, `/tech/reports`
 - Admin shell routes are root tabs: `/admin`, `/admin/approvals`, `/admin/analytics`, `/admin/team`
 - Detail or pushed routes must preserve back stack with `context.push()` or `context.pop()`
 - Shell-root tab changes use `context.go()`

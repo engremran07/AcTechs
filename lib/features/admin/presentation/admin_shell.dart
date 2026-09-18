@@ -39,10 +39,13 @@ class _AdminShellState extends State<AdminShell> {
     if (location.startsWith('/admin/all-jobs')) return 4;
     if (location.startsWith('/admin/companies')) return 5;
     if (location.startsWith('/admin/import')) return 6;
-    if (location.startsWith('/admin/settlements')) return 7;
-    if (location.startsWith('/admin/reconcile')) return 8;
-    if (location.startsWith('/admin/settings')) return 9;
-    if (location.startsWith('/admin/flush')) return 10;
+    if (location.startsWith('/admin/devices-intake')) return 7;
+    if (location.startsWith('/admin/daily-assignments')) return 8;
+    if (location.startsWith('/admin/settlements')) return 9;
+    if (location.startsWith('/admin/received-invoices')) return 10;
+    if (location.startsWith('/admin/reconcile')) return 11;
+    if (location.startsWith('/admin/settings')) return 12;
+    if (location.startsWith('/admin/flush')) return 13;
     if (location.startsWith('/admin/jobs/filter/')) return -1;
     if (location.startsWith('/admin/job/')) return -1;
     return 0;
@@ -65,12 +68,18 @@ class _AdminShellState extends State<AdminShell> {
       case 6:
         context.push('/admin/import');
       case 7:
-        context.push('/admin/settlements');
+        context.push('/admin/devices-intake');
       case 8:
-        context.push('/admin/reconcile');
+        context.push('/admin/daily-assignments');
       case 9:
-        context.push('/admin/settings');
+        context.push('/admin/settlements');
       case 10:
+        context.push('/admin/received-invoices');
+      case 11:
+        context.push('/admin/reconcile');
+      case 12:
+        context.push('/admin/settings');
+      case 13:
         context.push('/admin/flush');
     }
   }
@@ -147,7 +156,7 @@ class _AdminShellState extends State<AdminShell> {
     );
 
     if (isDesktop) {
-      // Desktop: NavigationDrawer with all 11 admin routes
+      // Desktop: NavigationDrawer with all admin operational routes
       return Scaffold(
         body: Row(
           children: [
@@ -202,9 +211,26 @@ class _AdminShellState extends State<AdminShell> {
                     label: Text(l.importHistoryData),
                   ),
                   NavigationDrawerDestination(
+                    icon: const Icon(Icons.inventory_2_outlined),
+                    selectedIcon: const Icon(Icons.inventory_2_rounded),
+                    label: Text(l.deviceIntakeTitle),
+                  ),
+                  NavigationDrawerDestination(
+                    icon: const Icon(Icons.assignment_turned_in_outlined),
+                    selectedIcon: const Icon(
+                      Icons.assignment_turned_in_rounded,
+                    ),
+                    label: Text(l.dailyDispatchTitle),
+                  ),
+                  NavigationDrawerDestination(
                     icon: const Icon(Icons.receipt_long_outlined),
                     selectedIcon: const Icon(Icons.receipt_long_rounded),
                     label: Text(l.settlements),
+                  ),
+                  NavigationDrawerDestination(
+                    icon: const Icon(Icons.fact_check_outlined),
+                    selectedIcon: const Icon(Icons.fact_check_rounded),
+                    label: Text(l.reconcileInvoices),
                   ),
                   NavigationDrawerDestination(
                     icon: const Icon(Icons.assignment_turned_in_outlined),

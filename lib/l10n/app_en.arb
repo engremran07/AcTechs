@@ -69,6 +69,8 @@
   "deviceIntakeSubtitle": "Upload a company's expected jobs for a day, then reconcile against technician submissions.",
   "deviceIntakeDate": "Intake date",
   "deviceIntakeUpload": "Upload company sheet",
+  "deviceIntakeManualAdd": "Add invoice manually",
+  "deviceIntakeManualSaved": "Manual invoice saved and reconciled.",
   "deviceIntakeRefresh": "Refresh reconciliation",
   "deviceIntakeUploaded": "Intake saved and reconciled.",
   "deviceIntakeUpdated": "Record updated.",

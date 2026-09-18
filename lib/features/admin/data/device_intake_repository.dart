@@ -61,6 +61,25 @@ class DeviceIntakeRepository {
     }
   }
 
+  /// Creates or updates one manually entered intake row using the same
+  /// deterministic identity as Excel imports.
+  Future<String> saveManualIntake(DeviceIntakeModel record) async {
+    if (record.companyId.trim().isEmpty ||
+        record.invoiceNumber.trim().isEmpty ||
+        record.intakeDate == null) {
+      throw DeviceIntakeException.saveFailed();
+    }
+    try {
+      final id = _docId(record.companyId, record.invoiceNumber);
+      final payload = record.toFirestore()
+        ..['updatedAt'] = FieldValue.serverTimestamp();
+      await _ref.doc(id).set(payload, SetOptions(merge: true));
+      return id;
+    } on FirebaseException catch (_) {
+      throw DeviceIntakeException.saveFailed();
+    }
+  }
+
   /// Fetches non-deleted intake records for a company within an optional date
   /// range. Capped at 1000 to protect free-tier read budget.
   Future<List<DeviceIntakeModel>> fetchIntakeForCompany(

@@ -47,7 +47,7 @@ void main() {
       'clientName': 'Client $id',
       'clientContact': '',
       'acUnits': splitQty <= 0
-          ? const []
+          ? const <Map<String, dynamic>>[]
           : [
               {'type': AppConstants.unitTypeSplitAc, 'quantity': splitQty},
             ],

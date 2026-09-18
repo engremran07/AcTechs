@@ -496,6 +496,18 @@ abstract class AppLocalizations {
   /// **'Upload company sheet'**
   String get deviceIntakeUpload;
 
+  /// No description provided for @deviceIntakeManualAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add invoice manually'**
+  String get deviceIntakeManualAdd;
+
+  /// No description provided for @deviceIntakeManualSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual invoice saved and reconciled.'**
+  String get deviceIntakeManualSaved;
+
   /// No description provided for @deviceIntakeRefresh.
   ///
   /// In en, this message translates to:

@@ -24,6 +24,8 @@
 
 ## Coverage notes
 
-- CI enforces a 60% minimum line coverage floor.
+- CI enforces the checked-in scoped coverage contract through `scripts/tests/coverage_gate.js` and `scripts/coverage_scope.json`: 100% for domain/data/state code and 85% for presentation/shared UI. Generated `*.g.dart`, `*.freezed.dart`, localization/configuration glue, conditional file-picker glue, and bootstrap runtime glue are excluded only by the manifest; missing, malformed, unassigned, or overlapping LCOV sources fail the gate.
+- Flutter screens are verified by behavior and flow tests rather than framework-painting line counts. Tests must use `fake_cloud_firestore` or the Local Emulator Suite; production Firebase identifiers and endpoints are forbidden in test sources.
+- Web and Android remain separate runtime gates: CI performs strict analysis, test isolation checks, web compilation, and Android compilation; Hosting/release workflows perform the corresponding production builds.
 - Coverage is treated as a regression floor, not a final target.
 - Widget tests are preferred for navigation, tap targets, loading states, and layout regressions.

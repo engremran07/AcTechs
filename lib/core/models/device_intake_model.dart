@@ -41,6 +41,7 @@ class DeviceIntakeModel {
     this.invoiceNumber = '',
     this.customerName = '',
     this.customerPhone = '',
+    this.location = '',
     this.deviceInfo = '',
     this.intakeDate,
     this.status = DeviceIntakeStatus.pending,
@@ -62,6 +63,7 @@ class DeviceIntakeModel {
   final String invoiceNumber;
   final String customerName;
   final String customerPhone;
+  final String location;
 
   /// Free-text device/unit description from the company sheet (optional).
   final String deviceInfo;
@@ -91,6 +93,7 @@ class DeviceIntakeModel {
       invoiceNumber: (json['invoiceNumber'] ?? '').toString(),
       customerName: (json['customerName'] ?? '').toString(),
       customerPhone: (json['customerPhone'] ?? '').toString(),
+      location: (json['location'] ?? '').toString(),
       deviceInfo: (json['deviceInfo'] ?? '').toString(),
       intakeDate: _timestampFromJson(json['intakeDate']),
       status: DeviceIntakeStatus.fromValue(json['status']?.toString()),
@@ -117,6 +120,7 @@ class DeviceIntakeModel {
       'invoiceNumber': invoiceNumber,
       'customerName': customerName,
       'customerPhone': customerPhone,
+      'location': location,
       'deviceInfo': deviceInfo,
       'intakeDate': _timestampToJson(intakeDate),
       'status': status.firestoreValue,
@@ -137,6 +141,7 @@ class DeviceIntakeModel {
   }
 
   DeviceIntakeModel copyWith({
+    String? location,
     DeviceIntakeStatus? status,
     String? remarks,
     String? matchedJobId,
@@ -148,6 +153,7 @@ class DeviceIntakeModel {
       invoiceNumber: invoiceNumber,
       customerName: customerName,
       customerPhone: customerPhone,
+      location: location ?? this.location,
       deviceInfo: deviceInfo,
       intakeDate: intakeDate,
       status: status ?? this.status,

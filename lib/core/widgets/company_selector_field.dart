@@ -14,6 +14,7 @@ class CompanySelectorField extends StatelessWidget {
     this.labelText,
     this.hintText,
     this.prefixIcon,
+    this.validator,
   });
 
   final List<CompanyModel> companies;
@@ -24,6 +25,7 @@ class CompanySelectorField extends StatelessWidget {
   final String? labelText;
   final String? hintText;
   final Widget? prefixIcon;
+  final FormFieldValidator<String>? validator;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +51,7 @@ class CompanySelectorField extends StatelessWidget {
               color: ArcticTheme.arcticTextSecondary,
             ),
       ),
+      validator: validator,
       items: [
         if (includeNoCompanyOption)
           DropdownMenuItem<String>(

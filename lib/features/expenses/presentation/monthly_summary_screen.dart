@@ -898,7 +898,7 @@ class _MonthlySummaryScreenState extends ConsumerState<MonthlySummaryScreen> {
 
   Widget _buildEarningsBreakdown(
     BuildContext context,
-    AsyncValue earningsAsync,
+    AsyncValue<List<EarningModel>> earningsAsync,
   ) {
     final l = AppLocalizations.of(context)!;
     final earnings = earningsAsync.value ?? [];
@@ -967,7 +967,7 @@ class _MonthlySummaryScreenState extends ConsumerState<MonthlySummaryScreen> {
 
   Widget _buildExpensesBreakdown(
     BuildContext context,
-    AsyncValue expensesAsync,
+    AsyncValue<List<ExpenseModel>> expensesAsync,
   ) {
     final l = AppLocalizations.of(context)!;
     final expenses = expensesAsync.value ?? [];
@@ -1093,7 +1093,7 @@ class _MonthlySummaryScreenState extends ConsumerState<MonthlySummaryScreen> {
 
   Widget _buildInstallationsBreakdown(
     BuildContext context,
-    AsyncValue jobsAsync,
+    AsyncValue<List<JobModel>> jobsAsync,
   ) {
     final l = AppLocalizations.of(context)!;
     final jobs = jobsAsync.value ?? [];

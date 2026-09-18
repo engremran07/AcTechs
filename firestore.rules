@@ -35,15 +35,16 @@ service cloud.firestore {
       return !(d.isActive is bool) || d.isActive == true;
     }
 
+    function isUserAdmin(d) {
+      return isUserActive(d) && d.get('role', '') == 'admin';
+    }
+
     // Helper: check if caller is admin.
     // Uses && short-circuit so userData() is only evaluated when userExists() is true,
     // eliminating the conditional-get ternary that the static analyser cannot model.
     // Multiple userData() calls are safe: Firestore deduplicates same-path reads per evaluation.
     function isAdmin() {
-      return userExists() &&
-        isUserActive(userData()) &&
-        userData().role is string &&
-        userData().role == 'admin';  // Only lowercase-normalised role; 'ADMIN' from console will not match
+      return userExists() && isUserAdmin(userData());
     }
 
     // Helper: check if caller is an authenticated, active user (any role).
@@ -61,32 +62,28 @@ service cloud.firestore {
 
     function jobApprovalRequired() {
       return !exists(approvalConfigDocPath()) ||
-        !(approvalConfigData().jobApprovalRequired is bool) ||
-        approvalConfigData().jobApprovalRequired;
+        approvalConfigData().get('jobApprovalRequired', true) != false;
     }
 
     function inOutApprovalRequired() {
       return !exists(approvalConfigDocPath()) ||
-        !(approvalConfigData().inOutApprovalRequired is bool) ||
-        approvalConfigData().inOutApprovalRequired;
+        approvalConfigData().get('inOutApprovalRequired', true) != false;
     }
 
     function sharedJobApprovalRequired() {
       return !exists(approvalConfigDocPath()) ||
-        !(approvalConfigData().sharedJobApprovalRequired is bool) ||
-        approvalConfigData().sharedJobApprovalRequired;
+        approvalConfigData().get('sharedJobApprovalRequired', true) != false;
     }
 
     function hasLockedBefore() {
       return exists(approvalConfigDocPath()) &&
-        approvalConfigData().keys().hasAny(['lockedBefore']) &&
-        approvalConfigData().lockedBefore is timestamp;
+        approvalConfigData().get('lockedBefore', null) is timestamp;
     }
 
     function dateIsUnlocked(dateValue) {
       return !(dateValue is timestamp) ||
         !hasLockedBefore() ||
-        dateValue >= approvalConfigData().lockedBefore;
+        dateValue >= approvalConfigData().get('lockedBefore', null);
     }
 
     function isSharedJobCreate() {
@@ -566,12 +563,51 @@ service cloud.firestore {
         ]);
     }
 
+    function techJobArchiveAllowed() {
+      return isActiveUser() &&
+        resource.data.techId == request.auth.uid &&
+        dateIsUnlocked(resource.data.date) &&
+        resource.data.status != 'approved' &&
+        !(resource.data.isSharedInstall is bool && resource.data.isSharedInstall) &&
+        request.resource.data.isDeleted == true &&
+        request.resource.data.deletedAt is timestamp &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'isDeleted', 'deletedAt'
+        ]);
+    }
+
+    function adminJobRestoreAllowed() {
+      return request.resource.data.isDeleted == false &&
+        request.resource.data.deletedAt == null &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'isDeleted', 'deletedAt'
+        ]);
+    }
+
+    function adminJobUpdateAllowed() {
+      return resource.data.status == 'approved'
+        ? (adminSettlementUpdate() || adminApprovedJobUpdate() ||
+          adminJobTransferAllowed() || adminTransferApprovalAllowed() ||
+          adminTransferRejectionAllowed() || adminJobRestoreAllowed())
+        : (adminGeneralJobUpdateAllowed() || adminJobTransferAllowed() ||
+          adminTransferApprovalAllowed() || adminTransferRejectionAllowed() ||
+          adminJobRestoreAllowed());
+    }
+
+    function technicianJobUpdateAllowed() {
+      return resource.data.status == 'approved'
+        ? (technicianSettlementUpdate() || technicianApprovalFlowUpdate() ||
+          techTransferRequestAllowed() || techCancelTransferAllowed() ||
+          techDirectTransferAllowed() || techJobArchiveAllowed())
+        : (technicianApprovalFlowUpdate() || techTransferRequestAllowed() ||
+          techCancelTransferAllowed() || techDirectTransferAllowed() ||
+          techJobArchiveAllowed());
+    }
+
     function jobUpdateAllowed() {
       return isAdmin()
-        ? (adminSettlementUpdate() || adminGeneralJobUpdateAllowed() || adminApprovedJobUpdate() ||
-           adminJobTransferAllowed() || adminTransferApprovalAllowed() || adminTransferRejectionAllowed())
-        : (technicianSettlementUpdate() || technicianApprovalFlowUpdate() ||
-           techTransferRequestAllowed() || techCancelTransferAllowed() || techDirectTransferAllowed());
+        ? adminJobUpdateAllowed()
+        : technicianJobUpdateAllowed();
     }
 
     function validAdminSettlementTransition() {
@@ -1048,25 +1084,7 @@ service cloud.firestore {
         ? adminJobCreateAllowed()
         : technicianJobCreateAllowed();
 
-      allow update: if jobUpdateAllowed() ||
-      // Tech soft-archive: set isDeleted=true only, must not be approved, date
-      // unlocked, and must not be a shared install (aggregate counter rollback
-      // is not supported on the free tier — see CLAUDE.md "Archive Interaction").
-      (isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        dateIsUnlocked(resource.data.date) &&
-        resource.data.status != 'approved' &&
-        !(resource.data.isSharedInstall is bool && resource.data.isSharedInstall) &&
-        request.resource.data.isDeleted == true &&
-        request.resource.data.deletedAt is timestamp &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
-      ) ||
-      // Admin restore: clear isDeleted flag
-      (isAdmin() &&
-        request.resource.data.isDeleted == false &&
-        request.resource.data.deletedAt == null &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
-      );
+      allow update: if jobUpdateAllowed();
 
       allow delete: if isAdmin() ||
         (isActiveUser() &&
@@ -1113,9 +1131,60 @@ service cloud.firestore {
     // reconciled against the jobs collection. Not technician-facing.
     match /device_intake/{intakeId} {
       allow read: if isAdmin();
-      allow create: if isAdmin();
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+      allow create: if isAdmin() &&
+        request.resource.data.keys().hasOnly([
+          'companyId',
+          'companyName',
+          'invoiceNumber',
+          'customerName',
+          'customerPhone',
+          'location',
+          'deviceInfo',
+          'intakeDate',
+          'status',
+          'remarks',
+          'matchedJobId',
+          'createdBy',
+          'createdAt',
+          'updatedAt',
+          'isDeleted',
+          'deletedAt'
+        ]) &&
+        request.resource.data.companyId is string &&
+        request.resource.data.companyId.size() > 0 &&
+        request.resource.data.invoiceNumber is string &&
+        request.resource.data.invoiceNumber.size() > 0 &&
+        request.resource.data.intakeDate is timestamp &&
+        request.resource.data.status in ['pending', 'installed', 'unsuccessful'] &&
+        request.resource.data.isDeleted == false;
+      allow update: if isAdmin() &&
+        request.resource.data.keys().hasOnly([
+          'companyId',
+          'companyName',
+          'invoiceNumber',
+          'customerName',
+          'customerPhone',
+          'location',
+          'deviceInfo',
+          'intakeDate',
+          'status',
+          'remarks',
+          'matchedJobId',
+          'createdBy',
+          'createdAt',
+          'updatedAt',
+          'isDeleted',
+          'deletedAt'
+        ]) &&
+        request.resource.data.companyId == resource.data.companyId &&
+        request.resource.data.invoiceNumber == resource.data.invoiceNumber &&
+        request.resource.data.intakeDate == resource.data.intakeDate &&
+        request.resource.data.status in ['pending', 'installed', 'unsuccessful'] &&
+        request.resource.data.updatedAt is timestamp &&
+        (request.resource.data.isDeleted == false ||
+          (request.resource.data.isDeleted == true &&
+            request.resource.data.deletedAt is timestamp));
+      allow delete: if false;
     }
 
     // ─── Daily Invoice Assignments ───
