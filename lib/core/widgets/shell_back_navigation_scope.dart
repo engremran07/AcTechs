@@ -33,10 +33,12 @@ class _ShellBackNavigationScopeState extends State<ShellBackNavigationScope> {
 
   @override
   Widget build(BuildContext context) {
-    final canSystemPop =
-        ModalRoute.of(context)?.canPop ??
-        Navigator.maybeOf(context)?.canPop() ??
-        false;
+    final drawer = ZoomDrawerScope.maybeOf(context);
+    final canSystemPop = drawer?.isOpen == true
+        ? false
+        : ModalRoute.of(context)?.canPop ??
+              Navigator.maybeOf(context)?.canPop() ??
+              false;
 
     return PopScope(
       canPop: canSystemPop,
@@ -47,7 +49,6 @@ class _ShellBackNavigationScopeState extends State<ShellBackNavigationScope> {
         }
 
         // Close the drawer first if it's open.
-        final drawer = ZoomDrawerScope.maybeOf(context);
         if (drawer != null && drawer.isOpen) {
           drawer.close();
           return;

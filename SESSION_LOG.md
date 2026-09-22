@@ -1,5 +1,35 @@
 # SESSION_LOG
 
+## 2026-09-22 - Release v2.7.8+124 blocked by quality gates
+
+- Prepared synchronized release metadata for 2.7.8+124 and ran the full Flutter suite (519/519) plus analyzer (clean).
+- Scoped coverage gate failed at 25.41%: domain-data-state 48.03%/100%, presentation 13.26%/85%, shared-ui 16.90%/85%.
+- Firestore strict lint passed, but emulator tests still exceed the 1,000-expression evaluation budget and exit non-zero.
+- APK split-per-ABI build, web build, Firestore deploy, and Hosting deploy were intentionally not run while release gates remain failed.
+- Existing Hosting behavior requires a separate runtime/browser verification after the web build is unblocked; no new web deployment was claimed.
+
+## 2026-09-22 - Release v2.7.8+124 preparation
+
+- Bumped `pubspec.yaml` to 2.7.8+124 before release builds.
+- Synchronized CHANGELOG, MASTER_BLUEPRINT, and tri-lingual What's New metadata.
+- Release scope includes the v21 drawer/navigation hardening and fail-closed APK workflow changes.
+
+## 2026-09-22 - Ultimate audit v21 navigation and release hardening
+
+- Added a shared mobile drawer trigger for shell routes that lacked a screen-level menu action.
+- Fixed drawer-first back behavior and invalid admin mobile tab selection on pushed routes.
+- Exposed existing statement, profile, daily-assignment, and shared-install routes in the applicable navigation surfaces.
+- Made release APK workflows fail closed when production signing credentials are absent; aligned manual APK workflow with governance and coverage gates.
+- Wrote `docs/audits/ultimate_master_audit_report_v21.txt` with verified checks and remaining blockers.
+- Validation: `flutter analyze --no-pub` clean, widget suite 23/23, governance check passed, test-environment guard passed.
+
+## 2026-09-22 - Service release governance + invoice fix hardening v2.7.7+123
+
+- Fixed the technician invoice-edit claim reconciliation path in the repository so old and new invoice claims are released and reserved transaction-safely.
+- Hardened `scripts/setup_users.js` to require environment-based Firebase credentials and project-scoped configuration, removing the embedded default-password pattern from the repo.
+- Synced the release metadata across `CHANGELOG.md`, `MASTER_BLUEPRINT.md`, `SESSION_LOG.md`, and the in-app changelog to the current version and build state.
+- Validated the repo governance file and the focused job repository regression suite after the fix set.
+
 ## 2026-09-18 - Scoped quality release hardening v2.7.6+122
 
 - Added manifest-driven coverage scopes and offline Firebase test isolation.

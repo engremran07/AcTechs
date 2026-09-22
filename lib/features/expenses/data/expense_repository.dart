@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ac_techs/core/models/models.dart';
@@ -6,13 +7,17 @@ import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/features/settings/data/period_lock_guard.dart';
 
 final expenseRepositoryProvider = Provider<ExpenseRepository>((ref) {
-  return ExpenseRepository(firestore: FirebaseFirestore.instance);
+  return ExpenseRepository(
+    firestore: FirebaseFirestore.instance,
+    auth: FirebaseAuth.instance,
+  );
 });
 
 class ExpenseRepository {
-  ExpenseRepository({required this.firestore});
+  ExpenseRepository({required this.firestore, this.auth});
 
   final FirebaseFirestore firestore;
+  final FirebaseAuth? auth;
 
   List<ExpenseModel> _activeExpensesFromSnapshot(
     QuerySnapshot<Map<String, dynamic>> snap,
@@ -128,7 +133,30 @@ class ExpenseRepository {
       // is false, all new entries are auto-approved; blocking update on approved
       // status would make all edits permanently forbidden. Firestore rules are
       // the authoritative gate.
-      await _ref.doc(expense.id).update(expense.toFirestore());
+      final docRef = _ref.doc(expense.id);
+      final nextData = expense.toFirestore();
+      await firestore.runTransaction((tx) async {
+        final snapshot = await tx.get(docRef);
+        final previousData = snapshot.data() ?? <String, dynamic>{};
+        final changedFields = nextData.keys
+            .where((key) => previousData[key] != nextData[key])
+            .toList(growable: false);
+        final previousValues = <String, dynamic>{
+          for (final key in changedFields) key: previousData[key],
+        };
+        final newValues = <String, dynamic>{
+          for (final key in changedFields) key: nextData[key],
+        };
+        tx.update(docRef, nextData);
+        tx.set(_historyRef(expense.id).doc(), {
+          'changedBy': auth?.currentUser?.uid ?? expense.techId,
+          'changedAt': FieldValue.serverTimestamp(),
+          'action': 'technician_edit',
+          'changedFields': changedFields,
+          'previousValues': previousValues,
+          'newValues': newValues,
+        });
+      });
     } on ExpenseException {
       rethrow;
     } on PeriodException {

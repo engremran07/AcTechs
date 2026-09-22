@@ -399,6 +399,73 @@ class JobRepository {
     });
   }
 
+  Future<void> _reconcileInvoiceClaimForEdit(
+    Transaction tx,
+    JobModel existingJob,
+    JobModel updatedJob,
+    String normalizedInvoice,
+  ) async {
+    final previousInvoice = InvoiceUtils.normalize(existingJob.invoiceNumber);
+    if (previousInvoice.isEmpty || previousInvoice == normalizedInvoice) {
+      return;
+    }
+
+    final previousClaimRef = _invoiceClaimsRef.doc(
+      _invoiceClaimDocId(previousInvoice),
+    );
+    final nextClaimRef = _invoiceClaimsRef.doc(
+      _invoiceClaimDocId(normalizedInvoice),
+    );
+
+    final previousClaimSnap = await tx.get(previousClaimRef);
+    final nextClaimSnap = await tx.get(nextClaimRef);
+
+    if (previousClaimSnap.exists) {
+      final claim = previousClaimSnap.data() ?? <String, dynamic>{};
+      final nextCount = _readInvoiceClaimCount(claim) - 1;
+      if (nextCount <= 0) {
+        tx.delete(previousClaimRef);
+      } else {
+        tx.update(previousClaimRef, {
+          'activeJobCount': nextCount,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+      }
+    }
+
+    if (!nextClaimSnap.exists) {
+      tx.set(nextClaimRef, {
+        'invoiceNumber': normalizedInvoice,
+        'companyId': updatedJob.companyId,
+        'companyName': updatedJob.companyName,
+        'reuseMode': _invoiceReuseModeFor(updatedJob),
+        'activeJobCount': 1,
+        'createdBy': updatedJob.techId,
+        'createdAt': FieldValue.serverTimestamp(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+      return;
+    }
+
+    final claim = nextClaimSnap.data() ?? <String, dynamic>{};
+    final claimedCompanyId = (claim['companyId'] as String? ?? '').trim();
+    final reuseMode = (claim['reuseMode'] as String? ?? '').trim();
+    final requestedMode = _invoiceReuseModeFor(updatedJob);
+
+    if (claimedCompanyId != updatedJob.companyId) {
+      throw JobException.duplicateInvoice();
+    }
+    if (requestedMode != _invoiceReuseModeShared ||
+        reuseMode != _invoiceReuseModeShared) {
+      throw JobException.duplicateInvoice();
+    }
+
+    tx.update(nextClaimRef, {
+      'activeJobCount': _readInvoiceClaimCount(claim) + 1,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
   void _releaseInvoiceClaimFromSnapshot(
     Transaction tx,
     DocumentReference<Map<String, dynamic>> claimRef,
@@ -1105,15 +1172,25 @@ class JobRepository {
       // Approved shared installs fall through to the aggregate-delta path below.
       if ((canEditDirectApproved && !existing.isSharedInstall) ||
           (canEditPending && !existing.isSharedInstall)) {
-        // No aggregate update needed for solo jobs.
-        await jobRef.update(data);
-        await jobRef.collection(AppConstants.historySubCollection).add({
-          'changedBy': updated.techId,
-          'changedAt': FieldValue.serverTimestamp(),
-          'previousStatus': existing.status.name,
-          'newStatus': nextStatus.name,
-          'flow': 'approval',
-          'action': 'technician_edit',
+        // No aggregate update needed for solo jobs, but invoice-number edits must
+        // still release the old claim and reserve the new one before the direct
+        // Firestore write returns.
+        await firestore.runTransaction((tx) async {
+          await _reconcileInvoiceClaimForEdit(
+            tx,
+            existing,
+            updated,
+            normalizedInvoice,
+          );
+          tx.update(jobRef, data);
+          tx.set(jobRef.collection(AppConstants.historySubCollection).doc(), {
+            'changedBy': updated.techId,
+            'changedAt': FieldValue.serverTimestamp(),
+            'previousStatus': existing.status.name,
+            'newStatus': nextStatus.name,
+            'flow': 'approval',
+            'action': 'technician_edit',
+          });
         });
         return nextStatus;
       }
@@ -1432,7 +1509,12 @@ class JobRepository {
 
       if (!updated.isSharedInstall) {
         await firestore.runTransaction((tx) async {
-          await _reserveInvoiceClaim(tx, updated, normalizedInvoice);
+          await _reconcileInvoiceClaimForEdit(
+            tx,
+            existing,
+            updated,
+            normalizedInvoice,
+          );
           tx.update(jobRef, data);
           tx.set(jobRef.collection(AppConstants.historySubCollection).doc(), {
             'changedBy': updated.techId,
@@ -1528,7 +1610,12 @@ class JobRepository {
           _sharedAggregateDocId(resolvedGroupKey),
         );
         final aggregateSnap = await tx.get(aggregateRef);
-        await _reserveInvoiceClaim(tx, updated, normalizedInvoice);
+        await _reconcileInvoiceClaimForEdit(
+          tx,
+          existing,
+          updated,
+          normalizedInvoice,
+        );
 
         var consumedSplitUnits = 0;
         var consumedWindowUnits = 0;

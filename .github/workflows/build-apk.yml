@@ -207,11 +207,11 @@ jobs:
         env:
           KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
         run: |
-          if [ -n "$KEYSTORE_FILE" ]; then
-            echo "$KEYSTORE_FILE" | base64 --decode > android/app/release.keystore
-          else
-            echo "⚠️  KEYSTORE_FILE secret not set — release APK will use debug signing."
+          if [ -z "$KEYSTORE_FILE" ]; then
+            echo "KEYSTORE_FILE secret is required for release APK signing."
+            exit 1
           fi
+          echo "$KEYSTORE_FILE" | base64 --decode > android/app/release.keystore
 
       - name: Write key.properties
         if: inputs.build_type == 'release'
@@ -221,18 +221,23 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
-          if [ -n "$KEYSTORE_FILE" ]; then
-            cat > android/key.properties <<EOF
+          if [ -z "$KEYSTORE_FILE" ]; then
+            echo "KEYSTORE_FILE secret is required for release APK signing."
+            exit 1
+          fi
+          cat > android/key.properties <<EOF
           storePassword=$KEYSTORE_PASSWORD
           keyPassword=$KEY_PASSWORD
           keyAlias=$KEY_ALIAS
           storeFile=release.keystore
           EOF
-          fi
 
       # ── Flutter dependencies ──────────────────────────────────────────────
       - name: Install Flutter dependencies
         run: flutter pub get
+
+      - name: Governance synchronization check
+        run: node scripts/tests/governance_sync_check.js
 
       - name: Flutter analyse
         run: flutter analyze --no-pub
@@ -286,8 +291,11 @@ jobs:
         run: dart run build_runner build --delete-conflicting-outputs
 
       # ── Run tests before building ─────────────────────────────────────────
-      - name: Run tests
-        run: flutter test
+      - name: Run tests with coverage
+        run: flutter test --coverage
+
+      - name: Enforce scoped coverage contract
+        run: node scripts/tests/coverage_gate.js
 
       # ── Build APK ─────────────────────────────────────────────────────────
       - name: Build debug APK

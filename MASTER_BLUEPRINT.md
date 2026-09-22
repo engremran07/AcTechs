@@ -3,8 +3,8 @@
 ## Snapshot
 
 - Project: AC Techs
-- Date: 2026-09-15
-- Current app version: 2.7.6+122
+- Date: 2026-09-22
+- Current app version: 2.7.10+126
 - Release surfaces: Android APK and Flutter web
 - Backend: Firebase Auth, Cloud Firestore, Hosting, App Check
 
@@ -61,6 +61,10 @@ These domains are intentionally separate. Expense and earning data never live in
   technician lifecycle transitions; dispatch screens validate input and map
   provider failures to localized messages. Release remains gated by clean
   Firestore expression-budget output and the CI coverage threshold.
+- v21 audit: mobile drawer access now covers pushed shell routes, desktop
+  operational navigation is expanded, and production APK signing workflows
+  fail closed. Remaining v21 blockers are tracked in
+  `docs/audits/ultimate_master_audit_report_v21.txt`.
 
 - Monthly Statement subsystem: per-technician, per-month install statement (tech self-view + admin verification view), reachable from Monthly Summary (tech) and Invoice Settlements / Analytics / Team / Admin dashboard (admin); reuses `monthlyJobsProvider` / `filteredAdminJobsProvider` (zero new listeners); pure `StatementBuckets` classifier unit-tested
 - Company-level month closure: per-company "Close this month" on the Companies list (complements Settings closure), reuses `monthClosureRepositoryProvider.closeCompanyMonth`

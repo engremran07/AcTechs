@@ -9,6 +9,71 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
+  '2.7.10': {
+    'en': [
+      'Release: Promoted the validated Android test release metadata',
+      'Security: Firestore rules and web CSP hardening are included',
+    ],
+    'ur': [
+      'ریلیز: تصدیق شدہ Android ٹیسٹ ریلیز کا میٹا ڈیٹا اپ ڈیٹ کیا گیا',
+      'سیکیورٹی: فائر اسٹور رولز اور ویب CSP کی بہتری شامل ہے',
+    ],
+    'ar': [
+      'إصدار: تمت ترقية بيانات إصدار اختبار Android المعتمد',
+      'أمان: تم تضمين تحسينات قواعد Firestore وCSP للويب',
+    ],
+  },
+  '2.7.9': {
+    'en': [
+      'Security: Deployed optimized Firestore rules without the 1,000-expression evaluator blocker',
+      'Quality: Removed duplicate authorization and validation expressions across the data rules',
+      'Release: Built and installed the split-ABI Android test release',
+    ],
+    'ur': [
+      'سیکیورٹی: بہتر فائر بیس رولز تعینات کیے گئے اور 1,000 ایکسپریشن کی رکاوٹ ختم کی گئی',
+      'معیار: ڈیٹا رولز میں دہرائے گئے اجازت اور تصدیقی ایکسپریشنز ختم کیے گئے',
+      'ریلیز: ویب بلڈ اور split-ABI Android ریلیز کو ہم آہنگ کیا گیا',
+    ],
+    'ar': [
+      'أمان: تم نشر قواعد Firestore المحسنة دون عائق حد 1000 تعبير',
+      'جودة: تمت إزالة تعبيرات التفويض والتحقق المكررة من قواعد البيانات',
+      'إصدار: تمت مزامنة إصدار الويب وAndroid بنسخ split-ABI',
+    ],
+  },
+  '2.7.8': {
+    'en': [
+      'UI: Open the navigation drawer from pushed technician and admin screens',
+      'Security: Production APK workflows now require release signing credentials',
+      'Quality: Added the v21 ultimate audit evidence and release checklist',
+    ],
+    'ur': [
+      'یوزر انٹرفیس: ٹیکنیشن اور ایڈمن کی اندرونی اسکرینوں سے نیویگیشن ڈراور کھولیں',
+      'سیکیورٹی: پروڈکشن APK ورک فلو اب ریلیز سائننگ کی اسناد لازمی بناتے ہیں',
+      'معیار: v21 الٹی میٹ آڈٹ کے شواہد اور ریلیز چیک لسٹ شامل کی گئی',
+    ],
+    'ar': [
+      'واجهة المستخدم: افتح درج التنقل من شاشات الفني والمسؤول الداخلية',
+      'أمان: تتطلب عمليات APK الإنتاجية الآن بيانات توقيع الإصدار',
+      'جودة: تمت إضافة أدلة التدقيق الشامل v21 وقائمة تحقق الإصدار',
+    ],
+  },
+  '2.7.7': {
+    'en': [
+      'Fix: Resolved the technician invoice-edit claim bug so edited jobs release and re-reserve invoice claims safely',
+      'Security: Firebase seed setup now requires project-scoped environment credentials rather than hardcoded defaults',
+      'Governance: Release metadata and changelog are synchronized with the current app version and audit checklist',
+    ],
+    'ur': [
+      'درستگی: ٹیکنیشن جاب کے انوائس ایڈیٹ کے مسئلے کو حل کر دیا گیا تاکہ ترمیم شدہ جابز انوائس کلیمز کو محفوظ طریقے سے چھوڑیں اور دوبارہ محفوظ کریں',
+      'سیکیورٹی: Firebase seed setup اب سختی سے project-scoped environment credentials کی ضرورت رکھتا ہے، hardcoded defaults نہیں',
+      'گورننس: ریلیز میٹا ڈیٹا اور changelog موجودہ app version اور audit checklist کے ساتھ ہم آہنگ ہیں',
+    ],
+    'ar': [
+      'إصلاح: تم حل مشكلة تعديل فاتورة المهمة الفنية بحيث تفرج المهام المعدلة عن مطالبات الفاتورة وتعيد حجزها بأمان',
+      'أمان: تتطلب إعدادات Firebase الآن بيانات اعتماد بيئية مخصصة للمشروع بدلًا من القيم الثابتة داخل الكود',
+      'الحوكمة: تمت مزامنة بيانات الإصدار وسجل التغييرات مع نسخة التطبيق الحالية وقائمة التدقيق',
+    ],
+  },
   '2.7.6': {
     'en': [
       'Quality: Scoped coverage and offline Firebase test protections are now enforced in CI',

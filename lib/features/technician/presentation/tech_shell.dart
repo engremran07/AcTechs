@@ -44,6 +44,8 @@ class _TechShellState extends ConsumerState<TechShell> {
     if (location.startsWith('/tech/settings')) return -1;
     if (location.startsWith('/tech/profile')) return -1;
     if (location.startsWith('/tech/settlements')) return -1;
+    if (location.startsWith('/tech/statement')) return -1;
+    if (location.startsWith('/tech/daily-assignments')) return -1;
     if (location.startsWith('/tech/job/')) return -1;
     if (location.startsWith('/tech/jobs/filter/')) return -1;
     if (location.startsWith('/tech/ac-installs')) return -1;
@@ -216,7 +218,7 @@ class _TechShellState extends ConsumerState<TechShell> {
     );
 
     if (isDesktop) {
-      // Desktop: NavigationRail with 5 core + 3 drawer destinations
+      // Desktop: NavigationRail with core and operational destinations.
       return Scaffold(
         body: Row(
           children: [
@@ -241,6 +243,12 @@ class _TechShellState extends ConsumerState<TechShell> {
                     context.push('/tech/settlements');
                   case 7:
                     context.push('/tech/settings');
+                  case 8:
+                    context.push('/tech/statement');
+                  case 9:
+                    context.push('/tech/profile');
+                  case 10:
+                    context.push('/tech/daily-assignments');
                 }
               },
               destinations: [
@@ -284,6 +292,18 @@ class _TechShellState extends ConsumerState<TechShell> {
                   icon: const Icon(Icons.settings_outlined),
                   label: Text(l.settings),
                 ),
+                NavigationRailDestination(
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  label: Text(l.monthlyStatement),
+                ),
+                NavigationRailDestination(
+                  icon: const Icon(Icons.person_outline_rounded),
+                  label: Text(l.profile),
+                ),
+                NavigationRailDestination(
+                  icon: const Icon(Icons.assignment_outlined),
+                  label: Text(l.assignedDailyInvoices),
+                ),
               ],
             ),
             const VerticalDivider(thickness: 0.5, width: 1),
@@ -295,6 +315,7 @@ class _TechShellState extends ConsumerState<TechShell> {
 
     return ZoomDrawerWrapper(
       controller: _drawerController,
+      showMenuButton: idx != 0 && idx != 4,
       menuScreen: const DrawerMenuContent(isAdmin: false),
       mainScreen: mainContent,
     );

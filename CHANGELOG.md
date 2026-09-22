@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 2.7.10+126
+
+- Release: Promoted the validated Android test release metadata after the pre-commit version bump.
+- Security: Firestore rules and web CSP changes are included in the pushed source.
+
+## 2.7.9+125
+
+- Security: Deployed the optimized Firestore rules after clearing the 1,000-expression evaluator blocker.
+- Quality: Consolidated duplicate authorization, approval-config, settlement, and payload validation expressions.
+- Release: Built and installed the split-ABI Android test release; Hosting remains gated on the production App Check site key.
+
+## 2.7.8+124
+
+- UI: Drawer access now remains available across pushed technician and admin screens, with expanded desktop operational navigation.
+- Security: Production APK workflows fail closed when release signing credentials are missing, and the manual APK workflow enforces governance and coverage gates.
+- Quality: Added the v21 ultimate audit report with verified release evidence and explicit remaining blockers.
+
+## 2.7.7+123
+
+- Fix: Resolved the technician invoice-edit claim bug so edited jobs release and reserve invoice claims atomically.
+- Security: Hardened the Firebase setup script to require project-scoped environment credentials instead of embedded default passwords.
+- UI: Drawer access now remains available across pushed technician and admin screens, with complete operational route coverage on desktop navigation.
+- Security: Production APK workflows now fail closed when release signing credentials are missing; web App Check remains required for production builds.
+- Governance: Synced the release metadata and changelog with the current app version, blueprint, and runtime notes.
+
 ## 2.7.6+122
 
 - Quality: Added scoped coverage enforcement for domain/state and presentation layers.

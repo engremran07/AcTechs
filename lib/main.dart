@@ -38,13 +38,25 @@ Future<void> main() async {
     );
   } else if (kIsWeb) {
     // Web App Check — reCAPTCHA v3.
-    // Replace the placeholder with your actual site key from:
-    // Firebase Console → App Check → Apps → web
+    // Release builds must fail closed; a missing site key should not silently
+    // ship with App Check disabled.
     const webAppCheckSiteKey = String.fromEnvironment(
       'FIREBASE_APP_CHECK_WEB_KEY',
-      defaultValue: 'YOUR_RECAPTCHA_V3_SITE_KEY',
+      defaultValue: '',
     );
-    if (webAppCheckSiteKey != 'YOUR_RECAPTCHA_V3_SITE_KEY') {
+
+    if (webAppCheckSiteKey.isEmpty) {
+      if (kReleaseMode) {
+        throw StateError(
+          'FIREBASE_APP_CHECK_WEB_KEY is required for release web builds.',
+        );
+      }
+
+      debugPrint(
+        'Web App Check is disabled for local development because '
+        'FIREBASE_APP_CHECK_WEB_KEY is not set.',
+      );
+    } else {
       await FirebaseAppCheck.instance.activate(
         providerWeb: ReCaptchaV3Provider(webAppCheckSiteKey),
       );

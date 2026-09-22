@@ -1,0 +1,217 @@
+AC TECHS - ULTIMATE MASTER AUDIT V21
+=====================================
+
+Audit date: 2026-09-22
+Source version: 2.7.7+123
+Scope: Flutter Android/Web app, Firebase Auth, Firestore, App Check, Hosting,
+CI/CD, navigation shells, release security, data correction paths, and the
+uploaded five-prompt security framework.
+
+EXECUTIVE VERDICT
+-----------------
+The repository is materially improved and the focused implementation checks
+are green, but it is NOT fully signed off as an all-screens modernization or
+production release. The most important remaining blockers are:
+
+1. Current line coverage is 24.25% (6,337/26,132), below the repository's
+   enforced 80% scoped coverage contract.
+2. Firestore emulator/rules expression-budget warnings remain a release
+   concern until a clean run is captured in a reachable CI environment.
+3. Expense edits are direct document updates and do not create an explicit
+   edit-history record; rules remain the authoritative protection and need
+   dedicated correction tests.
+4. Full visual verification of every screen, locale, RTL state, desktop/mobile
+   breakpoint, and runtime navigation surface has not been completed. Static
+   inspection and existing widget tests are not a substitute for screenshots
+   and device/browser walkthroughs.
+
+WHAT WAS VERIFIED SUCCESSFULLY
+------------------------------
+- flutter analyze --no-pub: PASS, no issues found.
+- Widget suite: PASS, 23 tests.
+- Focused shared-install/job repository suite: PASS, 17 tests.
+- governance_sync_check.js: PASS.
+- test_environment_guard.js: PASS; test sources contain no production Firebase
+  endpoint references.
+- scripts/.env is ignored and is not tracked by Git.
+- Hosted privacy policy was reachable at the configured Firebase Hosting URL.
+- Web App Check now fails closed in release builds when the site key is absent.
+- release.yml now rejects a missing production web App Check key.
+- release.yml and build-apk.yml now reject missing release keystore credentials;
+  they no longer intentionally produce debug-signed production APK artifacts.
+- Device intake implementation and stricter Firestore rules are present.
+- Auth startup profile synchronization is non-blocking.
+- Invoice claim edit reconciliation exists for the job repository and the
+  focused regression suite covers old-claim release/new-claim reservation.
+- Firebase Hosting security headers include CSP, frame protection, MIME
+  sniffing protection, referrer policy, and permissions policy.
+
+NAVIGATION AND FRONTEND FIXES IMPLEMENTED IN THIS PASS
+------------------------------------------------------
+The drawer wrapper was mounted around mobile shell content, but menu triggers
+were hardcoded into only three screens. Pushed screens therefore had no way to
+open the sidebar.
+
+Implemented:
+- Shared fallback menu trigger for mobile shell routes without a screen-level
+  AppBar menu.
+- Drawer back behavior now closes an open drawer before popping a pushed route.
+- ZoomDrawerController is mutable where didUpdateWidget replaces the supplied
+  controller; the previous late-final reassignment defect is removed.
+- Admin mobile NavigationBar selection is clamped to its four valid tabs; pushed
+  admin routes can no longer feed indices 4..15 into a four-item bar.
+- Technician desktop rail now exposes existing statement, profile, and daily
+  assignment routes.
+- Admin desktop drawer now exposes existing shared-install and statement routes.
+- Mobile drawer menu now exposes technician statement/profile and admin
+  shared-install/statement routes.
+- Existing contextual routes such as admin job submission remain contextual,
+  rather than being promoted to a primary navigation destination.
+
+The edited navigation files passed analyzer and widget validation.
+
+CORRECTION AND DATA-INTEGRITY REVIEW
+------------------------------------
+Jobs:
+- The earlier direct-edit invoice-claim gap was addressed in the current
+  job_repository.dart path.
+- The repository now contains explicit old-claim reconciliation and new-claim
+  reservation calls on the relevant edit branches.
+- The 17-test focused job/shared-install suite passes, including technician
+  invoice edit claim replacement.
+- Firestore rules remain the actual security boundary; client-side checks are
+  not sufficient on their own.
+
+Expenses and earnings:
+- updateExpense() and updateEarning() perform direct document updates after
+  period-lock validation.
+- They intentionally permit edits to auto-approved records when the admin
+  approval toggle is disabled, because otherwise valid auto-approved entries
+  would be permanently uneditable.
+- The repositories do not write an edit-history document for ordinary expense
+  or earning edits. This is a traceability gap and makes delayed/corrected
+  values harder to explain operationally.
+- Dedicated tests are still required for pending, rejected, approved-with-
+  approval-enabled, and auto-approved-with-approval-disabled edit behavior,
+  including wrong-to-correct category, amount, date, note, and ownership data.
+- A 24-48 hour delay has no matching deferred-write mechanism in the inspected
+  repositories. It should be investigated separately as offline cache,
+  listener lifecycle, stale screen state, export timing, or device connectivity.
+
+SECURITY PROMPT FRAMEWORK RESULTS
+---------------------------------
+Prompt 1 - secret leak prevention:
+- No tracked scripts/.env file; it is ignored.
+- Seed credentials are read from environment variables in setup_users.js.
+- Remaining risk: any operator can still provide weak credentials through the
+  environment. Production use should be blocked by an explicit allowed-project
+  guard and seed accounts should be emulator/dev-only.
+- Firebase client configuration is public configuration, not a service-account
+  secret; service-account material must remain CI secret storage only.
+
+Prompt 2 - personal data flow:
+- User profile, technician, client, phone, job, expense, and earning data are
+  stored in Firebase Auth/Firestore according to their domain.
+- Crashlytics is enabled only for non-web release runtime; raw user-facing
+  Firebase error details are mapped to typed app exceptions.
+- The inspected debug logging uses Firebase error codes/messages in repository
+  diagnostics. A dedicated PII log scanner and Crashlytics field review remain
+  advisable before external launch.
+- No payment processor is present; password hashing is delegated to Firebase
+  Auth rather than implemented in this client.
+- Account/data deletion policy and admin retention behavior need a formal
+  product decision; the app has soft-delete flows for technician-owned records,
+  not a universal end-user erasure workflow.
+
+Prompt 3 - production audit:
+- Hosting headers and CSP are present.
+- Web App Check and production signing now fail closed in the reviewed workflows.
+- Coverage and governance gates are present in CI, web deploy, tagged release,
+  and now the manual APK workflow.
+- Rate limiting and CORS are Firebase-managed concerns here, not Express
+  middleware; Firebase Auth abuse protections and App Check settings must still
+  be verified in the Firebase Console.
+- Firestore rules lint/emulator warning-free evidence is still required.
+
+Prompt 4 - complex logic:
+- Critical ownership, approval, settlement, invoice-claim, and shared-install
+  checks exist in repository code and Firestore rules.
+- The highest-risk logic remains corrections that change identity fields,
+  invoice claims, approval status, or shared-install contribution totals.
+- Rules tests must cover every changed field and every approval-toggle state.
+
+Prompt 5 - attacker perspective:
+- Router RBAC redirects and Firestore role/active-user checks are present.
+- Firestore rules, rather than client-supplied techId fields, are the real IDOR
+  boundary.
+- Test coverage should include altered document IDs, altered techId/companyId,
+  inactive users, admin-only paths, and cross-company invoice claims.
+- There is no evidence of payment manipulation paths because payments are not a
+  feature of this Firebase client.
+
+REMAINING PRIORITIZED FINDINGS
+------------------------------
+P0 - Release evidence incomplete
+- Coverage is below the enforced contract.
+- Clean Firestore rules emulator output without expression-budget warnings is
+  not yet evidenced.
+- No complete device/browser screenshot matrix exists for every screen.
+
+P1 - Expense/earning correction traceability
+- Ordinary edits do not create a history entry.
+- Add transactional edit history with changed fields, actor UID, timestamp,
+  previous values, new values, approval mode, and reason where appropriate.
+- Never weaken Firestore ownership or period-lock rules to make corrections
+  easier.
+
+P1 - Correction test matrix
+- Add repository and emulator tests for all job and expense edit states.
+- Include identity-field changes, invoice claim changes, approved/direct-edit
+  behavior, rejected resubmission, duplicate claims, and offline retry.
+
+P1 - Runtime navigation coverage
+- Add shell widget tests that enumerate every technician/admin route and verify
+  a drawer/menu affordance is available on mobile and a rail/drawer destination
+  exists on desktop where the route is intended as operational navigation.
+- Add a test for back with an open drawer and a pushed route.
+
+P2 - Release workflow alignment
+- Manual APK workflow now has governance and coverage gates, but it still needs
+  the same explicit Firestore rules/index deployment-alignment check used by the
+  tagged release workflow when rules or indexes change.
+- Verify actual CI logs and signed artifact provenance on the next release.
+
+P2 - Modernization and performance
+- Measure startup time, first meaningful frame, Firestore listener count, route
+  transition time, memory, and APK size on representative Android hardware and
+  web browsers.
+- Review admin listener count against the Spark-tier budget.
+- Continue decomposition of large presentation/repository files only with
+  focused edits and tests; avoid broad unverified rewrites.
+
+HISTORICAL AUDIT RECONCILIATION
+-------------------------------
+Confirmed carried-forward themes from v14-v20:
+- Governance drift: improved and currently passing, but must remain a release
+  gate after every version bump.
+- App Check web placeholder risk: fixed in application startup and workflows.
+- CSP header: present.
+- Invoice claim edit integrity: materially improved and focused tests pass.
+- Device intake schema/delete controls: fixed in current source.
+- Release signing: fail-closed in reviewed workflows after this pass.
+- Coverage shortfall: still open.
+- Firestore expression-budget warning policy: still open.
+- Full screen-by-screen visual/accessibility audit: still open.
+- Admin listener budget: still requires measured runtime inventory.
+
+FINAL SIGN-OFF
+--------------
+Status: IMPROVED, NOT FULLY SIGNED OFF.
+
+The current code is analyzer-clean and the focused navigation, governance, and
+job regression checks pass. It is not accurate to claim that every screen,
+feature, visual state, security rule, and release gate has been fully verified
+or modernized. The next release-blocking work should be the expense correction
+history/test matrix, clean Firestore emulator evidence, coverage uplift or an
+explicitly approved coverage-policy change, and a real mobile/web route
+walkthrough with screenshots across English, Urdu, and Arabic RTL states.

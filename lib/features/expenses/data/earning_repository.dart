@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ac_techs/core/models/models.dart';
@@ -6,13 +7,17 @@ import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/features/settings/data/period_lock_guard.dart';
 
 final earningRepositoryProvider = Provider<EarningRepository>((ref) {
-  return EarningRepository(firestore: FirebaseFirestore.instance);
+  return EarningRepository(
+    firestore: FirebaseFirestore.instance,
+    auth: FirebaseAuth.instance,
+  );
 });
 
 class EarningRepository {
-  EarningRepository({required this.firestore});
+  EarningRepository({required this.firestore, this.auth});
 
   final FirebaseFirestore firestore;
+  final FirebaseAuth? auth;
 
   List<EarningModel> _activeEarningsFromSnapshot(
     QuerySnapshot<Map<String, dynamic>> snap,
@@ -128,7 +133,30 @@ class EarningRepository {
       // is false all new entries are auto-approved; blocking update on approved
       // status would make all edits permanently forbidden. Firestore rules are
       // the authoritative gate.
-      await _ref.doc(earning.id).update(earning.toFirestore());
+      final docRef = _ref.doc(earning.id);
+      final nextData = earning.toFirestore();
+      await firestore.runTransaction((tx) async {
+        final snapshot = await tx.get(docRef);
+        final previousData = snapshot.data() ?? <String, dynamic>{};
+        final changedFields = nextData.keys
+            .where((key) => previousData[key] != nextData[key])
+            .toList(growable: false);
+        final previousValues = <String, dynamic>{
+          for (final key in changedFields) key: previousData[key],
+        };
+        final newValues = <String, dynamic>{
+          for (final key in changedFields) key: nextData[key],
+        };
+        tx.update(docRef, nextData);
+        tx.set(_historyRef(earning.id).doc(), {
+          'changedBy': auth?.currentUser?.uid ?? earning.techId,
+          'changedAt': FieldValue.serverTimestamp(),
+          'action': 'technician_edit',
+          'changedFields': changedFields,
+          'previousValues': previousValues,
+          'newValues': newValues,
+        });
+      });
     } on EarningException {
       rethrow;
     } on PeriodException {

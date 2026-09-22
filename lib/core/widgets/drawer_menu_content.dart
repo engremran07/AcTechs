@@ -132,6 +132,13 @@ class DrawerMenuContent extends ConsumerWidget {
         onTap: () => _navigate(context, '/tech/settlements'),
       ),
       _DrawerMenuItem(
+        icon: Icons.calendar_month_outlined,
+        label: l.monthlyStatement,
+        isActive: location.startsWith('/tech/statement'),
+        activeColor: cs.primary,
+        onTap: () => _navigate(context, '/tech/statement'),
+      ),
+      _DrawerMenuItem(
         icon: Icons.assignment_outlined,
         label: l.assignedDailyInvoices,
         isActive: location.startsWith('/tech/daily-assignments'),
@@ -144,6 +151,13 @@ class DrawerMenuContent extends ConsumerWidget {
         isActive: location.startsWith('/tech/settings'),
         activeColor: cs.primary,
         onTap: () => _navigate(context, '/tech/settings'),
+      ),
+      _DrawerMenuItem(
+        icon: Icons.person_outline_rounded,
+        label: l.profile,
+        isActive: location.startsWith('/tech/profile'),
+        activeColor: cs.primary,
+        onTap: () => _navigate(context, '/tech/profile'),
       ),
     ];
   }
@@ -214,6 +228,20 @@ class DrawerMenuContent extends ConsumerWidget {
         isActive: location.startsWith('/admin/reconcile'),
         activeColor: cs.primary,
         onTap: () => _navigate(context, '/admin/reconcile'),
+      ),
+      _DrawerMenuItem(
+        icon: Icons.groups_2_outlined,
+        label: l.sharedInstallReport,
+        isActive: location.startsWith('/admin/jobs/shared'),
+        activeColor: cs.primary,
+        onTap: () => _navigate(context, '/admin/jobs/shared'),
+      ),
+      _DrawerMenuItem(
+        icon: Icons.calendar_month_outlined,
+        label: l.monthlyStatement,
+        isActive: location.startsWith('/admin/statement'),
+        activeColor: cs.primary,
+        onTap: () => _navigate(context, '/admin/statement'),
       ),
       _DrawerMenuItem(
         icon: Icons.settings_rounded,

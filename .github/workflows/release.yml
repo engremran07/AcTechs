@@ -194,14 +194,14 @@ jobs:
             exit 1
           fi
 
-      # ── Decode release keystore (optional but recommended) ─────────────────
+      # ── Decode release keystore (required for production) ─────────────────
       - name: Decode release keystore
         env:
           KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
         run: |
           if [ -z "$KEYSTORE_FILE" ]; then
-            echo "⚠️  KEYSTORE_FILE secret not set — release APK will use debug signing."
-            exit 0
+            echo "KEYSTORE_FILE secret is required for production release signing."
+            exit 1
           fi
           echo "$KEYSTORE_FILE" | base64 --decode > android/app/release.keystore
           chmod 600 android/app/release.keystore
@@ -209,8 +209,8 @@ jobs:
       - name: Verify release keystore integrity
         run: |
           if [ ! -f android/app/release.keystore ]; then
-            echo "ℹ️  No release keystore — APK will use debug signing"
-            exit 0
+            echo "release.keystore is required for production release signing"
+            exit 1
           fi
           FILE_SIZE=$(wc -c < android/app/release.keystore)
           if [ "$FILE_SIZE" -lt 100 ]; then
@@ -289,6 +289,16 @@ jobs:
 
       - name: Enforce scoped coverage contract
         run: node scripts/tests/coverage_gate.js
+
+      - name: Verify App Check web key (required for production)
+        env:
+          WEB_APP_CHECK_KEY: ${{ secrets.FIREBASE_APP_CHECK_WEB_KEY }}
+        run: |
+          if [ -z "$WEB_APP_CHECK_KEY" ]; then
+            echo "FIREBASE_APP_CHECK_WEB_KEY secret is required for production web builds."
+            exit 1
+          fi
+          echo "FIREBASE_APP_CHECK_WEB_KEY is configured"
 
       - name: Build web
         run: flutter build web --release --no-wasm-dry-run --dart-define=FIREBASE_APP_CHECK_WEB_KEY=${{ secrets.FIREBASE_APP_CHECK_WEB_KEY }}

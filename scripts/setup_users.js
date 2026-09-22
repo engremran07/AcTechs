@@ -1,33 +1,98 @@
 /**
  * AC Techs — Firebase Setup Script
  * Creates admin and technician users in Firebase Auth + Firestore.
- * 
+ *
  * Prerequisites:
  *   1. Enable Email/Password auth in Firebase Console:
- *      https://console.firebase.google.com/project/actechs-d415e/authentication/providers
- *   2. Generate a service account key:
- *      https://console.firebase.google.com/project/actechs-d415e/settings/serviceaccounts/adminsdk
- *      → Generate new private key → Save as scripts/service-account.json
- * 
+ *      https://console.firebase.google.com/project/<project>/authentication/providers
+ *   2. Generate a Firebase service account key and save it as:
+ *      scripts/service-account.json
+ *   3. Supply project-scoped credentials through environment variables rather than
+ *      hardcoded seeds in source control.
+ *
  * Usage:
  *   cd scripts
+ *   export FIREBASE_PROJECT_ID=actechs-d415e
+ *   export AC_TECHS_ADMIN_EMAIL=admin@actechs.pk
+ *   export AC_TECHS_ADMIN_PASSWORD='Admin@123'
+ *   export AC_TECHS_TECH1_EMAIL=tech1@actechs.pk
+ *   export AC_TECHS_TECH1_PASSWORD='Tech1@123'
+ *   export AC_TECHS_TECH2_EMAIL=tech2@actechs.pk
+ *   export AC_TECHS_TECH2_PASSWORD='Tech2@123'
+ *   export AC_TECHS_TECH3_EMAIL=tech3@actechs.pk
+ *   export AC_TECHS_TECH3_PASSWORD='Tech3@123'
  *   node setup_users.js
  */
 
 const admin = require('firebase-admin');
 const path = require('path');
 
+const projectId = process.env.FIREBASE_PROJECT_ID || 'actechs-d415e';
 const serviceAccountPath = path.join(__dirname, 'service-account.json');
+
+const users = [
+  {
+    key: 'AC_TECHS_ADMIN',
+    email: process.env.AC_TECHS_ADMIN_EMAIL,
+    password: process.env.AC_TECHS_ADMIN_PASSWORD,
+    displayName: 'Admin User',
+    role: 'admin',
+    language: 'en',
+  },
+  {
+    key: 'AC_TECHS_TECH1',
+    email: process.env.AC_TECHS_TECH1_EMAIL,
+    password: process.env.AC_TECHS_TECH1_PASSWORD,
+    displayName: 'Ahmad Khan',
+    role: 'technician',
+    language: 'ur',
+  },
+  {
+    key: 'AC_TECHS_TECH2',
+    email: process.env.AC_TECHS_TECH2_EMAIL,
+    password: process.env.AC_TECHS_TECH2_PASSWORD,
+    displayName: 'Ali Raza',
+    role: 'technician',
+    language: 'en',
+  },
+  {
+    key: 'AC_TECHS_TECH3',
+    email: process.env.AC_TECHS_TECH3_EMAIL,
+    password: process.env.AC_TECHS_TECH3_PASSWORD,
+    displayName: 'Omar Al-Farouq',
+    role: 'technician',
+    language: 'ar',
+  },
+];
+
+function validateConfig() {
+  const missing = users.filter((user) => !user.email || !user.password);
+
+  if (missing.length > 0) {
+    const names = missing.map((user) => user.key).join(', ');
+    console.error('❌ Missing required environment variables for: ' + names);
+    console.error('   Set AC_TECHS_ADMIN_EMAIL / AC_TECHS_ADMIN_PASSWORD and the technician equivalents before running this script.');
+    console.error('   Do not commit default passwords in source control.');
+    process.exit(1);
+  }
+
+  for (const user of users) {
+    if (user.password.length < 8) {
+      console.error(`❌ ${user.key} password is too short for Firebase Auth.`);
+      process.exit(1);
+    }
+  }
+}
 
 try {
   const serviceAccount = require(serviceAccountPath);
   admin.initializeApp({
     credential: admin.credential.cert(serviceAccount),
-    projectId: 'actechs-d415e',
+    projectId,
   });
 } catch (e) {
   console.error('❌ Missing service-account.json!');
-  console.error('   Download from: https://console.firebase.google.com/project/actechs-d415e/settings/serviceaccounts/adminsdk');
+  console.error(`   Download from: https://console.firebase.google.com/project/${projectId}/settings/serviceaccounts/adminsdk`);
   console.error('   Save as: scripts/service-account.json');
   process.exit(1);
 }
@@ -35,40 +100,8 @@ try {
 const auth = admin.auth();
 const db = admin.firestore();
 
-const users = [
-  {
-    email: 'admin@actechs.pk',
-    password: 'Admin@123',
-    displayName: 'Admin User',
-    role: 'admin',
-    language: 'en',
-  },
-  {
-    email: 'tech1@actechs.pk',
-    password: 'Tech1@123',
-    displayName: 'Ahmad Khan',
-    role: 'technician',
-    language: 'ur',
-  },
-  {
-    email: 'tech2@actechs.pk',
-    password: 'Tech2@123',
-    displayName: 'Ali Raza',
-    role: 'technician',
-    language: 'en',
-  },
-  {
-    email: 'tech3@actechs.pk',
-    password: 'Tech3@123',
-    displayName: 'Omar Al-Farouq',
-    role: 'technician',
-    language: 'ar',
-  },
-];
-
 async function createUser(userData) {
   try {
-    // Check if user already exists
     let userRecord;
     try {
       userRecord = await auth.getUserByEmail(userData.email);
@@ -87,7 +120,6 @@ async function createUser(userData) {
       }
     }
 
-    // Create/update Firestore user document
     const userDoc = {
       uid: userRecord.uid,
       name: userData.displayName,
@@ -109,8 +141,11 @@ async function createUser(userData) {
 }
 
 async function main() {
+  validateConfig();
+
   console.log('\n🚀 AC Techs — Firebase User Setup\n');
-  console.log('Creating users...\n');
+  console.log(`Project: ${projectId}`);
+  console.log('Using credentials from environment variables; no default passwords are stored in the repo.\n');
 
   for (const user of users) {
     console.log(`📧 ${user.email} (${user.role}):`);
@@ -118,14 +153,8 @@ async function main() {
     console.log('');
   }
 
-  console.log('✅ Setup complete!\n');
-  console.log('Login credentials:');
-  console.log('  Admin:  admin@actechs.pk / Admin@123');
-  console.log('  Tech 1: tech1@actechs.pk / Tech1@123');
-  console.log('  Tech 2: tech2@actechs.pk / Tech2@123');
-  console.log('  Tech 3: tech3@actechs.pk / Tech3@123');
+  console.log('✅ Setup complete!');
   console.log('');
-
   process.exit(0);
 }
 

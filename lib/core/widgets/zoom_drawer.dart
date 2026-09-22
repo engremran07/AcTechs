@@ -59,6 +59,7 @@ class ZoomDrawerWrapper extends StatefulWidget {
     required this.menuScreen,
     required this.mainScreen,
     this.controller,
+    this.showMenuButton = false,
     this.slideWidth,
     this.mainScreenScale = 0.85,
     this.borderRadius = 24.0,
@@ -78,6 +79,9 @@ class ZoomDrawerWrapper extends StatefulWidget {
 
   /// Optional external controller.
   final ZoomDrawerController? controller;
+
+  /// Shows a shared menu trigger on routes whose screen does not provide one.
+  final bool showMenuButton;
 
   /// How many logical pixels the main screen slides aside.
   /// Defaults to 65 % of screen width at first build.
@@ -114,7 +118,7 @@ class ZoomDrawerWrapper extends StatefulWidget {
 class _ZoomDrawerWrapperState extends State<ZoomDrawerWrapper>
     with SingleTickerProviderStateMixin {
   late final AnimationController _animationController;
-  late final ZoomDrawerController _controller;
+  late ZoomDrawerController _controller;
 
   bool get _isOpen => _animationController.value > 0.5;
 
@@ -304,15 +308,28 @@ class _ZoomDrawerWrapperState extends State<ZoomDrawerWrapper>
                         absorbing: _isOpen,
                         child: widget.mainScreen,
                       ),
+                      if (widget.showMenuButton)
+                        PositionedDirectional(
+                          top:
+                              MediaQuery.paddingOf(context).top +
+                              kToolbarHeight +
+                              8,
+                          start: 12,
+                          child: IconButton.filledTonal(
+                            icon: const Icon(Icons.menu_rounded),
+                            tooltip: MaterialLocalizations.of(
+                              context,
+                            ).openAppDrawerTooltip,
+                            onPressed: _toggle,
+                          ),
+                        ),
                       // ── Scrim overlay ──
                       if (animValue > 0)
                         Positioned.fill(
                           child: IgnorePointer(
                             ignoring: !_isOpen,
                             child: ColoredBox(
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .scrim
+                              color: Theme.of(context).colorScheme.scrim
                                   .withValues(alpha: 0.4 * animValue),
                             ),
                           ),

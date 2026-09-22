@@ -44,8 +44,11 @@ class _AdminShellState extends State<AdminShell> {
     if (location.startsWith('/admin/settlements')) return 9;
     if (location.startsWith('/admin/received-invoices')) return 10;
     if (location.startsWith('/admin/reconcile')) return 11;
-    if (location.startsWith('/admin/settings')) return 12;
-    if (location.startsWith('/admin/flush')) return 13;
+    if (location.startsWith('/admin/jobs/shared')) return -1;
+    if (location.startsWith('/admin/statement')) return -1;
+    if (location.startsWith('/admin/settings')) return 14;
+    if (location.startsWith('/admin/flush')) return 15;
+    if (location.startsWith('/admin/submit')) return -1;
     if (location.startsWith('/admin/jobs/filter/')) return -1;
     if (location.startsWith('/admin/job/')) return -1;
     return 0;
@@ -78,8 +81,12 @@ class _AdminShellState extends State<AdminShell> {
       case 11:
         context.push('/admin/reconcile');
       case 12:
-        context.push('/admin/settings');
+        context.push('/admin/jobs/shared');
       case 13:
+        context.push('/admin/statement');
+      case 14:
+        context.push('/admin/settings');
+      case 15:
         context.push('/admin/flush');
     }
   }
@@ -110,7 +117,7 @@ class _AdminShellState extends State<AdminShell> {
                   ),
                 ),
                 child: NavigationBar(
-                  selectedIndex: idx < 0 ? 0 : idx,
+                  selectedIndex: idx >= 0 && idx <= 3 ? idx : 0,
                   onDestinationSelected: (index) {
                     final current = idx;
                     if (current == index) {
@@ -239,6 +246,16 @@ class _AdminShellState extends State<AdminShell> {
                     ),
                     label: Text(l.reconciliation),
                   ),
+                  NavigationDrawerDestination(
+                    icon: const Icon(Icons.groups_2_outlined),
+                    selectedIcon: const Icon(Icons.groups_2_rounded),
+                    label: Text(l.sharedInstallReport),
+                  ),
+                  NavigationDrawerDestination(
+                    icon: const Icon(Icons.calendar_month_outlined),
+                    selectedIcon: const Icon(Icons.calendar_month_rounded),
+                    label: Text(l.monthlyStatement),
+                  ),
                   const Divider(),
                   NavigationDrawerDestination(
                     icon: const Icon(Icons.settings_outlined),
@@ -262,6 +279,7 @@ class _AdminShellState extends State<AdminShell> {
 
     return ZoomDrawerWrapper(
       controller: _drawerController,
+      showMenuButton: idx != 0,
       menuScreen: const DrawerMenuContent(isAdmin: true),
       mainScreen: mainContent,
     );

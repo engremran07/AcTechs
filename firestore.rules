@@ -201,6 +201,307 @@ service cloud.firestore {
       return isNonSharedJobCreate() || validSharedInstallFields();
     }
 
+    function validExpenseCreatePayload() {
+      let approvalRequired = inOutApprovalRequired();
+      return request.resource.data.keys().hasOnly([
+          'techId',
+          'techName',
+          'category',
+          'amount',
+          'note',
+          'expenseType',
+          'status',
+          'approvedBy',
+          'adminNote',
+          'date',
+          'createdAt',
+          'reviewedAt'
+        ]) &&
+        request.resource.data.amount is number &&
+        request.resource.data.amount > 0 &&
+        request.resource.data.amount <= 1000000 &&
+        request.resource.data.expenseType in ['work', 'home'] &&
+        request.resource.data.date is timestamp &&
+        request.resource.data.approvedBy is string &&
+        request.resource.data.adminNote is string &&
+        (
+          (approvalRequired &&
+            request.resource.data.status == 'pending' &&
+            request.resource.data.approvedBy == '' &&
+            request.resource.data.adminNote == '' &&
+            request.resource.data.reviewedAt == null) ||
+          (!approvalRequired &&
+            request.resource.data.status == 'approved' &&
+            request.resource.data.reviewedAt is timestamp)
+        );
+    }
+
+    function validEarningCreatePayload() {
+      let approvalRequired = inOutApprovalRequired();
+      return request.resource.data.keys().hasOnly([
+          'techId',
+          'techName',
+          'category',
+          'amount',
+          'note',
+          'paymentType',
+          'status',
+          'approvedBy',
+          'adminNote',
+          'date',
+          'createdAt',
+          'reviewedAt'
+        ]) &&
+        request.resource.data.amount is number &&
+        request.resource.data.amount > 0 &&
+        request.resource.data.amount <= 1000000 &&
+        request.resource.data.date is timestamp &&
+        request.resource.data.approvedBy is string &&
+        request.resource.data.adminNote is string &&
+        (
+          (approvalRequired &&
+            request.resource.data.status == 'pending' &&
+            request.resource.data.approvedBy == '' &&
+            request.resource.data.adminNote == '' &&
+            request.resource.data.reviewedAt == null) ||
+          (!approvalRequired &&
+            request.resource.data.status == 'approved' &&
+            request.resource.data.reviewedAt is timestamp)
+        );
+    }
+
+    function validAcInstallCreatePayload() {
+      let approvalRequired = inOutApprovalRequired();
+      return request.resource.data.keys().hasOnly([
+          'techId',
+          'techName',
+          'splitTotal',
+          'splitShare',
+          'windowTotal',
+          'windowShare',
+          'freestandingTotal',
+          'freestandingShare',
+          'note',
+          'status',
+          'approvedBy',
+          'adminNote',
+          'date',
+          'createdAt',
+          'reviewedAt'
+        ]) &&
+        validAcInstallCounts(request.resource.data) &&
+        request.resource.data.techName is string &&
+        request.resource.data.note is string &&
+        request.resource.data.date is timestamp &&
+        request.resource.data.createdAt is timestamp &&
+        request.resource.data.approvedBy is string &&
+        request.resource.data.adminNote is string &&
+        (
+          (approvalRequired &&
+            request.resource.data.status == 'pending' &&
+            request.resource.data.approvedBy == '' &&
+            request.resource.data.adminNote == '' &&
+            request.resource.data.reviewedAt == null) ||
+          (!approvalRequired &&
+            request.resource.data.status == 'approved' &&
+            request.resource.data.reviewedAt is timestamp)
+        );
+    }
+
+    function techExpenseUpdateAllowed() {
+      let approvalRequired = inOutApprovalRequired();
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return isActiveUser() &&
+        resource.data.techId == request.auth.uid &&
+        request.resource.data.techId == resource.data.techId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        dateIsUnlocked(resource.data.date) &&
+        dateIsUnlocked(request.resource.data.date) &&
+        (
+          changed.hasOnly(['isDeleted', 'deletedAt'])
+            ? ((resource.data.status != 'approved' || !approvalRequired) &&
+              request.resource.data.isDeleted == true &&
+              request.resource.data.deletedAt is timestamp)
+            : (
+          (
+            request.resource.data.status == 'pending' &&
+            resource.data.status == 'pending' &&
+            request.resource.data.approvedBy == '' &&
+            request.resource.data.adminNote == '' &&
+            request.resource.data.reviewedAt == null &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'techName',
+              'category',
+              'amount',
+              'note',
+              'expenseType',
+              'date',
+              'status',
+              'approvedBy',
+              'adminNote',
+              'reviewedAt'
+            ])
+          ) ||
+          (
+            !approvalRequired &&
+            resource.data.status == 'approved' &&
+            request.resource.data.status == 'approved' &&
+            request.resource.data.approvedBy == resource.data.approvedBy &&
+            request.resource.data.adminNote == resource.data.adminNote &&
+            request.resource.data.reviewedAt == resource.data.reviewedAt &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'techName',
+              'category',
+              'amount',
+              'note',
+              'expenseType',
+              'date'
+            ])
+          )
+            )
+        );
+    }
+
+    function techEarningUpdateAllowed() {
+      let approvalRequired = inOutApprovalRequired();
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return isActiveUser() &&
+        resource.data.techId == request.auth.uid &&
+        request.resource.data.techId == resource.data.techId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        dateIsUnlocked(resource.data.date) &&
+        dateIsUnlocked(request.resource.data.date) &&
+        (
+          changed.hasOnly(['isDeleted', 'deletedAt'])
+            ? ((resource.data.status != 'approved' || !approvalRequired) &&
+              request.resource.data.isDeleted == true &&
+              request.resource.data.deletedAt is timestamp)
+            : (
+          (
+            request.resource.data.status == 'pending' &&
+            resource.data.status == 'pending' &&
+            request.resource.data.approvedBy == '' &&
+            request.resource.data.adminNote == '' &&
+            request.resource.data.reviewedAt == null &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'techName',
+              'category',
+              'amount',
+              'note',
+              'paymentType',
+              'date',
+              'status',
+              'approvedBy',
+              'adminNote',
+              'reviewedAt'
+            ])
+          ) ||
+          (
+            !approvalRequired &&
+            resource.data.status == 'approved' &&
+            request.resource.data.status == 'approved' &&
+            request.resource.data.approvedBy == resource.data.approvedBy &&
+            request.resource.data.adminNote == resource.data.adminNote &&
+            request.resource.data.reviewedAt == resource.data.reviewedAt &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'techName',
+              'category',
+              'amount',
+              'note',
+              'paymentType',
+              'date'
+            ])
+          )
+            )
+        );
+    }
+
+    function validAcInstallCounts(data) {
+      return data.splitTotal is int &&
+        data.splitTotal >= 0 &&
+        data.splitShare is int &&
+        data.splitShare >= 0 &&
+        data.splitShare <= data.splitTotal &&
+        data.windowTotal is int &&
+        data.windowTotal >= 0 &&
+        data.windowShare is int &&
+        data.windowShare >= 0 &&
+        data.windowShare <= data.windowTotal &&
+        data.freestandingTotal is int &&
+        data.freestandingTotal >= 0 &&
+        data.freestandingShare is int &&
+        data.freestandingShare >= 0 &&
+        data.freestandingShare <= data.freestandingTotal &&
+        (data.splitTotal + data.windowTotal + data.freestandingTotal) > 0;
+    }
+
+    function techAcInstallUpdateAllowed() {
+      let approvalRequired = inOutApprovalRequired();
+      let countsValid = validAcInstallCounts(request.resource.data);
+      return isActiveUser() &&
+        resource.data.techId == request.auth.uid &&
+        request.resource.data.techId == resource.data.techId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        dateIsUnlocked(resource.data.date) &&
+        dateIsUnlocked(request.resource.data.date) &&
+        (
+          (
+            request.resource.data.status == 'pending' &&
+            resource.data.status == 'pending' &&
+            request.resource.data.approvedBy == '' &&
+            request.resource.data.adminNote == '' &&
+            request.resource.data.reviewedAt == null &&
+            countsValid &&
+            request.resource.data.techName is string &&
+            request.resource.data.note is string &&
+            approvalRequired &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'techName',
+              'splitTotal',
+              'splitShare',
+              'windowTotal',
+              'windowShare',
+              'freestandingTotal',
+              'freestandingShare',
+              'note',
+              'date',
+              'status',
+              'approvedBy',
+              'adminNote',
+              'reviewedAt'
+            ])
+          ) ||
+          (
+            !approvalRequired &&
+            resource.data.status == 'approved' &&
+            request.resource.data.status == 'approved' &&
+            request.resource.data.approvedBy == resource.data.approvedBy &&
+            request.resource.data.adminNote == resource.data.adminNote &&
+            request.resource.data.reviewedAt == resource.data.reviewedAt &&
+            countsValid &&
+            request.resource.data.techName is string &&
+            request.resource.data.note is string &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'techName',
+              'splitTotal',
+              'splitShare',
+              'windowTotal',
+              'windowShare',
+              'freestandingTotal',
+              'freestandingShare',
+              'note',
+              'date'
+            ])
+          ) ||
+          (
+            (resource.data.status != 'approved' || !approvalRequired) &&
+            request.resource.data.isDeleted == true &&
+            request.resource.data.deletedAt is timestamp &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
+          )
+        );
+    }
+
     function validJobCreatePayload() {
       return request.resource.data.keys().hasAll([
         'techId',
@@ -239,7 +540,9 @@ service cloud.firestore {
     }
 
     function settlementFieldsUnchanged() {
-      return settlementStatusOf(request.resource.data) == settlementStatusOf(resource.data) &&
+      let oldStatus = settlementStatusOf(resource.data);
+      let nextStatus = settlementStatusOf(request.resource.data);
+      return nextStatus == oldStatus &&
         request.resource.data.get('settlementBatchId', null) == resource.data.get('settlementBatchId', null) &&
         request.resource.data.get('settlementRound', null) == resource.data.get('settlementRound', null) &&
         request.resource.data.get('settlementAdminNote', null) == resource.data.get('settlementAdminNote', null) &&
@@ -333,33 +636,48 @@ service cloud.firestore {
     }
 
     function technicianApprovalFlowUpdate() {
+      let currentSettlementStatus = settlementStatusOf(resource.data);
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
       return technicianMutableJobUpdate() && (
         (
           resource.data.status == 'pending' &&
-          request.resource.data.status == resource.data.status &&
+          request.resource.data.status == 'pending' &&
           request.resource.data.approvedBy == resource.data.approvedBy &&
           request.resource.data.reviewedAt == resource.data.reviewedAt &&
           request.resource.data.adminNote == resource.data.adminNote &&
-          settlementFieldsUnchanged()
+          settlementFieldsUnchanged() &&
+          changed.hasOnly([
+            'techName', 'companyId', 'companyName', 'invoiceNumber', 'clientName', 'clientContact',
+            'acUnits', 'date', 'expenses', 'expenseNote', 'status', 'approvedBy', 'reviewedAt',
+            'adminNote', 'editRequestedAt'
+          ])
         ) || (
           resource.data.status == 'rejected' &&
           request.resource.data.status == technicianExpectedEditedStatus() &&
           request.resource.data.approvedBy == null &&
           request.resource.data.reviewedAt == null &&
           request.resource.data.adminNote == '' &&
-          settlementStatusOf(request.resource.data) == 'unpaid'
+          settlementStatusOf(request.resource.data) == 'unpaid' &&
+          changed.hasOnly([
+            'techName', 'companyId', 'companyName', 'invoiceNumber', 'clientName', 'clientContact',
+            'acUnits', 'date', 'expenses', 'expenseNote', 'status', 'approvedBy', 'reviewedAt',
+            'adminNote', 'editRequestedAt'
+          ])
         ) || (
           technicianCanEditApprovedJob() &&
           request.resource.data.status == 'approved' &&
           request.resource.data.approvedBy == resource.data.approvedBy &&
           request.resource.data.reviewedAt == resource.data.reviewedAt &&
           request.resource.data.adminNote == resource.data.adminNote &&
-          settlementFieldsUnchanged()
+          settlementFieldsUnchanged() &&
+          changed.hasOnly([
+            'techName', 'companyId', 'companyName', 'invoiceNumber', 'clientName', 'clientContact',
+            'acUnits', 'date', 'expenses', 'expenseNote', 'status', 'approvedBy', 'reviewedAt',
+            'adminNote', 'editRequestedAt'
+          ])
         ) || (
-          // Re-approval: approved solo job (not shared) → pending, when approval is required and job is unpaid.
-          // Tech requests an edit on an approved-but-not-yet-settled job.
           resource.data.status == 'approved' &&
-          settlementStatusOf(resource.data) == 'unpaid' &&
+          currentSettlementStatus == 'unpaid' &&
           jobApprovalRequired() &&
           !(resource.data.get('isSharedInstall', false) is bool && resource.data.get('isSharedInstall', false)) &&
           request.resource.data.status == 'pending' &&
@@ -367,14 +685,18 @@ service cloud.firestore {
           request.resource.data.get('reviewedAt', null) == null &&
           request.resource.data.adminNote == '' &&
           settlementFieldsUnchanged() &&
-          request.resource.data.editRequestedAt is timestamp
+          request.resource.data.editRequestedAt is timestamp &&
+          changed.hasOnly([
+            'techName', 'companyId', 'companyName', 'invoiceNumber', 'clientName', 'clientContact',
+            'acUnits', 'date', 'expenses', 'expenseNote', 'status', 'approvedBy', 'reviewedAt',
+            'adminNote', 'editRequestedAt'
+          ])
         )
       );
     }
 
     function adminSettlementUpdate() {
-      return isAdmin() &&
-        resource.data.status == 'approved' &&
+      return resource.data.status == 'approved' &&
         request.resource.data.status == resource.data.status &&
         settlementFieldsOnlyChanged() &&
         dateIsUnlocked(resource.data.date) &&
@@ -444,8 +766,7 @@ service cloud.firestore {
     // Admin can correct data on already-approved jobs that are not yet in a
     // settlement flow. Status stays 'approved'; settlement fields are untouched.
     function adminApprovedJobUpdate() {
-      return isAdmin() &&
-        resource.data.status == 'approved' &&
+      return resource.data.status == 'approved' &&
         request.resource.data.status == resource.data.status &&
         settlementStatusOf(resource.data) == 'unpaid' &&
         dateIsUnlocked(resource.data.date) &&
@@ -475,8 +796,7 @@ service cloud.firestore {
     // Clears pending transfer-request fields on completion.
     function adminJobTransferAllowed() {
       let s = settlementStatusOf(resource.data);
-      return isAdmin() &&
-        s != 'confirmed' && s != 'disputed_final' &&
+      return s != 'confirmed' && s != 'disputed_final' &&
         request.resource.data.techId is string &&
         request.resource.data.techId.size() > 0 &&
         request.resource.data.techName is string &&
@@ -517,8 +837,7 @@ service cloud.firestore {
     // Admin approves a pending tech transfer request — executes the transfer.
     function adminTransferApprovalAllowed() {
       let s = settlementStatusOf(resource.data);
-      return isAdmin() &&
-        resource.data.transferStatus == 'transfer_pending' &&
+      return resource.data.transferStatus == 'transfer_pending' &&
         s != 'confirmed' && s != 'disputed_final' &&
         request.resource.data.techId is string &&
         request.resource.data.techId.size() > 0 &&
@@ -534,8 +853,7 @@ service cloud.firestore {
 
     // Admin rejects a pending tech transfer request — clears request fields.
     function adminTransferRejectionAllowed() {
-      return isAdmin() &&
-        resource.data.transferStatus == 'transfer_pending' &&
+      return resource.data.transferStatus == 'transfer_pending' &&
         request.resource.data.transferStatus == '' &&
         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'transferStatus', 'transferTargetTechId', 'transferTargetTechName'
@@ -584,36 +902,82 @@ service cloud.firestore {
         ]);
     }
 
-    function adminJobUpdateAllowed() {
-      return resource.data.status == 'approved'
-        ? (adminSettlementUpdate() || adminApprovedJobUpdate() ||
-          adminJobTransferAllowed() || adminTransferApprovalAllowed() ||
-          adminTransferRejectionAllowed() || adminJobRestoreAllowed())
-        : (adminGeneralJobUpdateAllowed() || adminJobTransferAllowed() ||
-          adminTransferApprovalAllowed() || adminTransferRejectionAllowed() ||
-          adminJobRestoreAllowed());
-    }
-
-    function technicianJobUpdateAllowed() {
-      return resource.data.status == 'approved'
-        ? (technicianSettlementUpdate() || technicianApprovalFlowUpdate() ||
-          techTransferRequestAllowed() || techCancelTransferAllowed() ||
-          techDirectTransferAllowed() || techJobArchiveAllowed())
-        : (technicianApprovalFlowUpdate() || techTransferRequestAllowed() ||
-          techCancelTransferAllowed() || techDirectTransferAllowed() ||
-          techJobArchiveAllowed());
-    }
-
     function jobUpdateAllowed() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
       return isAdmin()
-        ? adminJobUpdateAllowed()
-        : technicianJobUpdateAllowed();
+        ? (changed.hasAny([
+             'settlementStatus',
+             'settlementBatchId',
+             'settlementRound',
+             'settlementAmount',
+             'settlementPaymentMethod',
+             'settlementAdminNote',
+             'settlementTechnicianComment',
+             'settlementRequestedBy',
+             'settlementRequestedAt',
+             'settlementRespondedAt',
+             'settlementPaidAt',
+             'settlementCorrectedAt'
+           ])
+             ? adminSettlementUpdate()
+             : changed.hasAny([
+                 'techId',
+                 'techName',
+                 'transferredFromTechId',
+                 'transferredFromTechName',
+                 'transferredAt',
+                 'transferredByAdminId',
+                 'transferStatus',
+                 'transferTargetTechId',
+                 'transferTargetTechName'
+               ])
+                 ? (adminJobTransferAllowed() ||
+                    adminTransferApprovalAllowed() ||
+                    adminTransferRejectionAllowed())
+                 : (changed.hasOnly(['isDeleted', 'deletedAt'])
+                       ? adminJobRestoreAllowed()
+                       : (adminApprovedJobUpdate() ||
+                          adminGeneralJobUpdateAllowed())))
+        : (changed.hasAny([
+             'settlementStatus',
+             'settlementBatchId',
+             'settlementRound',
+             'settlementAmount',
+             'settlementPaymentMethod',
+             'settlementAdminNote',
+             'settlementTechnicianComment',
+             'settlementRequestedBy',
+             'settlementRequestedAt',
+             'settlementRespondedAt',
+             'settlementPaidAt',
+             'settlementCorrectedAt'
+           ])
+             ? technicianSettlementUpdate()
+             : changed.hasAny([
+                 'transferStatus',
+                 'transferTargetTechId',
+                 'transferTargetTechName',
+                 'techId',
+                 'techName',
+                 'transferredFromTechId',
+                 'transferredFromTechName',
+                 'transferredAt',
+                 'transferredByAdminId'
+               ])
+                 ? (techTransferRequestAllowed() ||
+                    techCancelTransferAllowed() ||
+                    techDirectTransferAllowed())
+                 : (changed.hasOnly(['isDeleted', 'deletedAt'])
+                       ? techJobArchiveAllowed()
+                       : technicianApprovalFlowUpdate()));
     }
 
     function validAdminSettlementTransition() {
+      let oldStatus = settlementStatusOf(resource.data);
+      let nextStatus = settlementStatusOf(request.resource.data);
       return (
-        settlementStatusOf(resource.data) == 'unpaid' &&
-        settlementStatusOf(request.resource.data) == 'awaiting_technician' &&
+        oldStatus == 'unpaid' &&
+        nextStatus == 'awaiting_technician' &&
         request.resource.data.settlementRound == 1 &&
         request.resource.data.settlementAmount is number &&
         request.resource.data.settlementAmount >= 0 &&
@@ -630,8 +994,8 @@ service cloud.firestore {
         request.resource.data.settlementCorrectedAt == null &&
         request.resource.data.settlementTechnicianComment is string
       ) || (
-        settlementStatusOf(resource.data) == 'correction_required' &&
-        settlementStatusOf(request.resource.data) == 'awaiting_technician' &&
+        oldStatus == 'correction_required' &&
+        nextStatus == 'awaiting_technician' &&
         request.resource.data.settlementRound == 2 &&
         request.resource.data.get('settlementAmount', null) == resource.data.get('settlementAmount', null) &&
         request.resource.data.get('settlementPaymentMethod', null) == resource.data.get('settlementPaymentMethod', null) &&
@@ -644,8 +1008,8 @@ service cloud.firestore {
         request.resource.data.settlementCorrectedAt is timestamp &&
         request.resource.data.settlementCorrectedAt <= request.time
       ) || (
-        settlementStatusOf(resource.data) == 'disputed_final' &&
-        settlementStatusOf(request.resource.data) == 'confirmed' &&
+        oldStatus == 'disputed_final' &&
+        nextStatus == 'confirmed' &&
         request.resource.data.get('settlementRound', null) == resource.data.get('settlementRound', null) &&
         request.resource.data.get('settlementAmount', null) == resource.data.get('settlementAmount', null) &&
         request.resource.data.get('settlementPaymentMethod', null) == resource.data.get('settlementPaymentMethod', null) &&
@@ -660,6 +1024,7 @@ service cloud.firestore {
     }
 
     function validTechSettlementTransition() {
+      let nextStatus = settlementStatusOf(request.resource.data);
       return request.resource.data.get('settlementBatchId', null) == resource.data.get('settlementBatchId', null) &&
         request.resource.data.get('settlementRound', null) == resource.data.get('settlementRound', null) &&
         request.resource.data.get('settlementAmount', null) == resource.data.get('settlementAmount', null) &&
@@ -672,15 +1037,15 @@ service cloud.firestore {
         request.resource.data.settlementRespondedAt is timestamp &&
         request.resource.data.settlementRespondedAt <= request.time &&
         (
-          settlementStatusOf(request.resource.data) == 'confirmed' ||
+          nextStatus == 'confirmed' ||
           (
-            settlementStatusOf(request.resource.data) == 'correction_required' &&
+            nextStatus == 'correction_required' &&
             request.resource.data.settlementRound < 2 &&
             request.resource.data.settlementTechnicianComment is string &&
             request.resource.data.settlementTechnicianComment.size() > 0
           ) ||
           (
-            settlementStatusOf(request.resource.data) == 'disputed_final' &&
+            nextStatus == 'disputed_final' &&
             request.resource.data.settlementRound >= 2 &&
             request.resource.data.settlementTechnicianComment is string &&
             request.resource.data.settlementTechnicianComment.size() > 0
@@ -769,40 +1134,6 @@ service cloud.firestore {
         request.resource.data.groupKey.size() > 0 &&
         request.resource.data.get('companyId', '') is string &&
         request.resource.data.get('companyName', '') is string &&
-        request.resource.data.sharedInvoiceSplitUnits is int &&
-        request.resource.data.sharedInvoiceSplitUnits >= 0 &&
-        request.resource.data.sharedInvoiceWindowUnits is int &&
-        request.resource.data.sharedInvoiceWindowUnits >= 0 &&
-        request.resource.data.sharedInvoiceFreestandingUnits is int &&
-        request.resource.data.sharedInvoiceFreestandingUnits >= 0 &&
-        request.resource.data.sharedInvoiceUninstallSplitUnits is int &&
-        request.resource.data.sharedInvoiceUninstallSplitUnits >= 0 &&
-        request.resource.data.sharedInvoiceUninstallWindowUnits is int &&
-        request.resource.data.sharedInvoiceUninstallWindowUnits >= 0 &&
-        request.resource.data.sharedInvoiceUninstallFreestandingUnits is int &&
-        request.resource.data.sharedInvoiceUninstallFreestandingUnits >= 0 &&
-        request.resource.data.sharedInvoiceBracketCount is int &&
-        request.resource.data.sharedInvoiceBracketCount >= 0 &&
-        request.resource.data.sharedDeliveryTeamCount is int &&
-        request.resource.data.sharedDeliveryTeamCount >= 0 &&
-        request.resource.data.sharedInvoiceDeliveryAmount is number &&
-        request.resource.data.sharedInvoiceDeliveryAmount >= 0 &&
-        request.resource.data.consumedSplitUnits is int &&
-        request.resource.data.consumedSplitUnits >= 0 &&
-        request.resource.data.consumedWindowUnits is int &&
-        request.resource.data.consumedWindowUnits >= 0 &&
-        request.resource.data.consumedFreestandingUnits is int &&
-        request.resource.data.consumedFreestandingUnits >= 0 &&
-        request.resource.data.consumedUninstallSplitUnits is int &&
-        request.resource.data.consumedUninstallSplitUnits >= 0 &&
-        request.resource.data.consumedUninstallWindowUnits is int &&
-        request.resource.data.consumedUninstallWindowUnits >= 0 &&
-        request.resource.data.consumedUninstallFreestandingUnits is int &&
-        request.resource.data.consumedUninstallFreestandingUnits >= 0 &&
-        request.resource.data.consumedBracketCount is int &&
-        request.resource.data.consumedBracketCount >= 0 &&
-        request.resource.data.consumedDeliveryAmount is number &&
-        request.resource.data.consumedDeliveryAmount >= 0 &&
         request.resource.data.createdBy is string &&
         request.resource.data.createdBy == request.auth.uid &&
         request.resource.data.createdAt is timestamp &&
@@ -818,54 +1149,63 @@ service cloud.firestore {
     }
 
     function sharedAggregateStaticFieldsUnchanged() {
-      return request.resource.data.groupKey == resource.data.groupKey &&
-        request.resource.data.sharedInvoiceSplitUnits == resource.data.sharedInvoiceSplitUnits &&
-        request.resource.data.sharedInvoiceWindowUnits == resource.data.sharedInvoiceWindowUnits &&
-        request.resource.data.sharedInvoiceFreestandingUnits == resource.data.sharedInvoiceFreestandingUnits &&
-        request.resource.data.sharedInvoiceUninstallSplitUnits == resource.data.sharedInvoiceUninstallSplitUnits &&
-        request.resource.data.sharedInvoiceUninstallWindowUnits == resource.data.sharedInvoiceUninstallWindowUnits &&
-        request.resource.data.sharedInvoiceUninstallFreestandingUnits == resource.data.sharedInvoiceUninstallFreestandingUnits &&
-        request.resource.data.sharedInvoiceBracketCount == resource.data.sharedInvoiceBracketCount &&
-        request.resource.data.sharedDeliveryTeamCount == resource.data.sharedDeliveryTeamCount &&
-        request.resource.data.sharedInvoiceDeliveryAmount == resource.data.sharedInvoiceDeliveryAmount &&
-        resource.data.get('companyId', '') == request.resource.data.get('companyId', '') &&
-        request.resource.data.createdBy == resource.data.createdBy &&
-        request.resource.data.createdAt == resource.data.createdAt;
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return changed.hasOnly([
+        'companyName',
+        'clientName',
+        'clientContact',
+        'consumedSplitUnits',
+        'consumedWindowUnits',
+        'consumedFreestandingUnits',
+        'consumedUninstallSplitUnits',
+        'consumedUninstallWindowUnits',
+        'consumedUninstallFreestandingUnits',
+        'consumedBracketCount',
+        'consumedDeliveryAmount',
+        'updatedAt'
+      ]);
     }
 
     function validSharedAggregateAdminUpdatePayload() {
-      return request.resource.data.keys().hasOnly([
-          'groupKey',
-          'companyId',
-          'companyName',
-          'clientName',
-          'clientContact',
-          'sharedInvoiceSplitUnits',
-          'sharedInvoiceWindowUnits',
-          'sharedInvoiceFreestandingUnits',
-          'sharedInvoiceUninstallSplitUnits',
-          'sharedInvoiceUninstallWindowUnits',
-          'sharedInvoiceUninstallFreestandingUnits',
-          'sharedInvoiceBracketCount',
-          'sharedDeliveryTeamCount',
-          'sharedInvoiceDeliveryAmount',
-          'consumedSplitUnits',
-          'consumedWindowUnits',
-          'consumedFreestandingUnits',
-          'consumedUninstallSplitUnits',
-          'consumedUninstallWindowUnits',
-          'consumedUninstallFreestandingUnits',
-          'consumedBracketCount',
-          'consumedDeliveryAmount',
-          'createdBy',
-          'createdAt',
-          'updatedAt',
-          'teamMemberIds',
-          'teamMemberNames'
-        ]) &&
-        sharedAggregateStaticFieldsUnchanged() &&
-        request.resource.data.updatedAt is timestamp &&
-        validSharedAggregateTotals(request.resource.data);
+      let next = request.resource.data;
+      return sharedAggregateStaticFieldsUnchanged() &&
+        next.updatedAt is timestamp &&
+        next.consumedSplitUnits is int &&
+        next.consumedSplitUnits >= 0 &&
+        next.consumedSplitUnits <= next.sharedInvoiceSplitUnits &&
+        next.consumedWindowUnits is int &&
+        next.consumedWindowUnits >= 0 &&
+        next.consumedWindowUnits <= next.sharedInvoiceWindowUnits &&
+        next.consumedFreestandingUnits is int &&
+        next.consumedFreestandingUnits >= 0 &&
+        next.consumedFreestandingUnits <= next.sharedInvoiceFreestandingUnits &&
+        next.consumedUninstallSplitUnits is int &&
+        next.consumedUninstallSplitUnits >= 0 &&
+        next.consumedUninstallSplitUnits <= next.sharedInvoiceUninstallSplitUnits &&
+        next.consumedUninstallWindowUnits is int &&
+        next.consumedUninstallWindowUnits >= 0 &&
+        next.consumedUninstallWindowUnits <= next.sharedInvoiceUninstallWindowUnits &&
+        next.consumedUninstallFreestandingUnits is int &&
+        next.consumedUninstallFreestandingUnits >= 0 &&
+        next.consumedUninstallFreestandingUnits <= next.sharedInvoiceUninstallFreestandingUnits &&
+        next.consumedBracketCount is int &&
+        next.consumedBracketCount >= 0 &&
+        next.consumedBracketCount <= next.sharedInvoiceBracketCount &&
+        next.consumedDeliveryAmount is number &&
+        next.consumedDeliveryAmount >= 0 &&
+        next.consumedDeliveryAmount <= next.sharedInvoiceDeliveryAmount + 0.01;
+    }
+
+    function sharedAggregateTechCounterIncreaseAllowed(currentValue, newValue, maxValue) {
+      return newValue is int &&
+        newValue >= currentValue &&
+        newValue >= 0 &&
+        newValue <= maxValue;
+    }
+
+    function sharedAggregateTechRosterUnchanged() {
+      return request.resource.data.get('teamMemberIds', []) == resource.data.get('teamMemberIds', []) &&
+        request.resource.data.get('teamMemberNames', []) == resource.data.get('teamMemberNames', []);
     }
 
     function sharedAggregateUpdateAllowed() {
@@ -874,22 +1214,21 @@ service cloud.firestore {
         : (isActiveUser() && validSharedAggregateTechUpdatePayload());
     }
 
+    function validSharedAggregateTechCounterDelta(oldValue, nextValue, maxValue) {
+      return sharedAggregateTechCounterIncreaseAllowed(oldValue, nextValue, maxValue);
+    }
+
     function validSharedAggregateTechUpdatePayload() {
-      return request.resource.data.keys().hasOnly([
-          'groupKey',
-          'companyId',
+      let old = resource.data;
+      let next = request.resource.data;
+      let changed = next.diff(old).affectedKeys();
+      return next.get('clientName', '') is string &&
+        next.get('clientContact', '') is string &&
+        authUidOrEmpty() in old.get('teamMemberIds', [old.createdBy]) &&
+        changed.hasOnly([
           'companyName',
           'clientName',
           'clientContact',
-          'sharedInvoiceSplitUnits',
-          'sharedInvoiceWindowUnits',
-          'sharedInvoiceFreestandingUnits',
-          'sharedInvoiceUninstallSplitUnits',
-          'sharedInvoiceUninstallWindowUnits',
-          'sharedInvoiceUninstallFreestandingUnits',
-          'sharedInvoiceBracketCount',
-          'sharedDeliveryTeamCount',
-          'sharedInvoiceDeliveryAmount',
           'consumedSplitUnits',
           'consumedWindowUnits',
           'consumedFreestandingUnits',
@@ -898,57 +1237,27 @@ service cloud.firestore {
           'consumedUninstallFreestandingUnits',
           'consumedBracketCount',
           'consumedDeliveryAmount',
-          'createdBy',
-          'createdAt',
-          'updatedAt',
-          'teamMemberIds',
-          'teamMemberNames'
+          'updatedAt'
         ]) &&
-        request.resource.data.get('clientName', '') is string &&
-        request.resource.data.get('clientContact', '') is string &&
-        // Any team member may submit their contribution (not just the creator)
-        authUidOrEmpty() in resource.data.get('teamMemberIds', [resource.data.createdBy]) &&
-        sharedAggregateStaticFieldsUnchanged() &&
-        // Team membership is immutable for techs — only admin can change it
-        request.resource.data.get('teamMemberIds', []) == resource.data.get('teamMemberIds', []) &&
-        request.resource.data.get('teamMemberNames', []) == resource.data.get('teamMemberNames', []) &&
-        request.resource.data.updatedAt is timestamp &&
-        request.resource.data.consumedSplitUnits is int &&
-        request.resource.data.consumedSplitUnits >= resource.data.consumedSplitUnits &&
-        request.resource.data.consumedSplitUnits >= 0 &&
-        request.resource.data.consumedSplitUnits <= resource.data.sharedInvoiceSplitUnits &&
-        request.resource.data.consumedWindowUnits is int &&
-        request.resource.data.consumedWindowUnits >= resource.data.consumedWindowUnits &&
-        request.resource.data.consumedWindowUnits >= 0 &&
-        request.resource.data.consumedWindowUnits <= resource.data.sharedInvoiceWindowUnits &&
-        request.resource.data.consumedFreestandingUnits is int &&
-        request.resource.data.consumedFreestandingUnits >= resource.data.consumedFreestandingUnits &&
-        request.resource.data.consumedFreestandingUnits >= 0 &&
-        request.resource.data.consumedFreestandingUnits <= resource.data.sharedInvoiceFreestandingUnits &&
-        request.resource.data.consumedUninstallSplitUnits is int &&
-        request.resource.data.consumedUninstallSplitUnits >= resource.data.consumedUninstallSplitUnits &&
-        request.resource.data.consumedUninstallSplitUnits >= 0 &&
-        request.resource.data.consumedUninstallSplitUnits <= resource.data.sharedInvoiceUninstallSplitUnits &&
-        request.resource.data.consumedUninstallWindowUnits is int &&
-        request.resource.data.consumedUninstallWindowUnits >= resource.data.consumedUninstallWindowUnits &&
-        request.resource.data.consumedUninstallWindowUnits >= 0 &&
-        request.resource.data.consumedUninstallWindowUnits <= resource.data.sharedInvoiceUninstallWindowUnits &&
-        request.resource.data.consumedUninstallFreestandingUnits is int &&
-        request.resource.data.consumedUninstallFreestandingUnits >= resource.data.consumedUninstallFreestandingUnits &&
-        request.resource.data.consumedUninstallFreestandingUnits >= 0 &&
-        request.resource.data.consumedUninstallFreestandingUnits <= resource.data.sharedInvoiceUninstallFreestandingUnits &&
-        request.resource.data.consumedBracketCount is int &&
-        request.resource.data.consumedBracketCount >= resource.data.consumedBracketCount &&
-        request.resource.data.consumedBracketCount >= 0 &&
-        request.resource.data.consumedBracketCount <= resource.data.sharedInvoiceBracketCount &&
-        request.resource.data.consumedDeliveryAmount is number &&
-        request.resource.data.consumedDeliveryAmount + 0.01 >= resource.data.consumedDeliveryAmount &&
-        request.resource.data.consumedDeliveryAmount >= 0 &&
-        request.resource.data.consumedDeliveryAmount <= resource.data.sharedInvoiceDeliveryAmount + 0.01;
+        sharedAggregateTechRosterUnchanged() &&
+        next.updatedAt is timestamp &&
+        validSharedAggregateTechCounterDelta(old.consumedSplitUnits, next.consumedSplitUnits, old.sharedInvoiceSplitUnits) &&
+        validSharedAggregateTechCounterDelta(old.consumedWindowUnits, next.consumedWindowUnits, old.sharedInvoiceWindowUnits) &&
+        validSharedAggregateTechCounterDelta(old.consumedFreestandingUnits, next.consumedFreestandingUnits, old.sharedInvoiceFreestandingUnits) &&
+        validSharedAggregateTechCounterDelta(old.consumedUninstallSplitUnits, next.consumedUninstallSplitUnits, old.sharedInvoiceUninstallSplitUnits) &&
+        validSharedAggregateTechCounterDelta(old.consumedUninstallWindowUnits, next.consumedUninstallWindowUnits, old.sharedInvoiceUninstallWindowUnits) &&
+        validSharedAggregateTechCounterDelta(old.consumedUninstallFreestandingUnits, next.consumedUninstallFreestandingUnits, old.sharedInvoiceUninstallFreestandingUnits) &&
+        validSharedAggregateTechCounterDelta(old.consumedBracketCount, next.consumedBracketCount, old.sharedInvoiceBracketCount) &&
+        next.consumedDeliveryAmount is number &&
+        next.consumedDeliveryAmount + 0.01 >= old.consumedDeliveryAmount &&
+        next.consumedDeliveryAmount >= 0 &&
+        next.consumedDeliveryAmount <= old.sharedInvoiceDeliveryAmount + 0.01;
     }
 
     function invoiceClaimCreatePayloadAllowed() {
-      return (isAdmin() || isActiveUser()) &&
+      let admin = isAdmin();
+      let active = isActiveUser();
+      return (admin || active) &&
         request.resource.data.keys().hasAll([
           'invoiceNumber',
           'companyId',
@@ -968,15 +1277,17 @@ service cloud.firestore {
         request.resource.data.createdAt is timestamp &&
         request.resource.data.updatedAt is timestamp &&
         (
-          isAdmin() || (
-            isActiveUser() &&
+          admin || (
+            active &&
             request.resource.data.createdBy == authUidOrEmpty()
           )
         );
     }
 
     function invoiceClaimUpdateAllowed() {
-      return (isAdmin() || isActiveUser()) &&
+      let admin = isAdmin();
+      let active = isActiveUser();
+      return (admin || active) &&
         request.resource.data.keys().hasAll([
           'invoiceNumber',
           'companyId',
@@ -993,8 +1304,8 @@ service cloud.firestore {
         request.resource.data.activeJobCount >= 0 &&
         request.resource.data.updatedAt is timestamp &&
         (
-          isAdmin() || (
-            isActiveUser() &&
+          admin || (
+            active &&
             request.resource.data.activeJobCount >= resource.data.activeJobCount - 1 &&
             request.resource.data.activeJobCount <= resource.data.activeJobCount + 1
           )
@@ -1157,34 +1468,141 @@ service cloud.firestore {
         request.resource.data.intakeDate is timestamp &&
         request.resource.data.status in ['pending', 'installed', 'unsuccessful'] &&
         request.resource.data.isDeleted == false;
-      allow update: if isAdmin() &&
-        request.resource.data.keys().hasOnly([
-          'companyId',
-          'companyName',
-          'invoiceNumber',
-          'customerName',
-          'customerPhone',
-          'location',
-          'deviceInfo',
-          'intakeDate',
-          'status',
-          'remarks',
-          'matchedJobId',
-          'createdBy',
-          'createdAt',
-          'updatedAt',
-          'isDeleted',
-          'deletedAt'
-        ]) &&
-        request.resource.data.companyId == resource.data.companyId &&
-        request.resource.data.invoiceNumber == resource.data.invoiceNumber &&
-        request.resource.data.intakeDate == resource.data.intakeDate &&
-        request.resource.data.status in ['pending', 'installed', 'unsuccessful'] &&
-        request.resource.data.updatedAt is timestamp &&
-        (request.resource.data.isDeleted == false ||
-          (request.resource.data.isDeleted == true &&
-            request.resource.data.deletedAt is timestamp));
+      allow update: if isAdmin() && validDeviceIntakeAdminUpdate();
       allow delete: if false;
+    }
+
+    function validDeviceIntakeAdminUpdate() {
+      return request.resource.data.keys().hasOnly([
+        'companyId',
+        'companyName',
+        'invoiceNumber',
+        'customerName',
+        'customerPhone',
+        'location',
+        'deviceInfo',
+        'intakeDate',
+        'status',
+        'remarks',
+        'matchedJobId',
+        'createdBy',
+        'createdAt',
+        'updatedAt',
+        'isDeleted',
+        'deletedAt'
+      ]) &&
+      request.resource.data.companyId == resource.data.companyId &&
+      request.resource.data.invoiceNumber == resource.data.invoiceNumber &&
+      request.resource.data.intakeDate == resource.data.intakeDate &&
+      request.resource.data.status in ['pending', 'installed', 'unsuccessful'] &&
+      request.resource.data.updatedAt is timestamp &&
+      (request.resource.data.isDeleted == false ||
+        (request.resource.data.isDeleted == true &&
+          request.resource.data.deletedAt is timestamp));
+    }
+
+    function validDailyAssignmentAdminUpdate() {
+      return request.resource.data.keys().hasOnly([
+        'companyId',
+        'companyName',
+        'invoiceNumber',
+        'customerName',
+        'customerPhone',
+        'location',
+        'description',
+        'requestType',
+        'scheduledDate',
+        'assignmentMode',
+        'assignedTechId',
+        'assignedTechName',
+        'assignedTechPhone',
+        'status',
+        'failureReason',
+        'statusNote',
+        'rescheduledDate',
+        'linkedJobId',
+        'createdBy',
+        'createdByName',
+        'createdAt',
+        'updatedBy',
+        'updatedByName',
+        'updatedAt',
+        'acceptedAt',
+        'startedAt',
+        'completedAt',
+        'isDeleted',
+        'deletedAt'
+      ]) &&
+      request.resource.data.companyId is string &&
+      request.resource.data.invoiceNumber is string &&
+      request.resource.data.requestType in ['installation', 'servicing', 'maintenance'] &&
+      request.resource.data.assignmentMode in ['unassigned', 'registered', 'name_only'] &&
+      request.resource.data.status in [
+        'unassigned',
+        'assigned',
+        'accepted',
+        'in_progress',
+        'completed',
+        'unable_to_complete',
+        'cancelled',
+        'disputed',
+        'closed'
+      ] &&
+      request.resource.data.scheduledDate is timestamp &&
+      request.resource.data.createdBy == resource.data.createdBy &&
+      request.resource.data.createdAt == resource.data.createdAt &&
+      (
+        (request.resource.data.assignmentMode == 'registered' &&
+          request.resource.data.assignedTechId is string &&
+          request.resource.data.assignedTechId.size() > 0) ||
+        (request.resource.data.assignmentMode == 'name_only' &&
+          request.resource.data.assignedTechId == '' &&
+          request.resource.data.assignedTechName is string &&
+          request.resource.data.assignedTechName.size() > 0) ||
+        (request.resource.data.assignmentMode == 'unassigned' &&
+          request.resource.data.assignedTechId == '')
+      );
+    }
+
+    function validDailyAssignmentStatusTransition(previousStatus, nextStatus) {
+      return (previousStatus == 'assigned' && nextStatus in ['accepted', 'in_progress', 'unable_to_complete']) ||
+        (previousStatus == 'accepted' && nextStatus in ['in_progress', 'unable_to_complete']) ||
+        (previousStatus == 'in_progress' && nextStatus in ['completed', 'unable_to_complete', 'disputed']);
+    }
+
+    function validDailyAssignmentTechUpdate() {
+      let oldStatus = resource.data.status;
+      let nextStatus = request.resource.data.status;
+      return isActiveUser() &&
+        resource.data.get('assignedTechId', '') == request.auth.uid &&
+        request.resource.data.get('assignedTechId', '') == resource.data.get('assignedTechId', '') &&
+        request.resource.data.get('companyId', '') == resource.data.get('companyId', '') &&
+        request.resource.data.get('invoiceNumber', '') == resource.data.get('invoiceNumber', '') &&
+        request.resource.data.get('scheduledDate', null) == resource.data.get('scheduledDate', null) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status',
+          'failureReason',
+          'statusNote',
+          'rescheduledDate',
+          'updatedBy',
+          'updatedByName',
+          'updatedAt',
+          'acceptedAt',
+          'startedAt',
+          'completedAt'
+        ]) &&
+        nextStatus in [
+          'assigned',
+          'accepted',
+          'in_progress',
+          'completed',
+          'unable_to_complete',
+          'disputed'
+        ] &&
+        validDailyAssignmentStatusTransition(oldStatus, nextStatus) &&
+        (nextStatus != 'unable_to_complete' ||
+          (request.resource.data.get('failureReason', '') is string &&
+            request.resource.data.get('failureReason', '').size() > 0));
     }
 
     // ─── Daily Invoice Assignments ───
@@ -1256,111 +1674,8 @@ service cloud.firestore {
           (request.resource.data.assignmentMode == 'unassigned' &&
             request.resource.data.assignedTechId == ''));
 
-      allow update: if isAdmin() &&
-        request.resource.data.keys().hasOnly([
-          'companyId',
-          'companyName',
-          'invoiceNumber',
-          'customerName',
-          'customerPhone',
-          'location',
-          'description',
-          'requestType',
-          'scheduledDate',
-          'assignmentMode',
-          'assignedTechId',
-          'assignedTechName',
-          'assignedTechPhone',
-          'status',
-          'failureReason',
-          'statusNote',
-          'rescheduledDate',
-          'linkedJobId',
-          'createdBy',
-          'createdByName',
-          'createdAt',
-          'updatedBy',
-          'updatedByName',
-          'updatedAt',
-          'acceptedAt',
-          'startedAt',
-          'completedAt',
-          'isDeleted',
-          'deletedAt'
-        ]) &&
-        request.resource.data.companyId is string &&
-        request.resource.data.invoiceNumber is string &&
-        request.resource.data.requestType in ['installation', 'servicing', 'maintenance'] &&
-        request.resource.data.assignmentMode in ['unassigned', 'registered', 'name_only'] &&
-        request.resource.data.status in [
-          'unassigned',
-          'assigned',
-          'accepted',
-          'in_progress',
-          'completed',
-          'unable_to_complete',
-          'cancelled',
-          'disputed',
-          'closed'
-        ] &&
-        request.resource.data.scheduledDate is timestamp &&
-        request.resource.data.createdBy == resource.data.createdBy &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        ((request.resource.data.assignmentMode == 'registered' &&
-            request.resource.data.assignedTechId is string &&
-            request.resource.data.assignedTechId.size() > 0) ||
-          (request.resource.data.assignmentMode == 'name_only' &&
-            request.resource.data.assignedTechId == '' &&
-            request.resource.data.assignedTechName is string &&
-            request.resource.data.assignedTechName.size() > 0) ||
-          (request.resource.data.assignmentMode == 'unassigned' &&
-            request.resource.data.assignedTechId == '')) ||
-        (isActiveUser() &&
-          resource.data.get('assignedTechId', '') == request.auth.uid &&
-          request.resource.data.get('assignedTechId', '') == resource.data.get('assignedTechId', '') &&
-          request.resource.data.get('companyId', '') == resource.data.get('companyId', '') &&
-          request.resource.data.get('invoiceNumber', '') == resource.data.get('invoiceNumber', '') &&
-          request.resource.data.get('scheduledDate', null) == resource.data.get('scheduledDate', null) &&
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-            'status',
-            'failureReason',
-            'statusNote',
-            'rescheduledDate',
-            'updatedBy',
-            'updatedByName',
-            'updatedAt',
-            'acceptedAt',
-            'startedAt',
-            'completedAt'
-          ]) &&
-          request.resource.data.status in [
-            'assigned',
-            'accepted',
-            'in_progress',
-            'completed',
-            'unable_to_complete',
-            'disputed'
-          ] &&
-          ((resource.data.status == 'assigned' &&
-              request.resource.data.status in [
-                'accepted',
-                'in_progress',
-                'unable_to_complete'
-              ]) ||
-            (resource.data.status == 'accepted' &&
-              request.resource.data.status in [
-                'in_progress',
-                'unable_to_complete'
-              ]) ||
-            (resource.data.status == 'in_progress' &&
-              request.resource.data.status in [
-                'completed',
-                'unable_to_complete',
-                'disputed'
-              ])) &&
-          (request.resource.data.status != 'unable_to_complete' ||
-            (request.resource.data.get('failureReason', '') is string &&
-              request.resource.data.get('failureReason', '').size() > 0)));
+      allow update: if (isAdmin() && validDailyAssignmentAdminUpdate()) ||
+        (isActiveUser() && validDailyAssignmentTechUpdate());
 
       allow delete: if false;
     }
@@ -1369,7 +1684,23 @@ service cloud.firestore {
     match /expenses/{expenseId} {
       match /history/{historyId} {
         allow read: if isAdmin();
-        allow create: if isAdmin();
+        allow create: if request.resource.data.keys().hasOnly([
+            'changedBy',
+            'changedAt',
+            'action',
+            'changedFields',
+            'previousValues',
+            'newValues'
+          ]) &&
+          request.resource.data.changedBy is string &&
+          request.resource.data.changedAt is timestamp &&
+          request.resource.data.action is string &&
+          request.resource.data.changedFields is list &&
+          request.resource.data.previousValues is map &&
+          request.resource.data.newValues is map &&
+          (isAdmin() ||
+            (isActiveUser() &&
+              request.resource.data.changedBy == request.auth.uid));
         allow update: if false;
         allow delete: if isAdmin();
       }
@@ -1382,109 +1713,18 @@ service cloud.firestore {
       allow create: if isActiveUser() &&
         dateIsUnlocked(request.resource.data.date) &&
         request.resource.data.techId == request.auth.uid &&
-        request.resource.data.keys().hasOnly([
-          'techId',
-          'techName',
-          'category',
-          'amount',
-          'note',
-          'expenseType',
-          'status',
-          'approvedBy',
-          'adminNote',
-          'date',
-          'createdAt',
-          'reviewedAt'
-        ]) &&
-        request.resource.data.amount is number &&
-        request.resource.data.amount > 0 &&
-        request.resource.data.amount <= 1000000 &&
-        request.resource.data.expenseType in ['work', 'home'] &&
-        request.resource.data.date is timestamp &&
-        request.resource.data.approvedBy is string &&
-        request.resource.data.adminNote is string &&
-        (
-          (inOutApprovalRequired() &&
-            request.resource.data.status == 'pending' &&
-            request.resource.data.approvedBy == '' &&
-            request.resource.data.adminNote == '' &&
-            request.resource.data.reviewedAt == null) ||
-          (!inOutApprovalRequired() &&
-            request.resource.data.status == 'approved' &&
-            request.resource.data.reviewedAt is timestamp)
-        );
+        validExpenseCreatePayload();
 
-      allow update: if (isAdmin() &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        resource.data.status != 'approved') || (
-        // Tech may edit their own pending entries. The status==pending guard
-        // is sufficient — no need to gate on inOutApprovalRequired() because
-        // the config may have changed since the entry was created (BUG F fix).
-        isActiveUser() &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        resource.data.status == 'pending' &&
-        resource.data.techId == request.auth.uid &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        request.resource.data.status == 'pending' &&
-        request.resource.data.approvedBy == '' &&
-        request.resource.data.adminNote == '' &&
-        request.resource.data.reviewedAt == null &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techName',
-          'category',
-          'amount',
-          'note',
-          'expenseType',
-          'date',
-          'status',
-          'approvedBy',
-          'adminNote',
-          'reviewedAt'
-        ])
-      ) ||
-      // Tech may edit auto-approved entries when approval is disabled.
-      // Status, approvedBy, adminNote, reviewedAt must stay unchanged.
-      (
-        !inOutApprovalRequired() &&
-        isActiveUser() &&
-        resource.data.status == 'approved' &&
-        resource.data.techId == request.auth.uid &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        request.resource.data.status == 'approved' &&
-        request.resource.data.approvedBy == resource.data.approvedBy &&
-        request.resource.data.adminNote == resource.data.adminNote &&
-        request.resource.data.reviewedAt == resource.data.reviewedAt &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techName',
-          'category',
-          'amount',
-          'note',
-          'expenseType',
-          'date'
-        ])
-      ) ||
-      // Tech soft-archive: approved entries blocked only when inOutApprovalRequired
-      // is true. When approval is disabled all entries are auto-approved, so the
-      // old approved-record block would prevent archiving everything.
-      (isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        dateIsUnlocked(resource.data.date) &&
-        (resource.data.status != 'approved' || !inOutApprovalRequired()) &&
-        request.resource.data.isDeleted == true &&
-        request.resource.data.deletedAt is timestamp &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
-      ) ||
-      // Admin restore: clear isDeleted flag
-      (isAdmin() &&
-        request.resource.data.isDeleted == false &&
-        request.resource.data.deletedAt == null &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
+      allow update: if (
+        (isAdmin() &&
+          dateIsUnlocked(resource.data.date) &&
+          dateIsUnlocked(request.resource.data.date) &&
+          resource.data.status != 'approved') ||
+        (isAdmin() &&
+          request.resource.data.isDeleted == false &&
+          request.resource.data.deletedAt == null &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])) ||
+        techExpenseUpdateAllowed()
       );
 
       // Hard delete: admin can always delete (needed for flush); techs must use archiveExpense() soft-delete
@@ -1495,7 +1735,23 @@ service cloud.firestore {
     match /earnings/{earningId} {
       match /history/{historyId} {
         allow read: if isAdmin();
-        allow create: if isAdmin();
+        allow create: if request.resource.data.keys().hasOnly([
+            'changedBy',
+            'changedAt',
+            'action',
+            'changedFields',
+            'previousValues',
+            'newValues'
+          ]) &&
+          request.resource.data.changedBy is string &&
+          request.resource.data.changedAt is timestamp &&
+          request.resource.data.action is string &&
+          request.resource.data.changedFields is list &&
+          request.resource.data.previousValues is map &&
+          request.resource.data.newValues is map &&
+          (isAdmin() ||
+            (isActiveUser() &&
+              request.resource.data.changedBy == request.auth.uid));
         allow update: if false;
         allow delete: if isAdmin();
       }
@@ -1508,106 +1764,18 @@ service cloud.firestore {
       allow create: if isActiveUser() &&
         dateIsUnlocked(request.resource.data.date) &&
         request.resource.data.techId == request.auth.uid &&
-        request.resource.data.keys().hasOnly([
-          'techId',
-          'techName',
-          'category',
-          'amount',
-          'note',
-          'paymentType',
-          'status',
-          'approvedBy',
-          'adminNote',
-          'date',
-          'createdAt',
-          'reviewedAt'
-        ]) &&
-        request.resource.data.amount is number &&
-        request.resource.data.amount > 0 &&
-        request.resource.data.amount <= 1000000 &&
-        request.resource.data.date is timestamp &&
-        request.resource.data.approvedBy is string &&
-        request.resource.data.adminNote is string &&
-        (
-          (inOutApprovalRequired() &&
-            request.resource.data.status == 'pending' &&
-            request.resource.data.approvedBy == '' &&
-            request.resource.data.adminNote == '' &&
-            request.resource.data.reviewedAt == null) ||
-          (!inOutApprovalRequired() &&
-            request.resource.data.status == 'approved' &&
-            request.resource.data.reviewedAt is timestamp)
-        );
+        validEarningCreatePayload();
 
-      allow update: if (isAdmin() &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        resource.data.status != 'approved') || (
-        // Tech may edit their own pending entries (BUG F fix — mirror of expenses).
-        isActiveUser() &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        resource.data.status == 'pending' &&
-        resource.data.techId == request.auth.uid &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        request.resource.data.status == 'pending' &&
-        request.resource.data.approvedBy == '' &&
-        request.resource.data.adminNote == '' &&
-        request.resource.data.reviewedAt == null &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techName',
-          'category',
-          'amount',
-          'note',
-          'paymentType',
-          'date',
-          'status',
-          'approvedBy',
-          'adminNote',
-          'reviewedAt'
-        ])
-      ) ||
-      // Tech may edit auto-approved entries when approval is disabled.
-      // Status, approvedBy, adminNote, reviewedAt must stay unchanged.
-      (
-        !inOutApprovalRequired() &&
-        isActiveUser() &&
-        resource.data.status == 'approved' &&
-        resource.data.techId == request.auth.uid &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        request.resource.data.status == 'approved' &&
-        request.resource.data.approvedBy == resource.data.approvedBy &&
-        request.resource.data.adminNote == resource.data.adminNote &&
-        request.resource.data.reviewedAt == resource.data.reviewedAt &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techName',
-          'category',
-          'amount',
-          'note',
-          'paymentType',
-          'date'
-        ])
-      ) ||
-      // Tech soft-archive: approved entries blocked only when inOutApprovalRequired
-      // is true. When approval is disabled all entries are auto-approved, so the
-      // old approved-record block would prevent archiving everything.
-      (isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        dateIsUnlocked(resource.data.date) &&
-        (resource.data.status != 'approved' || !inOutApprovalRequired()) &&
-        request.resource.data.isDeleted == true &&
-        request.resource.data.deletedAt is timestamp &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
-      ) ||
-      // Admin restore: clear isDeleted flag
-      (isAdmin() &&
-        request.resource.data.isDeleted == false &&
-        request.resource.data.deletedAt == null &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
+      allow update: if (
+        (isAdmin() &&
+          dateIsUnlocked(resource.data.date) &&
+          dateIsUnlocked(request.resource.data.date) &&
+          resource.data.status != 'approved') ||
+        (isAdmin() &&
+          request.resource.data.isDeleted == false &&
+          request.resource.data.deletedAt == null &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])) ||
+        techEarningUpdateAllowed()
       );
 
       // Hard delete: admin can always delete (needed for flush); techs must use archiveEarning() soft-delete
@@ -1629,168 +1797,18 @@ service cloud.firestore {
       allow create: if isActiveUser() &&
         dateIsUnlocked(request.resource.data.date) &&
         request.resource.data.techId == request.auth.uid &&
-        request.resource.data.keys().hasOnly([
-          'techId',
-          'techName',
-          'splitTotal',
-          'splitShare',
-          'windowTotal',
-          'windowShare',
-          'freestandingTotal',
-          'freestandingShare',
-          'note',
-          'status',
-          'approvedBy',
-          'adminNote',
-          'date',
-          'createdAt',
-          'reviewedAt'
-        ]) &&
-        request.resource.data.splitTotal is int &&
-        request.resource.data.splitTotal >= 0 &&
-        request.resource.data.splitShare is int &&
-        request.resource.data.splitShare >= 0 &&
-        request.resource.data.splitShare <= request.resource.data.splitTotal &&
-        request.resource.data.windowTotal is int &&
-        request.resource.data.windowTotal >= 0 &&
-        request.resource.data.windowShare is int &&
-        request.resource.data.windowShare >= 0 &&
-        request.resource.data.windowShare <= request.resource.data.windowTotal &&
-        request.resource.data.freestandingTotal is int &&
-        request.resource.data.freestandingTotal >= 0 &&
-        request.resource.data.freestandingShare is int &&
-        request.resource.data.freestandingShare >= 0 &&
-        request.resource.data.freestandingShare <= request.resource.data.freestandingTotal &&
-        (request.resource.data.splitTotal + request.resource.data.windowTotal + request.resource.data.freestandingTotal) > 0 &&
-        request.resource.data.techName is string &&
-        request.resource.data.note is string &&
-        request.resource.data.date is timestamp &&
-        request.resource.data.createdAt is timestamp &&
-        request.resource.data.approvedBy is string &&
-        request.resource.data.adminNote is string &&
-        (
-          (inOutApprovalRequired() &&
-            request.resource.data.status == 'pending' &&
-            request.resource.data.approvedBy == '' &&
-            request.resource.data.adminNote == '' &&
-            request.resource.data.reviewedAt == null) ||
-          (!inOutApprovalRequired() &&
-            request.resource.data.status == 'approved' &&
-            request.resource.data.reviewedAt is timestamp)
-        );
+        validAcInstallCreatePayload();
 
-      allow update: if (isAdmin() &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        resource.data.status != 'approved') || (
-        isActiveUser() &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        resource.data.techId == request.auth.uid &&
-        resource.data.status == 'pending' &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        request.resource.data.splitTotal is int &&
-        request.resource.data.splitTotal >= 0 &&
-        request.resource.data.splitShare is int &&
-        request.resource.data.splitShare >= 0 &&
-        request.resource.data.splitShare <= request.resource.data.splitTotal &&
-        request.resource.data.windowTotal is int &&
-        request.resource.data.windowTotal >= 0 &&
-        request.resource.data.windowShare is int &&
-        request.resource.data.windowShare >= 0 &&
-        request.resource.data.windowShare <= request.resource.data.windowTotal &&
-        request.resource.data.freestandingTotal is int &&
-        request.resource.data.freestandingTotal >= 0 &&
-        request.resource.data.freestandingShare is int &&
-        request.resource.data.freestandingShare >= 0 &&
-        request.resource.data.freestandingShare <= request.resource.data.freestandingTotal &&
-        (request.resource.data.splitTotal + request.resource.data.windowTotal + request.resource.data.freestandingTotal) > 0 &&
-        request.resource.data.techName is string &&
-        request.resource.data.note is string &&
-        inOutApprovalRequired() &&
-        resource.data.status == 'pending' &&
-        request.resource.data.status == 'pending' &&
-        request.resource.data.approvedBy == '' &&
-        request.resource.data.adminNote == '' &&
-        request.resource.data.reviewedAt == null &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techName',
-          'splitTotal',
-          'splitShare',
-          'windowTotal',
-          'windowShare',
-          'freestandingTotal',
-          'freestandingShare',
-          'note',
-          'date',
-          'status',
-          'approvedBy',
-          'adminNote',
-          'reviewedAt'
-        ])
-      ) ||
-      // Tech may edit auto-approved entries when approval is disabled.
-      // Status, approvedBy, adminNote, reviewedAt must stay unchanged.
-      (
-        !inOutApprovalRequired() &&
-        isActiveUser() &&
-        resource.data.status == 'approved' &&
-        resource.data.techId == request.auth.uid &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        request.resource.data.status == 'approved' &&
-        request.resource.data.approvedBy == resource.data.approvedBy &&
-        request.resource.data.adminNote == resource.data.adminNote &&
-        request.resource.data.reviewedAt == resource.data.reviewedAt &&
-        request.resource.data.splitTotal is int &&
-        request.resource.data.splitTotal >= 0 &&
-        request.resource.data.splitShare is int &&
-        request.resource.data.splitShare >= 0 &&
-        request.resource.data.splitShare <= request.resource.data.splitTotal &&
-        request.resource.data.windowTotal is int &&
-        request.resource.data.windowTotal >= 0 &&
-        request.resource.data.windowShare is int &&
-        request.resource.data.windowShare >= 0 &&
-        request.resource.data.windowShare <= request.resource.data.windowTotal &&
-        request.resource.data.freestandingTotal is int &&
-        request.resource.data.freestandingTotal >= 0 &&
-        request.resource.data.freestandingShare is int &&
-        request.resource.data.freestandingShare >= 0 &&
-        request.resource.data.freestandingShare <= request.resource.data.freestandingTotal &&
-        (request.resource.data.splitTotal + request.resource.data.windowTotal + request.resource.data.freestandingTotal) > 0 &&
-        request.resource.data.techName is string &&
-        request.resource.data.note is string &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techName',
-          'splitTotal',
-          'splitShare',
-          'windowTotal',
-          'windowShare',
-          'freestandingTotal',
-          'freestandingShare',
-          'note',
-          'date'
-        ])
-      ) ||
-      // Tech soft-archive: approved entries blocked only when inOutApprovalRequired
-      // is true. When approval is disabled all entries are auto-approved, so the
-      // old approved-record block would prevent archiving everything.
-      (isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        dateIsUnlocked(resource.data.date) &&
-        (resource.data.status != 'approved' || !inOutApprovalRequired()) &&
-        request.resource.data.isDeleted == true &&
-        request.resource.data.deletedAt is timestamp &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
-      ) ||
-      // Admin restore: clear isDeleted flag
-      (isAdmin() &&
-        request.resource.data.isDeleted == false &&
-        request.resource.data.deletedAt == null &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
+      allow update: if (
+        (isAdmin() &&
+          dateIsUnlocked(resource.data.date) &&
+          dateIsUnlocked(request.resource.data.date) &&
+          resource.data.status != 'approved') ||
+        (isAdmin() &&
+          request.resource.data.isDeleted == false &&
+          request.resource.data.deletedAt == null &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])) ||
+        techAcInstallUpdateAllowed()
       );
 
       // Hard delete: admin can always delete (needed for flush); techs must use archiveInstall() soft-delete
