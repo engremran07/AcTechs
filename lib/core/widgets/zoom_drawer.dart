@@ -310,10 +310,7 @@ class _ZoomDrawerWrapperState extends State<ZoomDrawerWrapper>
                       ),
                       if (widget.showMenuButton)
                         PositionedDirectional(
-                          top:
-                              MediaQuery.paddingOf(context).top +
-                              kToolbarHeight +
-                              8,
+                          top: MediaQuery.paddingOf(context).top + 8,
                           start: 12,
                           child: IconButton.filledTonal(
                             icon: const Icon(Icons.menu_rounded),

@@ -379,47 +379,55 @@ void main() {
     },
   );
 
-  test('technician invoice edit releases old claim and reserves the new one',
-      () async {
-    final original = buildSoloJob(
-      techId: 'tech-1',
-      techName: 'Tech One',
-      invoiceNumber: 'INV-900',
-      companyId: 'company-1',
-      companyName: 'Company',
-      status: JobStatus.pending,
-    );
+  test(
+    'technician invoice edit releases old claim and reserves the new one',
+    () async {
+      final original = buildSoloJob(
+        techId: 'tech-1',
+        techName: 'Tech One',
+        invoiceNumber: 'INV-900',
+        companyId: 'company-1',
+        companyName: 'Company',
+        status: JobStatus.pending,
+      );
 
-    await repository.submitJob(original);
+      await repository.submitJob(original);
 
-    final jobsSnap = await firestore.collection(AppConstants.jobsCollection).get();
-    final jobId = jobsSnap.docs.single.id;
-    final edited = JobModel.fromFirestore(
-      await firestore.collection(AppConstants.jobsCollection).doc(jobId).get(),
-    ).copyWith(
-      id: jobId,
-      invoiceNumber: 'INV-901',
-      status: JobStatus.pending,
-    );
+      final jobsSnap = await firestore
+          .collection(AppConstants.jobsCollection)
+          .get();
+      final jobId = jobsSnap.docs.single.id;
+      final edited =
+          JobModel.fromFirestore(
+            await firestore
+                .collection(AppConstants.jobsCollection)
+                .doc(jobId)
+                .get(),
+          ).copyWith(
+            id: jobId,
+            invoiceNumber: 'INV-901',
+            status: JobStatus.pending,
+          );
 
-    await repository.updateTechnicianJob(
-      edited,
-      approvalConfig: ApprovalConfig.defaults(),
-    );
+      await repository.updateTechnicianJob(
+        edited,
+        approvalConfig: ApprovalConfig.defaults(),
+      );
 
-    final oldClaimSnap = await firestore
-        .collection(AppConstants.invoiceClaimsCollection)
-        .doc('900')
-        .get();
-    final newClaimSnap = await firestore
-        .collection(AppConstants.invoiceClaimsCollection)
-        .doc('901')
-        .get();
+      final oldClaimSnap = await firestore
+          .collection(AppConstants.invoiceClaimsCollection)
+          .doc('900')
+          .get();
+      final newClaimSnap = await firestore
+          .collection(AppConstants.invoiceClaimsCollection)
+          .doc('901')
+          .get();
 
-    expect(oldClaimSnap.exists, isFalse);
-    expect(newClaimSnap.exists, isTrue);
-    expect(newClaimSnap.data()?['activeJobCount'], 1);
-  });
+      expect(oldClaimSnap.exists, isFalse);
+      expect(newClaimSnap.exists, isTrue);
+      expect(newClaimSnap.data()?['activeJobCount'], 1);
+    },
+  );
 
   test(
     'existing solo invoice claim blocks resubmission without job scan',
