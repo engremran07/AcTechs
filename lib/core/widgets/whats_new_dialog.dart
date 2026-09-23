@@ -10,6 +10,17 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
+  '2.8.3': {
+    'en': [
+      'Release: Daily Invoice Dispatch intake and Android/Hosting delivery are synchronized',
+    ],
+    'ur': [
+      'ریلیز: روزانہ انوائس ڈسپیچ انٹیک اور Android/Hosting کی ڈیلیوری ہم آہنگ ہے',
+    ],
+    'ar': [
+      'إصدار: تمت مزامنة استلام الفواتير اليومية وتسليم Android وHosting',
+    ],
+  },
   '2.8.2': {
     'en': [
       'New: Daily Invoice Dispatch now imports company Excel sheets with six AC installation and removal quantities',

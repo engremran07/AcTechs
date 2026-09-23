@@ -1,6 +1,6 @@
 # SESSION_LOG
 
-## 2026-09-24 - Release delivery v2.8.2+129
+## 2026-09-24 - Release delivery v2.8.3+130
 
 - Unified Daily Invoice Dispatch Excel intake and removed the legacy Device Intake importer.
 - Added `docs/daily_invoice_upload_sample.xlsx` with internal, external, and mixed-team examples.
@@ -8,7 +8,7 @@
 - Firestore rules/indexes deployed and Hosting released at [actechs-d415e.web.app](https://actechs-d415e.web.app).
 - Debug APK installed and launched on R5GL22RGT9V with no fatal startup logcat errors.
 - Split APKs built: armeabi-v7a 39.8 MB, arm64-v8a 45.3 MB, x86_64 47.3 MB.
-- arm64 release APK installed on R5GL22RGT9V and copied to `/sdcard/Download/AcTechs-v2.8.2+129-arm64.apk`.
+- arm64 release APK installed on R5GL22RGT9V and copied to `/sdcard/Download/AcTechs-v2.8.3+130-arm64.apk`.
 
 ## 2026-09-23 - Unified daily invoice board audit
 

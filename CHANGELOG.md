@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 2.8.2+129
+## 2.8.3+130
 
 - Unified company daily Excel intake into Daily Invoice Dispatch with six AC unit quantity columns.
 - Added registered, external name-only, and mixed shared-install technician support with live job reconciliation.
