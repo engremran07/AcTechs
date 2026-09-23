@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
-import 'package:ac_techs/core/widgets/zoom_drawer.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
 class ShellBackNavigationScope extends StatefulWidget {
@@ -33,24 +32,16 @@ class _ShellBackNavigationScopeState extends State<ShellBackNavigationScope> {
 
   @override
   Widget build(BuildContext context) {
-    final drawer = ZoomDrawerScope.maybeOf(context);
-    final canSystemPop = drawer?.isOpen == true
-        ? false
-        : ModalRoute.of(context)?.canPop ??
-              Navigator.maybeOf(context)?.canPop() ??
-              false;
+    final canSystemPop =
+        ModalRoute.of(context)?.canPop ??
+        Navigator.maybeOf(context)?.canPop() ??
+        false;
 
     return PopScope(
       canPop: canSystemPop,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) {
           _lastBackAttemptAt = null;
-          return;
-        }
-
-        // Close the drawer first if it's open.
-        if (drawer != null && drawer.isOpen) {
-          drawer.close();
           return;
         }
 

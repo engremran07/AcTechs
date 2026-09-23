@@ -31,6 +31,25 @@ class CompanyRepository {
     });
   }
 
+  Stream<List<CompanyModel>> activeCompaniesForIds(List<String> companyIds) {
+    final ids = companyIds
+        .map((id) => id.trim())
+        .where((id) => id.isNotEmpty)
+        .toSet()
+        .toList(growable: false);
+    if (ids.isEmpty) return const Stream.empty();
+
+    return _ref
+        .where(FieldPath.documentId, whereIn: ids)
+        .where('isActive', isEqualTo: true)
+        .snapshots()
+        .map((snap) {
+          final list = snap.docs.map(CompanyModel.fromFirestore).toList();
+          list.sort((a, b) => a.name.compareTo(b.name));
+          return list;
+        });
+  }
+
   Future<void> createCompany({
     required String name,
     required String invoicePrefix,

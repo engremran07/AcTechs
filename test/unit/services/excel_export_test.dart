@@ -184,6 +184,9 @@ void main() {
               assignedTechName: 'Contractor',
               assignedTechPhone: '0555',
               status: DailyInvoiceAssignmentStatus.assigned,
+              approvalStatus: DailyInvoiceApprovalStatus.approved,
+              outcome: DailyInvoiceOutcome.completed,
+              approvedByName: 'Admin',
             ),
           ],
           generatedAt: DateTime(2026, 9, 15),
@@ -193,6 +196,9 @@ void main() {
         expect(cellText(workbook['Daily Dispatch'], 'B6'), 'AC Co');
         expect(cellText(workbook['Daily Dispatch'], 'I6'), 'Contractor');
         expect(cellText(workbook['Daily Dispatch'], 'J6'), '0555');
+        expect(cellText(workbook['Daily Dispatch'], 'O6'), 'completed');
+        expect(cellText(workbook['Daily Dispatch'], 'P6'), 'approved');
+        expect(cellText(workbook['Daily Dispatch'], 'R6'), 'Admin');
       },
     );
   });

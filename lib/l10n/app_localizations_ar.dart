@@ -62,6 +62,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get admin => 'مسؤول';
 
   @override
+  String get supervisor => 'مشرف';
+
+  @override
   String get administrator => 'مسؤول إداري';
 
   @override
@@ -200,42 +203,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanFailed => 'فشل المسح. يرجى إدخال التفاصيل يدويًا.';
 
   @override
-  String get deviceIntakeTitle => 'استلام الأجهزة اليومي';
+  String get dailyInvoiceUpload => 'رفع ملف الفواتير اليومية';
 
   @override
-  String get deviceIntakeSubtitle =>
-      'ارفع المهام المتوقعة للشركة ليوم معين، ثم طابقها مع ما أرسله الفنيون.';
+  String get dailyInvoiceUploaded => 'تم استيراد الفواتير اليومية بنجاح.';
 
   @override
-  String get deviceIntakeDate => 'تاريخ الاستلام';
-
-  @override
-  String get deviceIntakeUpload => 'رفع ملف الشركة';
-
-  @override
-  String get deviceIntakeManualAdd => 'إضافة فاتورة يدويًا';
-
-  @override
-  String get deviceIntakeManualSaved => 'تم حفظ الفاتورة اليدوية ومطابقتها.';
-
-  @override
-  String get deviceIntakeRefresh => 'إعادة المطابقة';
-
-  @override
-  String get deviceIntakeUploaded => 'تم حفظ الاستلام والمطابقة.';
-
-  @override
-  String get deviceIntakeUpdated => 'تم تحديث السجل.';
-
-  @override
-  String get deviceIntakeNoRows =>
-      'لم يتم العثور على صفوف صالحة في الملف. تحقق من عمود الفاتورة.';
+  String get dailyInvoiceNoRows => 'لم يتم العثور على صفوف فواتير يومية صالحة.';
 
   @override
   String get dailyDispatchTitle => 'توزيع الفواتير اليومية';
 
   @override
   String get dailyDispatchCreate => 'إضافة فاتورة يومية';
+
+  @override
+  String get splitInstallUnits => 'وحدات تركيب سبليت';
+
+  @override
+  String get splitUninstallUnits => 'وحدات فك سبليت';
+
+  @override
+  String get windowInstallUnits => 'وحدات تركيب شباك';
+
+  @override
+  String get windowUninstallUnits => 'وحدات فك شباك';
+
+  @override
+  String get freestandingInstallUnits => 'وحدات تركيب فري ستاند';
+
+  @override
+  String get freestandingUninstallUnits => 'وحدات فك فري ستاند';
 
   @override
   String get dailyRequestType => 'نوع الطلب';
@@ -271,6 +269,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get inProgress => 'قيد التنفيذ';
 
   @override
+  String get awaitingOutcome => 'بانتظار النتيجة';
+
+  @override
+  String get postponed => 'مؤجل';
+
+  @override
   String get completed => 'مكتمل';
 
   @override
@@ -292,32 +296,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get updateStatus => 'تحديث الحالة';
 
   @override
+  String get dailyOutcomeUpdate => 'تسجيل نتيجة الفني';
+
+  @override
   String get statusNote => 'ملاحظة الحالة';
 
   @override
-  String get deviceIntakeInstalledLocked =>
-      'الصفوف المثبتة مرتبطة بمهمة ولا يمكن تعديلها.';
+  String get dailyApprove => 'اعتماد المهمة اليومية';
 
   @override
-  String get deviceIntakeSummary => 'ملخص المطابقة';
+  String get dailyEdit => 'تعديل المهمة اليومية';
 
   @override
-  String get deviceIntakeExpected => 'متوقع';
+  String get dailyArchive => 'أرشفة المهمة اليومية';
 
   @override
-  String get deviceIntakeInstalled => 'مثبّت';
+  String get dailyClose => 'إغلاق المهمة اليومية';
 
   @override
-  String get deviceIntakePending => 'قيد الانتظار';
-
-  @override
-  String get deviceIntakeUnsuccessful => 'غير ناجح';
-
-  @override
-  String get deviceIntakeRemarks => 'ملاحظات';
-
-  @override
-  String get deviceIntakeExtraJobs => 'مهام إضافية (ليست في الملف)';
+  String get dailyHistory => 'سجل المهمة اليومية';
 
   @override
   String get acUnits => 'وحدات التكييف';
@@ -2325,6 +2322,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whatsNewTitle => 'ما الجديد';
+
+  @override
+  String get whatsNewLatest => 'الأحدث';
+
+  @override
+  String get whatsNewUpdateType => 'تحديث';
+
+  @override
+  String get whatsNewExplore => 'استكشف';
 
   @override
   String get whatsNewGotIt => 'فهمت';

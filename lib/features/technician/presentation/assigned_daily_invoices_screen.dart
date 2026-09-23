@@ -19,6 +19,8 @@ class AssignedDailyInvoicesScreen extends ConsumerWidget {
     DailyInvoiceAssignmentStatus.assigned => l.assigned,
     DailyInvoiceAssignmentStatus.accepted => l.accepted,
     DailyInvoiceAssignmentStatus.inProgress => l.inProgress,
+    DailyInvoiceAssignmentStatus.awaitingOutcome => l.awaitingOutcome,
+    DailyInvoiceAssignmentStatus.postponed => l.postponed,
     DailyInvoiceAssignmentStatus.completed => l.completed,
     DailyInvoiceAssignmentStatus.unableToComplete => l.unableToComplete,
     DailyInvoiceAssignmentStatus.cancelled => l.cancelled,
@@ -62,7 +64,9 @@ class AssignedDailyInvoicesScreen extends ConsumerWidget {
                     [
                           DailyInvoiceAssignmentStatus.accepted,
                           DailyInvoiceAssignmentStatus.inProgress,
+                          DailyInvoiceAssignmentStatus.awaitingOutcome,
                           DailyInvoiceAssignmentStatus.completed,
+                          DailyInvoiceAssignmentStatus.postponed,
                           DailyInvoiceAssignmentStatus.unableToComplete,
                           DailyInvoiceAssignmentStatus.disputed,
                         ]
@@ -91,6 +95,17 @@ class AssignedDailyInvoicesScreen extends ConsumerWidget {
       ),
     );
     if (saved != true || !context.mounted) return;
+    DateTime? rescheduledDate;
+    if (status == DailyInvoiceAssignmentStatus.postponed) {
+      rescheduledDate = await showDatePicker(
+        context: context,
+        firstDate: DateTime.now(),
+        lastDate: DateTime.now().add(const Duration(days: 365)),
+        initialDate:
+            item.rescheduledDate ?? DateTime.now().add(const Duration(days: 1)),
+      );
+      if (rescheduledDate == null || !context.mounted) return;
+    }
     final user = ref.read(currentUserProvider).value;
     if (user == null) return;
     try {
@@ -99,9 +114,23 @@ class AssignedDailyInvoicesScreen extends ConsumerWidget {
           .updateOutcome(
             id: item.id,
             status: status,
+            failureReason:
+                status == DailyInvoiceAssignmentStatus.unableToComplete
+                ? DailyInvoiceFailureReason.other
+                : null,
             statusNote: note.text,
             updatedBy: user.uid,
             updatedByName: user.name,
+            outcome: switch (status) {
+              DailyInvoiceAssignmentStatus.completed =>
+                DailyInvoiceOutcome.completed,
+              DailyInvoiceAssignmentStatus.postponed =>
+                DailyInvoiceOutcome.customerPostponed,
+              DailyInvoiceAssignmentStatus.unableToComplete =>
+                DailyInvoiceOutcome.unableToComplete,
+              _ => null,
+            },
+            rescheduledDate: rescheduledDate,
           );
       ref.invalidate(assignedDailyInvoiceAssignmentsProvider(user.uid));
     } on AppException catch (error) {

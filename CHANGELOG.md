@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 2.8.2+129
+
+- Unified company daily Excel intake into Daily Invoice Dispatch with six AC unit quantity columns.
+- Added registered, external name-only, and mixed shared-install technician support with live job reconciliation.
+- Removed the legacy Device Intake importer, collection rules, index, screens, and operational navigation.
+- Added `docs/daily_invoice_upload_sample.xlsx` for daily invoice uploads.
+
+## 2.8.1+128
+
+- Release: Synchronized the daily dispatch, supervisor scope, invoice claim, web bootstrap, and navigation hardening changes across Android and Hosting.
+- Quality: Full Flutter tests, analyzer, and Firestore rules validation are required before delivery.
+
+## 2.8.0+127
+
+- Feat: Daily dispatch now supports supervisor-scoped operations, registered or name-only technicians, structured outcomes, approval, closure, archive/restore, and audit history.
+- Feat: Admins and supervisors can edit daily assignment details, reassign work, approve or return outcomes, close records, review history, and export approval/outcome fields.
+- Security: Firestore rules enforce supervisor company scope, technician-only assignment visibility, approval boundaries, and append-only daily history.
+- Fix: Approved invoice edits now release the old invoice claim and reserve the new claim transactionally.
+- UI: Added an admin operations strip for approvals, daily dispatch, device intake, and invoice reconciliation; drawer menu icons are unified across shell screens.
+- Web: Release bootstrap failures now render a visible configuration error instead of leaving the initial loading spinner indefinitely.
+- Tests: Full Flutter suite passes 530 tests; analyzer and Firestore rules lint are clean.
+
 ## 2.7.10+126
 
 - Release: Promoted the validated Android test release metadata after the pre-commit version bump.

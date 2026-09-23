@@ -16,6 +16,7 @@ abstract class UserModel with _$UserModel {
     @Default('en') String language,
     @Default('dark') String themeMode,
     @Default('') String phone,
+    @Default(<String>[]) List<String> supervisorCompanyIds,
     @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
     DateTime? createdAt,
   }) = _UserModel;
@@ -26,11 +27,12 @@ abstract class UserModel with _$UserModel {
   factory UserModel.fromFirestore(DocumentSnapshot doc) {
     final data = doc.data() as Map<String, dynamic>? ?? {};
     final rawRole = (data['role'] as String? ?? 'technician').trim();
-    final normalizedRole =
-        (rawRole.toLowerCase() == 'admin' ||
-            rawRole.toLowerCase() == 'administrator')
-        ? 'admin'
-        : 'technician';
+    final role = rawRole.toLowerCase();
+    final normalizedRole = switch (role) {
+      'admin' || 'administrator' => 'admin',
+      'supervisor' => 'supervisor',
+      _ => 'technician',
+    };
     return UserModel.fromJson({'uid': doc.id, ...data, 'role': normalizedRole});
   }
 }
@@ -52,7 +54,14 @@ extension UserModelX on UserModel {
     return normalized == 'admin' || normalized == 'administrator';
   }
 
-  bool get isTechnician => !isAdmin;
+  bool get isSupervisor => role.trim().toLowerCase() == 'supervisor';
+
+  bool get isTechnician => !isAdmin && !isSupervisor;
+
+  bool get isAdminOrSupervisor => isAdmin || isSupervisor;
+
+  bool canAccessCompany(String companyId) =>
+      isAdmin || supervisorCompanyIds.contains(companyId.trim());
 
   Map<String, dynamic> toFirestore() {
     final json = toJson();

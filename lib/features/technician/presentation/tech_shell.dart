@@ -19,7 +19,7 @@ class TechShell extends ConsumerStatefulWidget {
 }
 
 class _TechShellState extends ConsumerState<TechShell> {
-  final _drawerController = ZoomDrawerController();
+  final _drawerController = AppDrawerController();
 
   @override
   void initState() {
@@ -27,11 +27,6 @@ class _TechShellState extends ConsumerState<TechShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) WhatsNewChecker.checkAndShow(context);
     });
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
   }
 
   int _currentIndex(BuildContext context) {
@@ -76,6 +71,8 @@ class _TechShellState extends ConsumerState<TechShell> {
       isHome: isHome,
       homeRoute: '/tech',
       child: Scaffold(
+        key: _drawerController.scaffoldKey,
+        drawer: const Drawer(child: DrawerMenuContent(isAdmin: false)),
         body: ResponsiveBody(padding: EdgeInsets.zero, child: widget.child),
         bottomNavigationBar: isDesktop
             ? null
@@ -313,11 +310,6 @@ class _TechShellState extends ConsumerState<TechShell> {
       );
     }
 
-    return ZoomDrawerWrapper(
-      controller: _drawerController,
-      showMenuButton: idx != 0 && idx != 4,
-      menuScreen: const DrawerMenuContent(isAdmin: false),
-      mainScreen: mainContent,
-    );
+    return AppDrawerScope(controller: _drawerController, child: mainContent);
   }
 }

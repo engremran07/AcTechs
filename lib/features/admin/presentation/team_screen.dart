@@ -10,7 +10,9 @@ import 'package:ac_techs/core/utils/secure_screen.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/core/utils/whatsapp_launcher.dart';
 import 'package:ac_techs/features/admin/providers/admin_providers.dart';
+import 'package:ac_techs/features/admin/providers/company_providers.dart';
 import 'package:ac_techs/features/admin/data/user_repository.dart';
+import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/features/jobs/presentation/monthly_statement_screen.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
@@ -145,6 +147,10 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
                         value: AppConstants.roleAdmin,
                         child: Text(l.admin),
                       ),
+                      DropdownMenuItem(
+                        value: AppConstants.roleSupervisor,
+                        child: Text(l.supervisor),
+                      ),
                     ],
                     onChanged: (value) {
                       if (value != null) {
@@ -206,87 +212,127 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
     final emailCtrl = TextEditingController(text: user.email);
     final phoneCtrl = TextEditingController(text: user.phone);
     final formKey = GlobalKey<FormState>();
+    final selectedCompanyIds = <String>{...user.supervisorCompanyIds};
+    final companies =
+        ref.read(activeCompaniesProvider).value ?? const <CompanyModel>[];
     String selectedRole = user.isAdmin
         ? AppConstants.roleAdmin
+        : user.isSupervisor
+        ? AppConstants.roleSupervisor
         : AppConstants.roleTechnician;
 
     final result = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.editTechnician),
-        scrollable: true,
-        content: Form(
-          key: formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  controller: nameCtrl,
-                  textInputAction: TextInputAction.next,
-                  enableInteractiveSelection: true,
-                  decoration: InputDecoration(
-                    hintText: l.name,
-                    prefixIcon: const Icon(Icons.person_outline),
-                  ),
-                  validator: (v) =>
-                      (v == null || v.trim().isEmpty) ? l.required : null,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: emailCtrl,
-                  enabled: false,
-                  decoration: InputDecoration(
-                    hintText: l.email,
-                    prefixIcon: const Icon(Icons.email_outlined),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                PhoneInputField(
-                  initialValue: phoneCtrl.text,
-                  onChanged: (e164) => phoneCtrl.text = e164,
-                  optional: true,
-                ),
-                const SizedBox(height: 12),
-                DropdownButtonFormField<String>(
-                  initialValue: selectedRole,
-                  decoration: InputDecoration(
-                    hintText: l.role,
-                    prefixIcon: const Icon(Icons.security_rounded),
-                  ),
-                  items: [
-                    DropdownMenuItem(
-                      value: AppConstants.roleTechnician,
-                      child: Text(l.technician),
+      builder: (ctx) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AlertDialog(
+          title: Text(l.editTechnician),
+          scrollable: true,
+          content: Form(
+            key: formKey,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextFormField(
+                    controller: nameCtrl,
+                    textInputAction: TextInputAction.next,
+                    enableInteractiveSelection: true,
+                    decoration: InputDecoration(
+                      hintText: l.name,
+                      prefixIcon: const Icon(Icons.person_outline),
                     ),
-                    DropdownMenuItem(
-                      value: AppConstants.roleAdmin,
-                      child: Text(l.admin),
+                    validator: (v) =>
+                        (v == null || v.trim().isEmpty) ? l.required : null,
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: emailCtrl,
+                    enabled: false,
+                    decoration: InputDecoration(
+                      hintText: l.email,
+                      prefixIcon: const Icon(Icons.email_outlined),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  PhoneInputField(
+                    initialValue: phoneCtrl.text,
+                    onChanged: (e164) => phoneCtrl.text = e164,
+                    optional: true,
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<String>(
+                    initialValue: selectedRole,
+                    decoration: InputDecoration(
+                      hintText: l.role,
+                      prefixIcon: const Icon(Icons.security_rounded),
+                    ),
+                    items: [
+                      DropdownMenuItem(
+                        value: AppConstants.roleTechnician,
+                        child: Text(l.technician),
+                      ),
+                      DropdownMenuItem(
+                        value: AppConstants.roleAdmin,
+                        child: Text(l.admin),
+                      ),
+                      DropdownMenuItem(
+                        value: AppConstants.roleSupervisor,
+                        child: Text(l.supervisor),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      if (value == null) return;
+                      selectedRole = value;
+                      setDialogState(() {});
+                    },
+                  ),
+                  if (selectedRole == AppConstants.roleSupervisor) ...[
+                    const SizedBox(height: 12),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        l.companies,
+                        style: Theme.of(dialogContext).textTheme.titleSmall,
+                      ),
+                    ),
+                    ...companies.map(
+                      (company) => StatefulBuilder(
+                        builder: (context, setState) => CheckboxListTile(
+                          value: selectedCompanyIds.contains(company.id),
+                          title: Text(company.name),
+                          contentPadding: EdgeInsets.zero,
+                          onChanged: (selected) {
+                            setState(() {
+                              if (selected == true) {
+                                selectedCompanyIds.add(company.id);
+                              } else {
+                                selectedCompanyIds.remove(company.id);
+                              }
+                            });
+                          },
+                        ),
+                      ),
                     ),
                   ],
-                  onChanged: (value) {
-                    if (value == null) return;
-                    selectedRole = value;
-                  },
-                ),
-              ],
+                ],
+              ),
             ),
           ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(l.cancel),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                if (formKey.currentState!.validate()) {
+                  Navigator.pop(dialogContext, true);
+                }
+              },
+              child: Text(l.save),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              if (formKey.currentState!.validate()) {
-                Navigator.pop(ctx, true);
-              }
-            },
-            child: Text(l.save),
-          ),
-        ],
       ),
     );
 
@@ -302,6 +348,12 @@ class _TeamScreenState extends ConsumerState<TeamScreen> {
             name: nameCtrl.text.trim(),
             role: selectedRole,
             phone: phoneCtrl.text.trim(),
+            supervisorCompanyIds: selectedRole == AppConstants.roleSupervisor
+                ? selectedCompanyIds.toList(growable: false)
+                : const <String>[],
+            changedBy: ref.read(currentUserProvider).value?.uid,
+            changedByName: ref.read(currentUserProvider).value?.name,
+            reason: 'Team role and scope update',
           );
       if (!mounted) return;
       // Invalidate provider to refresh the list if needed

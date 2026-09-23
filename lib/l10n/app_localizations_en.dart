@@ -62,6 +62,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin => 'Admin';
 
   @override
+  String get supervisor => 'Supervisor';
+
+  @override
   String get administrator => 'Administrator';
 
   @override
@@ -201,42 +204,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanFailed => 'Scan failed. Please enter the details manually.';
 
   @override
-  String get deviceIntakeTitle => 'Daily Devices Intake';
+  String get dailyInvoiceUpload => 'Upload daily invoice sheet';
 
   @override
-  String get deviceIntakeSubtitle =>
-      'Upload a company\'s expected jobs for a day, then reconcile against technician submissions.';
+  String get dailyInvoiceUploaded => 'Daily invoices imported successfully.';
 
   @override
-  String get deviceIntakeDate => 'Intake date';
-
-  @override
-  String get deviceIntakeUpload => 'Upload company sheet';
-
-  @override
-  String get deviceIntakeManualAdd => 'Add invoice manually';
-
-  @override
-  String get deviceIntakeManualSaved => 'Manual invoice saved and reconciled.';
-
-  @override
-  String get deviceIntakeRefresh => 'Refresh reconciliation';
-
-  @override
-  String get deviceIntakeUploaded => 'Intake saved and reconciled.';
-
-  @override
-  String get deviceIntakeUpdated => 'Record updated.';
-
-  @override
-  String get deviceIntakeNoRows =>
-      'No valid rows found in the sheet. Check the invoice column.';
+  String get dailyInvoiceNoRows => 'No valid daily invoice rows found.';
 
   @override
   String get dailyDispatchTitle => 'Daily Invoice Dispatch';
 
   @override
   String get dailyDispatchCreate => 'Add daily invoice';
+
+  @override
+  String get splitInstallUnits => 'Split installation units';
+
+  @override
+  String get splitUninstallUnits => 'Split uninstallation units';
+
+  @override
+  String get windowInstallUnits => 'Window installation units';
+
+  @override
+  String get windowUninstallUnits => 'Window uninstallation units';
+
+  @override
+  String get freestandingInstallUnits => 'Freestanding installation units';
+
+  @override
+  String get freestandingUninstallUnits => 'Freestanding uninstallation units';
 
   @override
   String get dailyRequestType => 'Request type';
@@ -272,6 +270,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inProgress => 'In progress';
 
   @override
+  String get awaitingOutcome => 'Awaiting outcome';
+
+  @override
+  String get postponed => 'Postponed';
+
+  @override
   String get completed => 'Completed';
 
   @override
@@ -293,32 +297,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateStatus => 'Update status';
 
   @override
+  String get dailyOutcomeUpdate => 'Record technician outcome';
+
+  @override
   String get statusNote => 'Status note';
 
   @override
-  String get deviceIntakeInstalledLocked =>
-      'Installed rows are matched to a job and can\'t be edited.';
+  String get dailyApprove => 'Approve daily job';
 
   @override
-  String get deviceIntakeSummary => 'Reconciliation Summary';
+  String get dailyEdit => 'Edit daily job';
 
   @override
-  String get deviceIntakeExpected => 'Expected';
+  String get dailyArchive => 'Archive daily job';
 
   @override
-  String get deviceIntakeInstalled => 'Installed';
+  String get dailyClose => 'Close daily job';
 
   @override
-  String get deviceIntakePending => 'Pending';
-
-  @override
-  String get deviceIntakeUnsuccessful => 'Unsuccessful';
-
-  @override
-  String get deviceIntakeRemarks => 'Remarks';
-
-  @override
-  String get deviceIntakeExtraJobs => 'Extra jobs (not in sheet)';
+  String get dailyHistory => 'Daily job history';
 
   @override
   String get acUnits => 'AC Units';
@@ -2329,6 +2326,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsNewTitle => 'What’s New';
+
+  @override
+  String get whatsNewLatest => 'Latest';
+
+  @override
+  String get whatsNewUpdateType => 'Update';
+
+  @override
+  String get whatsNewExplore => 'Explore';
 
   @override
   String get whatsNewGotIt => 'Got It';

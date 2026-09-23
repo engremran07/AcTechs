@@ -97,6 +97,69 @@ void main() {
     expect(redirect, '/admin');
   });
 
+  test(
+    'supervisors are promoted into daily operations from technician routes',
+    () {
+      final redirect = resolveAppRedirect(
+        matchedLocation: '/tech/history',
+        isAuthLoading: false,
+        isLoggedIn: true,
+        currentUser: const AsyncData(
+          UserModel(
+            uid: 'supervisor-1',
+            name: 'Supervisor',
+            email: 'supervisor@example.com',
+            role: 'supervisor',
+            supervisorCompanyIds: ['company-1'],
+          ),
+        ),
+        approvalConfig: ApprovalConfig.defaults(),
+      );
+
+      expect(redirect, '/admin/daily-assignments');
+    },
+  );
+
+  test('supervisors cannot enter unrestricted admin routes', () {
+    final redirect = resolveAppRedirect(
+      matchedLocation: '/admin/team',
+      isAuthLoading: false,
+      isLoggedIn: true,
+      currentUser: const AsyncData(
+        UserModel(
+          uid: 'supervisor-1',
+          name: 'Supervisor',
+          email: 'supervisor@example.com',
+          role: 'supervisor',
+          supervisorCompanyIds: ['company-1'],
+        ),
+      ),
+      approvalConfig: ApprovalConfig.defaults(),
+    );
+
+    expect(redirect, '/admin/daily-assignments');
+  });
+
+  test('supervisors remain on daily operations route', () {
+    final redirect = resolveAppRedirect(
+      matchedLocation: '/admin/daily-assignments',
+      isAuthLoading: false,
+      isLoggedIn: true,
+      currentUser: const AsyncData(
+        UserModel(
+          uid: 'supervisor-1',
+          name: 'Supervisor',
+          email: 'supervisor@example.com',
+          role: 'supervisor',
+          supervisorCompanyIds: ['company-1'],
+        ),
+      ),
+      approvalConfig: ApprovalConfig.defaults(),
+    );
+
+    expect(redirect, isNull);
+  });
+
   // ── RBAC adversarial tests ────────────────────────────────────────────────
 
   test('technician cannot access admin dashboard', () {

@@ -53,7 +53,7 @@ class _ReportsHubScreenState extends ConsumerState<ReportsHubScreen> {
         leading: IconButton(
           icon: const Icon(Icons.menu_rounded),
           tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-          onPressed: () => ZoomDrawerScope.of(context).toggle(),
+          onPressed: () => AppDrawerScope.of(context).toggle(),
         ),
       ),
       body: SafeArea(

@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ac_techs/core/providers/app_build_provider.dart';
 import 'package:ac_techs/core/providers/locale_provider.dart';
-import 'package:ac_techs/core/widgets/zoom_drawer.dart';
+import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
-/// Menu items layout shown inside the [ZoomDrawerWrapper].
+/// Menu items layout shown inside the shell's native [Drawer].
 ///
 /// Adapts to the logged-in user's role (technician vs admin) and shows
 /// different navigation items accordingly.  All strings are localised,
@@ -55,7 +55,13 @@ class DrawerMenuContent extends ConsumerWidget {
                 child: Column(
                   children: [
                     if (isAdmin)
-                      ..._adminItems(context, l, location, colorScheme)
+                      ..._adminItems(
+                        context,
+                        l,
+                        location,
+                        colorScheme,
+                        user?.isSupervisor == true,
+                      )
                     else
                       ..._techItems(context, l, location, colorScheme),
                   ],
@@ -171,7 +177,19 @@ class DrawerMenuContent extends ConsumerWidget {
     AppLocalizations l,
     String location,
     ColorScheme cs,
+    bool isSupervisor,
   ) {
+    if (isSupervisor) {
+      return [
+        _DrawerMenuItem(
+          icon: Icons.assignment_turned_in_outlined,
+          label: l.dailyDispatchTitle,
+          isActive: location.startsWith('/admin/daily-assignments'),
+          activeColor: cs.primary,
+          onTap: () => _navigate(context, '/admin/daily-assignments'),
+        ),
+      ];
+    }
     return [
       _DrawerMenuItem(
         icon: Icons.list_alt_rounded,
@@ -193,13 +211,6 @@ class DrawerMenuContent extends ConsumerWidget {
         isActive: location.startsWith('/admin/import'),
         activeColor: cs.primary,
         onTap: () => _navigate(context, '/admin/import'),
-      ),
-      _DrawerMenuItem(
-        icon: Icons.inventory_2_outlined,
-        label: l.deviceIntakeTitle,
-        isActive: location.startsWith('/admin/devices-intake'),
-        activeColor: cs.primary,
-        onTap: () => _navigate(context, '/admin/devices-intake'),
       ),
       _DrawerMenuItem(
         icon: Icons.assignment_turned_in_outlined,
@@ -264,16 +275,8 @@ class DrawerMenuContent extends ConsumerWidget {
   // ── Helpers ─────────────────────────────────────────────────────────────
 
   void _navigate(BuildContext context, String path) {
-    ZoomDrawerScope.of(context).close();
-    // Use a short delay to let the drawer animation settle before navigating.
-    Future.delayed(const Duration(milliseconds: 200), () {
-      if (context.mounted) {
-        // Push instead of go so the route is added to the back stack.
-        // This lets swipe-back / system-back pop to the previous screen
-        // instead of closing the app.
-        context.push(path);
-      }
-    });
+    Navigator.of(context).pop();
+    context.push(path);
   }
 
   Future<void> _confirmSignOut(
@@ -299,7 +302,7 @@ class DrawerMenuContent extends ConsumerWidget {
       ),
     );
     if (confirmed == true && context.mounted) {
-      ZoomDrawerScope.of(context).close();
+      Navigator.of(context).pop();
       await ref.read(signInProvider.notifier).signOut();
     }
   }

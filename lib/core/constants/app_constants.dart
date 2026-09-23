@@ -15,7 +15,6 @@ class AppConstants {
   static const String sharedInstallAggregatesCollection =
       'shared_install_aggregates';
   static const String invoiceClaimsCollection = 'invoice_claims';
-  static const String deviceIntakeCollection = 'device_intake';
   static const String dailyInvoiceAssignmentsCollection =
       'daily_invoice_assignments';
   static const String historySubCollection = 'history';
@@ -92,7 +91,10 @@ class AppConstants {
 
   // Roles
   static const String roleAdmin = 'admin';
+  static const String roleSupervisor = 'supervisor';
   static const String roleTechnician = 'technician';
+  static const String userRoleHistorySubCollection = 'role_history';
+  static const int maxSupervisorCompanyIds = 30;
 
   // Language Codes
   static const String langEnglish = 'en';

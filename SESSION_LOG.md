@@ -1,5 +1,52 @@
 # SESSION_LOG
 
+## 2026-09-24 - Release delivery v2.8.2+129
+
+- Unified Daily Invoice Dispatch Excel intake and removed the legacy Device Intake importer.
+- Added `docs/daily_invoice_upload_sample.xlsx` with internal, external, and mixed-team examples.
+- Analyzer clean; full Flutter suite passed 524/524; strict Firestore lint, governance, and emulator suite passed.
+- Firestore rules/indexes deployed and Hosting released at [actechs-d415e.web.app](https://actechs-d415e.web.app).
+- Debug APK installed and launched on R5GL22RGT9V with no fatal startup logcat errors.
+- Split APKs built: armeabi-v7a 39.8 MB, arm64-v8a 45.3 MB, x86_64 47.3 MB.
+- arm64 release APK installed on R5GL22RGT9V and copied to `/sdcard/Download/AcTechs-v2.8.2+129-arm64.apk`.
+
+## 2026-09-23 - Unified daily invoice board audit
+
+- Audited Device Intake, Daily Invoice Dispatch, technician jobs, and shared-install submissions.
+- Expanded daily invoice records with six installation/uninstallation unit quantities and multiple linked job IDs.
+- Added live company/day reconciliation: one invoice row can match multiple in-house, external, or mixed shared-install job submissions.
+- Daily Excel export now includes the six unit columns and linked job IDs with canonical invoice normalization.
+- Removed Device Intake from operational navigation; legacy links redirect to Daily Invoice Dispatch for one daily workflow.
+- Supervisors can read job evidence only for assigned companies; existing technician and external name-only flows remain supported.
+- Validation: analyzer clean, full Flutter suite 538/538, focused tests 34/34, strict rules lint passed, and emulator governance inner suite passed.
+
+## 2026-09-23 - Real-time supervisor operations
+
+- Supervisor promotion now updates atomically with role/scope audit history under `users/{uid}/role_history`.
+- Supervisors are routed to scoped daily operations and away from unrestricted admin routes.
+- Supervisor company selection is real-time and limited to `supervisorCompanyIds`.
+- Daily invoice assignments now use a real-time company/day stream; the obsolete one-shot fetch path was removed.
+- Firestore rules bind supervisor updates and audit actors to the authenticated user and prevent company/invoice identity changes.
+- Validation: analyzer clean, focused supervisor/router/repository tests 27/27, strict rules lint passed, and emulator governance suite inner tests passed.
+
+## 2026-09-23 - Release delivery v2.8.1+128
+
+- Bumped release metadata for synchronized Android and Hosting delivery.
+- Full Flutter suite passed 530/530 and analyzer reported no issues.
+- Strict Firestore rules lint passed; rules deployment and artifact delivery are in progress.
+
+## 2026-09-23 - Daily dispatch workflow and release v2.8.0+127
+
+- Added supervisor accounts with company scopes and routed supervisors into the operations shell.
+- Expanded daily invoice assignments with structured work outcomes, approval state, closure metadata, archive/restore, and append-only audit history.
+- Added admin/supervisor CRUD actions, technician end-of-day outcome submission, approval/correction flow, history viewer, and expanded daily Excel export.
+- Fixed approved invoice edits so invoice claims move transactionally from the old invoice to the new invoice.
+- Unified drawer menu icon styling across shell screens.
+- Added admin dashboard quick actions for approvals, daily dispatch, device intake, and invoice reconciliation.
+- Fixed the web bootstrap failure mode so missing/invalid App Check configuration renders a visible error instead of an endless spinner; App Check remains fail-closed for release builds.
+- Validation: full Flutter suite 530/530, analyzer clean, strict Firestore lint passed, and Firestore emulator rules runner passed.
+- Release delivery requested: web Hosting build/deploy, split-ABI release APKs, debug APK build/install, commit, and push.
+
 ## 2026-09-22 - Release v2.7.8+124 blocked by quality gates
 
 - Prepared synchronized release metadata for 2.7.8+124 and ran the full Flutter suite (519/519) plus analyzer (clean).

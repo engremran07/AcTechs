@@ -311,6 +311,18 @@ class ExcelExport {
       excel_pkg.TextCellValue('Status'),
       excel_pkg.TextCellValue('Failure Reason'),
       excel_pkg.TextCellValue('Status Note'),
+      excel_pkg.TextCellValue('Outcome'),
+      excel_pkg.TextCellValue('Approval'),
+      excel_pkg.TextCellValue('Rescheduled Date'),
+      excel_pkg.TextCellValue('Approved By'),
+      excel_pkg.TextCellValue('Closed By'),
+      excel_pkg.TextCellValue('Split Install'),
+      excel_pkg.TextCellValue('Split Uninstall'),
+      excel_pkg.TextCellValue('Window Install'),
+      excel_pkg.TextCellValue('Window Uninstall'),
+      excel_pkg.TextCellValue('Freestanding Install'),
+      excel_pkg.TextCellValue('Freestanding Uninstall'),
+      excel_pkg.TextCellValue('Linked Jobs'),
     ]);
     _centerRow(sheet, sheet.maxRows - 1);
     for (final assignment in assignments) {
@@ -339,6 +351,22 @@ class ExcelExport {
         excel_pkg.TextCellValue(assignment.status.firestoreValue),
         excel_pkg.TextCellValue(assignment.failureReason?.firestoreValue ?? ''),
         excel_pkg.TextCellValue(AppFormatters.safeText(assignment.statusNote)),
+        excel_pkg.TextCellValue(assignment.outcome?.firestoreValue ?? ''),
+        excel_pkg.TextCellValue(assignment.approvalStatus.firestoreValue),
+        excel_pkg.TextCellValue(_formatDate(assignment.rescheduledDate)),
+        excel_pkg.TextCellValue(
+          AppFormatters.safeText(assignment.approvedByName),
+        ),
+        excel_pkg.TextCellValue(
+          AppFormatters.safeText(assignment.closedByName),
+        ),
+        _intCell(assignment.splitInstallUnits),
+        _intCell(assignment.splitUninstallUnits),
+        _intCell(assignment.windowInstallUnits),
+        _intCell(assignment.windowUninstallUnits),
+        _intCell(assignment.freestandingInstallUnits),
+        _intCell(assignment.freestandingUninstallUnits),
+        excel_pkg.TextCellValue(assignment.linkedJobIds.join(', ')),
       ]);
       _centerRow(sheet, sheet.maxRows - 1);
     }

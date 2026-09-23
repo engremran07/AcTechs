@@ -25,7 +25,6 @@ import 'package:ac_techs/features/admin/presentation/approvals_screen.dart';
 import 'package:ac_techs/features/admin/presentation/analytics_screen.dart';
 import 'package:ac_techs/features/admin/presentation/invoice_settlements_screen.dart';
 import 'package:ac_techs/features/admin/presentation/invoice_reconciliation_screen.dart';
-import 'package:ac_techs/features/admin/presentation/device_intake_screen.dart';
 import 'package:ac_techs/features/admin/presentation/daily_invoice_assignments_screen.dart';
 import 'package:ac_techs/features/admin/presentation/monthly_received_invoices_screen.dart';
 import 'package:ac_techs/features/admin/presentation/companies_screen.dart';
@@ -93,13 +92,23 @@ String? resolveAppRedirect({
   }
 
   if (isSplashRoute || isLoginRoute) {
-    return user.isAdmin ? '/admin' : '/tech';
+    return user.isAdmin
+        ? '/admin'
+        : user.isSupervisor
+        ? '/admin/daily-assignments'
+        : '/tech';
   }
 
   final isAdminRoute = matchedLocation.startsWith('/admin');
   final isTechRoute = matchedLocation.startsWith('/tech');
+  if (user.isSupervisor && isTechRoute) return '/admin/daily-assignments';
+  if (user.isSupervisor &&
+      isAdminRoute &&
+      matchedLocation != '/admin/daily-assignments') {
+    return '/admin/daily-assignments';
+  }
   if (user.isAdmin && isTechRoute) return '/admin';
-  if (!user.isAdmin && isAdminRoute) return '/tech';
+  if (!user.isAdminOrSupervisor && isAdminRoute) return '/tech';
 
   return null;
 }
@@ -377,13 +386,6 @@ final routerProvider = Provider<GoRouter>((ref) {
             pageBuilder: (context, state) => _slideFadePage(
               pageKey: state.pageKey,
               child: const MonthlyReceivedInvoicesScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/devices-intake',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const DeviceIntakeScreen(),
             ),
           ),
           GoRoute(

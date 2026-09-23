@@ -522,36 +522,6 @@ class AcInstallException extends AppException {
   );
 }
 
-class DeviceIntakeException extends AppException {
-  const DeviceIntakeException(
-    super.code,
-    super.messageEn,
-    super.messageUr,
-    super.messageAr,
-  );
-
-  factory DeviceIntakeException.saveFailed() => const DeviceIntakeException(
-    'device_intake_save_failed',
-    "Couldn't save the device intake records. Please check your connection and try again.",
-    'ڈیوائس انٹیک ریکارڈ محفوظ نہیں ہو سکے۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
-    'تعذر حفظ سجلات استلام الأجهزة. تحقق من اتصالك وحاول مرة أخرى.',
-  );
-
-  factory DeviceIntakeException.loadFailed() => const DeviceIntakeException(
-    'device_intake_load_failed',
-    "Couldn't load the device intake records. Please try again.",
-    'ڈیوائس انٹیک ریکارڈ لوڈ نہیں ہو سکے۔ دوبارہ کوشش کریں۔',
-    'تعذر تحميل سجلات استلام الأجهزة. حاول مرة أخرى.',
-  );
-
-  factory DeviceIntakeException.updateFailed() => const DeviceIntakeException(
-    'device_intake_update_failed',
-    "Couldn't update the device intake record. Please try again.",
-    'ڈیوائس انٹیک ریکارڈ اپ ڈیٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
-    'تعذر تحديث سجل استلام الأجهزة. حاول مرة أخرى.',
-  );
-}
-
 class DailyInvoiceAssignmentException extends AppException {
   const DailyInvoiceAssignmentException(
     super.code,

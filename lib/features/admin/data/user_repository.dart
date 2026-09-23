@@ -209,9 +209,11 @@ class UserRepository {
       );
       secondaryUser = credential.user;
       final uid = credential.user!.uid;
-      final normalizedRole = role.trim().toLowerCase() == AppConstants.roleAdmin
-          ? AppConstants.roleAdmin
-          : AppConstants.roleTechnician;
+      final normalizedRole = switch (role.trim().toLowerCase()) {
+        AppConstants.roleAdmin => AppConstants.roleAdmin,
+        AppConstants.roleSupervisor => AppConstants.roleSupervisor,
+        _ => AppConstants.roleTechnician,
+      };
       final normalizedEmail = _normalizedEmail(email);
 
       // Create the Firestore user document with the specified role
@@ -224,6 +226,7 @@ class UserRepository {
         'language': 'en',
         'themeMode': 'dark',
         'phone': phone.trim(),
+        'supervisorCompanyIds': const <String>[],
         'createdAt': FieldValue.serverTimestamp(),
       });
 
@@ -281,18 +284,69 @@ class UserRepository {
     required String name,
     String? role,
     String? phone,
+    List<String>? supervisorCompanyIds,
+    String? changedBy,
+    String? changedByName,
+    String reason = '',
   }) async {
     try {
-      final updates = <String, dynamic>{'name': name};
-      if (role != null) {
-        updates['role'] = role.trim().toLowerCase() == AppConstants.roleAdmin
-            ? AppConstants.roleAdmin
-            : AppConstants.roleTechnician;
-      }
-      if (phone != null) {
-        updates['phone'] = phone.trim();
-      }
-      await _usersRef.doc(uid).update(updates);
+      await firestore.runTransaction((tx) async {
+        final userRef = _usersRef.doc(uid);
+        final currentSnapshot = await tx.get(userRef);
+        if (!currentSnapshot.exists) throw AdminException.userSaveFailed();
+        final currentData = currentSnapshot.data() ?? <String, dynamic>{};
+        final previousRole =
+            (currentData['role'] as String? ?? AppConstants.roleTechnician)
+                .trim()
+                .toLowerCase();
+        final nextRole = role == null
+            ? previousRole
+            : switch (role.trim().toLowerCase()) {
+                AppConstants.roleAdmin => AppConstants.roleAdmin,
+                AppConstants.roleSupervisor => AppConstants.roleSupervisor,
+                _ => AppConstants.roleTechnician,
+              };
+        final previousCompanyIds = List<String>.from(
+          currentData['supervisorCompanyIds'] as List? ?? const <String>[],
+        );
+        final nextCompanyIds = nextRole == AppConstants.roleSupervisor
+            ? (supervisorCompanyIds ?? previousCompanyIds)
+                  .map((id) => id.trim())
+                  .where((id) => id.isNotEmpty)
+                  .toSet()
+                  .toList(growable: false)
+            : const <String>[];
+        if (nextCompanyIds.length > AppConstants.maxSupervisorCompanyIds) {
+          throw AdminException.userSaveFailed();
+        }
+        final updates = <String, dynamic>{
+          'name': name,
+          'supervisorCompanyIds': nextCompanyIds,
+        };
+        if (role != null) updates['role'] = nextRole;
+        if (phone != null) updates['phone'] = phone.trim();
+        final roleChanged =
+            previousRole != nextRole ||
+            !_sameStringList(previousCompanyIds, nextCompanyIds);
+        tx.update(userRef, updates);
+        if (!roleChanged || changedBy == null || changedBy.trim().isEmpty) {
+          return;
+        }
+        tx.set(
+          userRef.collection(AppConstants.userRoleHistorySubCollection).doc(),
+          {
+            'action': 'role_changed',
+            'changedBy': changedBy.trim(),
+            'changedByName': (changedByName ?? '').trim(),
+            'changedAt': FieldValue.serverTimestamp(),
+            'previousRole': previousRole,
+            'newRole': nextRole,
+            'previousCompanyIds': previousCompanyIds,
+            'newCompanyIds': nextCompanyIds,
+            'reason': reason.trim(),
+          },
+        );
+      });
     } on FirebaseException catch (e) {
       debugPrint('updateUser error code: ${e.code}');
       if (e.code == 'permission-denied') {
@@ -305,6 +359,12 @@ class UserRepository {
       }
       throw AdminException.userSaveFailed();
     }
+  }
+
+  bool _sameStringList(List<String> left, List<String> right) {
+    if (left.length != right.length) return false;
+    final rightSet = right.toSet();
+    return left.every(rightSet.contains);
   }
 
   /// Backward-compatibility: technicianonly wrapper for createUser.

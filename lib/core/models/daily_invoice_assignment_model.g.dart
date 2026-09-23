@@ -17,6 +17,14 @@ _DailyInvoiceAssignmentModel _$DailyInvoiceAssignmentModelFromJson(
   customerPhone: json['customerPhone'] as String? ?? '',
   location: json['location'] as String? ?? '',
   description: json['description'] as String? ?? '',
+  splitInstallUnits: (json['splitInstallUnits'] as num?)?.toInt() ?? 0,
+  splitUninstallUnits: (json['splitUninstallUnits'] as num?)?.toInt() ?? 0,
+  windowInstallUnits: (json['windowInstallUnits'] as num?)?.toInt() ?? 0,
+  windowUninstallUnits: (json['windowUninstallUnits'] as num?)?.toInt() ?? 0,
+  freestandingInstallUnits:
+      (json['freestandingInstallUnits'] as num?)?.toInt() ?? 0,
+  freestandingUninstallUnits:
+      (json['freestandingUninstallUnits'] as num?)?.toInt() ?? 0,
   requestType:
       $enumDecodeNullable(
         _$DailyInvoiceRequestTypeEnumMap,
@@ -33,12 +41,26 @@ _DailyInvoiceAssignmentModel _$DailyInvoiceAssignmentModelFromJson(
   assignedTechId: json['assignedTechId'] as String? ?? '',
   assignedTechName: json['assignedTechName'] as String? ?? '',
   assignedTechPhone: json['assignedTechPhone'] as String? ?? '',
+  assignedAt: _timestampFromJson(json['assignedAt']),
+  assignedBy: json['assignedBy'] as String? ?? '',
+  assignedByName: json['assignedByName'] as String? ?? '',
   status:
       $enumDecodeNullable(
         _$DailyInvoiceAssignmentStatusEnumMap,
         json['status'],
       ) ??
       DailyInvoiceAssignmentStatus.unassigned,
+  outcome: $enumDecodeNullable(_$DailyInvoiceOutcomeEnumMap, json['outcome']),
+  approvalStatus:
+      $enumDecodeNullable(
+        _$DailyInvoiceApprovalStatusEnumMap,
+        json['approvalStatus'],
+      ) ??
+      DailyInvoiceApprovalStatus.pending,
+  approvedBy: json['approvedBy'] as String? ?? '',
+  approvedByName: json['approvedByName'] as String? ?? '',
+  approvedAt: _timestampFromJson(json['approvedAt']),
+  approvalNote: json['approvalNote'] as String? ?? '',
   failureReason: $enumDecodeNullable(
     _$DailyInvoiceFailureReasonEnumMap,
     json['failureReason'],
@@ -46,6 +68,11 @@ _DailyInvoiceAssignmentModel _$DailyInvoiceAssignmentModelFromJson(
   statusNote: json['statusNote'] as String? ?? '',
   rescheduledDate: _timestampFromJson(json['rescheduledDate']),
   linkedJobId: json['linkedJobId'] as String? ?? '',
+  linkedJobIds:
+      (json['linkedJobIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
   createdBy: json['createdBy'] as String? ?? '',
   createdByName: json['createdByName'] as String? ?? '',
   createdAt: _timestampFromJson(json['createdAt']),
@@ -55,6 +82,10 @@ _DailyInvoiceAssignmentModel _$DailyInvoiceAssignmentModelFromJson(
   acceptedAt: _timestampFromJson(json['acceptedAt']),
   startedAt: _timestampFromJson(json['startedAt']),
   completedAt: _timestampFromJson(json['completedAt']),
+  closedBy: json['closedBy'] as String? ?? '',
+  closedByName: json['closedByName'] as String? ?? '',
+  closedAt: _timestampFromJson(json['closedAt']),
+  schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 2,
   isDeleted: json['isDeleted'] as bool? ?? false,
   deletedAt: _timestampFromJson(json['deletedAt']),
 );
@@ -70,6 +101,12 @@ Map<String, dynamic> _$DailyInvoiceAssignmentModelToJson(
   'customerPhone': instance.customerPhone,
   'location': instance.location,
   'description': instance.description,
+  'splitInstallUnits': instance.splitInstallUnits,
+  'splitUninstallUnits': instance.splitUninstallUnits,
+  'windowInstallUnits': instance.windowInstallUnits,
+  'windowUninstallUnits': instance.windowUninstallUnits,
+  'freestandingInstallUnits': instance.freestandingInstallUnits,
+  'freestandingUninstallUnits': instance.freestandingUninstallUnits,
   'requestType': _$DailyInvoiceRequestTypeEnumMap[instance.requestType]!,
   'scheduledDate': _timestampToJson(instance.scheduledDate),
   'assignmentMode':
@@ -77,11 +114,22 @@ Map<String, dynamic> _$DailyInvoiceAssignmentModelToJson(
   'assignedTechId': instance.assignedTechId,
   'assignedTechName': instance.assignedTechName,
   'assignedTechPhone': instance.assignedTechPhone,
+  'assignedAt': _timestampToJson(instance.assignedAt),
+  'assignedBy': instance.assignedBy,
+  'assignedByName': instance.assignedByName,
   'status': _$DailyInvoiceAssignmentStatusEnumMap[instance.status]!,
+  'outcome': _$DailyInvoiceOutcomeEnumMap[instance.outcome],
+  'approvalStatus':
+      _$DailyInvoiceApprovalStatusEnumMap[instance.approvalStatus]!,
+  'approvedBy': instance.approvedBy,
+  'approvedByName': instance.approvedByName,
+  'approvedAt': _timestampToJson(instance.approvedAt),
+  'approvalNote': instance.approvalNote,
   'failureReason': _$DailyInvoiceFailureReasonEnumMap[instance.failureReason],
   'statusNote': instance.statusNote,
   'rescheduledDate': _timestampToJson(instance.rescheduledDate),
   'linkedJobId': instance.linkedJobId,
+  'linkedJobIds': instance.linkedJobIds,
   'createdBy': instance.createdBy,
   'createdByName': instance.createdByName,
   'createdAt': _timestampToJson(instance.createdAt),
@@ -91,6 +139,10 @@ Map<String, dynamic> _$DailyInvoiceAssignmentModelToJson(
   'acceptedAt': _timestampToJson(instance.acceptedAt),
   'startedAt': _timestampToJson(instance.startedAt),
   'completedAt': _timestampToJson(instance.completedAt),
+  'closedBy': instance.closedBy,
+  'closedByName': instance.closedByName,
+  'closedAt': _timestampToJson(instance.closedAt),
+  'schemaVersion': instance.schemaVersion,
   'isDeleted': instance.isDeleted,
   'deletedAt': _timestampToJson(instance.deletedAt),
 };
@@ -112,11 +164,29 @@ const _$DailyInvoiceAssignmentStatusEnumMap = {
   DailyInvoiceAssignmentStatus.assigned: 'assigned',
   DailyInvoiceAssignmentStatus.accepted: 'accepted',
   DailyInvoiceAssignmentStatus.inProgress: 'in_progress',
+  DailyInvoiceAssignmentStatus.awaitingOutcome: 'awaiting_outcome',
+  DailyInvoiceAssignmentStatus.postponed: 'postponed',
   DailyInvoiceAssignmentStatus.completed: 'completed',
   DailyInvoiceAssignmentStatus.unableToComplete: 'unable_to_complete',
   DailyInvoiceAssignmentStatus.cancelled: 'cancelled',
   DailyInvoiceAssignmentStatus.disputed: 'disputed',
   DailyInvoiceAssignmentStatus.closed: 'closed',
+};
+
+const _$DailyInvoiceOutcomeEnumMap = {
+  DailyInvoiceOutcome.completed: 'completed',
+  DailyInvoiceOutcome.customerNotAnswered: 'customer_not_answered',
+  DailyInvoiceOutcome.wrongCustomerContact: 'wrong_customer_contact',
+  DailyInvoiceOutcome.customerPostponed: 'customer_postponed',
+  DailyInvoiceOutcome.unableToComplete: 'unable_to_complete',
+  DailyInvoiceOutcome.cancelled: 'cancelled',
+};
+
+const _$DailyInvoiceApprovalStatusEnumMap = {
+  DailyInvoiceApprovalStatus.pending: 'pending',
+  DailyInvoiceApprovalStatus.approved: 'approved',
+  DailyInvoiceApprovalStatus.rejected: 'rejected',
+  DailyInvoiceApprovalStatus.needsCorrection: 'needs_correction',
 };
 
 const _$DailyInvoiceFailureReasonEnumMap = {

@@ -137,14 +137,6 @@
       ]
     },
     {
-      "collectionGroup": "device_intake",
-      "queryScope": "COLLECTION",
-      "fields": [
-        { "fieldPath": "companyId", "order": "ASCENDING" },
-        { "fieldPath": "intakeDate", "order": "ASCENDING" }
-      ]
-    },
-    {
       "collectionGroup": "expenses",
       "queryScope": "COLLECTION",
       "fields": [

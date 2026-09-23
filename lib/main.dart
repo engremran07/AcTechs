@@ -19,6 +19,7 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  String? bootstrapError;
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -47,9 +48,8 @@ Future<void> main() async {
 
     if (webAppCheckSiteKey.isEmpty) {
       if (kReleaseMode) {
-        throw StateError(
-          'FIREBASE_APP_CHECK_WEB_KEY is required for release web builds.',
-        );
+        bootstrapError =
+            'FIREBASE_APP_CHECK_WEB_KEY is required for release web builds.';
       }
 
       debugPrint(
@@ -57,10 +57,21 @@ Future<void> main() async {
         'FIREBASE_APP_CHECK_WEB_KEY is not set.',
       );
     } else {
-      await FirebaseAppCheck.instance.activate(
-        providerWeb: ReCaptchaV3Provider(webAppCheckSiteKey),
-      );
+      try {
+        await FirebaseAppCheck.instance.activate(
+          providerWeb: ReCaptchaV3Provider(webAppCheckSiteKey),
+        );
+      } catch (error) {
+        debugPrint('Web App Check activation failed: $error');
+        bootstrapError =
+            'Web security could not be initialized. Check the deployment configuration and reload.';
+      }
     }
+  }
+
+  if (bootstrapError != null) {
+    runApp(_BootstrapFailureApp(message: bootstrapError));
+    return;
   }
 
   final prefs = await SharedPreferences.getInstance();
@@ -108,6 +119,31 @@ Future<void> main() async {
   }
 
   runApp(const ProviderScope(child: AcTechsApp()));
+}
+
+class _BootstrapFailureApp extends StatelessWidget {
+  const _BootstrapFailureApp({required this.message});
+
+  final String? message;
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'AC Techs',
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: SelectableText(
+              message ?? 'Application bootstrap failed.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class AcTechsApp extends ConsumerWidget {

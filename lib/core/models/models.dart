@@ -11,7 +11,6 @@ export 'admin_job_summary.dart';
 export 'app_exception.dart';
 export 'shared_install_aggregate.dart';
 export 'invoice_claim_model.dart';
-export 'device_intake_model.dart';
 export 'daily_invoice_assignment_model.dart';
 export 'country_dial_code.dart';
 export 'month_closure_event.dart';

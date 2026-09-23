@@ -36,7 +36,7 @@ final allTechniciansProvider = StreamProvider.autoDispose<List<UserModel>>((
   ref,
 ) {
   final user = ref.watch(currentUserProvider).value;
-  if (user == null || !user.isAdmin) return Stream.value([]);
+  if (user == null || !user.isAdminOrSupervisor) return Stream.value([]);
   return ref.watch(userRepositoryProvider).allTechnicians();
 });
 

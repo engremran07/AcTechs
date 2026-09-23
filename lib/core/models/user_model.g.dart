@@ -15,6 +15,11 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
   language: json['language'] as String? ?? 'en',
   themeMode: json['themeMode'] as String? ?? 'dark',
   phone: json['phone'] as String? ?? '',
+  supervisorCompanyIds:
+      (json['supervisorCompanyIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
   createdAt: _timestampFromJson(json['createdAt']),
 );
 
@@ -28,5 +33,6 @@ Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
       'language': instance.language,
       'themeMode': instance.themeMode,
       'phone': instance.phone,
+      'supervisorCompanyIds': instance.supervisorCompanyIds,
       'createdAt': _timestampToJson(instance.createdAt),
     };

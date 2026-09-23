@@ -1,22 +1,25 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/utils/responsive.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
+import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
-class AdminShell extends StatefulWidget {
+class AdminShell extends ConsumerStatefulWidget {
   const AdminShell({super.key, required this.child});
 
   final Widget child;
 
   @override
-  State<AdminShell> createState() => _AdminShellState();
+  ConsumerState<AdminShell> createState() => _AdminShellState();
 }
 
-class _AdminShellState extends State<AdminShell> {
-  final _drawerController = ZoomDrawerController();
+class _AdminShellState extends ConsumerState<AdminShell> {
+  final _drawerController = AppDrawerController();
 
   @override
   void initState() {
@@ -24,11 +27,6 @@ class _AdminShellState extends State<AdminShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) WhatsNewChecker.checkAndShow(context);
     });
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
   }
 
   int _currentIndex(BuildContext context) {
@@ -39,15 +37,14 @@ class _AdminShellState extends State<AdminShell> {
     if (location.startsWith('/admin/all-jobs')) return 4;
     if (location.startsWith('/admin/companies')) return 5;
     if (location.startsWith('/admin/import')) return 6;
-    if (location.startsWith('/admin/devices-intake')) return 7;
-    if (location.startsWith('/admin/daily-assignments')) return 8;
-    if (location.startsWith('/admin/settlements')) return 9;
-    if (location.startsWith('/admin/received-invoices')) return 10;
-    if (location.startsWith('/admin/reconcile')) return 11;
+    if (location.startsWith('/admin/daily-assignments')) return 7;
+    if (location.startsWith('/admin/settlements')) return 8;
+    if (location.startsWith('/admin/received-invoices')) return 9;
+    if (location.startsWith('/admin/reconcile')) return 10;
     if (location.startsWith('/admin/jobs/shared')) return -1;
     if (location.startsWith('/admin/statement')) return -1;
-    if (location.startsWith('/admin/settings')) return 14;
-    if (location.startsWith('/admin/flush')) return 15;
+    if (location.startsWith('/admin/settings')) return 13;
+    if (location.startsWith('/admin/flush')) return 14;
     if (location.startsWith('/admin/submit')) return -1;
     if (location.startsWith('/admin/jobs/filter/')) return -1;
     if (location.startsWith('/admin/job/')) return -1;
@@ -71,22 +68,20 @@ class _AdminShellState extends State<AdminShell> {
       case 6:
         context.push('/admin/import');
       case 7:
-        context.push('/admin/devices-intake');
-      case 8:
         context.push('/admin/daily-assignments');
-      case 9:
+      case 8:
         context.push('/admin/settlements');
-      case 10:
+      case 9:
         context.push('/admin/received-invoices');
-      case 11:
+      case 10:
         context.push('/admin/reconcile');
-      case 12:
+      case 11:
         context.push('/admin/jobs/shared');
-      case 13:
+      case 12:
         context.push('/admin/statement');
-      case 14:
+      case 13:
         context.push('/admin/settings');
-      case 15:
+      case 14:
         context.push('/admin/flush');
     }
   }
@@ -95,13 +90,17 @@ class _AdminShellState extends State<AdminShell> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final idx = _currentIndex(context);
-    final isHome = idx == 0;
+    final isSupervisor =
+        ref.watch(currentUserProvider).value?.isSupervisor == true;
+    final isHome = isSupervisor ? idx == 8 : idx == 0;
     final isDesktop = kIsWeb && Responsive.isDesktop(context);
 
     final mainContent = ShellBackNavigationScope(
       isHome: isHome,
-      homeRoute: '/admin',
+      homeRoute: isSupervisor ? '/admin/daily-assignments' : '/admin',
       child: Scaffold(
+        key: _drawerController.scaffoldKey,
+        drawer: const Drawer(child: DrawerMenuContent(isAdmin: true)),
         body: ResponsiveBody(padding: EdgeInsets.zero, child: widget.child),
         bottomNavigationBar: isDesktop
             ? null
@@ -163,6 +162,12 @@ class _AdminShellState extends State<AdminShell> {
     );
 
     if (isDesktop) {
+      if (isSupervisor) {
+        return AppDrawerScope(
+          controller: _drawerController,
+          child: mainContent,
+        );
+      }
       // Desktop: NavigationDrawer with all admin operational routes
       return Scaffold(
         body: Row(
@@ -202,6 +207,19 @@ class _AdminShellState extends State<AdminShell> {
                     label: Text(l.team),
                   ),
                   const Divider(),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(28, 8, 16, 4),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        l.jobs,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
                   NavigationDrawerDestination(
                     icon: const Icon(Icons.list_alt_outlined),
                     selectedIcon: const Icon(Icons.list_alt_rounded),
@@ -216,11 +234,6 @@ class _AdminShellState extends State<AdminShell> {
                     icon: const Icon(Icons.upload_file_outlined),
                     selectedIcon: const Icon(Icons.upload_file_rounded),
                     label: Text(l.importHistoryData),
-                  ),
-                  NavigationDrawerDestination(
-                    icon: const Icon(Icons.inventory_2_outlined),
-                    selectedIcon: const Icon(Icons.inventory_2_rounded),
-                    label: Text(l.deviceIntakeTitle),
                   ),
                   NavigationDrawerDestination(
                     icon: const Icon(Icons.assignment_turned_in_outlined),
@@ -257,6 +270,19 @@ class _AdminShellState extends State<AdminShell> {
                     label: Text(l.monthlyStatement),
                   ),
                   const Divider(),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(28, 8, 16, 4),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        l.settings,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
                   NavigationDrawerDestination(
                     icon: const Icon(Icons.settings_outlined),
                     selectedIcon: const Icon(Icons.settings_rounded),
@@ -277,11 +303,6 @@ class _AdminShellState extends State<AdminShell> {
       );
     }
 
-    return ZoomDrawerWrapper(
-      controller: _drawerController,
-      showMenuButton: idx != 0,
-      menuScreen: const DrawerMenuContent(isAdmin: true),
-      mainScreen: mainContent,
-    );
+    return AppDrawerScope(controller: _drawerController, child: mainContent);
   }
 }

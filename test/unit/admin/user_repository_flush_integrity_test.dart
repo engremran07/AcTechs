@@ -284,4 +284,43 @@ void main() {
       expect(aggregateSnap.data()?['consumedSplitUnits'], 1);
     },
   );
+
+  test('promoting a user records role and company scope history', () async {
+    await firestore.collection(AppConstants.usersCollection).doc('tech-1').set({
+      'name': 'Tech One',
+      'email': 'tech@example.com',
+      'role': AppConstants.roleTechnician,
+      'supervisorCompanyIds': const <String>[],
+    });
+
+    await repository.updateUser(
+      uid: 'tech-1',
+      name: 'Tech One',
+      role: AppConstants.roleSupervisor,
+      supervisorCompanyIds: const ['company-1'],
+      changedBy: 'admin-1',
+      changedByName: 'Admin One',
+      reason: 'Operations promotion',
+    );
+
+    final user = await firestore
+        .collection(AppConstants.usersCollection)
+        .doc('tech-1')
+        .get();
+    final history = await firestore
+        .collection(AppConstants.usersCollection)
+        .doc('tech-1')
+        .collection(AppConstants.userRoleHistorySubCollection)
+        .get();
+
+    expect(user.data()?['role'], AppConstants.roleSupervisor);
+    expect(user.data()?['supervisorCompanyIds'], ['company-1']);
+    expect(history.docs, hasLength(1));
+    expect(
+      history.docs.single.data()['previousRole'],
+      AppConstants.roleTechnician,
+    );
+    expect(history.docs.single.data()['newRole'], AppConstants.roleSupervisor);
+    expect(history.docs.single.data()['changedBy'], 'admin-1');
+  });
 }

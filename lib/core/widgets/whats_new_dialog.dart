@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ac_techs/core/constants/app_constants.dart';
@@ -9,6 +10,54 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 // Key: versionName (e.g. '2.2.2').  Value: locale → list of bullet items.
 // ---------------------------------------------------------------------------
 const Map<String, Map<String, List<String>>> _changelog = {
+  '2.8.2': {
+    'en': [
+      'New: Daily Invoice Dispatch now imports company Excel sheets with six AC installation and removal quantities',
+      'New: In-house, external, and mixed shared-install teams reconcile live against the same invoice row',
+      'Fix: Removed the duplicate legacy Device Intake workflow',
+    ],
+    'ur': [
+      'نیا: روزانہ انوائس ڈسپیچ اب چھ AC تنصیب اور اتارنے کی مقدار کے ساتھ کمپنی Excel شیٹس درآمد کرتا ہے',
+      'نیا: اندرونی، بیرونی اور مشترکہ ٹیمیں ایک ہی انوائس پر براہ راست ملان ہوتی ہیں',
+      'درستگی: پرانا ڈیوائس انٹیک ورک فلو ہٹا دیا گیا ہے',
+    ],
+    'ar': [
+      'جديد: يستورد توزيع الفواتير اليومية ملفات Excel مع كميات تركيب وفك أجهزة التكييف الستة',
+      'جديد: تتم مطابقة الفرق الداخلية والخارجية والمشتركة مباشرة مع نفس الفاتورة',
+      'إصلاح: تمت إزالة سير عمل استلام الأجهزة القديم المكرر',
+    ],
+  },
+  '2.8.1': {
+    'en': [
+      'Release: Synchronized the daily dispatch, supervisor scope, invoice claim, and web bootstrap updates',
+      'Quality: Android and Hosting delivery uses the validated current source tree',
+    ],
+    'ur': [
+      'ریلیز: روزانہ ڈسپیچ، سپروائزر اسکوپ، انوائس کلیم اور ویب بوٹ اسٹریپ اپ ڈیٹس کو ہم آہنگ کیا گیا',
+      'معیار: Android اور Hosting کی ڈیلیوری موجودہ تصدیق شدہ سورس ٹری استعمال کرتی ہے',
+    ],
+    'ar': [
+      'إصدار: تمت مزامنة تحديثات التوزيع اليومي ونطاق المشرف ومطالبات الفواتير وبدء تشغيل الويب',
+      'جودة: يستخدم تسليم Android وHosting شجرة المصدر الحالية التي تم التحقق منها',
+    ],
+  },
+  '2.8.0': {
+    'en': [
+      'New: Daily dispatch now supports supervisor-scoped operations and name-only technicians',
+      'New: Daily jobs include structured outcomes, approval, closure, archive, and audit history',
+      'Fix: Edited invoices release old claims and reserve new claims safely',
+    ],
+    'ur': [
+      'نیا: روزانہ ڈسپیچ میں سپروائزر اسکوپ اور صرف نام والے ٹیکنیشن شامل ہیں',
+      'نیا: روزانہ جابز میں نتائج، منظوری، بندش، آرکائیو اور آڈٹ ہسٹری شامل ہے',
+      'درستگی: ترمیم شدہ انوائس پرانے کلیمز چھوڑ کر نئے کلیمز محفوظ کرتے ہیں',
+    ],
+    'ar': [
+      'جديد: يدعم التوزيع اليومي المشرفين بنطاقات الشركات والفنيين بالاسم فقط',
+      'جديد: تتضمن المهام اليومية النتائج والاعتماد والإغلاق والأرشفة وسجل التدقيق',
+      'إصلاح: تعديلات الفواتير تحرر المطالبات القديمة وتحجز الجديدة بأمان',
+    ],
+  },
   '2.7.10': {
     'en': [
       'Release: Promoted the validated Android test release metadata',
@@ -746,10 +795,57 @@ class WhatsNewDialog extends StatelessWidget {
         widgets.add(const Divider(height: 24));
       }
 
-      widgets.add(_VersionSection(version: version, items: items));
+      widgets.add(
+        _VersionSection(
+          version: version,
+          items: items,
+          isCurrent: version == versionName,
+          actions: _actionsForVersion(version, items.length),
+        ),
+      );
     }
 
     return widgets;
+  }
+
+  List<String?> _actionsForVersion(String version, int itemCount) {
+    final routes = switch (version) {
+      '2.8.0' => const [
+        '/admin/daily-assignments',
+        '/admin/daily-assignments',
+        null,
+      ],
+      '2.7.5' => const [
+        '/admin/daily-assignments',
+        '/admin/daily-assignments',
+        null,
+      ],
+      '2.7.1' => const ['/admin/settlements', '/admin/settlements', null],
+      '2.6.2' => const [
+        '/admin/statement',
+        '/admin/statement',
+        '/tech/statement',
+        '/admin/companies',
+      ],
+      '2.4.0' => const [
+        '/admin/received-invoices',
+        '/admin/reconcile',
+        null,
+        '/tech',
+      ],
+      '2.3.6' => const [
+        '/admin/settings',
+        '/admin/settings',
+        '/admin/companies',
+        '/admin',
+      ],
+      '2.2.5' => const ['/tech/profile', '/admin/approvals', null],
+      _ => const <String?>[],
+    };
+    return List<String?>.generate(
+      itemCount,
+      (index) => index < routes.length ? routes[index] : null,
+    );
   }
 
   /// Returns changelog versions in descending order, current version first.
@@ -781,10 +877,17 @@ class WhatsNewDialog extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _VersionSection extends StatelessWidget {
-  const _VersionSection({required this.version, required this.items});
+  const _VersionSection({
+    required this.version,
+    required this.items,
+    required this.isCurrent,
+    required this.actions,
+  });
 
   final String version;
   final List<String> items;
+  final bool isCurrent;
+  final List<String?> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -810,11 +913,28 @@ class _VersionSection extends StatelessWidget {
                 ),
               ),
             ),
+            if (isCurrent) ...[
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: cs.tertiary.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  AppLocalizations.of(context)!.whatsNewLatest,
+                  style: tt.labelSmall?.copyWith(
+                    color: cs.tertiary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
         const SizedBox(height: 8),
-        ...items.map(
-          (item) => Padding(
+        ...items.asMap().entries.map(
+          (entry) => Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -830,12 +950,87 @@ class _VersionSection extends StatelessWidget {
                     ),
                   ),
                 ),
-                Expanded(child: Text(item, style: tt.bodySmall)),
+                Expanded(
+                  child: Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      _ChangeTypeChip(label: _changeType(entry.value, context)),
+                      Text(_stripChangeType(entry.value), style: tt.bodySmall),
+                      if (entry.key < actions.length &&
+                          actions[entry.key] != null)
+                        ActionChip(
+                          avatar: const Icon(
+                            Icons.open_in_new_rounded,
+                            size: 14,
+                          ),
+                          label: Text(
+                            AppLocalizations.of(context)!.whatsNewExplore,
+                          ),
+                          onPressed: () {
+                            final route = actions[entry.key];
+                            if (route != null) {
+                              Navigator.of(context).pop();
+                              context.push(route);
+                            }
+                          },
+                        ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
         ),
       ],
+    );
+  }
+
+  static String _changeType(String item, BuildContext context) {
+    final separator = item.indexOf(':');
+    if (separator <= 0) {
+      return AppLocalizations.of(context)!.whatsNewUpdateType;
+    }
+    return item.substring(0, separator).trim();
+  }
+
+  static String _stripChangeType(String item) {
+    final separator = item.indexOf(':');
+    if (separator <= 0 || separator == item.length - 1) return item;
+    return item.substring(separator + 1).trim();
+  }
+}
+
+class _ChangeTypeChip extends StatelessWidget {
+  const _ChangeTypeChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final normalized = label.toLowerCase();
+    final color = normalized.contains('fix')
+        ? cs.error
+        : normalized.contains('security')
+        ? cs.tertiary
+        : normalized.contains('quality') || normalized.contains('test')
+        ? cs.secondary
+        : cs.primary;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(5),
+      ),
+      child: Text(
+        label,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: color,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
     );
   }
 }

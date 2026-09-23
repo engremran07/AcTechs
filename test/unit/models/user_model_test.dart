@@ -32,6 +32,21 @@ void main() {
       expect(UserModel.fromJson(json).role, 'admin');
     });
 
+    test('parses supervisor role and company scope', () {
+      final model = UserModel.fromJson({
+        'uid': 'u-supervisor',
+        'name': 'Supervisor',
+        'email': 'supervisor@example.com',
+        'role': 'supervisor',
+        'supervisorCompanyIds': ['company-1'],
+      });
+
+      expect(model.isSupervisor, isTrue);
+      expect(model.isTechnician, isFalse);
+      expect(model.canAccessCompany('company-1'), isTrue);
+      expect(model.canAccessCompany('company-2'), isFalse);
+    });
+
     test('applies default isActive true when absent', () {
       final json = {'uid': 'u3', 'name': 'Tech', 'email': 'tech@example.com'};
       expect(UserModel.fromJson(json).isActive, isTrue);
@@ -147,6 +162,22 @@ void main() {
 
       expect(model.role, 'admin');
       expect(model.isAdmin, isTrue);
+    });
+
+    test('preserves supervisor role and scope from Firestore', () async {
+      final firestore = FakeFirebaseFirestore();
+      await firestore.collection('users').doc('supervisor').set({
+        'name': 'Supervisor',
+        'email': 'supervisor@example.com',
+        'role': 'supervisor',
+        'supervisorCompanyIds': ['company-1'],
+      });
+
+      final doc = await firestore.collection('users').doc('supervisor').get();
+      final model = UserModel.fromFirestore(doc);
+
+      expect(model.isSupervisor, isTrue);
+      expect(model.supervisorCompanyIds, ['company-1']);
     });
 
     test('applies default themeMode for legacy Firestore docs', () async {

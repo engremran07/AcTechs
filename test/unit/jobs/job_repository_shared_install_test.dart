@@ -430,6 +430,51 @@ void main() {
   );
 
   test(
+    'approved admin invoice edit releases the old claim before reserving the new one',
+    () async {
+      final original = buildSoloJob(
+        techId: 'tech-1',
+        techName: 'Tech One',
+        invoiceNumber: 'SA2002708',
+        companyId: 'company-1',
+        companyName: 'Company',
+      );
+
+      await repository.submitJob(original);
+
+      final jobsSnap = await firestore
+          .collection(AppConstants.jobsCollection)
+          .get();
+      final jobId = jobsSnap.docs.single.id;
+      final edited =
+          JobModel.fromFirestore(
+            await firestore
+                .collection(AppConstants.jobsCollection)
+                .doc(jobId)
+                .get(),
+          ).copyWith(
+            id: jobId,
+            invoiceNumber: 'SA2002705',
+            status: JobStatus.approved,
+          );
+
+      await repository.adminUpdateJob(edited, 'admin-1');
+
+      final oldClaimSnap = await firestore
+          .collection(AppConstants.invoiceClaimsCollection)
+          .doc('sa2002708')
+          .get();
+      final newClaimSnap = await firestore
+          .collection(AppConstants.invoiceClaimsCollection)
+          .doc('sa2002705')
+          .get();
+
+      expect(oldClaimSnap.exists, isFalse);
+      expect(newClaimSnap.data()?['activeJobCount'], 1);
+    },
+  );
+
+  test(
     'existing solo invoice claim blocks resubmission without job scan',
     () async {
       await firestore
@@ -441,7 +486,7 @@ void main() {
             'companyName': 'Company One',
             'reuseMode': 'solo',
             'activeJobCount': 1,
-            'createdBy': 'tech-1',
+            'createdBy': 'tech-2',
             'createdAt': Timestamp.fromDate(DateTime(2024, 1, 10, 9)),
             'updatedAt': Timestamp.fromDate(DateTime(2024, 1, 10, 9)),
           });
@@ -460,6 +505,42 @@ void main() {
       );
     },
   );
+
+  test('owner can recover a solo claim orphaned by an invoice edit', () async {
+    await repository.submitJob(
+      buildSoloJob(
+        techId: 'tech-1',
+        techName: 'Tech One',
+        invoiceNumber: 'SA2002708',
+        companyId: 'company-1',
+        companyName: 'Company',
+      ),
+    );
+
+    final jobsSnap = await firestore
+        .collection(AppConstants.jobsCollection)
+        .get();
+    await firestore
+        .collection(AppConstants.jobsCollection)
+        .doc(jobsSnap.docs.single.id)
+        .update({'invoiceNumber': 'SA2002705'});
+
+    await repository.submitJob(
+      buildSoloJob(
+        techId: 'tech-1',
+        techName: 'Tech One',
+        invoiceNumber: 'SA2002708',
+        companyId: 'company-1',
+        companyName: 'Company',
+      ),
+    );
+
+    final claimSnap = await firestore
+        .collection(AppConstants.invoiceClaimsCollection)
+        .doc('sa2002708')
+        .get();
+    expect(claimSnap.data()?['activeJobCount'], 1);
+  });
 
   test('shared installs reject unsupported cassette units', () async {
     final now = DateTime(2024, 1, 10, 9);

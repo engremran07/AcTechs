@@ -114,6 +114,30 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
     ref.invalidate(staleSharedAggregatesProvider);
   }
 
+  Widget _buildOperationsStrip(BuildContext context, AppLocalizations l) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        OutlinedButton.icon(
+          onPressed: () => context.push('/admin/approvals'),
+          icon: const Icon(Icons.pending_actions_outlined),
+          label: Text(l.approvals),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => context.push('/admin/daily-assignments'),
+          icon: const Icon(Icons.assignment_turned_in_outlined),
+          label: Text(l.dailyDispatchTitle),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => context.push('/admin/received-invoices'),
+          icon: const Icon(Icons.receipt_long_outlined),
+          label: Text(l.reconcileInvoices),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -133,7 +157,7 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
           leading: IconButton(
             icon: const Icon(Icons.menu_rounded),
             tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-            onPressed: () => ZoomDrawerScope.of(context).toggle(),
+            onPressed: () => AppDrawerScope.of(context).toggle(),
           ),
           title: Text(l.adminPanel),
           actions: [
@@ -161,6 +185,8 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: 24),
+                  _buildOperationsStrip(context, l),
+                  const SizedBox(height: 20),
 
                   // Summary Cards
                   adminSummary.when(
@@ -197,14 +223,6 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen>
                             color: ArcticTheme.arcticPurple,
                             onTap: () =>
                                 context.push('/admin/received-invoices'),
-                          ),
-                          const SizedBox(height: 12),
-                          _DashCard(
-                            title: l.deviceIntakeTitle,
-                            value: l.deviceIntakeSummary,
-                            icon: Icons.inventory_2_outlined,
-                            color: ArcticTheme.arcticBlue,
-                            onTap: () => context.push('/admin/devices-intake'),
                           ),
                           const SizedBox(height: 12),
                           Row(

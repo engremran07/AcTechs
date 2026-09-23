@@ -110,7 +110,7 @@ class _TechDashboardScreenState extends ConsumerState<TechDashboardScreen>
           leading: IconButton(
             icon: const Icon(Icons.menu_rounded),
             tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-            onPressed: () => ZoomDrawerScope.of(context).toggle(),
+            onPressed: () => AppDrawerScope.of(context).toggle(),
           ),
           title: Text(l.appName),
         ),

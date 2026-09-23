@@ -3,8 +3,8 @@
 ## Snapshot
 
 - Project: AC Techs
-- Date: 2026-09-22
-- Current app version: 2.7.10+126
+- Date: 2026-09-23
+- Current app version: 2.8.2+129
 - Release surfaces: Android APK and Flutter web
 - Backend: Firebase Auth, Cloud Firestore, Hosting, App Check
 
@@ -57,6 +57,11 @@ These domains are intentionally separate. Expense and earning data never live in
 
 ## Current implementation focus
 
+- Supervisor operations: role and company-scope promotion is transactional and audited; live profile changes route supervisors to scoped daily operations, scoped company streams, and real-time daily assignment streams.
+- Daily dispatch operations: supervisors now have company-scoped access, daily
+  assignments have separate outcomes and approval state, and all mutations write
+  append-only history events. Admins and supervisors can edit, assign, approve,
+  close, archive, restore, and export daily jobs.
 - Final master-audit hardening: daily dispatch rules now enforce schema and
   technician lifecycle transitions; dispatch screens validate input and map
   provider failures to localized messages. Release remains gated by clean

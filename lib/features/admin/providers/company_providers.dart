@@ -16,5 +16,10 @@ final activeCompaniesProvider = StreamProvider.autoDispose<List<CompanyModel>>((
 ) {
   final user = ref.watch(currentUserProvider).value;
   if (user == null) return Stream.value([]);
+  if (user.isSupervisor) {
+    return ref
+        .watch(companyRepositoryProvider)
+        .activeCompaniesForIds(user.supervisorCompanyIds);
+  }
   return ref.watch(companyRepositoryProvider).activeCompanies();
 });

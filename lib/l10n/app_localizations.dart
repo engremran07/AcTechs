@@ -202,6 +202,12 @@ abstract class AppLocalizations {
   /// **'Admin'**
   String get admin;
 
+  /// No description provided for @supervisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor'**
+  String get supervisor;
+
   /// No description provided for @administrator.
   ///
   /// In en, this message translates to:
@@ -472,65 +478,23 @@ abstract class AppLocalizations {
   /// **'Scan failed. Please enter the details manually.'**
   String get scanFailed;
 
-  /// No description provided for @deviceIntakeTitle.
+  /// No description provided for @dailyInvoiceUpload.
   ///
   /// In en, this message translates to:
-  /// **'Daily Devices Intake'**
-  String get deviceIntakeTitle;
+  /// **'Upload daily invoice sheet'**
+  String get dailyInvoiceUpload;
 
-  /// No description provided for @deviceIntakeSubtitle.
+  /// No description provided for @dailyInvoiceUploaded.
   ///
   /// In en, this message translates to:
-  /// **'Upload a company\'s expected jobs for a day, then reconcile against technician submissions.'**
-  String get deviceIntakeSubtitle;
+  /// **'Daily invoices imported successfully.'**
+  String get dailyInvoiceUploaded;
 
-  /// No description provided for @deviceIntakeDate.
+  /// No description provided for @dailyInvoiceNoRows.
   ///
   /// In en, this message translates to:
-  /// **'Intake date'**
-  String get deviceIntakeDate;
-
-  /// No description provided for @deviceIntakeUpload.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload company sheet'**
-  String get deviceIntakeUpload;
-
-  /// No description provided for @deviceIntakeManualAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add invoice manually'**
-  String get deviceIntakeManualAdd;
-
-  /// No description provided for @deviceIntakeManualSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual invoice saved and reconciled.'**
-  String get deviceIntakeManualSaved;
-
-  /// No description provided for @deviceIntakeRefresh.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh reconciliation'**
-  String get deviceIntakeRefresh;
-
-  /// No description provided for @deviceIntakeUploaded.
-  ///
-  /// In en, this message translates to:
-  /// **'Intake saved and reconciled.'**
-  String get deviceIntakeUploaded;
-
-  /// No description provided for @deviceIntakeUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'Record updated.'**
-  String get deviceIntakeUpdated;
-
-  /// No description provided for @deviceIntakeNoRows.
-  ///
-  /// In en, this message translates to:
-  /// **'No valid rows found in the sheet. Check the invoice column.'**
-  String get deviceIntakeNoRows;
+  /// **'No valid daily invoice rows found.'**
+  String get dailyInvoiceNoRows;
 
   /// No description provided for @dailyDispatchTitle.
   ///
@@ -543,6 +507,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add daily invoice'**
   String get dailyDispatchCreate;
+
+  /// No description provided for @splitInstallUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Split installation units'**
+  String get splitInstallUnits;
+
+  /// No description provided for @splitUninstallUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Split uninstallation units'**
+  String get splitUninstallUnits;
+
+  /// No description provided for @windowInstallUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Window installation units'**
+  String get windowInstallUnits;
+
+  /// No description provided for @windowUninstallUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Window uninstallation units'**
+  String get windowUninstallUnits;
+
+  /// No description provided for @freestandingInstallUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Freestanding installation units'**
+  String get freestandingInstallUnits;
+
+  /// No description provided for @freestandingUninstallUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Freestanding uninstallation units'**
+  String get freestandingUninstallUnits;
 
   /// No description provided for @dailyRequestType.
   ///
@@ -610,6 +610,18 @@ abstract class AppLocalizations {
   /// **'In progress'**
   String get inProgress;
 
+  /// No description provided for @awaitingOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting outcome'**
+  String get awaitingOutcome;
+
+  /// No description provided for @postponed.
+  ///
+  /// In en, this message translates to:
+  /// **'Postponed'**
+  String get postponed;
+
   /// No description provided for @completed.
   ///
   /// In en, this message translates to:
@@ -652,59 +664,47 @@ abstract class AppLocalizations {
   /// **'Update status'**
   String get updateStatus;
 
+  /// No description provided for @dailyOutcomeUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Record technician outcome'**
+  String get dailyOutcomeUpdate;
+
   /// No description provided for @statusNote.
   ///
   /// In en, this message translates to:
   /// **'Status note'**
   String get statusNote;
 
-  /// No description provided for @deviceIntakeInstalledLocked.
+  /// No description provided for @dailyApprove.
   ///
   /// In en, this message translates to:
-  /// **'Installed rows are matched to a job and can\'t be edited.'**
-  String get deviceIntakeInstalledLocked;
+  /// **'Approve daily job'**
+  String get dailyApprove;
 
-  /// No description provided for @deviceIntakeSummary.
+  /// No description provided for @dailyEdit.
   ///
   /// In en, this message translates to:
-  /// **'Reconciliation Summary'**
-  String get deviceIntakeSummary;
+  /// **'Edit daily job'**
+  String get dailyEdit;
 
-  /// No description provided for @deviceIntakeExpected.
+  /// No description provided for @dailyArchive.
   ///
   /// In en, this message translates to:
-  /// **'Expected'**
-  String get deviceIntakeExpected;
+  /// **'Archive daily job'**
+  String get dailyArchive;
 
-  /// No description provided for @deviceIntakeInstalled.
+  /// No description provided for @dailyClose.
   ///
   /// In en, this message translates to:
-  /// **'Installed'**
-  String get deviceIntakeInstalled;
+  /// **'Close daily job'**
+  String get dailyClose;
 
-  /// No description provided for @deviceIntakePending.
+  /// No description provided for @dailyHistory.
   ///
   /// In en, this message translates to:
-  /// **'Pending'**
-  String get deviceIntakePending;
-
-  /// No description provided for @deviceIntakeUnsuccessful.
-  ///
-  /// In en, this message translates to:
-  /// **'Unsuccessful'**
-  String get deviceIntakeUnsuccessful;
-
-  /// No description provided for @deviceIntakeRemarks.
-  ///
-  /// In en, this message translates to:
-  /// **'Remarks'**
-  String get deviceIntakeRemarks;
-
-  /// No description provided for @deviceIntakeExtraJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Extra jobs (not in sheet)'**
-  String get deviceIntakeExtraJobs;
+  /// **'Daily job history'**
+  String get dailyHistory;
 
   /// No description provided for @acUnits.
   ///
@@ -4406,6 +4406,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What’s New'**
   String get whatsNewTitle;
+
+  /// No description provided for @whatsNewLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get whatsNewLatest;
+
+  /// No description provided for @whatsNewUpdateType.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get whatsNewUpdateType;
+
+  /// No description provided for @whatsNewExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get whatsNewExplore;
 
   /// No description provided for @whatsNewGotIt.
   ///

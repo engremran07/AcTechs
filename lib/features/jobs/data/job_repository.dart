@@ -332,9 +332,10 @@ class JobRepository {
 
   void _validateInvoiceClaimReuse(
     JobModel submittedJob,
-    Map<String, dynamic>? existingClaim,
-  ) {
-    if (existingClaim == null) {
+    Map<String, dynamic>? existingClaim, {
+    bool allowOrphanedClaim = false,
+  }) {
+    if (existingClaim == null || allowOrphanedClaim) {
       return;
     }
 
@@ -359,8 +360,9 @@ class JobRepository {
   Future<void> _reserveInvoiceClaim(
     Transaction tx,
     JobModel job,
-    String normalizedInvoice,
-  ) async {
+    String normalizedInvoice, {
+    bool resetStaleCount = false,
+  }) async {
     final claimRef = _invoiceClaimsRef.doc(
       _invoiceClaimDocId(normalizedInvoice),
     );
@@ -385,18 +387,57 @@ class JobRepository {
     final claimedCompanyId = (claim['companyId'] as String? ?? '').trim();
     final reuseMode = (claim['reuseMode'] as String? ?? '').trim();
 
+    debugPrint(
+      'invoice_claim reserve invoice=$normalizedInvoice claimId=${claimRef.id} '
+      'company=${job.companyId} claimedCompany=$claimedCompanyId '
+      'mode=$reuseMode requestedMode=$requestedMode '
+      'activeCount=${_readInvoiceClaimCount(claim)} '
+      'resetStaleCount=$resetStaleCount',
+    );
+
     if (claimedCompanyId != job.companyId) {
       throw JobException.duplicateInvoice();
     }
-    if (requestedMode != _invoiceReuseModeShared ||
-        reuseMode != _invoiceReuseModeShared) {
+    if (!resetStaleCount &&
+        (requestedMode != _invoiceReuseModeShared ||
+            reuseMode != _invoiceReuseModeShared)) {
       throw JobException.duplicateInvoice();
     }
 
     tx.update(claimRef, {
-      'activeJobCount': _readInvoiceClaimCount(claim) + 1,
+      'activeJobCount':
+          (resetStaleCount ? 0 : _readInvoiceClaimCount(claim)) + 1,
       'updatedAt': FieldValue.serverTimestamp(),
     });
+  }
+
+  Future<bool> _canRepairOwnOrphanedClaim(
+    String normalizedInvoice,
+    Map<String, dynamic>? existingClaim,
+  ) async {
+    if (existingClaim == null ||
+        existingClaim['reuseMode'] != _invoiceReuseModeSolo ||
+        _currentUid() != existingClaim['createdBy']) {
+      return false;
+    }
+
+    final ownJobs = await _jobsRef
+        .where('techId', isEqualTo: _currentUid())
+        .where('invoiceNumber', isEqualTo: normalizedInvoice)
+        .limit(10)
+        .get();
+    final hasActiveJob = ownJobs.docs.any(
+      (doc) => doc.data()['isDeleted'] != true,
+    );
+    if (hasActiveJob) return false;
+
+    debugPrint(
+      'invoice_claim orphan detected invoice=$normalizedInvoice '
+      'claimId=${_invoiceClaimDocId(normalizedInvoice)} '
+      'createdBy=${existingClaim['createdBy']} '
+      'activeCount=${_readInvoiceClaimCount(existingClaim)}',
+    );
+    return true;
   }
 
   Future<void> _reconcileInvoiceClaimForEdit(
@@ -405,6 +446,22 @@ class JobRepository {
     JobModel updatedJob,
     String normalizedInvoice,
   ) async {
+    await _reconcileInvoiceClaimsForEdit(
+      tx,
+      existingJob,
+      updatedJob,
+      normalizedInvoice,
+      affectedJobCount: 1,
+    );
+  }
+
+  Future<void> _reconcileInvoiceClaimsForEdit(
+    Transaction tx,
+    JobModel existingJob,
+    JobModel updatedJob,
+    String normalizedInvoice, {
+    required int affectedJobCount,
+  }) async {
     final previousInvoice = InvoiceUtils.normalize(existingJob.invoiceNumber);
     if (previousInvoice.isEmpty || previousInvoice == normalizedInvoice) {
       return;
@@ -422,7 +479,7 @@ class JobRepository {
 
     if (previousClaimSnap.exists) {
       final claim = previousClaimSnap.data() ?? <String, dynamic>{};
-      final nextCount = _readInvoiceClaimCount(claim) - 1;
+      final nextCount = _readInvoiceClaimCount(claim) - affectedJobCount;
       if (nextCount <= 0) {
         tx.delete(previousClaimRef);
       } else {
@@ -439,7 +496,7 @@ class JobRepository {
         'companyId': updatedJob.companyId,
         'companyName': updatedJob.companyName,
         'reuseMode': _invoiceReuseModeFor(updatedJob),
-        'activeJobCount': 1,
+        'activeJobCount': affectedJobCount,
         'createdBy': updatedJob.techId,
         'createdAt': FieldValue.serverTimestamp(),
         'updatedAt': FieldValue.serverTimestamp(),
@@ -461,7 +518,7 @@ class JobRepository {
     }
 
     tx.update(nextClaimRef, {
-      'activeJobCount': _readInvoiceClaimCount(claim) + 1,
+      'activeJobCount': _readInvoiceClaimCount(claim) + affectedJobCount,
       'updatedAt': FieldValue.serverTimestamp(),
     });
   }
@@ -711,7 +768,22 @@ class JobRepository {
       );
       final normalizedInvoice = InvoiceUtils.normalize(job.invoiceNumber);
       final existingClaim = await _fetchInvoiceClaim(normalizedInvoice);
-      _validateInvoiceClaimReuse(job, existingClaim);
+      final resetStaleClaim = await _canRepairOwnOrphanedClaim(
+        normalizedInvoice,
+        existingClaim,
+      );
+      debugPrint(
+        'invoice_claim preflight invoice=$normalizedInvoice '
+        'claimId=${_invoiceClaimDocId(normalizedInvoice)} '
+        'exists=${existingClaim != null} '
+        'company=${job.companyId} mode=${_invoiceReuseModeFor(job)} '
+        'resetStaleClaim=$resetStaleClaim',
+      );
+      _validateInvoiceClaimReuse(
+        job,
+        existingClaim,
+        allowOrphanedClaim: resetStaleClaim,
+      );
 
       final resolvedStatus = job.status;
 
@@ -827,7 +899,12 @@ class JobRepository {
 
         await firestore.runTransaction((tx) async {
           final aggregateSnap = await tx.get(aggregateRef);
-          await _reserveInvoiceClaim(tx, job, normalizedInvoice);
+          await _reserveInvoiceClaim(
+            tx,
+            job,
+            normalizedInvoice,
+            resetStaleCount: resetStaleClaim,
+          );
           var consumedSplitUnits = 0;
           var consumedWindowUnits = 0;
           var consumedFreestandingUnits = 0;
@@ -1007,7 +1084,12 @@ class JobRepository {
 
       await firestore.runTransaction((tx) async {
         final newJobRef = _jobsRef.doc();
-        await _reserveInvoiceClaim(tx, job, normalizedInvoice);
+        await _reserveInvoiceClaim(
+          tx,
+          job,
+          normalizedInvoice,
+          resetStaleCount: resetStaleClaim,
+        );
         tx.set(newJobRef, data);
       });
       return resolvedStatus;
@@ -1884,14 +1966,23 @@ class JobRepository {
       }
 
       if (!job.isSharedInstall) {
-        await jobRef.update(data);
-        await jobRef.collection(AppConstants.historySubCollection).add({
-          'changedBy': adminUid,
-          'changedAt': FieldValue.serverTimestamp(),
-          'previousStatus': 'approved',
-          'newStatus': 'approved',
-          'flow': 'admin',
-          'action': 'admin_edit',
+        await firestore.runTransaction((tx) async {
+          await _reconcileInvoiceClaimsForEdit(
+            tx,
+            existing,
+            job,
+            normalizedInvoice,
+            affectedJobCount: 1,
+          );
+          tx.update(jobRef, data);
+          tx.set(jobRef.collection(AppConstants.historySubCollection).doc(), {
+            'changedBy': adminUid,
+            'changedAt': FieldValue.serverTimestamp(),
+            'previousStatus': 'approved',
+            'newStatus': 'approved',
+            'flow': 'admin',
+            'action': 'admin_edit',
+          });
         });
         return;
       }
@@ -1956,6 +2047,20 @@ class JobRepository {
           _sharedAggregateDocId(liveAggKey),
         );
         final aggregateSnap = await tx.get(liveAggRef);
+        final affectedJobCount =
+            siblingSnaps.where((snap) {
+              final siblingData = snap.data();
+              return siblingData?['status'] != 'rejected' &&
+                  siblingData?['isDeleted'] != true;
+            }).length +
+            1;
+        await _reconcileInvoiceClaimsForEdit(
+          tx,
+          existing,
+          job,
+          normalizedInvoice,
+          affectedJobCount: affectedJobCount,
+        );
         // Per-sibling proportional share adjustments; populated inside the
         // aggregateSnap.exists block where old invoice totals are available.
         final siblingShareAdjustments = <String, Map<String, dynamic>>{};
@@ -3007,6 +3112,27 @@ class JobRepository {
         .get();
 
     return snap.docs.map((doc) => JobModel.fromFirestore(doc)).toList();
+  }
+
+  Stream<List<JobModel>> watchJobsForCompanyDay({
+    required String companyId,
+    required DateTime day,
+  }) {
+    final start = DateTime(day.year, day.month, day.day);
+    final end = start.add(const Duration(days: 1));
+    return _jobsRef
+        .where('companyId', isEqualTo: companyId)
+        .where('date', isGreaterThanOrEqualTo: Timestamp.fromDate(start))
+        .where('date', isLessThan: Timestamp.fromDate(end))
+        .orderBy('date', descending: true)
+        .limit(500)
+        .snapshots()
+        .map(
+          (snap) => snap.docs
+              .map(JobModel.fromFirestore)
+              .where((job) => !job.isDeleted)
+              .toList(),
+        );
   }
 
   Future<List<JobModel>> jobsForAdminFilter({

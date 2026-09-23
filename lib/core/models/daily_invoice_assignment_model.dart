@@ -48,6 +48,10 @@ enum DailyInvoiceAssignmentStatus {
   accepted,
   @JsonValue('in_progress')
   inProgress,
+  @JsonValue('awaiting_outcome')
+  awaitingOutcome,
+  @JsonValue('postponed')
+  postponed,
   @JsonValue('completed')
   completed,
   @JsonValue('unable_to_complete')
@@ -66,6 +70,8 @@ extension DailyInvoiceAssignmentStatusX on DailyInvoiceAssignmentStatus {
     DailyInvoiceAssignmentStatus.assigned => 'assigned',
     DailyInvoiceAssignmentStatus.accepted => 'accepted',
     DailyInvoiceAssignmentStatus.inProgress => 'in_progress',
+    DailyInvoiceAssignmentStatus.awaitingOutcome => 'awaiting_outcome',
+    DailyInvoiceAssignmentStatus.postponed => 'postponed',
     DailyInvoiceAssignmentStatus.completed => 'completed',
     DailyInvoiceAssignmentStatus.unableToComplete => 'unable_to_complete',
     DailyInvoiceAssignmentStatus.cancelled => 'cancelled',
@@ -111,6 +117,52 @@ enum DailyInvoiceFailureReason {
   other,
 }
 
+enum DailyInvoiceOutcome {
+  @JsonValue('completed')
+  completed,
+  @JsonValue('customer_not_answered')
+  customerNotAnswered,
+  @JsonValue('wrong_customer_contact')
+  wrongCustomerContact,
+  @JsonValue('customer_postponed')
+  customerPostponed,
+  @JsonValue('unable_to_complete')
+  unableToComplete,
+  @JsonValue('cancelled')
+  cancelled,
+}
+
+extension DailyInvoiceOutcomeX on DailyInvoiceOutcome {
+  String get firestoreValue => switch (this) {
+    DailyInvoiceOutcome.completed => 'completed',
+    DailyInvoiceOutcome.customerNotAnswered => 'customer_not_answered',
+    DailyInvoiceOutcome.wrongCustomerContact => 'wrong_customer_contact',
+    DailyInvoiceOutcome.customerPostponed => 'customer_postponed',
+    DailyInvoiceOutcome.unableToComplete => 'unable_to_complete',
+    DailyInvoiceOutcome.cancelled => 'cancelled',
+  };
+}
+
+enum DailyInvoiceApprovalStatus {
+  @JsonValue('pending')
+  pending,
+  @JsonValue('approved')
+  approved,
+  @JsonValue('rejected')
+  rejected,
+  @JsonValue('needs_correction')
+  needsCorrection,
+}
+
+extension DailyInvoiceApprovalStatusX on DailyInvoiceApprovalStatus {
+  String get firestoreValue => switch (this) {
+    DailyInvoiceApprovalStatus.pending => 'pending',
+    DailyInvoiceApprovalStatus.approved => 'approved',
+    DailyInvoiceApprovalStatus.rejected => 'rejected',
+    DailyInvoiceApprovalStatus.needsCorrection => 'needs_correction',
+  };
+}
+
 extension DailyInvoiceFailureReasonX on DailyInvoiceFailureReason {
   String get firestoreValue => switch (this) {
     DailyInvoiceFailureReason.clientNotAnswering => 'client_not_answering',
@@ -146,6 +198,12 @@ abstract class DailyInvoiceAssignmentModel with _$DailyInvoiceAssignmentModel {
     @Default('') String customerPhone,
     @Default('') String location,
     @Default('') String description,
+    @Default(0) int splitInstallUnits,
+    @Default(0) int splitUninstallUnits,
+    @Default(0) int windowInstallUnits,
+    @Default(0) int windowUninstallUnits,
+    @Default(0) int freestandingInstallUnits,
+    @Default(0) int freestandingUninstallUnits,
     @Default(DailyInvoiceRequestType.installation)
     DailyInvoiceRequestType requestType,
     @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
@@ -155,13 +213,26 @@ abstract class DailyInvoiceAssignmentModel with _$DailyInvoiceAssignmentModel {
     @Default('') String assignedTechId,
     @Default('') String assignedTechName,
     @Default('') String assignedTechPhone,
+    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
+    DateTime? assignedAt,
+    @Default('') String assignedBy,
+    @Default('') String assignedByName,
     @Default(DailyInvoiceAssignmentStatus.unassigned)
     DailyInvoiceAssignmentStatus status,
+    DailyInvoiceOutcome? outcome,
+    @Default(DailyInvoiceApprovalStatus.pending)
+    DailyInvoiceApprovalStatus approvalStatus,
+    @Default('') String approvedBy,
+    @Default('') String approvedByName,
+    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
+    DateTime? approvedAt,
+    @Default('') String approvalNote,
     DailyInvoiceFailureReason? failureReason,
     @Default('') String statusNote,
     @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
     DateTime? rescheduledDate,
     @Default('') String linkedJobId,
+    @Default(<String>[]) List<String> linkedJobIds,
     @Default('') String createdBy,
     @Default('') String createdByName,
     @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
@@ -176,6 +247,11 @@ abstract class DailyInvoiceAssignmentModel with _$DailyInvoiceAssignmentModel {
     DateTime? startedAt,
     @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
     DateTime? completedAt,
+    @Default('') String closedBy,
+    @Default('') String closedByName,
+    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
+    DateTime? closedAt,
+    @Default(2) int schemaVersion,
     @JsonKey(defaultValue: false) @Default(false) bool isDeleted,
     @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
     DateTime? deletedAt,

@@ -62,6 +62,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get admin => 'ایڈمن';
 
   @override
+  String get supervisor => 'سپروائزر';
+
+  @override
   String get administrator => 'ایڈمنسٹریٹر';
 
   @override
@@ -202,42 +205,37 @@ class AppLocalizationsUr extends AppLocalizations {
   String get scanFailed => 'اسکین ناکام۔ براہ کرم تفصیلات دستی درج کریں۔';
 
   @override
-  String get deviceIntakeTitle => 'روزانہ ڈیوائس انٹیک';
+  String get dailyInvoiceUpload => 'روزانہ انوائس شیٹ اپ لوڈ کریں';
 
   @override
-  String get deviceIntakeSubtitle =>
-      'کسی دن کے لیے کمپنی کی متوقع جابز اپ لوڈ کریں، پھر ٹیکنیشن کی جمع کرائی گئی جابز سے ملان کریں۔';
+  String get dailyInvoiceUploaded => 'روزانہ انوائسز کامیابی سے درآمد ہو گئیں۔';
 
   @override
-  String get deviceIntakeDate => 'انٹیک تاریخ';
-
-  @override
-  String get deviceIntakeUpload => 'کمپنی شیٹ اپ لوڈ کریں';
-
-  @override
-  String get deviceIntakeManualAdd => 'انوائس دستی طور پر شامل کریں';
-
-  @override
-  String get deviceIntakeManualSaved => 'دستی انوائس محفوظ اور ملان ہو گئی۔';
-
-  @override
-  String get deviceIntakeRefresh => 'دوبارہ ملان کریں';
-
-  @override
-  String get deviceIntakeUploaded => 'انٹیک محفوظ اور ملان ہو گیا۔';
-
-  @override
-  String get deviceIntakeUpdated => 'ریکارڈ اپ ڈیٹ ہو گیا۔';
-
-  @override
-  String get deviceIntakeNoRows =>
-      'شیٹ میں کوئی درست قطار نہیں ملی۔ انوائس کالم چیک کریں۔';
+  String get dailyInvoiceNoRows => 'روزانہ انوائس کی کوئی درست قطار نہیں ملی۔';
 
   @override
   String get dailyDispatchTitle => 'روزانہ انوائس ڈسپیچ';
 
   @override
   String get dailyDispatchCreate => 'روزانہ انوائس شامل کریں';
+
+  @override
+  String get splitInstallUnits => 'اسپلٹ انسٹالیشن یونٹس';
+
+  @override
+  String get splitUninstallUnits => 'اسپلٹ ان انسٹالیشن یونٹس';
+
+  @override
+  String get windowInstallUnits => 'ونڈو انسٹالیشن یونٹس';
+
+  @override
+  String get windowUninstallUnits => 'ونڈو ان انسٹالیشن یونٹس';
+
+  @override
+  String get freestandingInstallUnits => 'فری اسٹینڈنگ انسٹالیشن یونٹس';
+
+  @override
+  String get freestandingUninstallUnits => 'فری اسٹینڈنگ ان انسٹالیشن یونٹس';
 
   @override
   String get dailyRequestType => 'درخواست کی قسم';
@@ -273,6 +271,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get inProgress => 'جاری ہے';
 
   @override
+  String get awaitingOutcome => 'نتیجے کا انتظار';
+
+  @override
+  String get postponed => 'ملتوی';
+
+  @override
   String get completed => 'مکمل';
 
   @override
@@ -294,32 +298,25 @@ class AppLocalizationsUr extends AppLocalizations {
   String get updateStatus => 'حیثیت اپ ڈیٹ کریں';
 
   @override
+  String get dailyOutcomeUpdate => 'ٹیکنیشن کا نتیجہ درج کریں';
+
+  @override
   String get statusNote => 'حیثیت کا نوٹ';
 
   @override
-  String get deviceIntakeInstalledLocked =>
-      'انسٹال شدہ قطاریں جاب سے منسلک ہیں اور ترمیم نہیں ہو سکتیں۔';
+  String get dailyApprove => 'روزانہ کام منظور کریں';
 
   @override
-  String get deviceIntakeSummary => 'ملان کا خلاصہ';
+  String get dailyEdit => 'روزانہ کام میں ترمیم کریں';
 
   @override
-  String get deviceIntakeExpected => 'متوقع';
+  String get dailyArchive => 'روزانہ کام محفوظ کریں';
 
   @override
-  String get deviceIntakeInstalled => 'انسٹال شدہ';
+  String get dailyClose => 'روزانہ کام بند کریں';
 
   @override
-  String get deviceIntakePending => 'زیر التواء';
-
-  @override
-  String get deviceIntakeUnsuccessful => 'ناکام';
-
-  @override
-  String get deviceIntakeRemarks => 'ریمارکس';
-
-  @override
-  String get deviceIntakeExtraJobs => 'اضافی جابز (شیٹ میں نہیں)';
+  String get dailyHistory => 'روزانہ کام کی تاریخ';
 
   @override
   String get acUnits => 'اے سی یونٹس';
@@ -2340,6 +2337,15 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get whatsNewTitle => 'نئی تازہ کاریاں';
+
+  @override
+  String get whatsNewLatest => 'تازہ ترین';
+
+  @override
+  String get whatsNewUpdateType => 'اپ ڈیٹ';
+
+  @override
+  String get whatsNewExplore => 'دیکھیں';
 
   @override
   String get whatsNewGotIt => 'سمجھ گیا';
