@@ -1,5 +1,29 @@
 # SESSION_LOG
 
+## 2026-12-10 - Validated source commit pushed to main
+
+- Following the owner's explicit request to publish source before Play delivery,
+  committed the accumulated solo-model implementation and current audit fixes
+  as `565ef289b66455aaaf718bace33319f109a2aad7`
+  (`feat: implement solo AC Techs workflows`) and pushed it to `origin/main`.
+  The remote ref matched the commit exactly and the worktree was clean after
+  the push. The commit contains 612 files; ignored `scripts/.env` and
+  `android/app/release.keystore` were not staged. No credential/private-key
+  patterns or build artifacts were found in staged additions.
+- Final validation: the full serial Flutter suite passed 1,146 tests;
+  handwritten Dart line coverage was 85.40% (16,027/18,768); strict Flutter
+  analysis reported no issues; formatting checked 383 files with zero changes;
+  the scripts suite passed, including 1,040/0 Firestore emulator cases; strict
+  rules lint passed; feature matrix passed 40/40; governance synchronization
+  passed.
+- Model generation and localization generation completed successfully.
+  `build_runner` noted that `--delete-conflicting-outputs` is now removed and
+  ignored by this tool version; it wrote seven outputs. `flutter gen-l10n`
+  used the checked-in `l10n.yaml` configuration.
+- The candidate remains `2.11.3+138` and is not built or installed. No AAB or
+  APK build, Play upload, Hosting deployment, device install, or screenshots
+  were performed. These remain separate release tasks.
+
 ## 2026-12-10 - Screen audit fixes and 2.11.3+138 candidate
 
 - The screen audit confirmed three fixes: the auto-hidden bar stayed hidden
