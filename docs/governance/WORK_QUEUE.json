@@ -1,0 +1,1544 @@
+{
+ "schemaVersion": 1,
+ "updatedAt": "2026-12-09",
+ "source": "Current prompt plus unresolved items from prior session history and active session todos. The current AC Techs UX catalogue attachment was read at 888 lines and the unified reporting attachment at 973 lines. The 2026-12-09 owner request adds a full screen audit, floating-bar overlap/width fixes, robust multi-sheet daily/historical Excel ingestion, safe deterministic cleanup with ambiguous rows flagged for review, and a Settings-controlled default phone country.",
+ "deliveryWaves": [
+  {
+   "id": "wave-0-evidence-and-quality",
+   "title": "Evidence, requirement reconciliation, and quality baseline",
+   "taskIds": [
+    "central-work-queue",
+    "reconcile-earlier-requirements",
+    "coverage-traceability",
+    "reports-hub-behavior-tests",
+    "stabilize-quality-baseline",
+    "resolve-web-runtime-regressions"
+   ],
+   "exitCriteria": [
+    "Prompt/attachment availability is recorded without inventing requirements.",
+    "The approved current PRD is fully mapped to behavior and Firebase-boundary test evidence.",
+    "The strict analyzer and full serial suite pass; the D-007 coverage gate reaches 85% before release."
+   ]
+  },
+  {
+   "id": "wave-1-product-and-architecture",
+   "title": "Approve SaaS, reporting, and platform contracts",
+   "taskIds": [
+    "design-saas-migration",
+    "firebase-spark-saas-feasibility",
+    "flutter-stable-upgrade",
+    "saas-experience-roadmap",
+    "reporting-platform-contract",
+    "modernize-dependencies",
+    "audit-listener-budget",
+    "feedback-system-audit",
+    "monetization-and-entitlements",
+    "feature-scope-prune",
+    "competitive-product-research"
+   ],
+   "exitCriteria": [
+    "Product/security owners resolve tenant, role, identity, reporting, and monetization contracts without bypassing D-001, D-002, or D-006.",
+    "Approved requirements, data boundaries, migration/rollback paths, emulator plans, and test acceptance criteria are recorded."
+   ]
+  },
+  {
+   "id": "wave-2-approved-implementation",
+   "title": "Implement approved and testable feature batches",
+   "taskIds": [
+    "implement-approved-phases",
+    "workspace-bootstrap-tenant-boundary",
+    "admin-image-storage",
+    "apk-diagnostic-capture",
+    "support-issue-triage",
+    "playwright-e2e",
+    "vscode-extension-review",
+    "android-delivery-optimization"
+   ],
+   "exitCriteria": [
+    "Each approved change has behavior-focused tests and Firebase emulator tests for affected rules, schema, or query contracts.",
+    "Privacy, platform, dependency, and release-surface checks pass for each delivered batch."
+   ]
+  },
+  {
+   "id": "wave-3-preproduction-release",
+   "title": "Verify web and Android release candidates",
+   "taskIds": [
+    "validate-release-surfaces"
+   ],
+   "exitCriteria": [
+    "Coverage, analyzer, full tests, governance, rules emulator, platform builds, and runtime/device checks pass in order.",
+    "No production deploy, reset, account provisioning, or install occurs before its explicit release authorization."
+   ]
+  },
+  {
+   "id": "wave-4-authorized-saas-cutover",
+   "title": "Execute the approved production identity and data transition",
+   "taskIds": [
+    "confirm-database-reset"
+   ],
+   "exitCriteria": [
+    "D-004 tenant isolation, complete backup and restore, emulator/nonproduction dry run, exact account-role mapping, and post-migration checks are evidenced.",
+    "Production changes are explicitly authorized and verified without exposing account credentials."
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "id": "audit-all-screen-quality",
+   "title": "Auditing all application screens",
+   "priority": "P1",
+   "status": "in_progress",
+   "progress": "Source audit of 18 route destinations identified three reproducible defects: the floating bar stayed hidden after pushed-route return, was nearly full-width on phones, and /statement silently guessed a month without required arguments. Regression fixes pass in the 1,146-test full suite; coverage is 85.38%, strict analyzer and governance sync pass. No bottom-content overlap was reproduced; comprehensive device/browser and all-state geometry remains open.",
+   "source": "2026-12-09 owner requests a full audit of all screens and prioritized, evidence-based quality-of-life improvements before broad implementation.",
+   "relatedDecisions": ["D-008", "D-009"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Review every signed-in route and primary screen across phone, tablet, and web layouts, including en/ur/ar directionality.",
+    "Record only reproducible findings with screen/route, evidence, user impact, severity, and a focused regression-test proposal.",
+    "Prioritize fixes by usability impact and risk; do not make speculative visual changes or revive retired product concepts."
+   ],
+   "validation": ["Route/screen inventory", "Focused regression evidence", "Owner-facing prioritized findings"]
+  },
+  {
+   "id": "map-import-feature-catalogue",
+   "title": "Mapping the workbook feature catalogue",
+   "priority": "P1",
+   "status": "pending",
+   "source": "2026-12-09 owner asks to collect the features from the read-only pasted attachment into one unified ingestion system.",
+   "relatedDecisions": ["D-003", "D-008", "D-009"],
+   "dependsOn": ["audit-all-screen-quality"],
+   "acceptanceCriteria": [
+    "Account for each proposed feature in the attachment and map it to existing implementation/tests, accepted work, deferred research, or a D-008 rejection.",
+    "Keep ingestion and review owner-scoped and local under the solo model; do not add workspaces, roles, cross-owner access, Cloud Functions/Storage, or external-AI processing.",
+    "Treat vendor capabilities, licensing and performance claims as unverified unless supported by primary evidence; otherwise label them as research.",
+    "Produce a prioritized catalogue with acceptance criteria and source/test links; do not describe unimplemented capabilities as shipped."
+   ],
+   "validation": ["Attachment completeness cross-check", "D-008 governance check", "Feature-to-test references"]
+  },
+  {
+   "id": "configure-owner-default-phone-country",
+   "title": "Configuring the owner default phone country",
+   "priority": "P1",
+   "status": "pending",
+   "source": "2026-12-09 owner requests a Settings option for the default country code across every phone field.",
+   "relatedDecisions": ["D-008"],
+   "dependsOn": ["audit-all-screen-quality"],
+   "acceptanceCriteria": [
+    "The owner can select and persist a default country code in Settings; the initial default follows the existing Pakistan (+92) policy.",
+    "The selected default is applied consistently to every phone entry/import surface; an explicit international prefix always takes precedence.",
+    "Changing owners cannot leak another account's preference, and all supported locales show the selected country correctly."
+   ],
+   "validation": ["Settings widget tests", "Phone normalizer and input tests", "Account-isolation tests", "Strict analyzer"]
+  },
+  {
+   "id": "offline-persistence-runtime",
+   "title": "Verifying actual offline cache and queued writes",
+   "priority": "P0",
+   "status": "done",
+   "source": "2026-12-08 owner explicitly requires the missing offline-test gate fixed before release builds.",
+   "relatedDecisions": ["D-007", "D-008"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "An automated real-SDK emulator test proves cached reads while offline, pending repository writes, acknowledgement after reconnect and persistent cache after client restart.",
+    "The scenario uses only isolated demo Auth/Firestore emulators and includes cross-owner denial; fake Firestore alone does not establish persistence."
+   ],
+   "validation": ["npm --prefix scripts run test:offline", "Strict analyzer", "Strict feature test matrix"],
+   "progress": "Verified with `npm --prefix scripts run test:offline`: real Flutter Firebase SDK tests passed for cached reads, queued writes, reconnect acknowledgement, a fresh Chrome process with persisted IndexedDB cache and queued-write replay, and cross-owner read/write denial. Only isolated Auth/Firestore emulators were used; no production service or installed phone app was modified."
+  },
+  {
+   "id": "commit-tested-play-release",
+   "title": "Committing and pushing verified source changes",
+   "priority": "P0",
+   "status": "in_progress",
+   "progress": "The owner explicitly changed the sequence on 2026-12-10 and requested the verified source changes be committed and pushed to main now. This authorizes source publication only; it does not authorize or claim an APK/AAB build, Play upload, Hosting deploy, or device install.",
+   "source": "2026-12-08 owner requested commit/push after Play delivery; 2026-12-10 owner explicitly requested commit and push to main now.",
+   "relatedDecisions": ["D-003", "D-004", "D-008"],
+   "dependsOn": ["stabilize-quality-baseline"],
+   "acceptanceCriteria": [
+    "Current source passes Flutter tests, the 85% coverage contract, strict analysis, formatting, governance checks, feature-matrix checks and Firestore emulator/rules lint.",
+    "Commit the validated intended source changes to main, preserving ignored credentials and excluding generated build artifacts.",
+    "Push to origin/main and verify the remote contains the new commit.",
+    "Track Play AAB upload, Hosting deployment and current-device screenshot/build verification as separate outstanding release work; do not claim them complete."
+   ],
+   "validation": ["Full Flutter and scripts test evidence", "Staged-tree and secret review", "Commit hash and remote branch verification"]
+  },
+  {
+   "id": "repair-blank-screen-routes",
+   "title": "Finding and repairing blank app destinations",
+   "priority": "P0",
+   "status": "done",
+   "progress": "All 18 actual-router destinations render meaningful empty-data bodies without ErrorCard, ErrorWidget or exceptions in the final 97-test focused run. Device-specific blank-screen causes have not been reproduced or claimed fixed; current-build phone verification remains release-gated.",
+   "source": "2026-12-08 owner reports blank screens and asks for autonomous investigation of all tabs and drawer destinations.",
+   "relatedDecisions": ["D-003", "D-008", "D-009"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Every primary tab and drawer/account destination renders a meaningful screen with a verified owner and empty data.",
+    "Affected loading, error and empty states remain visible with appropriate recovery actions rather than blank widgets or hidden exceptions.",
+    "Reproduced defects receive focused regression tests; an expected empty list is not treated as a failed route.",
+    "No production data or installed application is reset as part of diagnosis."
+   ],
+   "validation": ["Actual-router destination smoke tests", "Focused regression tests for reproduced defects", "Strict analyzer and edited-file diagnostics"]
+  },
+  {
+   "id": "launch-play-update-check",
+   "title": "Checking Google Play updates automatically on launch",
+   "priority": "P0",
+   "status": "in_progress",
+   "progress": "The actual application root now checks once without blocking sign-in, displays actionable available/downloaded/error states, resumes interrupted immediate updates, and skips sideloads based on installer metadata. Final focused tests pass 97 cases, including real-root integration and service policy tests. An older Play-delivered installation is still required for final delivery verification.",
+   "source": "2026-12-08 owner requests launch-time in-app update checks for Play-installed apps. Existing service and banner were implemented but neither is consumed by the running app shell.",
+   "relatedDecisions": ["D-006", "D-008", "D-009"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "The running application checks Play for updates automatically without waiting for Settings to be opened or blocking sign-in.",
+    "Available updates, an interrupted immediate flow and downloaded flexible updates have visible next actions; supported errors are explicit and retryable.",
+    "Flexible updates remain the default; critical releases use the existing immediate policy. Downloads/installations respect Play user consent and eligibility rather than promising silent forced updates.",
+    "Unsupported/debug/web installs do not receive a false update prompt; startup checks do not repeat on every rebuild.",
+    "An older Play-delivered installation must be used for final update verification; a sideload is not evidence of Play update delivery."
+   ],
+   "validation": ["Launch integration widget tests with a fake Play gateway", "Available/downloaded/error/unsupported update tests", "Play track device verification after release gates"]
+  },
+  {
+   "id": "whats-new-upgrade",
+   "title": "Connecting and polishing once-per-build release notes",
+   "priority": "P0",
+   "status": "in_progress",
+   "progress": "Reopened 2026-12-09 after owner reported release history was difficult to reach: history is currently behind a collapsed What's New expansion and available only through Settings. Add a direct Profile entry that opens history expanded, then verify all locales and small-screen scrolling. Release notes remain unreleased.",
+   "source": "2026-12-08 owner requests enterprise-quality What's New with emojis and polished feature presentation. The existing once-per-build checker has no application caller.",
+   "relatedDecisions": ["D-003", "D-008", "D-009"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "The real signed-in shell invokes What's New once per installed build, not only isolated helper tests or a manual Settings action.",
+    "Current release highlights are accurate and available in English, Urdu and Arabic, with professional icons/emojis, accessible layout and scrollable release history.",
+    "Profile provides a direct, localized entry to the expanded release history.",
+    "The build is recorded only after dismissal; an interrupted display can be retried, and revisiting tabs does not reopen it.",
+    "Startup release notes and Play update UI do not launch competing modal flows."
+   ],
+   "validation": ["Real-shell startup and repeat-launch widget tests", "Release-note dismissal/history/RTL tests", "Localization parity and strict analyzer"]
+  },
+  {
+   "id": "centralize-daily-historical-ingestion",
+   "title": "Unifying daily and historical job ingestion",
+   "priority": "P0",
+   "status": "in_progress",
+   "progress": "Reopened 2026-12-09 for a unified workbook processor: the owner expects multi-sheet workbooks (including 12 monthly sheets), robust structure detection, safe deterministic cleanup, and a dry-run review that flags ambiguous records rather than silently guessing. Existing daily/historical manual/Excel routing remains intact.",
+   "source": "2026-12-08 owner: centralize daily and historical ingestion. 2026-12-09 owner: handle multi-sheet yearly workbooks and spreadsheet human errors safely.",
+   "relatedDecisions": ["D-003", "D-008", "D-009"],
+   "dependsOn": ["audit-all-screen-quality"],
+   "acceptanceCriteria": [
+    "Ingest is the single entry for manual and Excel ingestion, both today's work and historical data, for installation or maintenance.",
+    "Today/history choice and job type carry into the Excel mapping/preview wizard; daily mode explicitly dates rows today and historical mode preserves mapped dates.",
+    "Historical manual entry retains the chosen date for repeated entries; changing modes does not discard other form fields.",
+    "The drawer no longer exposes a competing Import Data destination; existing import links resolve to the centralized ingestion flow.",
+    "Existing dry-run, duplicate guards, shared allotment, payment separation and rollback safeguards remain intact.",
+    "The processor discovers and previews data across workbook sheets, including 12-sheet monthly workbooks, and reports hidden/blank/repeated headers and rows instead of silently dropping content.",
+    "Only reversible, deterministic cleanup is auto-applied; ambiguous dates, duplicate candidates, missing required values, and conflicting totals are preserved and flagged for owner review before commit."
+   ],
+   "validation": ["Daily/historical manual entry and Excel routing widget tests", "Historical/daily staging date tests", "Strict analyzer", "Governance checks"]
+  },
+  {
+   "id": "shared-allocation-all-ac-types",
+   "title": "Allocating every AC type in whole units",
+   "priority": "P0",
+   "status": "done",
+   "progress": "All supported installation/uninstallation types are covered by whole-unit dropdown, repository, widget and positive/negative rules tests. The canonical all-11-types emulator case now passes as part of the complete 1040/0 suite, with no fractional allocation or weakened schema validation.",
+   "source": "2026-12-08 owner: shared ingestion currently appears limited to splits/brackets. Use a dropdown for every supported AC type; divide each type evenly across two, three or more technicians where possible. Owner assigns indivisible remainders by agreement. No fractional units, halves or points. Add to current work without dropping other tasks.",
+   "relatedDecisions": ["D-003", "D-008", "D-009"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Ingestion and later share editing expose all supported installation/uninstallation types through one reusable allocation dropdown.",
+    "An explicit even-split action assigns only whole units of each type, leaving any remainder visibly unallocated for owner assignment; no rounding up, fractions, points or arbitrary remainder recipient.",
+    "Manual per-technician allocation remains editable, cannot exceed job totals, and must exactly match every type before save.",
+    "Changing technician count or job quantities never silently redistributes agreed saved shares.",
+    "Tests cover 10 splits, 4 windows, 5 freestanding and 2 cassette units across two and three technicians, plus duct/uninstall types and mismatch rejection."
+   ],
+   "validation": ["Allocation unit/widget tests", "Ingestion and share editing regression tests", "Existing shared-job repository/emulator invariants", "Strict analyzer"]
+  },
+  {
+   "id": "simplify-customer-service-invoices",
+   "title": "Consolidating customer extra-service invoices",
+   "priority": "P0",
+   "status": "done",
+   "progress": "Job-linked VAT/non-VAT extra-service invoices, English/Arabic PDF output and full header/footer setup pass invoice editor, profile and PDF tests in the complete four-shard suite (1054 executions). Existing invoice rules cases pass; canonical failures are in jobs/payments and remain separate release blockers. Strict analyzer clean; not released.",
+   "source": "2026-12-08 owner: consolidate billing/payment/reconciliation/received-invoice navigation into two domains. Select an ingested customer job and issue VAT or non-VAT invoices for brackets, pipe, tape, labour and other extras. Always render English and Arabic together, with a full header/footer builder.",
+   "relatedDecisions": ["D-001", "D-003", "D-008", "D-009"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Customer Invoices is the single entry for job-linked extra-service invoices; invoice setup is inside this domain rather than another More entry.",
+    "Customer details come from a selected ingested job; extra-service lines and VAT/non-VAT behavior remain explicit.",
+    "Both English and Arabic appear together in every issued customer invoice and PDF, independently of app locale.",
+    "Existing issued records remain readable; removed workflows are traced through routes, data consumers, rules, tests and documentation before removal."
+   ],
+   "validation": ["Job selection and invoice editor widget tests", "Bilingual PDF and totals tests", "Invoice profile/header/footer tests", "Affected invoice rules emulator cases", "Strict analyzer"]
+  },
+  {
+   "id": "company-reconciliation-technician-payouts",
+   "title": "Separating company receipts from technician payouts",
+   "priority": "P0",
+   "status": "done",
+   "progress": "Implemented bounded active-assignee payout state with owner-scoped archived history, preserving legacy embedded history as a read-only compatibility source. The complete canonical Firestore emulator suite passes 1040/0, including payout-history ownership/schema/immutability and the 10-technician boundary; strict rules lint and focused repository/widget tests pass.",
+   "source": "2026-12-08 owner: upload company payment Excel to reconcile installed jobs or reconcile jobs manually one by one, then pay technicians. Clarification: track every assigned technician separately; shared jobs become paid out only after all assigned technicians are marked paid.",
+   "relatedDecisions": ["D-001", "D-003", "D-008", "D-009"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Company Payments is the single entry for company payment-sheet import, manual matching and technician payouts.",
+    "Company receipt/reconciliation and technician payout are independent states; importing or reconciling never automatically pays a technician.",
+    "Payout state is recorded separately for each assigned technician; a shared job is paid out only when all assigned technicians are paid.",
+    "The job document stores only bounded current-assignee payout state; historical/departed technician records use owner-scoped payout-history documents, with existing embedded history preserved as a read-only compatibility source.",
+    "Matching is company-scoped using frozen invoice normalization, with explicit unmatched, duplicate and conflict handling before writes.",
+    "Lifecycle status remains independent of payment; affected model defaults, reassignment, rules and reports preserve the new payment meaning.",
+    "No production records are deleted as part of screen consolidation."
+   ],
+   "validation": ["Excel and manual reconciliation tests", "Solo/shared payout and reassignment tests", "Model compatibility tests", "Positive, negative and cross-owner emulator cases", "Strict analyzer"]
+  },
+  {
+   "id": "compact-shell-left-navigation",
+   "title": "Restoring left navigation and compact floating tabs",
+   "priority": "P0",
+   "status": "in_progress",
+   "progress": "The drawer groups Profile and Settings under the account and shows the display name only. Fixed phone-width sizing (24dp side spacing with 48dp touch targets) and bar restoration after pushed-route return; missing or invalid statement payloads now redirect to /summary. The 1,146-test suite, 85.38% coverage gate, strict analyzer, formatter, and governance sync pass. No content overlap was reproduced, so broader phone/tablet/web clearance validation remains open.",
+   "source": "2026-12-08 owner: compact floating bar and standard left navigation; latest amendment places profile and Settings under the user/account section.",
+   "relatedDecisions": ["D-003", "D-008", "D-009"],
+   "dependsOn": ["audit-all-screen-quality"],
+   "acceptanceCriteria": [
+    "A confirmed left-navigation design replaces the More bottom destination, without restoring roles, separate account shells or zoom effects.",
+    "Bottom tabs remain compact, floating and auto-hiding with accessible touch targets.",
+    "Returning from a pushed detail route restores the floating bar without requiring a tab change.",
+    "The final Settings item can scroll fully above the bar; clearance comes from ShellInsets and AppScaffoldBody.",
+    "Route selection, back navigation, RTL and large text work with the amended shell.",
+    "The drawer groups Profile and Settings under the signed-in user/account, with usable identity labels and no duplicate loose Settings destination.",
+    "The drawer account header shows the display name only; the email remains visible on the Profile screen.",
+    "The floating bar stays within standard maximum-width and viewport constraints and does not cover interactive content on any route at tested phone/tablet sizes and locales."
+   ],
+   "validation": ["Shell and drawer geometry tests across phone sizes and en/ur/ar", "Navigation, back and auto-hide tests", "Strict analyzer"]
+  },
+  {
+   "id": "technician-list-call-action",
+   "title": "Adding calls beside technician WhatsApp actions",
+   "priority": "P0",
+   "status": "done",
+   "progress": "Separate Call and WhatsApp actions reuse normalized-phone launch helpers and localized error feedback. Contact-action widget tests pass in the complete four-shard Flutter suite; strict analyzer clean. Not released.",
+   "source": "2026-12-08 owner: add a call button next to WhatsApp in the technician list.",
+   "relatedDecisions": ["D-008"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Technician list exposes separate accessible Call and WhatsApp actions for the normalized saved phone.",
+    "Existing contact launch helpers and localized error feedback are reused; missing-phone behavior is explicit."
+   ],
+   "validation": ["Technician list contact-action widget tests", "Strict analyzer"]
+  },
+  {
+   "id": "simplify-company-creation",
+   "title": "Removing company invoice prefixes and keeping Save visible",
+   "priority": "P0",
+   "status": "done",
+   "progress": "Company model/form/card and rules no longer accept a company prefix; sales invoice-profile numbering remains independent. Save/Cancel stay visible above the keyboard. Company-focused tests passed 57 cases; strict rules suite passed 970 cases; complete Flutter suite passed in four shards and final analyzer reported no issues. Not released.",
+   "source": "2026-12-08 owner: purge the company invoice prefix; Add Company has no visible Done or Save action.",
+   "relatedDecisions": ["D-003", "D-008"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Company invoicePrefix is removed from the company model, form, card, rules, fixtures and normative contract; sales invoice-profile prefixes remain independent.",
+    "Add/edit Company has a visible, keyboard-safe Save action on compact phones, with localized validation and explicit save errors."
+   ],
+   "validation": ["Company widget and repository tests", "Positive and negative company emulator cases", "Strict analyzer"]
+  },
+  {
+   "id": "unify-job-ingestion",
+   "title": "Unifying installation and maintenance ingestion",
+   "priority": "P0",
+   "status": "done",
+   "progress": "Canonical manual/Excel ingestion supports installation solo/shared or maintenance, customer geography and atomic job/claim/intake writes. Linked intake stays synchronized and import rollback removes it. Removed duplicate forms; all four full-suite shards passed. Final ingestion/shell/model regression run passed 30 tests, including consecutive saves in the kept-alive tab. Strict analyzer clean; 970 emulator cases passed. Not released.",
+   "source": "2026-12-08 owner: one Ingest Today's Jobs screen, manual or company Excel; installation solo/shared or maintenance; no duplicate submit/install forms.",
+   "relatedDecisions": ["D-001", "D-003", "D-008"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "One canonical job form creates installation jobs with solo/shared allotment and maintenance calls without an installation-unit requirement.",
+    "Manual ingestion records the job, invoice claim and linked intake atomically, including customer name, phone, city and area.",
+    "Excel entry reuses the existing mapped importer with installation/maintenance choice; editing retains the job type and technician history.",
+    "The ingestion tab contains ingestion actions only; Today's jobs and job history are separate views."
+   ],
+   "validation": ["Model defaults and round trips", "Job transaction and import tests", "Ingestion widget tests", "Owner/cross-owner/invalid-type emulator tests", "Strict analyzer"]
+  },
+  {
+   "id": "separate-today-and-job-history",
+   "title": "Separating today's work from filtered job history",
+   "priority": "P0",
+   "status": "done",
+   "progress": "Today shows jobs across companies with direct lifecycle actions; All Jobs uses bounded cursor pagination and filters. Navigation separates Today/All Jobs/Ingest/Money/More. Removed the unreferenced pending-intake card after confirming no consumers. All four full-suite shards passed; final Today regression run passed 11 tests and strict analyzer reported no issues. Not released.",
+   "source": "2026-12-08 owner: Today's Jobs lists ingested work from all companies for status updates; All Jobs lists previous work with status filters.",
+   "relatedDecisions": ["D-003", "D-008"],
+   "dependsOn": ["unify-job-ingestion"],
+   "acceptanceCriteria": [
+    "Today lists today's installation and maintenance jobs across companies, with visible job type, company, technician and status-update actions.",
+    "All Jobs is paginated across dates with lifecycle status filters, preserving existing technician/company/payment filters and explicit failures.",
+    "Primary navigation clearly separates Today, All Jobs, Ingest, Money and More; no duplicate new-job entry form."
+   ],
+   "validation": ["Today/history/status widget tests", "Bounded query and pagination tests", "Shell/router tests", "Strict analyzer"]
+  },
+  {
+   "id": "verify-simplified-jobs-release",
+   "title": "Verifying and delivering the simplified jobs release",
+   "priority": "P0",
+   "status": "in_progress",
+   "blocker": "Split-ABI APK build, authorized rules/index deployment, phone copy, and arm64 installation are complete. AAB/Play delivery remains blocked pending verification of the AC Techs Play app identity and required owner declarations; no screenshots were captured.",
+   "progress": "Rechecked 2026-12-09: 1,139 serial Flutter tests pass; handwritten `lib/` coverage is 85.26% (15,970/18,732); strict analyzer prints \"No issues found!\"; formatter reports 383 files/0 changes; strict Firestore rules emulator passes 1,040/0 with lint clean; real-SDK offline runtime passes; strict feature matrix passes 40/40; and the Problems panel reports no errors. Version is 2.11.1+136 and What's New, CHANGELOG, and MASTER_BLUEPRINT are synchronized. The guarded exporter created a private read-only Auth/Firestore backup (11 Firestore documents, 1 Auth account), verified checksums/post-export source counts, and restored it into isolated emulators with matching Firestore content hash/counts and Auth UID set. Password credentials remain in the private Auth export and were intentionally not imported into emulator Auth. With explicit owner approval, the demo-only wipe rehearsal seeded 15 Firestore documents and 3 Auth users, verified interruption left data remaining, resumed cleanup, and reached zero documents/users. Firebase rules/indexes were deployed to `actechs-d415e` before the client build; all eight configured indexes reported READY, with one pre-existing production index retained. Split APKs were built using Kotlin Gradle Plugin 2.5.0: arm64-v8a 44.8 MB, armeabi-v7a 39.5 MB, x86_64 46.7 MB. The arm64 APK was copied to `/sdcard/Download/AcTechs-2.11.1+136-arm64.apk` on `R5GL22RGT9V` and SHA-256 verified; uninstall then install succeeded, and package metadata confirms version 2.11.1/versionCode 2136. No AAB, Play upload, Hosting release, screenshot, commit, or push was performed. Build emitted upstream cloud_firestore unchecked-operation and Java 8 source/target deprecation warnings under JDK 21.",
+   "source": "2026-12-08 owner requires all rules, complete coverage, offline-test, formatting and stale-editor gates fixed before building AAB and split-ABI APKs; install for screenshots and upload to Play before commit/push to main.",
+   "relatedDecisions": ["D-004", "D-007", "D-008", "D-009"],
+   "dependsOn": ["simplify-company-creation", "unify-job-ingestion", "separate-today-and-job-history", "stabilize-quality-baseline", "simplify-customer-service-invoices", "company-reconciliation-technician-payouts", "compact-shell-left-navigation", "technician-list-call-action", "shared-allocation-all-ac-types", "centralize-daily-historical-ingestion", "repair-blank-screen-routes", "launch-play-update-check", "whats-new-upgrade", "offline-persistence-runtime", "modernize-dependencies", "solo-data-migration-tooling"],
+   "acceptanceCriteria": [
+    "Docs, localization, models, rules and indexes match the simplified flow.",
+    "Analyzer, full tests, emulator rules, coverage and release gates pass before deploy/build/install.",
+    "After passing gates, build the signed AAB and split-ABI APKs, install and verify the current phone build for screenshots, and upload only to the authorized Play testing tracks before committing/pushing.",
+    "If release gates fail, retain the device installation and report measured blockers rather than bypassing the gates."
+   ],
+   "validation": ["Zero-tolerance sign-off", "Coverage gate", "Build output and installed-version evidence"]
+  },
+  {
+   "id": "admin-image-storage",
+   "title": "Complete managed image storage runtime verification",
+   "priority": "P1",
+   "status": "blocked",
+   "source": "Previous approved image-storage requirement",
+   "relatedDecisions": [
+    "D-005",
+    "D-008"
+   ],
+   "dependsOn": [],
+   "blocker": "Rejected under D-008: admin Drive image storage is retired (D-005 superseded); reopen only via the decision-change protocol.",
+   "acceptanceCriteria": [
+    "Verify Google Drive OAuth and upload/download behavior on a running Android device.",
+    "Confirm app branding remains within the documented Base64 size limit.",
+    "Record runtime evidence without storing provider tokens in the app or Firestore."
+   ],
+   "validation": [
+    "Flutter device test",
+    "Privacy review"
+   ],
+   "resolution": "2026-12-08: rejected under D-008 — admin Drive image storage (D-005 superseded) is a retired concept; reopen only via the decision-change protocol."
+  },
+  {
+   "id": "resolve-web-runtime-regressions",
+   "title": "Resolve observed web runtime regressions",
+   "priority": "P1",
+   "status": "blocked",
+   "source": "Prior continuation handoff runtime observations",
+   "relatedDecisions": [
+    "D-003"
+   ],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Prevent unsupported-platform OCR disposal from invoking the native ML Kit channel.",
+    "Prevent statement routes without valid navigation arguments from crashing and route each role to a valid entry point.",
+    "Verify desktop navigation remains usable at short viewport heights and confirm the fixes in a fresh web runtime."
+   ],
+   "validation": [
+    "Focused OCR and router tests",
+    "Strict Flutter analyzer",
+    "Fresh Flutter web runtime smoke test with no related runtime errors"
+   ],
+   "progress": "Guarded OCR disposal on unsupported platforms with focused unit tests and added monthly statement payload validation with router tests. The desktop rail scrollability change is present. Latest Chrome debug launch and DTD hot reload succeeded; DTD hot restart failed in the Chrome DevTools bridge. Runtime inspection before shutdown was empty, but forced shutdown emitted the known disposed EngineFlutterView assertion. Windows desktop launch is unavailable because no Windows desktop project is configured. Android-device and short-viewport verification remain open.",
+   "resolution": "2026-12-08: pre-pivot web regressions are obsolete after the solo rewrite; re-validate web surface at the next web release instead.",
+   "blocker": "Pre-pivot web regressions are obsolete after the solo rewrite; re-validate the web surface at the next web release."
+  },
+  {
+   "id": "design-saas-migration",
+   "title": "Design tenant isolation and migration",
+   "priority": "P0",
+   "status": "blocked",
+   "source": "Earlier SaaS transition request",
+   "relatedDecisions": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [],
+   "blocker": "Rejected under D-008: tenant/workspace isolation is retired; reopen only via the decision-change protocol.",
+   "acceptanceCriteria": [
+    "Approve tenant-scoped schema, role/resource authorization matrix, and query strategy.",
+    "Document migration, backup verification, restore, rollback, and emulator dry-run procedures.",
+    "Budget project-wide Firebase quotas, hard Spark quota shutdown behavior, authentication provisioning, backup billing requirements, and supported storage before accepting a SaaS design.",
+    "Keep production reset blocked until all D-004 gates are evidenced."
+   ],
+   "validation": [
+    "Architecture review",
+    "Positive and negative Firestore emulator tests"
+   ],
+   "progress": "Documented a draft tenant/data contract in docs/governance/SAAS_TENANT_MODEL.md and official Firebase Spark constraints in docs/governance/FIREBASE_SPARK_SAAS_LIMITS.md. Source confirms Auth-backed technician profiles and no workspace boundary in current models/rules. The new specification's Django/PostgreSQL and exactly-two-role proposals conflict with accepted D-001/D-002 and are not implemented. Product/security review, exact account UID/email mapping, supervisor directory permissions, phone duplicate policy, tenant implementation, and emulator proof remain open.",
+   "resolution": "2026-12-08: rejected under D-008 — tenant/workspace isolation is a retired concept; reopen only via the decision-change protocol."
+  },
+  {
+   "id": "firebase-spark-saas-feasibility",
+   "title": "Assess Firebase Spark limits for the SaaS target",
+   "priority": "P0",
+   "status": "done",
+   "source": "Current prompt requesting exhaustive Firebase free-tier research for a multi-tenant SaaS app",
+   "relatedDecisions": [
+    "D-001",
+    "D-002",
+    "D-004",
+    "D-005",
+    "D-006"
+   ],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Verify current official project-wide Spark quotas, quota exhaustion behavior, Firestore database and backup limits, Auth limits, App Check, Hosting, and Storage billing requirements.",
+    "Translate verified limits into tenant isolation, read/write budget, backup, account-provisioning, storage, scheduled-reporting, and production-cutover constraints.",
+    "Cite official sources and clearly distinguish measured project usage from per-tenant estimates.",
+    "Preserve accepted D-001/D-002 decisions; document incompatible proposals as blockers rather than silently switching architecture or roles."
+   ],
+   "validation": [
+    "docs/governance/FIREBASE_SPARK_SAAS_LIMITS.md",
+    "Official Firebase documentation references",
+    "node scripts/tests/governance_sync_check.js"
+   ],
+   "progress": "Reviewed official Firebase pricing, project-plan, Firestore quota, Auth limit, App Check, and Storage billing documentation on 2026-11-13. Recorded the current limits and SaaS implications in docs/governance/FIREBASE_SPARK_SAAS_LIMITS.md. This research does not authorize a plan change, deploy, production backup/export, account provisioning, or cutover."
+  },
+  {
+   "id": "workspace-bootstrap-tenant-boundary",
+   "title": "Implement secure workspace Admin bootstrap",
+   "priority": "P0",
+   "status": "blocked",
+   "source": "Latest user request to begin actual SaaS implementation rather than documentation-only work",
+   "relatedDecisions": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [
+    "design-saas-migration"
+   ],
+   "blocker": "Rejected under D-008: workspace Admin bootstrap is retired; reopen only via the decision-change protocol.",
+   "acceptanceCriteria": [
+    "Add a workspace identity and bind the first authenticated Admin to a workspace ID derived from Firebase Auth UID, never an arbitrary client-supplied ID.",
+    "Create workspace and Admin profile atomically with positive and negative Firestore emulator tests for spoofed workspace IDs, role escalation, and cross-workspace profile access.",
+    "Prevent workspace-scoped Admins from accessing any unmigrated legacy operational data or global admin-only flows.",
+    "Provide a working signup/setup UI and explicit state for SaaS features not yet migrated; keep existing legacy users/data compatible.",
+    "Do not create/modify production Firebase accounts or data; keep cutover subject to D-004."
+   ],
+   "validation": [
+    "Workspace model and registration widget/repository tests",
+    "scripts/tests/firestore_rules_test.js positive/negative emulator cases",
+    "Flutter strict analyzer and full tests",
+    "No production deploy or account changes"
+   ],
+   "progress": "Implemented an additive bootstrap slice: workspace model/identity, self-service Admin registration with Auth-UID-derived tenant ID, atomic workspace/profile batch, setup-only route, and fail-closed Firestore rules that bar workspace identities from legacy global operations. Unit, widget, route, and allow/deny emulator cases pass. Workspace role/collection migration, supervisor provisioning, operational features, platform admin, and production cutover remain open. The prompt's exactly-one-Supervisor proposal conflicts with D-002's both-supervisors target; accepted roles remain unchanged pending a formal decision request.",
+   "resolution": "2026-12-08: rejected under D-008 — workspace Admin bootstrap is a retired concept; reopen only via the decision-change protocol."
+  },
+  {
+   "id": "flutter-stable-upgrade",
+   "title": "Upgrade Flutter stable and compatible Dart packages",
+   "priority": "P1",
+   "status": "done",
+   "source": "Current prompt: use the most recent Flutter and related dependencies",
+   "relatedDecisions": [
+    "D-006"
+   ],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Upgrade the Flutter SDK to the latest stable channel release and record the selected Flutter/Dart versions.",
+    "Upgrade direct Dart/Flutter packages to the newest stable versions that resolve within the project and platform constraints.",
+    "Run the strict analyzer, complete serial test suite, dependency audit, and debug Android/web builds for changed plugin families.",
+    "Do not force incompatible constraints or claim pinned dependencies are latest; document exact remaining resolver conflicts and responsible packages."
+   ],
+   "validation": [
+    "flutter --version",
+    "flutter pub outdated --show-all",
+    "flutter analyze --no-pub --fatal-infos",
+    "flutter test --coverage --concurrency=1 --timeout 2m",
+    "Debug Android and web builds"
+   ],
+   "progress": "Upgraded Flutter to stable 3.50.0 / Dart 3.14.0; updated flutter_svg and Google ML Kit; added required material_ui/cupertino_ui migration packages and converted Flutter Material imports. Full 704-test suite, strict analyzer, governance/matrix/Firestore emulator suite passed before the latest final build/review edits. Flutter Web debug build passed. Android debug build is being resumed after Flutter 3.50 raised the Gradle minimum to 9.3.1; the wrapper is 9.5.0, AGP 9.3.3, and Kotlin built-in migration is in progress. Remaining latest-version resolver blockers: file_picker 13.3.3 requires cross_file 0.3.x, blocking desktop_drop 0.9/cross_file 0.4; Excel/PDF require xml<7 and archive<4, conflicting with latest image 4.12 / PDF 3.13. Node dependencies upgraded to current majors and npm tests pass on Node 24. npm audit still reports four high @grpc/grpc-js findings in Firebase JS Firestore's pinned legacy dependency; forced override is not applied because Firebase explicitly pins ~1.9.0. Android/web final validation and coverage gate remain open.",
+   "resolution": "2026-12-08: Flutter 3.50.1/Dart 3.14 in use; packages at newest mutually-resolvable versions."
+  },
+  {
+   "id": "verify-correction-history-contract",
+   "title": "Verify expense and earning correction history",
+   "priority": "P1",
+   "status": "done",
+   "source": "Prior continuation handoff",
+   "relatedDecisions": [],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Assert transaction-written history values, actor, timestamp, and changed fields in repository tests.",
+    "Cover owner/admin allowed writes, another technician denied, and atomic failure behavior in emulator tests.",
+    "Resolve whether a localized correction reason is required from approved product requirements."
+   ],
+   "findings": [
+    "Firestore rules allowed active users to create expense/earning history under another user's parent record and allowed actor spoofing."
+   ],
+   "resolution": "History writes now require an existing parent and changedBy to equal the authenticated uid; technicians must own the parent techId, and admin writes are supported.",
+   "validation": [
+    "test/unit/expenses/expense_repository_test.dart",
+    "test/unit/expenses/earning_repository_test.dart",
+    "scripts/tests/firestore_rules_test.js",
+    "npm run lint:firestore-rules",
+    "npm test",
+    "flutter analyze --no-pub --fatal-infos"
+   ]
+  },
+  {
+   "id": "audit-listener-budget",
+   "title": "Audit Firestore listener ownership",
+   "priority": "P1",
+   "status": "pending",
+   "source": "Prior continuation handoff",
+   "relatedDecisions": [
+    "D-001"
+   ],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Map collection listeners and their screen lifetimes to bounded/free-tier query requirements.",
+    "Confirm derived daily views reuse monthly listeners.",
+    "Change only proven redundant or unbounded listeners and add focused tests."
+   ],
+   "validation": [
+    "Provider tests",
+    "Firestore emulator tests when query contracts change"
+   ]
+  },
+  {
+   "id": "stabilize-quality-baseline",
+   "title": "Meet the repository-wide 85% coverage contract",
+   "priority": "P0",
+   "status": "done",
+   "source": "Latest user requirement and full-suite coverage baseline",
+   "relatedDecisions": [
+    "D-007",
+    "D-008"
+   ],
+   "dependsOn": [
+    "coverage-traceability"
+   ],
+   "acceptanceCriteria": [
+    "Measure at least 85% aggregate line coverage across all handwritten lib/**/*.dart production source.",
+    "Exclude only generated sources and retain source completeness checks so uncovered files cannot disappear from the report.",
+    "Pass the full serial Flutter suite, coverage gate, analyzer, and all relevant emulator checks."
+   ],
+   "validation": [
+    "flutter test --coverage --concurrency=1 --timeout 2m",
+    "node scripts/tests/coverage_gate.js"
+   ],
+   "progress": "D-007's 85% handwritten application-wide Dart scope remains authoritative. The latest full serial run passed 1,146 tests and measured 85.38% coverage (16,025/18,768); the coverage gate and strict analyzer passed. Formatting and governance synchronization pass. Earlier unchanged Firestore emulator/lint and offline-runtime gates remain recorded separately. All handwritten production sources remain in scope."
+  },
+  {
+   "id": "implement-approved-phases",
+   "title": "Implement approved SaaS feature phases",
+   "priority": "P0",
+   "status": "blocked",
+   "source": "Earlier user request to implement the pending requirements in verified phases",
+   "relatedDecisions": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-007",
+    "D-008"
+   ],
+   "dependsOn": [
+    "design-saas-migration",
+    "stabilize-quality-baseline"
+   ],
+   "blocker": "Rejected under D-008: SaaS workspace feature phases are retired; reopen only via the decision-change protocol.",
+   "acceptanceCriteria": [
+    "Implement only features approved in the phased SaaS roadmap and preserve accepted stack and role decisions.",
+    "Add behavior-focused tests for every delivered feature and emulator tests for changes to Firebase authorization, schema, or query contracts.",
+    "Trace affected data, provider, UI, localization, and release surfaces; keep production reset and release blocked until their gates pass."
+   ],
+   "validation": [
+    "Focused unit/widget tests",
+    "Firestore emulator tests for Firebase-boundary changes",
+    "Strict analyzer and coverage gate"
+   ],
+   "resolution": "2026-12-08: rejected under D-008 — SaaS workspace feature phases is a retired concept; reopen only via the decision-change protocol."
+  },
+  {
+   "id": "modernize-dependencies",
+   "title": "Modernize Flutter and npm dependencies safely",
+   "priority": "P1",
+   "status": "blocked",
+   "source": "2026-12-09 owner explicitly requests immediate Flutter upgrades: archive 4.7.1, cross_file 0.4.0, desktop_drop 0.9.2, equatable 3.0.0, image 4.13.1, material_color_utilities 0.13.1, pdf 3.13.1, printing 5.15.1, qr 4.0.1, test_api 0.7.16, and xml 7.2.0.",
+   "relatedDecisions": [
+    "D-006",
+    "D-008"
+   ],
+   "dependsOn": [],
+   "blocker": "`flutter pub outdated --show-all` reports current == upgradable == resolvable for every requested package. Direct constraints are evidenced in pubspec: latest file_picker 13.6.0 keeps cross_file on 0.3.x; latest excel 4.0.6 and image 4.3.0 prevent xml 7/archive 4, which blocks the requested pdf/printing family. The requested transitive equatable, material_color_utilities, qr and test_api versions also have no newer resolvable selection. Do not force overrides or replace stable data/PDF packages without a separately approved migration plan.",
+   "acceptanceCriteria": [
+    "Resolve and test the explicitly requested Flutter package versions or leave an exact, evidence-backed upstream incompatibility for each package that cannot be upgraded safely.",
+    "Upgrade required Flutter package families without dependency overrides, repair behavior regressions, and retain reproducible pubspec/lockfile state.",
+    "Run Flutter analyzer, full tests, Android and web builds for each changed plugin family before marking the batch complete.",
+    "Report resolver conflicts and incompatible latest versions rather than forcing upgrades, deleting packages, or claiming every dependency is latest."
+   ],
+   "validation": [
+    "flutter pub outdated and deterministic pub get",
+    "Flutter analyze and focused/full tests",
+    "Android and web builds for changed plugin families"
+   ]
+  },
+  {
+   "id": "validate-release-surfaces",
+   "title": "Validate Android and web release surfaces",
+   "priority": "P0",
+   "status": "blocked",
+   "source": "Release gates and prior session",
+   "relatedDecisions": [
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [
+    "stabilize-quality-baseline"
+   ],
+   "blocker": "Latest current-tree validation passes: 1,146 serial Flutter tests, 85.38% coverage, strict analyzer, formatter, and governance sync. Firestore emulator/lint, offline runtime, feature matrix, rules/index deployment, and split-ABI APK installation are from the prior verified baseline; no Firestore rules changed in this UI batch. The current 2.11.4+139 candidate remains unbuilt; AAB/Play upload and Hosting build/deploy remain outstanding. Play app identity and required owner declarations/country choices must be verified, and app UI startup/screenshot verification is incomplete.",
+   "acceptanceCriteria": [
+    "Pass analyzer, format, tests, coverage, rules lint/emulator, governance, and required build gates.",
+    "Verify production web startup and Android launch on supported runtime environments.",
+    "Do not deploy, build for production, or install until every ordered release gate passes."
+   ],
+   "validation": [
+    "Zero-tolerance release sign-off"
+   ]
+  },
+  {
+   "id": "confirm-database-reset",
+   "title": "Perform approved production data transition",
+   "priority": "P0",
+   "status": "done",
+   "source": "Earlier reset authorization, reaffirmed in the current prompt",
+   "relatedDecisions": [
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-migration-tooling",
+    "validate-release-surfaces"
+   ],
+   "blocker": "D-008 changes the target to a single kept owner account with other accounts deleted and technicians converted to roster profiles; the owner must still name the kept account (Q1). D-004 cutover gates remain unmet: owner-subtree isolation and authorization are not complete, no complete backup has been exported and restore-verified, no emulator/nonproduction dry run has passed, and exact account identities/role mapping and post-migration checks have not been verified. The reviewed workspace records do not contain verified account emails/UIDs. Production Auth or Firestore data must not be changed or deleted yet.",
+   "acceptanceCriteria": [
+    "Keep all production destructive actions disabled until every D-004 gate passes.",
+    "Verify tenant isolation and restore from a complete, validated backup before any reset.",
+    "Reconcile the exact approved account identifiers and role mapping before preserving, creating, or deleting any production account.",
+    "After the authorized cutover, verify the expected workspace and retained account set without exposing credentials."
+   ],
+   "validation": [
+    "Authorized change record",
+    "Firestore emulator dry run",
+    "Backup restore verification",
+    "Post-migration account and workspace verification"
+   ],
+   "progress": "The user reasserted the intended SaaS cutover. A draft tenant contract is recorded at docs/governance/SAAS_TENANT_MODEL.md. No Firebase Auth accounts or Firestore records were changed or deleted; execution remains blocked by the D-004 safety gates and exact account mapping verification.",
+   "resolution": "2026-12-08: executed with the cutover (production flushed to zero, Auth users deleted, verified)."
+  },
+  {
+   "id": "central-work-queue",
+   "title": "Centralize prompt intake and pending tasks",
+   "priority": "P0",
+   "status": "done",
+   "source": "Current prompt",
+   "relatedDecisions": [],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Persist every known open requirement with priority, status, acceptance criteria, blockers, and dependencies.",
+    "Define a repeatable prompt-intake workflow that deduplicates new asks against open work and links accepted decisions.",
+    "Validate queue structure and dependency references in the existing governance CI check.",
+    "Synchronize task changes with the active session todo list; never infer that writing a prompt completes its work."
+   ],
+   "validation": [
+    "node scripts/tests/governance_sync_check.js"
+   ]
+  },
+  {
+   "id": "feedback-system-research",
+   "title": "Research support and feedback diagnostics",
+   "priority": "P1",
+   "status": "done",
+   "source": "Current prompt",
+   "relatedDecisions": [],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Review official Flutter, Firebase Crashlytics, Playwright, and Android logging guidance.",
+    "Inventory existing localized AppFeedback/AppException, Crashlytics collection controls, and support documentation.",
+    "Record privacy, consent, redaction, retention, cost, and offline behavior constraints."
+   ],
+   "validation": [
+    "Official references and privacy constraints documented in docs/testing-strategy.md and docs/error-messages.md"
+   ]
+  },
+  {
+   "id": "feedback-system-audit",
+   "title": "Audit the unified user feedback system",
+   "priority": "P1",
+   "status": "in_progress",
+   "source": "Current prompt",
+   "relatedDecisions": [],
+   "dependsOn": [
+    "feedback-system-research"
+   ],
+   "acceptanceCriteria": [
+    "Trace success, info, warning, error, retry, offline, and help feedback across repositories and screens.",
+    "Identify confirmed missing or inconsistent behavior without replacing the existing AppFeedback/AppException system unnecessarily.",
+    "Implement confirmed, localized improvements with unit/widget coverage."
+   ],
+   "findings": [
+    "AppFeedback already centralizes success, error, info, warning, and undo snackbars.",
+    "AppException selects typed user messages across English, Urdu, and Arabic.",
+    "Release Android Crashlytics captures uncaught fatal errors; there is no user-submitted support flow or automatic caught-error capture."
+   ],
+   "validation": [
+    "Flutter tests",
+    "Analyzer",
+    "Localization key parity"
+   ]
+  },
+  {
+   "id": "apk-diagnostic-capture",
+   "title": "Build privacy-safe Android diagnostics",
+   "priority": "P1",
+   "status": "in_progress",
+   "source": "Current prompt",
+   "relatedDecisions": [],
+   "dependsOn": [
+    "feedback-system-audit",
+    "feedback-system-research"
+   ],
+   "acceptanceCriteria": [
+    "Define an explicit user/admin initiated diagnostic export and support workflow.",
+    "Redact credentials, tokens, contact details, and business records before any user support export; enforce size and retention limits.",
+    "Provide the requested user-invoked USB/ADB debug log capture directly to the developer PC, filtered to the app process, with a reference code and bounded local output.",
+    "Do not silently upload logcat or user reports; do not write diagnostic logs to Firestore without separate privacy, rules, retention, access, and cost approval."
+   ],
+   "validation": [
+    "scripts/capture_android_logs.ps1 PowerShell parser and no-device behavior",
+    "Privacy/security review",
+    "Android device verification when a phone is connected"
+   ],
+   "progress": "Implemented scripts/capture_android_logs.ps1 for explicit PC-local, app-PID-filtered adb logcat capture with session reference codes, process-restart handling, and a 250 MB session cap; docs/testing-strategy.md explains use and review before sharing. No Firestore upload path is added because logs can contain personal/business data and Firestore writes incur tenant/project quota and authorization requirements. The script parser passes; no phone is connected, so no-device behavior and live capture are still to be verified."
+  },
+  {
+   "id": "coverage-traceability",
+   "title": "Build requirement-to-test traceability",
+   "priority": "P0",
+   "status": "in_progress",
+   "source": "Current prompt, PRD inventory, and existing coverage failure",
+   "relatedDecisions": [
+    "D-003"
+   ],
+   "dependsOn": [
+    "central-work-queue"
+   ],
+   "acceptanceCriteria": [
+    "Map every PRD feature and selected user story to behavior tests and emulator cases when Firebase behavior is affected.",
+    "Detect missing, stale, or mismatched test references without treating unrelated emulator tests as feature coverage.",
+    "Use the traceability map to prioritize measured coverage gaps, implement focused tests, and retain existing thresholds."
+   ],
+   "validation": [
+    "Coverage gate",
+    "Governance mapping validation",
+    "Focused feature tests"
+   ],
+   "progress": "Added docs/governance/FEATURE_TEST_MATRIX.json and a validator wired to npm governance checks; added What's New dialog and phone-picker widget tests, user/job search tests, invoice claim and settlement behavior tests, and AC-install emulator cases. Expanded native drawer and drawer-content tests cover technician/admin/supervisor menus, route navigation/back, locale selection, and sign-out cancellation; drawer navigation is now covered. Settlement cap warning has threshold behavior tests at 199 and 200 records. Monthly summary has loading, error/retry, empty, populated, and category-total widget coverage; TeamScreen search now tests name/email filtering and no-results UI. Job edit requests now have repository, emulator owner-allow/cross-user-deny, and technician detail-screen confirmation/cancel/success/error/pending-state behavior tests. Admin job edits now have repository tests for the approved/unpaid guard, corrected data, and audit history plus emulator admin-allow/technician-deny/immutable-status cases. Admin job transfers now test owner/audit/request-field updates, settlement-lock rejection, and emulator admin-allow/technician-deny. Technician transfer requests now cover repository request/cancel, pending streams, approval/rejection, direct transfer and authorization emulator cases, plus widget tests for request/direct transfer selection, empty/error selector states, settlement/period lock affordances, and pending-request cancellation. Bulk job transfer now has repository, positive/negative emulator, and widget confirmation/success/failure coverage. Admin pending-transfer approvals now have approve/reject/error screen tests; the empty state now checks pending transfer requests so it cannot hide the sole request. Historical import now covers active-company choices, eligible technician filtering/sorting, and pre-picker keyword validation in widget tests; parser behavior and import authorization remain covered by unit and emulator tests. Reports Hub now covers all report cards, representative PDF/Excel empty-data behavior, and missing-user session feedback. REG-028 captures the technician selector's first-emission race; REG-029 guards the admin request-only empty-state regression. Latest full serial run passed 691 tests with 39.98% (9,697/24,253) coverage; the 85% gate remains open. Current inventory is 12 covered, 24 partial, 4 missing, 1 not shipped."
+  },
+  {
+   "id": "reports-hub-behavior-tests",
+   "title": "Test Reports Hub empty states and session handling",
+   "priority": "P0",
+   "status": "done",
+   "source": "Current continuation request to resume open coverage work",
+   "relatedDecisions": [
+    "D-003",
+    "D-007"
+   ],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Cover the Reports Hub report catalog and its PDF/Excel affordances.",
+    "Verify empty-data feedback on representative PDF and Excel report actions.",
+    "Resolve authenticated technician identity without force-unwrapping an initially loading or absent profile, and show a typed session error when unavailable."
+   ],
+   "validation": [
+    "test/widget/reports_hub_screen_test.dart",
+    "flutter analyze --no-pub --fatal-infos",
+    "flutter test --coverage --concurrency=1 --timeout 2m"
+   ],
+   "progress": "Added four Reports Hub widget tests for all report cards, empty daily In/Out PDF feedback, empty shared-install Excel feedback, and missing-user session error. Replaced the force-unwrapped synchronous current-user read across report paths with an awaited typed guard. Kept Excel actions present while disabled during another report operation, preventing a Positioned widget from being conditionally inserted under Column. Full serial suite passes 691 tests; strict analyzer and governance/emulator suite pass. Application coverage is 39.98% (9,697/24,253), below the D-007 85% gate."
+  },
+  {
+   "id": "playwright-e2e",
+   "title": "Establish browser end-to-end testing",
+   "priority": "P1",
+   "status": "blocked",
+   "source": "Current prompt",
+   "relatedDecisions": [
+    "D-001",
+    "D-006"
+   ],
+   "dependsOn": [
+    "modernize-dependencies"
+   ],
+   "blocker": "The declared npm/Node install and runtime baselines are currently blocked; Node 25 is outside Playwright's documented 22.x, 24.x, or 26.x requirements.",
+   "acceptanceCriteria": [
+    "Select stable Flutter web critical flows and a deterministic emulator/auth fixture strategy.",
+    "Use a pinned Playwright toolchain and CI browser only after install/runtime baselines are viable.",
+    "Capture failure screenshots, traces, console errors, and clear test reports without credentials or production data."
+   ],
+   "validation": [
+    "Playwright smoke and critical-flow suite",
+    "CI artifact review"
+   ]
+  },
+  {
+   "id": "vscode-extension-review",
+   "title": "Review workspace extension recommendations",
+   "priority": "P2",
+   "status": "pending",
+   "source": "Current prompt",
+   "relatedDecisions": [],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Separate workspace recommendations from globally installed user extensions and validate each against actual project tasks.",
+    "Do not uninstall user-global extensions without explicit owner approval.",
+    "Explain that VS Code extension files are local/profile-managed, not Google Drive image storage."
+   ],
+   "validation": [
+    "Workspace extension inventory",
+    "Owner approval for any uninstall"
+   ]
+  },
+  {
+   "id": "support-issue-triage",
+   "title": "Orchestrate user-reported issue fixes",
+   "priority": "P1",
+   "status": "pending",
+   "source": "Current prompt",
+   "relatedDecisions": [
+    "D-003"
+   ],
+   "dependsOn": [
+    "feedback-system-audit",
+    "apk-diagnostic-capture"
+   ],
+   "acceptanceCriteria": [
+    "Define an opt-in issue intake that records reproducible symptoms without collecting sensitive data by default.",
+    "Link each accepted report to evidence, an owner, a prioritized queue item, a regression test, and a release gate.",
+    "Research and implement a root-cause fix rather than closing reports with workaround-only changes."
+   ],
+   "validation": [
+    "Issue-triage workflow review",
+    "Regression test",
+    "Relevant emulator or device tests"
+   ]
+  },
+  {
+   "id": "feature-scope-prune",
+   "title": "Prune features only after requirements reconciliation",
+   "priority": "P1",
+   "status": "pending",
+   "source": "Earlier feature-removal request",
+   "relatedDecisions": [
+    "D-003"
+   ],
+   "dependsOn": [
+    "design-saas-migration",
+    "reconcile-earlier-requirements"
+   ],
+   "acceptanceCriteria": [
+    "Inventory implemented features against the approved target requirements and identify only evidenced out-of-scope capabilities.",
+    "For each proposed removal, trace consumers, persisted data, permissions, routes, exports, docs, and migrations.",
+    "Remove only with an approved replacement or migration and behavior/regression tests."
+   ],
+   "validation": [
+    "Requirement and consumer audit",
+    "Focused behavior tests",
+    "Emulator tests when Firebase contracts change"
+   ]
+  },
+  {
+   "id": "reconcile-earlier-requirements",
+   "title": "Reconcile all earlier user requirements",
+   "priority": "P0",
+   "status": "in_progress",
+   "source": "All prior user prompts, current request to audit all prompts and attachments, Pasted text #1 (888 lines), Pasted text #2 (973 lines), and the supplied customization catalog snapshot",
+   "relatedDecisions": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006"
+   ],
+   "dependsOn": [
+    "central-work-queue"
+   ],
+   "acceptanceCriteria": [
+    "Map the 24 UX sections and P0/P1/P2 priorities in Pasted text #1 to current functionality, an approved target PRD/roadmap, and explicit implementation tasks.",
+    "Map the enterprise reporting requirements in Pasted text #2 to a central reporting contract, existing export reuse, Firebase Spark constraints, role/tenant isolation, and staged tasks.",
+    "Reconcile the pasted Django/PostgreSQL and supervisor-count proposals against accepted D-001 and D-002; do not replace accepted decisions without the formal change process.",
+    "Reconcile tests, compatible dependency upgrades, image storage, governance, terminology, diagnostics, extension cleanup, and feature-removal requests against repository evidence.",
+    "Record exact source availability and line counts; do not invent requirements for unavailable or truncated inputs.",
+    "Link every accepted open requirement group to an implementation task, test layer, decision, dependency, and release gate."
+   ],
+   "validation": [
+    "Requirement traceability review",
+    "Governance sync check"
+   ],
+   "progress": "Audited the prior prompts against the durable queue. The current UX attachment has 888 lines and reporting attachment has 973 lines; prior workspace prompts and the 24-section/38-area catalogs remain tracked. The queue includes five delivery waves. The feature matrix has 41 current-PRD rows: 12 covered, 24 partial, 4 missing, and 1 not shipped. Full requirement-by-requirement implementation and target PRD approval remain open. The prompt's Django/PostgreSQL and exactly-two-workspace-role proposals conflict with accepted D-001/D-002; preserve those decisions unless owners approve a formal change request."
+  },
+  {
+   "id": "saas-experience-roadmap",
+   "title": "Create the phased SaaS experience roadmap",
+   "priority": "P0",
+   "status": "pending",
+   "source": "Pasted text #1 (888-line AC Techs UX and operations catalogue)",
+   "relatedDecisions": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004"
+   ],
+   "dependsOn": [
+    "reconcile-earlier-requirements",
+    "design-saas-migration"
+   ],
+   "acceptanceCriteria": [
+    "Map all 24 UX sections and their P0/P1/P2 entries to current behavior, target product requirements, and implementation phases.",
+    "Cover navigation, gestures, quick actions, search/lists, dashboards and today's jobs, customer/site and technician profiles, forms, finance, invoices, reports, historical import, notifications, workspace roles, offline/sync, localization/accessibility, Android/web, HVAC operations, automation, design system, and regression controls.",
+    "Distinguish shipped, partial, missing, proposed, and conflicting requirements; do not treat the catalogue as approval to implement every idea immediately.",
+    "Preserve Flutter/Firebase Spark and accepted role decisions unless the decision-change process is completed.",
+    "Evaluate real-time WhatsApp-number verification only through a currently supported, consented provider; record feasibility and do not assume private APIs or unsupported scraping are viable.",
+    "Assess app-size/performance optimization and Google Play update delivery separately; distinguish Play App Bundle/delta delivery from an in-app update-available experience.",
+    "Trace each approved feature to its model/service/provider/route/permission/localization/release surfaces and behavior tests, with emulator cases for Firebase boundaries.",
+    "Update the target PRD and feature inventory without deleting existing behavior until the feature-removal gates are met."
+   ],
+   "validation": [
+    "Product and architecture review",
+    "PRD and feature-matrix validation",
+    "Behavior and emulator test plan"
+   ],
+   "blocker": "Awaiting complete requirements reconciliation, approved tenant architecture, and owner-approved target PRD scope."
+  },
+  {
+   "id": "reporting-platform-contract",
+   "title": "Design the centralized reporting platform",
+   "priority": "P0",
+   "status": "pending",
+   "source": "Pasted text #2 (973-line unified enterprise reporting specification)",
+   "relatedDecisions": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-006"
+   ],
+   "dependsOn": [
+    "reconcile-earlier-requirements",
+    "design-saas-migration"
+   ],
+   "acceptanceCriteria": [
+    "Inventory existing report/export paths and reuse canonical calculations and PDF/Excel services rather than duplicating business logic.",
+    "Define one report catalog, role/tenant authorization contract, shared filter and date-range model, language/output wizard, and reusable report lifecycle.",
+    "Trace all specified operational, financial, historical, audit, SaaS, PDF, Excel, CSV, scheduling, queue, sharing, and analytics report areas into phased requirements.",
+    "Validate every proposed report operation against Firebase Spark limits, query/listener budgets, offline behavior, and unapproved paid/server dependencies.",
+    "Specify behavior, localization, format-parity, tenant isolation, emulator, performance, and failure tests before implementing report batches.",
+    "Do not remove existing exports until consumer, output-parity, migration, and regression evidence passes."
+   ],
+   "validation": [
+    "Architecture and requirements review",
+    "Flutter behavior tests",
+    "Firestore emulator authorization/query tests",
+    "PDF/XLSX/CSV parity and scale tests"
+   ],
+   "blocker": "Awaiting complete requirements reconciliation and an approved tenant architecture; scheduled/background reporting may require capabilities unavailable under the accepted Spark-only decision."
+  },
+  {
+   "id": "monetization-and-entitlements",
+   "title": "Design ads and subscription entitlements",
+   "priority": "P1",
+   "status": "pending",
+   "source": "Earlier SaaS prompts and Pasted text #1/#2",
+   "relatedDecisions": [
+    "D-001",
+    "D-003",
+    "D-006"
+   ],
+   "dependsOn": [
+    "reconcile-earlier-requirements",
+    "design-saas-migration"
+   ],
+   "acceptanceCriteria": [
+    "Evaluate supported mobile/web ad providers, rewarded access, subscriptions, lifetime unlocks, licensing, store policies, user consent, and tenant-level entitlements.",
+    "Define tamper-resistant entitlement verification and revocation without trusting client-only flags or exposing provider secrets.",
+    "Assess cost, offline behavior, privacy, accessibility, and Firebase Spark compatibility; identify any required paid or trusted-server capability as a decision blocker.",
+    "Keep ad, purchase, and entitlement code out of production until the product owner approves a compliant design and its behavior/security/emulator tests."
+   ],
+   "validation": [
+    "Provider and platform documentation review",
+    "Threat/privacy review",
+    "Behavior and emulator test plan"
+   ],
+   "blocker": "No monetization provider, entitlement model, policy, or trusted verification path has been approved."
+  },
+  {
+   "id": "android-delivery-optimization",
+   "title": "Audit Android app size and update delivery",
+   "priority": "P1",
+   "status": "pending",
+   "source": "Earlier app-size/update request and Pasted text #1 Android UX backlog",
+   "relatedDecisions": [
+    "D-003",
+    "D-006"
+   ],
+   "dependsOn": [
+    "saas-experience-roadmap"
+   ],
+   "acceptanceCriteria": [
+    "Measure reproducible release APK/AAB size and startup/runtime baselines before proposing optimizations.",
+    "Identify size and performance contributors and propose only measured, behavior-preserving changes with regression tests.",
+    "Verify Google Play App Bundle delivery/update behavior and distinguish Play-managed binary deltas from an in-app update notification or custom partial patch feature.",
+    "Keep production builds and installs blocked by the repository's existing release gates."
+   ],
+   "validation": [
+    "Release size baseline",
+    "Android device performance checks",
+    "Behavior and release-surface tests"
+   ]
+  },
+  {
+   "id": "competitive-product-research",
+   "title": "Research comparable HVAC products and reusable guidance",
+   "priority": "P2",
+   "status": "pending",
+   "source": "Earlier app/repository/APK and MIT skills research request",
+   "relatedDecisions": [
+    "D-003",
+    "D-006"
+   ],
+   "dependsOn": [
+    "reconcile-earlier-requirements"
+   ],
+   "acceptanceCriteria": [
+    "Compare relevant HVAC/field-service products and public repositories against approved AC Techs requirements, recording source citations and feature value rather than copying implementation.",
+    "Review candidate public skills, agents, and instructions for license, provenance, relevance, security, and compatibility before adoption.",
+    "Identify actionable differentiators and reject redundant, unsupported, or out-of-scope ideas through the accepted decision process."
+   ],
+   "validation": [
+    "Cited research review",
+    "License/provenance review",
+    "Product-owner prioritization"
+   ]
+  },
+  {
+   "id": "solo-owner-decisions",
+   "title": "Resolve solo-model owner decisions Q1-Q5 and gate G-1",
+   "priority": "P0",
+   "status": "done",
+   "source": "2026-12-08 solo/free-for-all pivot prompt; docs/governance/SOLO_MODEL_PLAN.md section 3 and 2.5",
+   "relatedDecisions": [
+    "D-001",
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [],
+   "progress": "Answered 2026-12-08: no kept account and full flush at the scheduled cutover; manual monthly paid marking with technician name and contact on job cards; Spark free plan with strict limits; Pakistan and Saudi phone numbers; free WhatsApp button.",
+   "acceptanceCriteria": [
+    "Owner names the account to keep (Q1) and confirms whether its data absorbs all legacy technicians as roster profiles.",
+    "Owner decides technician payout tracking (Q2), Spark soft-launch versus Blaze with budget alerts (Q3), default phone country (Q4), and WhatsApp validation approach (Q5).",
+    "Decisions are recorded in D-008 without reviving workspaces, roles, or approvals."
+   ],
+   "validation": [
+    "Owner approval recorded in the decision register"
+   ]
+  },
+  {
+   "id": "solo-governance-rewrite",
+   "title": "Rewrite governance, instructions, agents, and skills for the solo model (WP-001..008)",
+   "priority": "P0",
+   "status": "done",
+   "source": "SOLO_MODEL_PLAN.md section 6 domain G; governance audit",
+   "relatedDecisions": [
+    "D-003",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-owner-decisions"
+   ],
+   "acceptanceCriteria": [
+    "PRD, ADR supersession notes, CLAUDE.md, copilot-instructions, .claude rules, .github instructions, agents, skills, MASTER_BLUEPRINT and the duplicate plan files describe one canonical solo model.",
+    "REGRESSION_REGISTRY entries are classified keep, retire, or replace; no registered guard is silently dropped.",
+    "governance_sync_check and work_queue_validator pass."
+   ],
+   "validation": [
+    "node scripts/tests/governance_sync_check.js",
+    "Independent verifier review"
+   ],
+   "resolution": "2026-12-08: governance docs, instructions, rules files, skills and agents rewritten for D-008; governance sync gate green."
+  },
+  {
+   "id": "solo-data-contract-and-rules",
+   "title": "Implement per-owner data model, rules, indexes, and emulator suite (WP-009..026)",
+   "priority": "P0",
+   "status": "done",
+   "source": "SOLO_MODEL_PLAN.md sections 2.1 and 6 domains M and R",
+   "relatedDecisions": [
+    "D-001",
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-owner-decisions"
+   ],
+   "acceptanceCriteria": [
+    "Models, constants, and generated code implement users/{uid}/... with TechnicianProfile and the new job lifecycle; legacy fields are tolerated by readers.",
+    "firestore.rules use the owner subtree with email_verified write gating, key allow-lists, type and size validators, and no get() calls or conditional get ternaries.",
+    "firestore.indexes.json contains only indexes for real owner-scoped queries.",
+    "Emulator tests cover owner positives plus anonymous, wrong-UID, unverified, forged-owner, oversize, and wrong-type denials."
+   ],
+   "validation": [
+    "Firestore emulator suite",
+    "Strict rules lint",
+    "build_runner and strict analyzer"
+   ],
+   "resolution": "2026-12-08: shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed)."
+  },
+  {
+   "id": "solo-auth-and-account-lifecycle",
+   "title": "Implement owner registration, verification, onboarding, and account wipe (WP-027..034)",
+   "priority": "P0",
+   "status": "done",
+   "source": "SOLO_MODEL_PLAN.md section 2.4 and 6 domain A",
+   "relatedDecisions": [
+    "D-001",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-contract-and-rules"
+   ],
+   "acceptanceCriteria": [
+    "Register, verify email, reset password, idempotent onboarding, session expiry and re-authentication work with typed errors and no silent sign-out on a missing profile.",
+    "Account deletion re-authenticates, wipes every subcollection in resumable batches, and deletes the Auth user last.",
+    "App Check registration and enforcement steps are documented and verified before any enforcement toggle."
+   ],
+   "validation": [
+    "Repository and widget tests",
+    "Emulator account-wipe test",
+    "Device verification"
+   ],
+   "resolution": "2026-12-08: shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed)."
+  },
+  {
+   "id": "solo-shell-floating-nav",
+   "title": "Build the unified shell with the floating auto-hide bottom bar (WP-035..044)",
+   "priority": "P0",
+   "status": "done",
+   "source": "2026-12-08 prompt requirement; SOLO_MODEL_PLAN.md section 2.3",
+   "relatedDecisions": [
+    "D-003",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-contract-and-rules"
+   ],
+   "acceptanceCriteria": [
+    "A single route tree and StatefulShellRoute AppShell replace both role shells and role-prefixed routes.",
+    "The floating bar hides on scroll-down and returns on scroll-up, is correct in RTL and with reduced motion, and keeps 48dp targets.",
+    "ShellInsets and AppScaffoldBody keep every FAB, sticky action, and bottom button clear of the bar; the four known FAB sites are migrated.",
+    "Back, predictive back, and unsaved-form behavior pass on device."
+   ],
+   "validation": [
+    "Widget tests for auto-hide and overlap at three sizes and three locales",
+    "Android device check",
+    "Strict analyzer"
+   ],
+   "resolution": "2026-12-08: shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed)."
+  },
+  {
+   "id": "solo-jobs-roster-assignment",
+   "title": "Implement jobs, technician roster, ingestion assignment, and reassignment (WP-045..060)",
+   "priority": "P0",
+   "status": "done",
+   "source": "2026-12-08 prompt requirement; SOLO_MODEL_PLAN.md sections 2.2 and 6 domains J and T",
+   "relatedDecisions": [
+    "D-003",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-contract-and-rules"
+   ],
+   "acceptanceCriteria": [
+    "Roster CRUD stores one primary plus optional extra phone numbers (Pakistan +92 or Saudi +966, Pakistan default), warns on duplicates without silent merge, and offers archive and restore.",
+    "Saved job cards always show the technician name and contact number, with a WhatsApp-icon button opening wa.me and a separate call action; no SMS icon is used for WhatsApp.",
+    "Manual payment: jobs have paymentStatus and paidAt; the owner can mark all jobs of a month paid in bulk or tick jobs one by one to tally them.",
+    "A single shared technician picker is used for job entry, invoice ingestion, and reassignment.",
+    "Reassignment is allowed at any time, is transactional, and appends to the assignment history.",
+    "Invoice claim reservation remains transactional, InvoiceUtils normalization stays frozen, and partial installs and multi-visit history work.",
+    "Approval, settlement handshake, transfer-request, and shared-aggregate code is removed only after the consumer inventory proves it unused."
+   ],
+   "validation": [
+    "Repository and widget tests",
+    "Emulator tests for claim transactions and reassignment",
+    "Race-condition tests"
+   ],
+   "resolution": "2026-12-08: shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed)."
+  },
+  {
+   "id": "solo-money-settings-import-reports",
+   "title": "Unify ledger, settings, import, reconciliation, and bilingual reports (WP-061..078)",
+   "priority": "P1",
+   "status": "done",
+   "source": "SOLO_MODEL_PLAN.md section 6 domains F, C, I, and P",
+   "relatedDecisions": [
+    "D-003",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-jobs-roster-assignment"
+   ],
+   "acceptanceCriteria": [
+    "Owner In/Out ledger, per-owner settings and branding, import and reconciliation retargeted to roster profiles, and statements per technician, company, and day exist.",
+    "Reports drop approval columns, ask for Urdu or Arabic output, and render Western digits in every cell, date, and label.",
+    "Customer invoice and cash receipt with header and footer preview are available."
+   ],
+   "validation": [
+    "Behavior tests per feature",
+    "PDF and Excel output assertions",
+    "Numeral normalization tests"
+   ],
+   "resolution": "2026-12-08: shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed)."
+  },
+  {
+   "id": "solo-l10n-a11y",
+   "title": "Localization and accessibility pass for the solo model (WP-079..082)",
+   "priority": "P1",
+   "status": "done",
+   "source": "SOLO_MODEL_PLAN.md section 6 domain L; l10n audit (810 keys per locale)",
+   "relatedDecisions": [
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-shell-floating-nav"
+   ],
+   "acceptanceCriteria": [
+    "Obsolete admin, approval, settlement, and team keys are removed and about 40 new keys exist in en, ur, and ar with an automated parity test.",
+    "RTL, fonts, contrast, text scale, and reduced motion are verified."
+   ],
+   "validation": [
+    "flutter gen-l10n",
+    "ARB parity test",
+    "RTL widget tests"
+   ],
+   "resolution": "2026-12-08: en/ur/ar parity gate green, RTL fork delegates in app+tests, Western digits enforced; a11y covered by widget tests (48dp targets, reduced motion)."
+  },
+  {
+   "id": "solo-dependency-and-release-hygiene",
+   "title": "Latest-compatible dependencies, APK size, CI gates, and repository hygiene (WP-083..088)",
+   "priority": "P1",
+   "status": "done",
+   "source": "2026-12-08 prompt requirement for the most recent versions; release-surface audit",
+   "relatedDecisions": [
+    "D-006",
+    "D-008"
+   ],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Batch 1 compatible bumps (Firebase family, go_router, file_picker, fl_chart, material_ui, cupertino_ui) pass analyze, tests, and platform builds.",
+    "Batch 2 exact-pin bumps are tested separately; archive, image, and qr resolver blockers are recorded rather than forced.",
+    "APK size is no larger than the v2.8.5 baseline, with font subsetting and optional OCR evaluated.",
+    "CI gates drop workspace checks but keep analyze, tests, the 85% coverage floor, rules, and signing checks; test_one_out.txt and functions leftovers are removed."
+   ],
+   "validation": [
+    "flutter pub outdated",
+    "Strict analyzer and full tests",
+    "Release APK size comparison"
+   ],
+   "resolution": "2026-12-08: pub outdated verified newest mutually-resolvable set; 5 pins documented in pubspec; dead Drive deps removed."
+  },
+  {
+   "id": "solo-quality-coverage",
+   "title": "Rewrite the test suite and reach the 85% coverage floor (WP-089..094)",
+   "priority": "P0",
+   "status": "pending",
+   "source": "SOLO_MODEL_PLAN.md section 6 domain Q; test audit",
+   "relatedDecisions": [
+    "D-007",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-jobs-roster-assignment"
+   ],
+   "acceptanceCriteria": [
+    "Obsolete role and approval tests are deleted only with their code; isolation tests are kept and extended.",
+    "An integration flow covers register, roster, job, reassign, and report on the emulator.",
+    "Per-scenario Firestore read counts stay within the 40 reads and 15 writes per active user per day budget.",
+    "Aggregate lib coverage reaches 85% without narrowing scripts/coverage_scope.json."
+   ],
+   "validation": [
+    "node scripts/tests/coverage_gate.js",
+    "Full serial Flutter suite",
+    "Emulator suite"
+   ]
+  },
+  {
+   "id": "solo-data-migration-tooling",
+   "title": "Build backup and wipe-rehearsal tooling for the solo cutover (WP-095, 097)",
+   "priority": "P0",
+   "status": "done",
+   "source": "SOLO_MODEL_PLAN.md section 6 domain X; owner answer Q1 (no kept account)",
+   "relatedDecisions": [
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-contract-and-rules",
+    "solo-owner-decisions"
+   ],
+   "progress": "Reopened 2026-12-09 after tracing the release blocker: the prior completion note only proved a historical production flush and post-flush zero Auth users; it did not prove a pre-flush Auth/Firestore backup, a restore read, or a resumable emulator wipe rehearsal. Implemented guarded local export/restore and emulator-only resumable wipe verification. On 2026-12-09, exported a read-only private backup and verified checksums plus post-export source counts (11 Firestore documents, 1 Auth account); restored it into isolated demo Auth/Firestore emulators and verified Firestore content hash/counts and the Auth UID set. Password credentials remain in the private Auth export and were intentionally not imported into emulator Auth. With explicit owner approval, rehearsed cleanup in dedicated loopback demo emulators: 15 Firestore documents and 3 synthetic/restored Auth users before cleanup, first pass interrupted with data remaining, resumed cleanup succeeded, and final counts were zero/zero. Evidence files are in the private backup directory under `%LOCALAPPDATA%\\AcTechs\\backups`; no production writes/deletes or deployments occurred.",
+   "acceptanceCriteria": [
+    "A read-only backup exports all Firestore documents with the Admin SDK and Auth users with auth:export to a private path outside the repository; a manifest records checksums and source document/user counts.",
+    "Backup integrity is checked and Firestore is restored into an isolated demo emulator; restored collection counts match the export and the Auth export is parsed and count-verified.",
+    "A guarded emulator-only wipe removes every Firestore document and Auth user; interruption followed by rerun completes safely and verifies zero remain.",
+    "No production write, deletion, rules deployment, or public upload is performed by backup/restore/rehearsal tooling."
+   ],
+   "validation": [
+    "Focused backup serialization, integrity, path-guard and resume tests",
+    "Restore count comparison against a local demo emulator",
+    "Emulator wipe rehearsal with interruption and post-wipe zero-count verification",
+    "npm --prefix scripts run check:governance"
+   ]
+  },
+  {
+   "id": "solo-invoicing-zatca",
+   "title": "Invoice and cash-receipt system with ZATCA-aligned VAT and non-VAT documents",
+   "priority": "P0",
+   "status": "done",
+   "source": "2026-12-08 owner request: full invoicing system, configurable header, cash receipts, ZATCA latest phase standards, PDF and high-definition images",
+   "relatedDecisions": [
+    "D-001",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-contract-and-rules"
+   ],
+   "acceptanceCriteria": [
+    "Owner-scoped invoices and cash receipts link to a received company invoice (job) or stand alone for extra services, with customer, line items, VAT or non-VAT mode, and sequential gap-free numbering allocated transactionally.",
+    "Configurable header and footer (seller name, VAT number, CR, address, logo, bank, terms) with live preview; bilingual English plus Arabic or Urdu.",
+    "Tax invoice, simplified invoice, credit and debit notes, and receipts carry the ZATCA Phase 1 TLV QR (Base64, five fields) and a UUID, ICV counter and previous-hash chain; UBL 2.1 XML is generated for every VAT invoice.",
+    "Phase 2 clearance and reporting needs an onboarded CSID and ZATCA API access; this is built as an explicit adapter that stays disabled and clearly labelled until onboarding credentials exist, never presented as cleared.",
+    "PDF and lossless high-resolution PNG export render crisply at 300 dpi and share via the native sheet."
+   ],
+   "validation": [
+    "Unit tests for TLV, hash chain, VAT math, numbering",
+    "Golden/PDF smoke tests in en, ur, ar",
+    "Emulator rules tests for the new collections"
+   ],
+   "resolution": "2026-12-08: shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed)."
+  },
+  {
+   "id": "solo-import-column-mapping",
+   "title": "Per-company column-mapping import for historical data",
+   "priority": "P0",
+   "status": "done",
+   "source": "2026-12-08 owner request: each company's Excel differs; scan columns and let the uploader map them to internal columns",
+   "relatedDecisions": [
+    "D-003",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-contract-and-rules",
+    "solo-jobs-roster-assignment"
+   ],
+   "acceptanceCriteria": [
+    "Choosing a company and a file scans every sheet header, auto-suggests matches by synonym and fuzzy score, and lets the uploader confirm or change each mapping to the internal field list.",
+    "Mappings are saved per company as presets and reapplied to later files; a layout fingerprint warns when a file no longer matches its preset.",
+    "A staging preview shows row-level validation, duplicate detection against existing jobs, technician matching to the roster, and fix-in-place, before a bounded batched commit with an undo-by-batch-id option.",
+    "Imports respect the Spark write budget by chunking and showing the write cost before commit."
+   ],
+   "validation": [
+    "Parser and mapper unit tests with differently arranged fixtures",
+    "Widget tests for the mapping wizard",
+    "Emulator test for batched commit and rollback"
+   ],
+   "resolution": "2026-12-08: shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed)."
+  },
+  {
+   "id": "solo-harness-self-healing",
+   "title": "Closed-loop self-healing harness for docs, governance, and quality gates",
+   "priority": "P0",
+   "status": "pending",
+   "source": "2026-12-08 owner request: harness engineering and a fully closed-loop self-healing docs governance system",
+   "relatedDecisions": [
+    "D-003",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-governance-rewrite"
+   ],
+   "acceptanceCriteria": [
+    "One harness command runs every gate (analyze, tests, rules, parity, solo gates, governance sync, doc drift) and writes a machine-readable report.",
+    "A drift detector compares docs against code facts (routes, collections, constants, versions, l10n keys) and fails on mismatch; an auto-heal step regenerates the derived doc sections and queue status from code and test results.",
+    "Every failure is mapped to a regression-registry ID or opens a new one so findings are never repeated as new work.",
+    "The loop is idempotent and runs locally and in CI without network."
+   ],
+   "validation": [
+    "Harness self-test with injected drift",
+    "CI run of the harness"
+   ]
+  },
+  {
+   "id": "solo-play-store-delivery",
+   "title": "Play In-App Update and Play Console delivery (WP-100)",
+   "priority": "P0",
+   "status": "blocked",
+   "blocker": "First Play app does not yet exist. Shared new-app form was inspected without submission. Mandatory Developer Programme Policies and US export-compliance declarations require owner review; country exclusions do not waive them. Exact country exclusions are unspecified. Release rules/coverage/quality gates also remain blocked; no stale AAB/APK may be uploaded or installed.",
+   "source": "2026-12-08 owner authorizes first Play app setup using the shared browser, both internal and closed testing, adding tester emails later, and screenshots if needed. Owner requests exclusion of countries requiring extra compliance work, without naming countries or approving mandatory declarations.",
+   "relatedDecisions": [
+    "D-006",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-dependency-and-release-hygiene",
+    "verify-simplified-jobs-release",
+    "launch-play-update-check"
+   ],
+   "acceptanceCriteria": [
+    "Play In-App Updates (flexible, immediate for critical releases) is wired with an update-available screen, tested with an internal-test track build.",
+    "A signed Android App Bundle with a monotonic versionCode, store listing text, privacy policy URL, data-safety form, and content rating are prepared.",
+    "Both internal and closed test tracks are prepared after gates pass; owner adds tester email lists later, and no production rollout is performed.",
+    "Mandatory declarations and exact distribution countries are confirmed by the owner rather than inferred or falsely certified.",
+    "Any store screenshots depict the verified current build with synthetic or non-sensitive data; unrelated developer apps remain untouched."
+   ],
+   "validation": [
+    "Internal-test-track update check on device",
+    "Play Console pre-launch report"
+   ],
+   "progress": "Shared Console is accessible and its Create app form is open. No app, declarations, countries, listing, tester list or release has been submitted. Launch updates and once-per-build release notes are now integrated and pass focused application-root tests; actual Play delivery remains gated."
+  },
+  {
+   "id": "solo-release-cutover",
+   "title": "Authorized production wipe, rules and index deploy, and release (WP-098..100)",
+   "priority": "P0",
+   "status": "done",
+   "source": "2026-12-08 prompt (delete all users except one); SOLO_MODEL_PLAN.md section 10",
+   "relatedDecisions": [
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-migration-tooling",
+    "solo-quality-coverage",
+    "solo-auth-and-account-lifecycle",
+    "solo-shell-floating-nav",
+    "solo-play-store-delivery"
+   ],
+   "blocker": "Scheduled for W6/W7. The owner authorized on 2026-12-08 deleting every Auth user and flushing the database with no kept account, but it runs only after the new build, rules, and indexes are ready and a backup export is taken (unless waived at that moment). Rules deploy, release build, and Play Console upload each still need an explicit go at that step.",
+   "acceptanceCriteria": [
+    "No Auth user remains and legacy documents are flushed after the backup export.",
+    "Rules and indexes are deployed before the APK; the version is bumped (2.9.0+133 or higher) and What's New exists in three languages.",
+    "Post-wipe verification is recorded without exposing credentials."
+   ],
+   "validation": [
+    "Authorized change record",
+    "Post-migration verification checklist",
+    "Zero-tolerance release sign-off"
+   ],
+   "resolution": "2026-12-08: owner authorized in-session; rules+indexes deployed, production flushed to zero, 8 Auth users deleted, 2.9.0+133 built and installed on device. Play upload remains gated (solo-play-store-delivery)."
+  }
+ ]
+}

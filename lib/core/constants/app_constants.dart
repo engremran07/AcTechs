@@ -1,29 +1,51 @@
 class AppConstants {
   AppConstants._();
 
+  /// Shared-install group key token for jobs without a company (frozen
+  /// InvoiceUtils contract; matches InvoiceClaimService.noCompanyToken).
+  static const String noCompanyKey = 'no-company';
+
   static const String appName = 'AC Techs';
   static const String firebaseProject = 'actechs-d415e';
 
-  // Collections
+  // Collections — every collection except `users` lives under users/{uid}/.
   static const String usersCollection = 'users';
+  static const String settingsCollection = 'settings';
   static const String jobsCollection = 'jobs';
+  static const String technicianPayoutHistoryCollection =
+      'technician_payout_history';
+  static const String techniciansCollection = 'technicians';
+  static const String companiesCollection = 'companies';
+  static const String invoiceClaimsCollection = 'invoice_claims';
+  static const String dailyInvoicesCollection = 'daily_invoices';
+  static const String acInstallsCollection = 'ac_installs';
   static const String expensesCollection = 'expenses';
   static const String earningsCollection = 'earnings';
-  static const String companiesCollection = 'companies';
-  static const String appSettingsCollection = 'app_settings';
-  static const String acInstallsCollection = 'ac_installs';
-  static const String sharedInstallAggregatesCollection =
-      'shared_install_aggregates';
-  static const String invoiceClaimsCollection = 'invoice_claims';
-  static const String dailyInvoiceAssignmentsCollection =
-      'daily_invoice_assignments';
-  static const String historySubCollection = 'history';
-  static const String approvalConfigDocId = 'approval_config';
-  static const String companyBrandingDocId = 'company_branding';
-  static const String monthClosuresDocId = 'month_closures';
+  static const String brandingDocId = 'branding';
 
-  /// Maximum number of jobs returned in a single settlement batch query.
-  static const int settlementBatchCap = 200;
+  // Invoicing / ZATCA and import mapping.
+  static const String invoicesCollection = 'invoices';
+  static const String importPresetsCollection = 'import_presets';
+  static const String importBatchesCollection = 'import_batches';
+  static const String invoiceProfileDocId = 'invoice_profile';
+  static const String invoiceSequenceDocId = 'invoice_sequence';
+
+  // Data caps (mirrored in firestore.rules).
+  static const int maxInvoiceLines = 200;
+  static const int maxImportMappings = 40;
+  static const int maxImportBatchJobIds = 2000;
+  static const int maxImportCommitChunk = 200;
+  static const int invoiceNumberSequenceDigits = 6;
+  static const int maxBatchOperations = 400;
+  static const int maxVisitsPerJob = 50;
+  static const int maxAssignmentLogPerJob = 50;
+  static const int maxTechniciansPerOwner = 200;
+  static const int maxTechnicianPhones = 4;
+  static const int maxListQueryLimit = 500;
+  static const int payoutHistoryPageSize = 10;
+
+  /// Technician phone countries supported by the phone picker: the full
+  /// global list lives in `CountryDialCode.all` / `PhoneNormalizer.countries`.
 
   static const String expenseTypeWork = 'work';
   static const String expenseTypeHome = 'home';
@@ -31,22 +53,28 @@ class AppConstants {
   static const String unitTypeWindowAc = 'Window AC';
   static const String unitTypeFreestandingAc = 'Freestanding AC';
   static const String unitTypeCassetteAc = 'Cassette AC';
+  static const String unitTypeDuctAc = 'Duct AC';
   static const String unitTypeUninstallOld = 'Uninstallation (Old AC)';
   static const String unitTypeUninstallSplit = 'Uninstallation Split';
   static const String unitTypeUninstallWindow = 'Uninstallation Window';
   static const String unitTypeUninstallFreestanding =
       'Uninstallation Freestanding';
+  static const String unitTypeUninstallCassette = 'Uninstallation Cassette';
+  static const String unitTypeUninstallDuct = 'Uninstallation Duct';
 
-  // AC Service Types — what a tech records per invoice
+  // AC Service Types — what the owner records per invoice
   static const List<String> acUnitTypes = [
     unitTypeSplitAc,
     unitTypeWindowAc,
     unitTypeFreestandingAc,
     unitTypeCassetteAc,
+    unitTypeDuctAc,
     unitTypeUninstallOld,
     unitTypeUninstallSplit,
     unitTypeUninstallWindow,
     unitTypeUninstallFreestanding,
+    unitTypeUninstallCassette,
+    unitTypeUninstallDuct,
   ];
 
   // Expense Categories
@@ -89,13 +117,6 @@ class AppConstants {
     'Other Groceries',
   ];
 
-  // Roles
-  static const String roleAdmin = 'admin';
-  static const String roleSupervisor = 'supervisor';
-  static const String roleTechnician = 'technician';
-  static const String userRoleHistorySubCollection = 'role_history';
-  static const int maxSupervisorCompanyIds = 30;
-
   // Language Codes
   static const String langEnglish = 'en';
   static const String langUrdu = 'ur';
@@ -104,15 +125,6 @@ class AppConstants {
   // Free Tier Limits
   static const int maxFirestoreReadsPerDay = 50000;
   static const int maxFirestoreWritesPerDay = 20000;
-
-  // Shared Install
-  /// No-company token used when a job has no company assigned.
-  /// Must match the literal used in Firestore groupKey computation.
-  static const String noCompanyKey = 'no-company';
-
-  /// Stale shared install aggregate threshold: aggregates older than this
-  /// many days with no new contributions are eligible for admin cleanup.
-  static const int staleAggregateThresholdDays = 30;
 
   // SharedPreferences keys — canonical source. Use these instead of
   // private const duplicates in individual files (CQA-001, CQA-002).

@@ -10,6 +10,7 @@
     - patch rolls over to 0 and increments minor after reaching 10
     - minor rolls over to 0 and increments major after reaching 10
     - major/minor/patch explicit overrides are separate release decisions
+    - solo-model floor: the next build number is never below 133
 
     Examples:
     1.0.8+17 -> 1.0.9+18
@@ -21,13 +22,14 @@
 .USAGE
     .\scripts\bump_version.ps1
     .\scripts\bump_version.ps1 -Build
-    .\scripts\bump_version.ps1 -Build -Web -Install
+    .\scripts\bump_version.ps1 -Build -Bundle -Web -Install
     .\scripts\bump_version.ps1 -Build -Web -Install -Commit -Push
 #>
 
 param(
     [Alias('Apk')]
     [switch]$Build,
+    [switch]$Bundle,
     [switch]$Web,
     [switch]$Install,
     [switch]$Commit,
@@ -75,7 +77,7 @@ Write-Host "pubspec.yaml updated." -ForegroundColor Green
 $buildApk = $Build -or $Install
 $buildWeb = $Web
 
-if ($buildApk -or $buildWeb) {
+if ($buildApk -or $Bundle -or $buildWeb) {
     Push-Location $repoRoot
     try {
         if ($buildApk) {
@@ -84,6 +86,14 @@ if ($buildApk -or $buildWeb) {
             } -FailureMessage 'flutter build apk failed'
 
             Write-Host 'APK built successfully.' -ForegroundColor Green
+        }
+
+        if ($Bundle) {
+            Invoke-Step -Description 'Building release App Bundle (AAB)...' -Action {
+                flutter build appbundle --release
+            } -FailureMessage 'flutter build appbundle failed'
+
+            Write-Host 'AAB built: build\app\outputs\bundle\release\app-release.aab (upload to Play Console manually).' -ForegroundColor Green
         }
 
         if ($buildWeb) {

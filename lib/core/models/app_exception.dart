@@ -28,23 +28,44 @@ class AuthException extends AppException {
 
   factory AuthException.wrongCredentials() => const AuthException(
     'auth_wrong_credentials',
-    'Wrong username or password. Please check and try again.',
-    'غلط نام یا پاس ورڈ۔ براہ کرم دوبارہ چیک کریں۔',
-    'اسم مستخدم أو كلمة مرور خاطئة. يرجى المحاولة مرة أخرى.',
+    'Wrong email or password. Please check and try again.',
+    'غلط ای میل یا پاس ورڈ۔ براہ کرم دوبارہ چیک کریں۔',
+    'بريد إلكتروني أو كلمة مرور خاطئة. يرجى المحاولة مرة أخرى.',
   );
 
   factory AuthException.accountDisabled() => const AuthException(
     'auth_account_disabled',
-    'Your account has been deactivated. Contact your admin.',
-    'آپ کا اکاؤنٹ غیر فعال ہے۔ ایڈمن سے رابطہ کریں۔',
-    'تم تعطيل حسابك. تواصل مع المسؤول.',
+    'This account has been disabled. Contact support.',
+    'یہ اکاؤنٹ غیر فعال کر دیا گیا ہے۔ سپورٹ سے رابطہ کریں۔',
+    'تم تعطيل هذا الحساب. تواصل مع الدعم.',
   );
 
   factory AuthException.accountNotProvisioned() => const AuthException(
     'auth_account_not_provisioned',
-    'Your account is not available in app records. Contact your admin.',
-    'آپ کا اکاؤنٹ ایپ ریکارڈ میں موجود نہیں ہے۔ ایڈمن سے رابطہ کریں۔',
-    'حسابك غير متاح في سجلات التطبيق. تواصل مع المسؤول.',
+    'Your profile could not be found. Please sign in again.',
+    'آپ کا پروفائل نہیں ملا۔ دوبارہ سائن ان کریں۔',
+    'تعذر العثور على ملفك الشخصي. يرجى تسجيل الدخول مرة أخرى.',
+  );
+
+  factory AuthException.registrationFailed() => const AuthException(
+    'auth_registration_failed',
+    'Your account could not be created. Please try again.',
+    'آپ کا اکاؤنٹ نہیں بن سکا۔ دوبارہ کوشش کریں۔',
+    'تعذر إنشاء حسابك. يرجى المحاولة مرة أخرى.',
+  );
+
+  factory AuthException.emailNotVerified() => const AuthException(
+    'auth_email_not_verified',
+    'Please verify your email address to continue.',
+    'جاری رکھنے کے لیے اپنے ای میل کی تصدیق کریں۔',
+    'يرجى تأكيد بريدك الإلكتروني للمتابعة.',
+  );
+
+  factory AuthException.verificationSendFailed() => const AuthException(
+    'auth_verification_send_failed',
+    'Could not send the verification email. Please try again shortly.',
+    'تصدیقی ای میل نہیں بھیجی جا سکی۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔',
+    'تعذر إرسال رسالة التحقق. حاول مرة أخرى بعد قليل.',
   );
 
   factory AuthException.tooManyAttempts() => const AuthException(
@@ -124,6 +145,11 @@ class AuthException extends AppException {
       'invalid-credential' => AuthException.wrongCredentials(),
       'user-disabled' => AuthException.accountDisabled(),
       'too-many-requests' => AuthException.tooManyAttempts(),
+      'invalid-email' => AuthException.invalidEmail(),
+      'email-already-in-use' => AuthException.emailAlreadyInUse(),
+      'weak-password' => AuthException.weakPassword(),
+      'requires-recent-login' => AuthException.recentLoginRequired(),
+      'network-request-failed' => AuthException.resetNetworkError(),
       _ => const AuthException(
         'auth_unknown',
         'Something went wrong. Please try again.',
@@ -132,6 +158,17 @@ class AuthException extends AppException {
       ),
     };
   }
+}
+
+/// Thrown when owner-scoped data is requested while nobody is signed in.
+class NoOwnerSession extends AppException {
+  const NoOwnerSession()
+    : super(
+        'no_owner_session',
+        'Please sign in to continue.',
+        'جاری رکھنے کے لیے سائن ان کریں۔',
+        'يرجى تسجيل الدخول للمتابعة.',
+      );
 }
 
 class NetworkException extends AppException {
@@ -157,22 +194,6 @@ class NetworkException extends AppException {
   );
 }
 
-class PeriodException extends AppException {
-  const PeriodException(
-    super.code,
-    super.messageEn,
-    super.messageUr,
-    super.messageAr,
-  );
-
-  factory PeriodException.locked() => const PeriodException(
-    'period_locked',
-    'This record falls in a locked period. Ask your admin to unlock it first.',
-    'یہ ریکارڈ ایک لاک مدت میں آتا ہے۔ پہلے اپنے ایڈمن سے اسے اَن لاک کروائیں۔',
-    'هذا السجل يقع ضمن فترة مقفلة. اطلب من المسؤول فتحها أولاً.',
-  );
-}
-
 class JobException extends AppException {
   const JobException(
     super.code,
@@ -190,9 +211,9 @@ class JobException extends AppException {
 
   factory JobException.noUnits() => const JobException(
     'job_no_units',
-    'Add at least one AC unit before submitting.',
-    'جمع کرانے سے پہلے کم از کم ایک اے سی یونٹ شامل کریں۔',
-    'أضف وحدة تكييف واحدة على الأقل قبل الإرسال.',
+    'Add at least one AC unit before saving.',
+    'محفوظ کرنے سے پہلے کم از کم ایک اے سی یونٹ شامل کریں۔',
+    'أضف وحدة تكييف واحدة على الأقل قبل الحفظ.',
   );
 
   factory JobException.saveFailed() => const JobException(
@@ -202,6 +223,20 @@ class JobException extends AppException {
     'تعذر حفظ عملك. سنعيد المحاولة بعد لحظات.',
   );
 
+  factory JobException.loadFailed() => const JobException(
+    'job_load_failed',
+    "Couldn't load your jobs. Please try again.",
+    'آپ کے کام لوڈ نہیں ہو سکے۔ دوبارہ کوشش کریں۔',
+    'تعذر تحميل أعمالك. حاول مرة أخرى.',
+  );
+
+  factory JobException.notFound() => const JobException(
+    'job_not_found',
+    'This job could not be found. It may have been deleted.',
+    'یہ کام نہیں ملا۔ ہو سکتا ہے اسے حذف کر دیا گیا ہو۔',
+    'تعذر العثور على هذه المهمة. ربما تم حذفها.',
+  );
+
   factory JobException.duplicateInvoice() => const JobException(
     'job_duplicate_invoice',
     'A job with this invoice number already exists.',
@@ -209,192 +244,109 @@ class JobException extends AppException {
     'يوجد عمل بهذا الرقم بالفعل.',
   );
 
-  factory JobException.sharedUnitsExceeded({required int remaining}) =>
-      JobException(
-        'job_shared_units_exceeded',
-        'Shared units exceed invoice total. Remaining units: $remaining.',
-        'شیئرڈ یونٹس انوائس کے کل یونٹس سے زیادہ ہیں۔ باقی یونٹس: $remaining۔',
-        'وحدات المشاركة تتجاوز إجمالي الفاتورة. الوحدات المتبقية: $remaining.',
-      );
-
-  factory JobException.sharedTypeUnitsExceeded({
-    required String unitType,
-    required int remaining,
-  }) => JobException(
-    'job_shared_type_units_exceeded',
-    '$unitType units exceed the invoice total. Remaining units: $remaining.',
-    '$unitType یونٹس انوائس کے کل سے زیادہ ہیں۔ باقی یونٹس: $remaining۔',
-    'وحدات $unitType تتجاوز إجمالي الفاتورة. الوحدات المتبقية: $remaining.',
-  );
-
-  factory JobException.sharedDeliverySplitInvalid() => const JobException(
-    'job_shared_delivery_split_invalid',
-    'Enter the shared team size so delivery charges can be split equally.',
-    'مشترکہ ٹیم کی تعداد درج کریں تاکہ ڈیلیوری چارج برابر تقسیم ہو سکے۔',
-    'أدخل عدد أعضاء الفريق المشترك ليتم تقسيم رسوم التوصيل بالتساوي.',
-  );
-
-  factory JobException.sharedGroupMismatch() => const JobException(
-    'job_shared_group_mismatch',
-    'This shared invoice already exists with different totals. Use the same shared totals for every technician on this invoice.',
-    'یہ مشترکہ انوائس مختلف کل مقدار کے ساتھ پہلے سے موجود ہے۔ اس انوائس پر ہر ٹیکنیشن کے لیے ایک ہی مشترکہ کل مقدار استعمال کریں۔',
-    'هذه الفاتورة المشتركة موجودة بالفعل بإجماليات مختلفة. استخدم نفس الإجماليات المشتركة لكل فني في هذه الفاتورة.',
-  );
-
-  factory JobException.sharedUnsupportedUnitType({
-    required String unitType,
-  }) => JobException(
-    'job_shared_unsupported_unit_type',
-    '$unitType cannot be used on a shared install invoice. Use split, window, freestanding, uninstall split/window/freestanding, and bracket-only shares.',
-    '$unitType کو مشترکہ انسٹال انوائس پر استعمال نہیں کیا جا سکتا۔ صرف سپلٹ، ونڈو، فری اسٹینڈنگ، اَن انسٹال سپلٹ/ونڈو/فری اسٹینڈنگ اور بریکٹ شیئر استعمال کریں۔',
-    'لا يمكن استخدام $unitType في فاتورة تركيب مشتركة. استخدم فقط السبليت أو الشباك أو الأرضي أو إلغاء تركيب السبليت/الشباك/الأرضي وحصص الحوامل.',
-  );
-
   factory JobException.permissionDenied() => const JobException(
     'job_permission_denied',
-    'Permission denied. Please contact your admin.',
-    'اجازت نہیں۔ براہ کرم ایڈمن سے رابطہ کریں۔',
-    'ليس لديك إذن. تواصل مع المسؤول.',
+    'Permission denied. Please sign in again and retry.',
+    'اجازت نہیں۔ دوبارہ سائن ان کر کے کوشش کریں۔',
+    'ليس لديك إذن. سجّل الدخول مرة أخرى وحاول.',
   );
 
-  factory JobException.approvedRecordLocked() => const JobException(
-    'job_approved_record_locked',
-    'Approved records are locked. Create a correction entry instead of editing this record.',
-    'منظور شدہ ریکارڈ لاک ہیں۔ اس ریکارڈ میں ترمیم کے بجائے ایک نیا اصلاحی اندراج بنائیں۔',
-    'السجلات المعتمدة مقفلة. أنشئ قيد تصحيح بدلاً من تعديل هذا السجل.',
+  factory JobException.sharesMismatch() => const JobException(
+    'job_shares_mismatch',
+    'Technician shares must add up to the units on the invoice.',
+    'ٹیکنیشن کے حصے انوائس کے یونٹس کے برابر ہونے چاہییں۔',
+    'يجب أن يساوي مجموع حصص الفنيين وحدات الفاتورة.',
   );
 
-  factory JobException.settlementLocked() => const JobException(
-    'job_settlement_locked',
-    'This job is locked because invoice payment settlement is already in progress or completed.',
-    'یہ جاب لاک ہے کیونکہ انوائس ادائیگی کی تصدیق شروع ہو چکی ہے یا مکمل ہو چکی ہے۔',
-    'تم قفل هذه المهمة لأن تسوية دفع الفاتورة بدأت بالفعل أو اكتملت.',
-  );
-
-  factory JobException.jobNotEditable() => const JobException(
-    'job_not_editable',
-    'This job cannot be edited in its current state.',
-    'اس جاب میں موجودہ حالت میں ترمیم نہیں کی جا سکتی۔',
-    'لا يمكن تعديل هذه المهمة في حالتها الحالية.',
-  );
-
-  factory JobException.settlementBatchNotFound() => const JobException(
-    'job_settlement_batch_not_found',
-    'The selected invoice payment batch could not be found.',
-    'منتخب انوائس ادائیگی بیچ نہیں ملا۔',
-    'تعذر العثور على دفعة سداد الفاتورة المحددة.',
-  );
-
-  factory JobException.settlementAlreadyFinalized() => const JobException(
-    'job_settlement_already_finalized',
-    'This invoice payment batch has already been finalized.',
-    'اس انوائس ادائیگی بیچ کو پہلے ہی حتمی کر دیا گیا ہے۔',
-    'تم إنهاء دفعة سداد الفاتورة هذه بالفعل.',
-  );
-
-  factory JobException.settlementCorrectionCycleExceeded() =>
-      const JobException(
-        'job_settlement_correction_cycle_exceeded',
-        'Only one payment correction cycle is allowed for an invoice batch.',
-        'انوائس بیچ کے لیے صرف ایک ادائیگی اصلاحی چکر کی اجازت ہے۔',
-        'يسمح بدورة تصحيح دفع واحدة فقط لكل دفعة فواتير.',
-      );
-
-  factory JobException.settlementAmountMustBePositive() => const JobException(
-    'job_settlement_amount_positive_required',
-    'Settlement amount must be greater than zero.',
-    'ادائیگی کی رقم صفر سے زیادہ ہونی چاہیے۔',
-    'يجب أن يكون مبلغ التسوية أكبر من صفر.',
-  );
-
-  factory JobException.settlementPaymentMethodRequired() => const JobException(
-    'job_settlement_payment_method_required',
-    'Please enter the payment method before sending the settlement batch.',
-    'سیٹلمنٹ بیچ بھیجنے سے پہلے ادائیگی کا طریقہ درج کریں۔',
-    'يرجى إدخال طريقة الدفع قبل إرسال دفعة التسوية.',
-  );
-
-  factory JobException.notTeamMember() => const JobException(
-    'job_not_team_member',
-    'You are not listed as a team member for this shared invoice. '
-        'Ask the first technician who submitted this invoice to include you.',
-    'آپ کو اس مشترکہ انوائس کی ٹیم میں شامل نہیں کیا گیا۔ '
-        'پہلے ٹیکنیشن سے کہیں کہ وہ آپ کو ٹیم میں شامل کریں۔',
-    'أنت لست مدرجاً كعضو في فريق هذه الفاتورة المشتركة. '
-        'اطلب من الفني الأول الذي قدّم هذه الفاتورة إضافتك إلى الفريق.',
-  );
-
-  /// Thrown when a pending shared install edit attempts to reduce unit counts.
-  /// Firestore rules enforce monotone non-decreasing consumed counters to
-  /// prevent fraud; this error surfaces that constraint clearly to the UI.
-  factory JobException.sharedUnitReductionForbidden() => const JobException(
-    'job_shared_unit_reduction_forbidden',
-    'Units on a shared install cannot be reduced once submitted. '
-        'Contact admin to correct the aggregate totals.',
-    'مشترکہ انسٹال میں جمع کرانے کے بعد یونٹ کم نہیں کیے جا سکتے۔ '
-        'کل مقدار درست کرنے کے لیے ایڈمن سے رابطہ کریں۔',
-    'لا يمكن تقليل الوحدات في التركيب المشترك بعد الإرسال. '
-        'تواصل مع المسؤول لتصحيح الإجماليات.',
+  factory JobException.tooManyVisits({required int max}) => JobException(
+    'job_too_many_visits',
+    'A job can have at most $max visits.',
+    'ایک کام میں زیادہ سے زیادہ $max وزٹ ہو سکتے ہیں۔',
+    'يمكن أن تحتوي المهمة على $max زيارة كحد أقصى.',
   );
 }
 
-class AdminException extends AppException {
-  const AdminException(
+class TechnicianException extends AppException {
+  const TechnicianException(
     super.code,
     super.messageEn,
     super.messageUr,
     super.messageAr,
   );
 
-  factory AdminException.rejectNoReason() => const AdminException(
-    'admin_reject_no_reason',
-    'Please add a reason so the technician knows what to fix.',
-    'براہ کرم وجہ بتائیں تاکہ ٹیکنیشن کو پتا چلے کیا ٹھیک کرنا ہے۔',
-    'يرجى إضافة سبب ليعرف الفني ما يجب إصلاحه.',
+  factory TechnicianException.duplicatePhone() => const TechnicianException(
+    'technician_duplicate_phone',
+    'This phone number already belongs to another technician.',
+    'یہ فون نمبر پہلے سے کسی دوسرے ٹیکنیشن کا ہے۔',
+    'رقم الهاتف هذا مسجل بالفعل لفني آخر.',
   );
 
-  factory AdminException.noPermission() => const AdminException(
-    'admin_no_permission',
-    "You don't have admin access for this action.",
-    'آپ کو اس عمل کے لیے ایڈمن رسائی نہیں ہے۔',
-    'ليس لديك صلاحية المسؤول لهذا الإجراء.',
+  factory TechnicianException.notFound() => const TechnicianException(
+    'technician_not_found',
+    'This technician could not be found.',
+    'یہ ٹیکنیشن نہیں ملا۔',
+    'تعذر العثور على هذا الفني.',
   );
 
-  factory AdminException.flushFailed() => const AdminException(
-    'admin_flush_failed',
-    "Database flush failed. Please check your connection and try again.",
-    'ڈیٹا بیس فلش ناکام ہوا۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
-    'فشل مسح قاعدة البيانات. تحقق من اتصالك وحاول مرة أخرى.',
+  factory TechnicianException.limitReached({
+    required int max,
+  }) => TechnicianException(
+    'technician_limit_reached',
+    'You can keep at most $max technicians. Archive one to add another.',
+    'آپ زیادہ سے زیادہ $max ٹیکنیشن رکھ سکتے ہیں۔ نیا شامل کرنے کے لیے کسی کو آرکائیو کریں۔',
+    'يمكنك الاحتفاظ بحد أقصى $max فني. أرشف فنياً لإضافة آخر.',
   );
 
-  factory AdminException.wrongPassword() => const AdminException(
-    'admin_wrong_password',
+  factory TechnicianException.saveFailed() => const TechnicianException(
+    'technician_save_failed',
+    "Couldn't save the technician. Please try again.",
+    'ٹیکنیشن محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
+    'تعذر حفظ الفني. حاول مرة أخرى.',
+  );
+
+  factory TechnicianException.loadFailed() => const TechnicianException(
+    'technician_load_failed',
+    "Couldn't load your technicians. Please try again.",
+    'ٹیکنیشنز لوڈ نہیں ہو سکے۔ دوبارہ کوشش کریں۔',
+    'تعذر تحميل الفنيين. حاول مرة أخرى.',
+  );
+}
+
+class AccountWipeException extends AppException {
+  const AccountWipeException(
+    super.code,
+    super.messageEn,
+    super.messageUr,
+    super.messageAr,
+  );
+
+  factory AccountWipeException.failed() => const AccountWipeException(
+    'wipe_failed',
+    "Couldn't erase your data. Please check your connection and try again.",
+    'آپ کا ڈیٹا مٹایا نہیں جا سکا۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
+    'تعذر مسح بياناتك. تحقق من اتصالك وحاول مرة أخرى.',
+  );
+
+  factory AccountWipeException.requiresInternet() => const AccountWipeException(
+    'wipe_requires_internet',
+    'Erasing data requires a live internet connection. Reconnect and try again.',
+    'ڈیٹا مٹانے کے لیے فعال انٹرنیٹ کنکشن ضروری ہے۔ دوبارہ کنکٹ ہو کر کوشش کریں۔',
+    'يتطلب مسح البيانات اتصالاً مباشراً بالإنترنت. أعد الاتصال ثم حاول مرة أخرى.',
+  );
+
+  factory AccountWipeException.wrongPassword() => const AccountWipeException(
+    'wipe_wrong_password',
     'Incorrect password. Please try again.',
     'غلط پاس ورڈ۔ دوبارہ کوشش کریں۔',
     'كلمة المرور غير صحيحة. حاول مرة أخرى.',
   );
 
-  factory AdminException.userSaveFailed() => const AdminException(
-    'admin_user_save_failed',
-    "Couldn't save user changes. Please try again.",
-    'صارف کی تبدیلیاں محفوظ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔',
-    'تعذر حفظ تغييرات المستخدم. حاول مرة أخرى.',
+  factory AccountWipeException.incomplete() => const AccountWipeException(
+    'wipe_incomplete',
+    'Erasing was interrupted. Open Reset Data again to finish it.',
+    'مٹانے کا عمل رک گیا۔ اسے مکمل کرنے کے لیے ڈیٹا ری سیٹ دوبارہ کھولیں۔',
+    'توقف المسح. افتح إعادة تعيين البيانات مرة أخرى لإكماله.',
   );
-
-  factory AdminException.flushRequiresInternet() => const AdminException(
-    'admin_flush_requires_internet',
-    'Database flush requires a live internet connection. Reconnect and try again.',
-    'ڈیٹا بیس فلش کے لیے فعال انٹرنیٹ کنکشن ضروری ہے۔ دوبارہ کنکٹ ہو کر کوشش کریں۔',
-    'يتطلب مسح قاعدة البيانات اتصالاً مباشراً بالإنترنت. أعد الاتصال ثم حاول مرة أخرى.',
-  );
-
-  factory AdminException.activeSettlementBatchesPreventFlush() =>
-      const AdminException(
-        'admin_active_settlements_prevent_flush',
-        'Flush is blocked while invoice settlement batches are still awaiting resolution.',
-        'جب تک انوائس سیٹلمنٹ بیچ زیر التواء ہیں، فلش بلاک رہے گا۔',
-        'تم حظر التفريغ ما دامت دفعات تسوية الفواتير بانتظار المعالجة.',
-      );
 }
 
 class ExpenseException extends AppException {
@@ -419,25 +371,11 @@ class ExpenseException extends AppException {
     'تعذر حذف الإدخال. حاول مرة أخرى.',
   );
 
-  factory ExpenseException.userSaveFailed() => const ExpenseException(
-    'user_save_failed',
-    "Couldn't save changes. Please try again.",
-    'تبدیلیاں محفوظ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔',
-    'تعذر حفظ التغييرات. حاول مرة أخرى.',
-  );
-
   factory ExpenseException.permissionDenied() => const ExpenseException(
     'expense_permission_denied',
-    "You don't have permission to save this expense. Contact your admin.",
-    'آپ کو یہ خرچہ محفوظ کرنے کی اجازت نہیں۔ اپنے ایڈمن سے رابطہ کریں۔',
-    'ليست لديك صلاحية لحفظ هذا المصروف. تواصل مع المسؤول.',
-  );
-
-  factory ExpenseException.approvedRecordLocked() => const ExpenseException(
-    'expense_approved_record_locked',
-    'Approved records are locked. Create a correction entry instead of editing this record.',
-    'منظور شدہ ریکارڈ لاک ہیں۔ اس ریکارڈ میں ترمیم کے بجائے ایک نیا اصلاحی اندراج بنائیں۔',
-    'السجلات المعتمدة مقفلة. أنشئ قيد تصحيح بدلاً من تعديل هذا السجل.',
+    'Permission denied. Please sign in again and retry.',
+    'اجازت نہیں۔ دوبارہ سائن ان کر کے کوشش کریں۔',
+    'ليس لديك إذن. سجّل الدخول مرة أخرى وحاول.',
   );
 }
 
@@ -472,16 +410,9 @@ class EarningException extends AppException {
 
   factory EarningException.permissionDenied() => const EarningException(
     'earning_permission_denied',
-    "You don't have permission to save this earning. Contact your admin.",
-    'آپ کو یہ آمدنی محفوظ کرنے کی اجازت نہیں۔ اپنے ایڈمن سے رابطہ کریں۔',
-    'ليست لديك صلاحية لحفظ هذا الإيراد. تواصل مع المسؤول.',
-  );
-
-  factory EarningException.approvedRecordLocked() => const EarningException(
-    'earning_approved_record_locked',
-    'Approved records are locked. Create a correction entry instead of editing this record.',
-    'منظور شدہ ریکارڈ لاک ہیں۔ اس ریکارڈ میں ترمیم کے بجائے ایک نیا اصلاحی اندراج بنائیں۔',
-    'السجلات المعتمدة مقفلة. أنشئ قيد تصحيح بدلاً من تعديل هذا السجل.',
+    'Permission denied. Please sign in again and retry.',
+    'اجازت نہیں۔ دوبارہ سائن ان کر کے کوشش کریں۔',
+    'ليس لديك إذن. سجّل الدخول مرة أخرى وحاول.',
   );
 }
 
@@ -513,44 +444,151 @@ class AcInstallException extends AppException {
     'تنصیب ریکارڈ اپ ڈیٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
     'تعذر تحديث سجل التركيب. حاول مرة أخرى.',
   );
-
-  factory AcInstallException.approvedRecordLocked() => const AcInstallException(
-    'ac_install_approved_record_locked',
-    'Approved records are locked. Create a correction entry instead of editing this record.',
-    'منظور شدہ ریکارڈ لاک ہیں۔ اس ریکارڈ میں ترمیم کے بجائے ایک نیا اصلاحی اندراج بنائیں۔',
-    'السجلات المعتمدة مقفلة. أنشئ قيد تصحيح بدلاً من تعديل هذا السجل.',
-  );
 }
 
-class DailyInvoiceAssignmentException extends AppException {
-  const DailyInvoiceAssignmentException(
+class DailyInvoiceException extends AppException {
+  const DailyInvoiceException(
     super.code,
     super.messageEn,
     super.messageUr,
     super.messageAr,
   );
 
-  factory DailyInvoiceAssignmentException.saveFailed() =>
-      const DailyInvoiceAssignmentException(
-        'daily_invoice_assignment_save_failed',
-        "Couldn't save the daily invoice assignment. Please try again.",
-        'روزانہ انوائس اسائنمنٹ محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
-        'تعذر حفظ تكليف الفاتورة اليومية. حاول مرة أخرى.',
-      );
+  factory DailyInvoiceException.saveFailed() => const DailyInvoiceException(
+    'daily_invoice_save_failed',
+    "Couldn't save the daily invoice. Please try again.",
+    'روزانہ انوائس محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+    'تعذر حفظ الفاتورة اليومية. حاول مرة أخرى.',
+  );
 
-  factory DailyInvoiceAssignmentException.loadFailed() =>
-      const DailyInvoiceAssignmentException(
-        'daily_invoice_assignment_load_failed',
-        "Couldn't load the daily invoice assignments. Please try again.",
-        'روزانہ انوائس اسائنمنٹس لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔',
-        'تعذر تحميل تكليفات الفواتير اليومية. حاول مرة أخرى.',
-      );
+  factory DailyInvoiceException.loadFailed() => const DailyInvoiceException(
+    'daily_invoice_load_failed',
+    "Couldn't load the daily invoices. Please try again.",
+    'روزانہ انوائسز لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔',
+    'تعذر تحميل الفواتير اليومية. حاول مرة أخرى.',
+  );
 
-  factory DailyInvoiceAssignmentException.updateFailed() =>
-      const DailyInvoiceAssignmentException(
-        'daily_invoice_assignment_update_failed',
-        "Couldn't update the daily invoice assignment. Please try again.",
-        'روزانہ انوائس اسائنمنٹ اپ ڈیٹ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
-        'تعذر تحديث تكليف الفاتورة اليومية. حاول مرة أخرى.',
+  factory DailyInvoiceException.updateFailed() => const DailyInvoiceException(
+    'daily_invoice_update_failed',
+    "Couldn't update the daily invoice. Please try again.",
+    'روزانہ انوائس اپ ڈیٹ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+    'تعذر تحديث الفاتورة اليومية. حاول مرة أخرى.',
+  );
+
+  factory DailyInvoiceException.alreadyConverted() =>
+      const DailyInvoiceException(
+        'daily_invoice_already_converted',
+        'This daily invoice was already converted to a job.',
+        'یہ روزانہ انوائس پہلے ہی کام میں تبدیل ہو چکی ہے۔',
+        'تم تحويل هذه الفاتورة اليومية إلى مهمة بالفعل.',
       );
+}
+
+class InvoiceException extends AppException {
+  const InvoiceException(
+    super.code,
+    super.messageEn,
+    super.messageUr,
+    super.messageAr,
+  );
+
+  factory InvoiceException.saveFailed() => const InvoiceException(
+    'invoice_save_failed',
+    "Couldn't save the invoice. Please try again.",
+    'انوائس محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+    'تعذر حفظ الفاتورة. حاول مرة أخرى.',
+  );
+
+  factory InvoiceException.loadFailed() => const InvoiceException(
+    'invoice_load_failed',
+    "Couldn't load the invoices. Please try again.",
+    'انوائسز لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔',
+    'تعذر تحميل الفواتير. حاول مرة أخرى.',
+  );
+
+  factory InvoiceException.notFound() => const InvoiceException(
+    'invoice_not_found',
+    'This invoice could not be found.',
+    'یہ انوائس نہیں ملی۔',
+    'تعذر العثور على هذه الفاتورة.',
+  );
+
+  factory InvoiceException.invalidVatNumber() => const InvoiceException(
+    'invoice_invalid_vat_number',
+    'The VAT number must be 15 digits, starting and ending with 3.',
+    'ٹیکس نمبر 15 ہندسوں کا ہونا چاہیے جو 3 سے شروع اور 3 پر ختم ہو۔',
+    'يجب أن يتكون الرقم الضريبي من 15 رقمًا يبدأ وينتهي بالرقم 3.',
+  );
+
+  factory InvoiceException.emptyLines() => const InvoiceException(
+    'invoice_empty_lines',
+    'Add at least one line to the invoice.',
+    'انوائس میں کم از کم ایک آئٹم شامل کریں۔',
+    'أضف بندًا واحدًا على الأقل إلى الفاتورة.',
+  );
+
+  factory InvoiceException.alreadyIssued() => const InvoiceException(
+    'invoice_already_issued',
+    'This invoice is already issued and cannot be changed. Use a credit or debit note instead.',
+    'یہ انوائس جاری ہو چکی ہے اور تبدیل نہیں ہو سکتی۔ اس کے بجائے کریڈٹ یا ڈیبٹ نوٹ استعمال کریں۔',
+    'تم إصدار هذه الفاتورة ولا يمكن تعديلها. استخدم إشعار دائن أو مدين بدلًا من ذلك.',
+  );
+
+  factory InvoiceException.numberAllocationFailed() => const InvoiceException(
+    'invoice_number_allocation_failed',
+    "Couldn't allocate the next invoice number. Please try again.",
+    'اگلا انوائس نمبر مختص نہیں ہو سکا۔ دوبارہ کوشش کریں۔',
+    'تعذر تخصيص رقم الفاتورة التالي. حاول مرة أخرى.',
+  );
+
+  factory InvoiceException.exportFailed() => const InvoiceException(
+    'invoice_export_failed',
+    "Couldn't export the invoice. Please try again.",
+    'انوائس ایکسپورٹ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+    'تعذر تصدير الفاتورة. حاول مرة أخرى.',
+  );
+}
+
+class ImportException extends AppException {
+  const ImportException(
+    super.code,
+    super.messageEn,
+    super.messageUr,
+    super.messageAr,
+  );
+
+  factory ImportException.unreadableFile() => const ImportException(
+    'import_unreadable_file',
+    "This file couldn't be read. Use an .xlsx or .csv file.",
+    'یہ فائل پڑھی نہیں جا سکی۔ .xlsx یا .csv فائل استعمال کریں۔',
+    'تعذر قراءة هذا الملف. استخدم ملف .xlsx أو .csv.',
+  );
+
+  factory ImportException.noHeaderRow() => const ImportException(
+    'import_no_header_row',
+    'No header row was found in this sheet.',
+    'اس شیٹ میں ہیڈر قطار نہیں ملی۔',
+    'لم يتم العثور على صف عناوين في هذه الورقة.',
+  );
+
+  factory ImportException.mappingIncomplete() => const ImportException(
+    'import_mapping_incomplete',
+    'Map the invoice number and client name columns to continue.',
+    'جاری رکھنے کے لیے انوائس نمبر اور کلائنٹ کے نام کے کالم منتخب کریں۔',
+    'اربط عمودي رقم الفاتورة واسم العميل للمتابعة.',
+  );
+
+  factory ImportException.commitFailed() => const ImportException(
+    'import_commit_failed',
+    "The import couldn't be completed. Please try again.",
+    'امپورٹ مکمل نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+    'تعذر إكمال الاستيراد. حاول مرة أخرى.',
+  );
+
+  factory ImportException.rollbackFailed() => const ImportException(
+    'import_rollback_failed',
+    "The import couldn't be rolled back. Please try again.",
+    'امپورٹ واپس نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
+    'تعذر التراجع عن الاستيراد. حاول مرة أخرى.',
+  );
 }

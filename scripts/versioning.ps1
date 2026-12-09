@@ -42,6 +42,10 @@ function Format-AcTechsVersion {
         $VersionInfo.Build
 }
 
+# Solo-model floor: the next shipped versionCode is never lower than this
+# (last released code was 132). It only ever moves up.
+$script:AcTechsMinimumNextBuild = 133
+
 function Get-AcTechsNextAutoVersion {
     param(
         [Parameter(Mandatory = $true)]
@@ -52,8 +56,8 @@ function Get-AcTechsNextAutoVersion {
     $nextMinor = [int]$VersionInfo.Minor
     $nextPatch = [int]$VersionInfo.Patch + 1
     $currentBuild = [Math]::Max([int]$VersionInfo.Build, 1)
-    $nextBuild = $currentBuild + 1
     # Android versionCode must always increase; never reset build number.
+    $nextBuild = [Math]::Max($currentBuild + 1, $script:AcTechsMinimumNextBuild)
 
     # Roll patch → minor when patch exceeds 10.
     if ($nextPatch -gt 10) {
@@ -91,6 +95,20 @@ function Set-AcTechsVersionInPubspec {
     return $newVersion
 }
 
+function Assert-AcTechsBuildIncreased {
+    param(
+        [Parameter(Mandatory = $true)]
+        [pscustomobject]$VersionInfo,
+
+        [Parameter(Mandatory = $true)]
+        [pscustomobject]$PreviousVersionInfo
+    )
+
+    if ([int]$VersionInfo.Build -le [int]$PreviousVersionInfo.Build) {
+        throw "versionCode must increase: $($VersionInfo.Build) <= $($PreviousVersionInfo.Build)"
+    }
+}
+
 function Update-AcTechsPubspecVersion {
     param(
         [Parameter(Mandatory = $true)]
@@ -99,6 +117,7 @@ function Update-AcTechsPubspecVersion {
 
     $currentVersion = Get-AcTechsVersionInfoFromPubspec -PubspecPath $PubspecPath
     $nextVersion = Get-AcTechsNextAutoVersion -VersionInfo $currentVersion
+    Assert-AcTechsBuildIncreased -VersionInfo $nextVersion -PreviousVersionInfo $currentVersion
     Set-AcTechsVersionInPubspec -PubspecPath $PubspecPath -VersionInfo $nextVersion | Out-Null
     return $nextVersion
 }

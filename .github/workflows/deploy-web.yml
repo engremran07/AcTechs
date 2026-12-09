@@ -1,9 +1,22 @@
+# AC Techs — Web build and (manual) Hosting deploy.
+#
+# Hosting deploys are never automatic (SOLO_MODEL_PLAN §10): this workflow only
+# runs via workflow_dispatch, always runs every gate and builds the web bundle,
+# and deploys to Firebase Hosting only when deploy_hosting = true. Deploy
+# Firestore rules/indexes manually first; this workflow never deploys them.
 name: Deploy Web
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      deploy_hosting:
+        description: 'Deploy the built bundle to Firebase Hosting (otherwise build and gate only)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 concurrency:
   group: deploy-web-${{ github.ref }}
@@ -76,16 +89,26 @@ jobs:
             exit 1
           fi
 
+      - name: Gate — solo structural gates
+        run: |
+          node scripts/tests/governance_sync_check.js
+          node scripts/tests/arb_parity_check.js
+          node scripts/tests/solo_gates.js
+          node scripts/tests/release_safety_check.js
+
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Flutter analyse
-        run: flutter analyze --no-pub
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Flutter analyse (fatal infos)
+        run: flutter analyze --no-pub --fatal-infos
 
       - name: Flutter test with coverage
         run: flutter test --coverage
 
-      - name: Enforce scoped coverage contract
+      - name: Enforce repository-wide application coverage (85%)
         run: node scripts/tests/coverage_gate.js
 
       - name: Set up Node.js
@@ -121,23 +144,17 @@ jobs:
         working-directory: scripts
         run: npm test
 
-      - name: Generate code
-        run: dart run build_runner build --delete-conflicting-outputs
-
-      - name: Run web-safe test suite gate
-        run: flutter test
-
       - name: Verify App Check web key (required for production)
         env:
           WEB_APP_CHECK_KEY: ${{ secrets.FIREBASE_APP_CHECK_WEB_KEY }}
         run: |
           if [ -z "$WEB_APP_CHECK_KEY" ]; then
-            echo "\u274c FAIL: FIREBASE_APP_CHECK_WEB_KEY secret is not set."
-            echo "   Every live web deployment will have App Check disabled."
-            echo "   Register reCAPTCHA v3 key in Firebase Console and add as a GitHub secret."
+            echo "FAIL: FIREBASE_APP_CHECK_WEB_KEY secret is not set."
+            echo "   Every live web deployment would have App Check disabled."
+            echo "   Register a reCAPTCHA v3 key in Firebase Console and add it as a GitHub secret."
             exit 1
           fi
-          echo "\u2705 FIREBASE_APP_CHECK_WEB_KEY is configured"
+          echo "FIREBASE_APP_CHECK_WEB_KEY is configured"
 
       - name: Build web
         run: >-
@@ -153,6 +170,7 @@ jobs:
 
       - name: Resolve Google Cloud auth mode
         id: auth_mode
+        if: inputs.deploy_hosting == 'true'
         env:
           GOOGLE_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}
           GOOGLE_SERVICE_ACCOUNT_EMAIL: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_EMAIL }}
@@ -181,16 +199,16 @@ jobs:
           fi
 
           if [ -z "$AUTH_MODE" ]; then
-            echo "Missing Google Cloud deploy credentials. Configure FIREBASE_SERVICE_ACCOUNT_ACTECHS_D415E or GOOGLE_WORKLOAD_IDENTITY_PROVIDER plus GOOGLE_SERVICE_ACCOUNT_EMAIL to enable Hosting deploys."
-            echo "mode=skip" >> "$GITHUB_OUTPUT"
-            exit 0
+            echo "Hosting deploy was requested but no Google Cloud deploy credentials are configured."
+            echo "Configure FIREBASE_SERVICE_ACCOUNT_ACTECHS_D415E or GOOGLE_WORKLOAD_IDENTITY_PROVIDER plus GOOGLE_SERVICE_ACCOUNT_EMAIL."
+            exit 1
           fi
 
           echo "mode=$AUTH_MODE" >> "$GITHUB_OUTPUT"
 
-      - name: Skip Firebase Hosting deploy
-        if: steps.auth_mode.outputs.mode == 'skip'
-        run: echo "Skipping Firebase Hosting deploy because Google Cloud credentials are not configured for this repository."
+      - name: Hosting deploy not requested
+        if: inputs.deploy_hosting != 'true'
+        run: echo "deploy_hosting is false - web bundle built and gated only; nothing was deployed."
 
       - name: Authenticate to Google Cloud with Workload Identity
         if: steps.auth_mode.outputs.mode == 'workload_identity'
@@ -206,13 +224,13 @@ jobs:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ACTECHS_D415E }}
 
       - name: Set up Cloud SDK
-        if: steps.auth_mode.outputs.mode != 'skip'
+        if: inputs.deploy_hosting == 'true'
         uses: google-github-actions/setup-gcloud@v2
 
       - name: Install Firebase CLI
-        if: steps.auth_mode.outputs.mode != 'skip'
+        if: inputs.deploy_hosting == 'true'
         run: npm install -g firebase-tools
 
       - name: Deploy Firebase Hosting
-        if: steps.auth_mode.outputs.mode != 'skip'
+        if: inputs.deploy_hosting == 'true'
         run: firebase deploy --only hosting --project "$FIREBASE_PROJECT_ID"

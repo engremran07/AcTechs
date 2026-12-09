@@ -129,4 +129,78 @@ void main() {
       expect(result, endsWith('..'));
     });
   });
+
+  group('AppFormatters.safeText()', () {
+    test('handles null, trims whitespace, and flattens newlines', () {
+      expect(AppFormatters.safeText(null), '');
+      expect(AppFormatters.safeText('  first\nsecond  '), 'first second');
+    });
+
+    test('normalizes Eastern numerals to Western digits', () {
+      expect(AppFormatters.safeText('فاتورة ١٢٣'), 'فاتورة 123');
+    });
+  });
+
+  group('AppFormatters.isCustomerCashPaid()', () {
+    test('recognizes cash and customer-paid notes case-insensitively', () {
+      expect(AppFormatters.isCustomerCashPaid('Paid by customer'), isTrue);
+      expect(AppFormatters.isCustomerCashPaid('CUSTOMER PAID'), isTrue);
+      expect(AppFormatters.isCustomerCashPaid('Cash received'), isTrue);
+    });
+
+    test('rejects empty and unrelated notes', () {
+      expect(AppFormatters.isCustomerCashPaid(null), isFalse);
+      expect(AppFormatters.isCustomerCashPaid('  '), isFalse);
+      expect(AppFormatters.isCustomerCashPaid('Invoice pending'), isFalse);
+    });
+  });
+
+  test('returns a stable month color', () {
+    expect(
+      AppFormatters.monthColor('2026-11'),
+      AppFormatters.monthColor(' 2026-11 '),
+    );
+  });
+
+  group('AppFormatters date boundaries', () {
+    final date = DateTime(2026, 11, 11, 14, 30);
+
+    test('calculates start and end of day', () {
+      expect(AppFormatters.startOfDay(date), DateTime(2026, 11, 11));
+      expect(
+        AppFormatters.endOfDay(date),
+        DateTime(2026, 11, 11, 23, 59, 59, 999),
+      );
+    });
+
+    test('calculates start and end of month including month transitions', () {
+      expect(AppFormatters.startOfMonth(date), DateTime(2026, 11));
+      expect(
+        AppFormatters.endOfMonth(date),
+        DateTime(2026, 11, 30, 23, 59, 59, 999),
+      );
+    });
+  });
+
+  test('slugifies filenames and strips leading or trailing separators', () {
+    expect(
+      AppFormatters.slugify('  Ahmed Shah / INV-001  '),
+      'ahmed-shah-inv-001',
+    );
+    expect(AppFormatters.slugify('---'), '');
+  });
+
+  test(
+    'formats month name and month-year tokens for all supported locales',
+    () {
+      final month = DateTime(2026, 11);
+
+      expect(AppFormatters.monthNameToken(month), 'november');
+      expect(AppFormatters.monthToken(month), 'november-2026');
+      expect(AppFormatters.monthLabelForLocale('en', month), 'November 2026');
+      expect(AppFormatters.monthLabelForLocale('ur', month), 'نومبر 2026');
+      expect(AppFormatters.monthLabelForLocale('ar', month), 'نوفمبر 2026');
+      expect(AppFormatters.monthLabelForLocale('fr', month), 'November 2026');
+    },
+  );
 }

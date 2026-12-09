@@ -1,8 +1,9 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'package:ac_techs/core/models/job_model.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
@@ -11,9 +12,9 @@ import 'package:ac_techs/l10n/app_localizations.dart';
 
 /// Builds a human-readable summary of a [JobModel] and shares it to WhatsApp.
 ///
-/// Triggered from a long-press on job tiles across the admin and technician
-/// surfaces. The composed message includes the client name, job/invoice
-/// number, contact phone, company, date and — when a maps link is present in
+/// Triggered from a long-press on job tiles. The composed message includes the
+/// client name, job/invoice number, contact phone, company, the technician
+/// (name and phone) and date and — when a maps link is present in
 /// the job's notes/contact — the location link.
 ///
 /// All numerals are normalised to Western `0-9` via [AppFormatters.safeText]
@@ -33,7 +34,7 @@ class JobShare {
   static String extractLocation(JobModel job) {
     final tag = job.charges?.deliveryNote.trim() ?? '';
     if (tag.isNotEmpty) return tag;
-    for (final source in [job.expenseNote, job.adminNote, job.clientContact]) {
+    for (final source in [job.expenseNote, job.note, job.clientContact]) {
       final match = _mapsLink.firstMatch(source);
       if (match != null) return match.group(0)!.trim();
     }
@@ -55,6 +56,15 @@ class JobShare {
     return '$invoice - $client.png';
   }
 
+  /// `Name (+phone)` for the job's current technician snapshot; either part
+  /// alone when the other is blank, `''` when the job has no technician.
+  static String technicianLine(JobModel job) {
+    final name = AppFormatters.safeText(job.technicianName);
+    final phone = AppFormatters.safeText(job.technicianPhone);
+    if (name.isEmpty) return phone;
+    return phone.isEmpty ? name : '$name ($phone)';
+  }
+
   /// Composes the shareable multi-line message for [job] using localized
   /// labels from [l].
   static String buildMessage(JobModel job, AppLocalizations l) {
@@ -69,13 +79,45 @@ class JobShare {
     add(l.invoiceNumber, job.invoiceNumber);
     add(l.phone, job.clientContact);
     add(l.company, job.companyName);
-    add(l.technician, job.techName);
+    add(l.technician, technicianLine(job));
     if (job.date != null) {
       lines.add('${l.date}: ${AppFormatters.date(job.date)}');
     }
     add(l.location, extractLocation(job));
 
     return lines.join('\n');
+  }
+
+  /// `wa.me` link carrying [message]. Targets the job's technician when their
+  /// phone is a valid PK/SA number (normalized E.164), otherwise opens
+  /// WhatsApp's recipient chooser (`https://wa.me/?text=...`).
+  static Uri whatsAppUri(JobModel job, String message) {
+    final direct = WhatsAppLauncher.buildWhatsAppUri(
+      job.technicianPhone,
+      message: message,
+    );
+    if (direct != null) return direct;
+    return Uri.parse('https://wa.me/?text=${Uri.encodeComponent(message)}');
+  }
+
+  static Future<void> _openWhatsApp(
+    BuildContext context,
+    JobModel job,
+    String message,
+    AppLocalizations l,
+  ) async {
+    final uri = whatsAppUri(job, message);
+    var opened = false;
+    try {
+      opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } on Object {
+      opened = false;
+    }
+    if (opened) return;
+    // WhatsApp unavailable: fall back to the system share sheet.
+    await SharePlus.instance.share(
+      ShareParams(text: message, subject: l.jobDetails),
+    );
   }
 
   /// Builds the message for [job] and presents a small action sheet so the
@@ -123,11 +165,11 @@ class JobShare {
       },
     );
 
-    if (action == null) return;
+    if (action == null || !context.mounted) return;
 
     switch (action) {
       case _ShareAction.whatsapp:
-        await WhatsAppLauncher.shareText(message);
+        await _openWhatsApp(context, job, message, l);
       case _ShareAction.image:
         final imageBytes = await _renderImage(message);
         await SharePlus.instance.share(
@@ -139,6 +181,7 @@ class JobShare {
                 mimeType: 'image/png',
               ),
             ],
+            fileNameOverrides: [imageFileName(job)],
             text: l.jobDetails,
           ),
         );

@@ -1,34 +1,49 @@
 import 'package:ac_techs/l10n/app_localizations.dart';
 import 'package:ac_techs/core/utils/month_palette.dart';
 import 'package:ac_techs/core/utils/numeral_normalizer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Centralized date/time formatting that respects locale.
 class AppFormatters {
   AppFormatters._();
 
-  /// Format a date as dd/MM/yyyy.
+  /// Format a date as dd/MM/yyyy (Western digits).
   static String date(DateTime? dt) {
     if (dt == null) return '';
-    return '${dt.day.toString().padLeft(2, '0')}/${dt.month.toString().padLeft(2, '0')}/${dt.year}';
+    return NumeralNormalizer.normalizeForDisplay(
+      '${dt.day.toString().padLeft(2, '0')}/${dt.month.toString().padLeft(2, '0')}/${dt.year}',
+    );
   }
 
-  /// SAR currency with no decimals.
+  /// SAR currency with no decimals (Western digits).
   static String currency(double amount) {
-    return 'SAR ${amount.toStringAsFixed(0)}';
+    return NumeralNormalizer.normalizeForDisplay(
+      'SAR ${amount.toStringAsFixed(0)}',
+    );
+  }
+
+  /// Plain amount without currency: whole numbers have no decimals, others
+  /// keep two (Western digits).
+  static String amount(double value) {
+    final text = value == value.roundToDouble()
+        ? value.toStringAsFixed(0)
+        : value.toStringAsFixed(2);
+    return NumeralNormalizer.normalizeForDisplay(text);
   }
 
   /// Plural-safe unit count.
   static String units(int count) {
-    return '$count ${count == 1 ? 'unit' : 'units'}';
+    return NumeralNormalizer.normalizeForDisplay(
+      '$count ${count == 1 ? 'unit' : 'units'}',
+    );
   }
 
-  /// Format a date+time as dd/MM/yyyy HH:mm.
+  /// Format a date+time as dd/MM/yyyy HH:mm (Western digits).
   static String dateTime(DateTime? dt) {
     if (dt == null) return '';
     final hh = dt.hour.toString().padLeft(2, '0');
     final mm = dt.minute.toString().padLeft(2, '0');
-    return '${date(dt)}  $hh:$mm';
+    return NumeralNormalizer.normalizeForDisplay('${date(dt)}  $hh:$mm');
   }
 
   /// Returns '' for null; strips newlines, trims whitespace, and converts any
@@ -153,7 +168,9 @@ class AppFormatters {
       l.november,
       l.december,
     ];
-    return '${names[month.month - 1]} ${month.year}';
+    return NumeralNormalizer.normalizeForDisplay(
+      '${names[month.month - 1]} ${month.year}',
+    );
   }
 
   /// Returns a localized "Month YYYY" label using inline locale strings.
@@ -203,6 +220,8 @@ class AppFormatters {
         'December',
       ],
     };
-    return '${names[month.month - 1]} ${month.year}';
+    return NumeralNormalizer.normalizeForDisplay(
+      '${names[month.month - 1]} ${month.year}',
+    );
   }
 }

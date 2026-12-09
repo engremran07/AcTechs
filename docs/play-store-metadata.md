@@ -4,11 +4,11 @@
 
 - Developer / publisher name: **Aeonis Labs**
 - App name: AC Techs
-- Short description: Internal operations app for AC installation technicians and admins
-- Full description: Explain job capture, approvals, in/out tracking, and reporting
+- Short description: Private AC installation job, technician, and invoice tracker
+- Full description: Explain private self-registered accounts, daily job and invoice capture, a technician roster with reassignment, payment tracking, in/out tracking, and PDF/Excel reporting
 - App icon: 512x512 PNG
 - Feature graphic: 1024x500 PNG
-- Phone screenshots: at least 2 for technician flows and 2 for admin flows
+- Phone screenshots: at least 2 each for the Today/Jobs flow and the technician roster/reports flow
 
 ## Policy and Privacy (PLAY-001)
 
@@ -16,16 +16,30 @@
 - About Us URL: `https://actechs-d415e.web.app/about-us.html`
 - Ensure policy URL is publicly accessible without authentication
 - Keep policy content aligned with actual data usage and Crashlytics collection
+- Account deletion: the app provides in-app account and data deletion
+  (Settings), which satisfies the Play account-deletion requirement; also
+  declare the web deletion path in the Data safety form once a public web
+  resource exists
 
 ## Data Safety Form (PLAY-003)
 
 - Data collected:
-  - Personal info: name, email, optional phone
-  - App activity / operational records: jobs, approvals, earnings, expenses
+  - Personal info: name, email, optional phone; technician roster names and
+    phone numbers entered by the account owner
+  - App activity / operational records: jobs, invoices, payments, earnings, expenses
   - Diagnostics: crash logs (Crashlytics)
 - Data sharing: No
 - Data encrypted in transit: Yes
-- Data deletion process: via internal administrator support workflow
+- Data deletion process: in-app "delete account", which removes the account and
+  all of its data; no administrator involved
+
+## Distribution (D-008)
+
+- Deliver a signed Android App Bundle; keep versionCode monotonic (planned
+  2.9.0+133, not shipped yet)
+- Updates use Play In-App Updates (flexible by default, immediate for critical releases)
+- A new personal developer account may require a closed test (12 testers for
+  14 days) before production access; confirm at release
 
 ## Crash Reporting (PLAY-002)
 

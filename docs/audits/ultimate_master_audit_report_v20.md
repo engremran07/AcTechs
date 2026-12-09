@@ -23,7 +23,7 @@ session logs, audit artifacts, and machine-checked metadata instead.
   Invoices alongside existing operational routes.
 - Device Intake now supports one-by-one manual entry for company, invoice, client
   name, client phone, location, device description, and selected intake date.
-- `DeviceIntakeModel` has a first-class, legacy-safe `location` field with
+- `DeviceIntakeModel` has a first-class, backward-compatible `location` field with
   serialization and `copyWith` coverage.
 - `DeviceIntakeRepository.saveManualIntake()` performs deterministic single-row
   upsert using the existing company/invoice identity contract.

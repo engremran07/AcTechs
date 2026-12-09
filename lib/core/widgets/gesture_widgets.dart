@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 
 /// Wraps a child with swipe-to-action (left = primary, right = secondary).
-/// Used for approval cards (swipe right = approve, swipe left = reject) and
-/// job history cards (swipe to view details).
+/// Used by job history cards for swipe actions and detail navigation.
 class SwipeActionCard extends StatefulWidget {
   const SwipeActionCard({
     super.key,

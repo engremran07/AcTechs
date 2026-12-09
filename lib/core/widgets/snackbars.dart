@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 
 class AppFeedback {
@@ -61,7 +61,10 @@ class AppFeedback {
       SnackBar(
         content: Row(
           children: [
-            Icon(Icons.delete_outline_rounded, color: theme.colorScheme.onSurface.withValues(alpha: 0.7)),
+            Icon(
+              Icons.delete_outline_rounded,
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(

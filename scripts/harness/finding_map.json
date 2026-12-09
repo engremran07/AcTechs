@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "description": "Maps harness finding ids (exact or 'prefix.*') to REGRESSION_REGISTRY.md IDs (REG-nnn or SOLO-Gnn). Findings without an entry are reported as NEW with a suggested registry row; the registry itself is never edited by the harness.",
+  "map": {
+    "drift.collections.*": "REG-020",
+    "drift.routes.*": "REG-006",
+    "drift.version.*": "REG-017",
+    "gate.governance_sync_check.version": "REG-017",
+    "gate.rules_emulator": "SOLO-G01",
+    "gate.rules_lint": "SOLO-G01",
+    "gate.solo_gates.floating-bar": "SOLO-G02",
+    "gate.solo_gates.owner-paths": "SOLO-G01"
+  }
+}

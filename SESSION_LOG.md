@@ -1,8 +1,681 @@
 # SESSION_LOG
 
+## 2026-12-10 - Screen audit fixes and 2.11.3+138 candidate
+
+- The screen audit confirmed three fixes: the auto-hidden bar stayed hidden
+  after returning from a pushed route; phone-width navigation used nearly the
+  full viewport; and `/statement` silently substituted the current month when
+  its required arguments were missing. The reported content-overlap issue
+  remains unconfirmed; shared insets were not changed without reproduction.
+- The shell now observes GoRouter route-stack changes and restores the bar on
+  return to a shell root. Phone navigation is constrained by 24dp side
+  spacing while preserving touch targets. Invalid statement arguments
+  redirect to `/summary`.
+- Added regression coverage for hidden-bar route return, phone bar width and
+  targets, and missing/invalid/valid statement arguments. The focused
+  floating-bar, shell, and router suites pass. The full serial Flutter suite
+  passed 1,146 tests; handwritten Dart coverage is 85.38% (16,025/18,768).
+- `flutter analyze --no-pub --fatal-infos` reports no issues; formatting is
+  clean for all nine edited Dart files, the work queue JSON and governance
+  synchronization checks pass, and `git diff --check` reports no whitespace
+  errors (only existing line-ending conversion warnings).
+- The candidate remains `2.11.3+138`; the pre-commit version hook will be
+  skipped because this candidate was already incremented and synchronized for
+  these changes. No APK/AAB was built or installed; no Hosting or Play
+  deployment was performed.
+- Kept the broader request open in the durable queue: the all-screen/device
+  audit, owner default-country setting, multi-sheet ingestion, and attachment
+  feature-catalogue mapping remain tracked and are not claimed as implemented.
+
+## 2026-12-09 - Profile release history and drawer identity
+
+- Bumped the next release candidate from the installed `2.11.1+136` to
+  `2.11.2+137`; added localized What's New highlights and synchronized the
+  PRD, CHANGELOG, and MASTER_BLUEPRINT version references.
+- Added a direct release-history entry on Profile that opens the What's New
+  dialog with its history expanded. Removed the duplicated account email from
+  the side-drawer header; Profile continues to show the email.
+- Focused Profile, drawer, and What's New widget tests pass (30 tests), and
+  strict Flutter analysis reports no issues. Full-suite coverage and scripts
+  validation are still in progress.
+- The `2.11.2+137` candidate has not been built or installed; the phone remains
+  on `2.11.1+136`.
+
+## 2026-12-09 - Firestore deployment, Kotlin 2.5.0 and phone delivery
+
+- Completed the authorized production Firestore rules/index deployment to
+  `actechs-d415e` before building/installing the client. All eight indexes in
+  the source configuration reported `READY`; one pre-existing production index
+  absent from source configuration was retained.
+- Built split-ABI release APKs from version `2.11.1+136` using Kotlin Gradle
+  Plugin 2.5.0 (the latest stable compatible version verified for this toolchain).
+  Outputs: arm64-v8a 44.8 MB, armeabi-v7a 39.5 MB, and x86_64 46.7 MB under
+  `build/app/outputs/flutter-apk/`.
+- Copied the arm64 APK to
+  `/sdcard/Download/AcTechs-2.11.1+136-arm64.apk` on `R5GL22RGT9V`; device and
+  local SHA-256 both equal
+  `f27a074bd4ab4aa349be138993c1d4e7b6c83bbfd9bf7058ee58d031d2f90b8e`.
+  Following the owner's explicit uninstall/reinstall approval, uninstalled the
+  previous package and installed the new APK successfully. `dumpsys package`
+  confirms `com.actechs.pk`, version `2.11.1`, versionCode `2136`.
+- Release gates had passed on the current tree: 1,139 Flutter tests, 85.26%
+  handwritten Dart line coverage, strict analyzer, formatting, 1,040/0
+  Firestore emulator cases, offline runtime, 40/40 feature matrix, and clean
+  Problems panel. Build output still contains upstream cloud_firestore
+  unchecked-operation notes and Java 8 source/target deprecation warnings
+  under JDK 21; these were not suppressed.
+- No AAB build, Play Console upload, Hosting deploy, screenshot capture, commit,
+  or push was performed. Play app identity/declarations remain unverified;
+  device package/version and APK copy are verified, but no UI screenshot was
+  captured.
+
+## 2026-12-09 - Versioned release notes; Firebase connectivity rechecked
+
+- Bumped the unshipped release candidate from the installed baseline
+  `2.11.0+135` to `2.11.1+136`; synchronized the What's New entry in
+  English, Urdu and Arabic, `CHANGELOG.md`, and `MASTER_BLUEPRINT.md`.
+- Focused What's New widget tests pass (12/12), including the current release
+  highlights in all three locales. Strict `flutter analyze --no-pub
+  --fatal-infos` prints "No issues found!" and `dart format
+  --set-exit-if-changed lib test` reports 383 files, 0 changed. The Problems
+  check found no errors in the five edited release-surface files.
+- Firebase CLI is authenticated and selected to `actechs-d415e`; a fresh
+  Firestore database listing confirms the default database is present. This
+  was read-only; no data, rules, indexes, or Firebase configuration changed.
+- Delivery remains blocked: Firebase previously reported no backups or backup
+  schedules, no verified Auth/Firestore export-and-restore evidence or
+  emulator wipe-rehearsal evidence is available, and no ADB device is
+  connected. No rules/index deployment, build, install, Play upload, commit,
+  or push was performed. Full release gates have not been rerun after this
+  version/What's New edit.
+
+## 2026-12-09 - Full release-gate rerun; production release blocked
+
+- Re-ran the full serial Flutter suite: 1,136 tests passed. The repository
+  coverage gate reports 85.25% (15,969/18,732); strict analysis prints
+  "No issues found!" and Dart formatting reports 383 files with zero changes.
+- `npm --prefix scripts test` passed, including Firestore emulator coverage
+  (1,040 passed / 0 failed); strict Firestore lint and the strict 40/40 feature
+  matrix passed. The isolated real-SDK offline runtime gate passed for cache,
+  queued writes, reconnect replay, fresh-Chrome persistence, and cross-owner
+  denial.
+- The fresh global Problems tool returned no errors. Previously reported
+  diagnostics were tied to deleted customer/intake paths; targeted checks also
+  returned no errors. Deleted files remain deleted; no suppressions were added.
+- Firebase CLI selected `actechs-d415e`; its read-only backup and schedule
+  listings returned no backups and no backup schedules. No local Auth/Firestore
+  export with restore proof or wipe/emulator-rehearsal script/evidence was
+  found. The D-004/D-008 production safety gates therefore remain unsatisfied.
+- `pubspec.yaml` remains `2.11.0+135`, equal to the previously recorded
+  installed baseline; no release version bump or synchronized new release
+  notes/changelog/blueprint was made. Existing split APKs are dated
+  2026-12-08 17:04 and are stale for the current source.
+- Current `adb devices` reports no connected devices, so the prior device
+  `R5GL22RGT9V` and installed package state could not be reconfirmed. The prior
+  visible Play Console listing was FootWear, not AC Techs; no browser page is
+  currently shared.
+- Owner explicitly requested the sign-off sequence, rules/index deployment,
+  and split-ABI APK build. No rules/index deployment, version bump, APK/AAB
+  build, install, Play upload, commit, or push was performed because the
+  required backup/rehearsal and monotonic-version gates are not met.
+
+## 2026-12-08 - Account, startup integration and remaining release gates
+
+- Grouped Profile/Settings under account identity, with profile/Auth fallback.
+  Mounted real launch-time Play update checks above the router without blocking
+  authentication, with explicit navigation, sideload eligibility, retry,
+  downloaded restart and interrupted-immediate resumption. Disabled automatic
+  Riverpod retries. Fixed the missing-Overlay tooltip exception discovered by
+  actual-root tests.
+- Connected the shell to once-per-build release notes, recording only after
+  dismissal, with en/ur/ar emoji/icon highlights and expandable history.
+- Final focused selection passes 97 tests, including 18 actual-router
+  destinations with meaningful empty-data bodies. This does not establish that
+  every device-specific blank-screen cause is fixed.
+- Strict analyzer prints "No issues found!" ARB parity is 792 keys per locale.
+  Authorized `dart format lib test` changed 63 files; final check covers 379
+  files with zero changes. Restarted VS Code's Dart analysis server through
+  its command UI; Problems temporarily reported no errors, but the final
+  settled recheck again reports 85 deleted-file diagnostics. This gate remains
+  open; no suppressions or deleted features were restored.
+- Captured actual emulator expression coverage and an isolated canonical
+  failing-create profile. Equivalent-validator and unpaid-assignee experiments
+  did not reduce the 24 failures; removed those and the earlier null-sentinel
+  experiment surgically, preserving preexisting rules work and original caps.
+  Restored full canonical run: 1024 passed / 24 failed. Strict rules lint,
+  governance/queue/matrix validators and test-endpoint isolation pass.
+- The unchanged all-source coverage gate fails on five absent production
+  sources: `secure_screen.dart`, `daily_invoice_providers.dart`,
+  `invoice_preview.dart`, `app_update_boundary.dart` and `main.dart`.
+  Existing LCOV predates current source; no final 85% result is claimed.
+- Added `test/runtime/offline_persistence_test.dart` and isolated Auth/Firestore
+  config with canonical rules. It is intended to exercise actual SDK cache,
+  pending repository writes, reconnect acknowledgement and cross-owner denial.
+  Restart persistence still needs a fresh-browser-context test; the installed
+  FlutterFire SDK caches instances, so terminating and retrieving the same app
+  instance is not a restart. Both JavaScript and WebAssembly Chrome attempts
+  failed while loading the test iframe before assertions; the matrix remains
+  missing and this task is blocked, not complete.
+- Synced the durable queue with the explicit order: pass every quality gate
+  before AAB/split-ABI builds; verify phone installation and upload to the
+  authorized internal/closed Play tracks before commit/push to main. Mandatory
+  Play declarations and exact distribution-country choices remain unanswered.
+  No new build, deploy, install, upload, commit or push; baseline 2.11.0+135.
+
+## 2026-12-08 - D-009 financial domains and centralized ingestion (source)
+
+- Implemented the accepted D-009 financial/navigation amendment: job-linked
+  bilingual extra-service customer invoices and a header/footer builder;
+  company Excel/manual receipt matching followed by independent technician
+  payouts. Company claims resolve references across dates/pages, with explicit
+  bounded batches rather than silently matching only the visible page.
+- Ingest Jobs is the single Today/Historical manual/Excel entry for
+  installation or maintenance. Mode/type reach the nested import wizard;
+  historical dates persist across consecutive manual saves. `/import`
+  redirects to `/invoices/import`; no competing Import drawer destination.
+- Shared allotment offers all supported AC/uninstallation types via dropdown,
+  whole-unit even splits and owner-assigned remainders. No fractions or
+  automatic remainder recipient. Call and WhatsApp are separate roster actions.
+- Standard side navigation replaces More; Customer Invoices is the fifth tab.
+  Fixed double bottom safe-area application without reducing the 64dp bar's
+  touch targets; Settings clearance is tested across three sizes/three locales.
+- Removed obsolete intake reconciliation/received-list UI, preserving required
+  atomic intake/claim/job data. Pruned 74 unused retired l10n keys; en/ur/ar
+  parity passes at 790 keys each. Source paid/date columns remain reference
+  metadata and never automatically confirm company receipt or technician payout.
+- Current evidence: 42 allocation/intake/staging regressions passed, then 11
+  central-ingestion tests and 6 wizard tests passed. Strict analyzer prints
+  "No issues found!" Governance/matrix validation passes; strict matrix still
+  correctly blocks missing offline-persistence coverage.
+- Full Flutter verification passes in four serial coverage shards:
+  280/269/257/248, totaling 1,054 test executions. The drawer regression now
+  checks the pushed Technicians screen, closed drawer and Back to Today;
+  the declarative base URI was not evidence that an imperative push failed.
+  One stalled coverage attempt was stopped; the observable rerun passed.
+- Merged coverage contains 239 sources, but the unchanged 85% gate fails
+  because four production files are absent: `secure_screen.dart`,
+  `daily_invoice_providers.dart`, `invoice_preview.dart` and `main.dart`.
+  This is not a complete application coverage result.
+- Canonical emulator evidence remains 1024 passed/24 failed. Valid shared
+  receipt, payout/history and maximal job cases exceed the 1000-expression
+  ceiling (SOLO-G07); rules lint passes but deployment remains blocked.
+  No diagnostic guard substitutions remain in the canonical validation.
+- The repository format check reports 68 files requiring formatting. Edited
+  shell files have no editor diagnostics and the final strict analyzer is
+  clean, but restarting analysis did not permanently remove global
+  deleted-file diagnostics. No files were recreated or diagnostics suppressed.
+- No version bump, production deploy/wipe, new build or install in this batch.
+  The installed baseline remains 2.11.0+135; this source is newer. Retained
+  quality gates: complete 85% coverage, passing canonical rules,
+  offline-persistence coverage,
+  repository formatting and global editor diagnostics. Unrelated worktree
+  changes and the durable pending queue remain intact.
+
+## 2026-12-08 - 2.11.0+135 company sheet auto-save and release
+
+- Company add/edit sheet has no Save/Cancel buttons: keyboard Done submits,
+  dismissing (drag, barrier, back) saves valid changes, an untouched new form
+  is discarded, and validation/save errors keep the sheet open. The sheet now
+  opens on the root navigator above the floating shell bar.
+- Bumped to 2.11.0+135 with What's New (en/ur/ar) for Ingest, Today's Jobs,
+  All Jobs and simpler companies. Verification: strict analyzer "No issues
+  found!", `flutter test` 1009/1009, governance + emulator rules 970/970,
+  rules/indexes deployed to actechs-d415e, split release APKs built, arm64
+  streamed-installed on R5GL22RGT9V (versionName 2.11.0, versionCode 2135).
+  Open: 85% coverage/offline-matrix/repo-format gates noted in the entry below.
+
+## 2026-12-08 - Simplifying company, ingestion, Today and job history
+
+- Implemented one canonical Ingest form for manual entry and mapped Excel
+  upload, with installation/maintenance type selection, customer geography,
+  optional technician assignment and installation-only shared allotment.
+- Manual creation atomically saves the job, exclusive invoice claim and
+  converted intake record. Edits/reassignment synchronize the linked intake;
+  import rollback removes the linked intake too. Import estimates include
+  the third per-row write. Added Duct and separate city/area Excel mappings.
+- Removed duplicate intake-entry/allotment files. `/jobs/new` redirects to
+  the canonical Ingest branch; editing and reconciliation links still work.
+  Primary navigation is Today, All Jobs, Ingest, Money and More.
+  Removed the obsolete pending-intake Today card after confirming no consumers.
+- Company prefix removed from model/form/rules, independently of invoice
+  profile numbering. Save/Cancel are sticky and keyboard-safe; legacy prefix
+  removal is piggy-backed on user edits, not a bulk data migration.
+- Today lists work across companies with direct lifecycle actions; All Jobs
+  uses cursor pagination across dates with lifecycle, company, technician,
+  payment and search filters, explicit errors and retry.
+- Verification: all four serial coverage shards passed (266/260/242/240;
+  1,008 shard executions), following an earlier monolithic run that exhausted
+  memory. Fixed conflicting Urdu/Arabic area/address import synonyms rather
+  than weakening the contract test. Final ingestion/shell/model regressions
+  passed 30 tests, including two consecutive saves in the kept-alive Ingest
+  tab; final Today regressions passed 11. Final strict analyzer printed
+  "No issues found!" Company-focused tests passed 57 cases.
+- Rules lint and strict emulator runner passed 970/970, including maximal-schema
+  expression-budget checks and cross-owner denial. Governance synchronization
+  and 11 contract-validator tests passed. Localization parity passed with
+  796 keys per language. The core workflow formatting check passed 43 files.
+- Release remains blocked: the merged LCOV includes 237 sources but omits
+  `secure_screen.dart`, `invoice_preview.dart` and `main.dart`, so the complete
+  85% coverage gate fails. The strict feature matrix still lacks automated
+  offline-persistence coverage. The repository-wide format check reports 83
+  files; no unrelated formatting was applied. Global editor diagnostics still
+  include deleted customer files; current-file checks and fresh analysis are
+  clean. No exclusions, thresholds or diagnostics were suppressed.
+- No version bump, production deploy, wipe, release build or install in this
+  batch. The previously installed 2.10.0+134 stays intact until all release
+  gates pass. Existing worktree changes and the pending quality backlog remain.
+
+## 2026-12-08 - Global wave: worldwide phones, intake↔jobs, compliance; 2.10.0+134
+
+- Seven parallel agents delivered and verified: What's New once-per-build
+  redesign (icon-led `WhatsNewEntry`), branding base64 logo upload with
+  intelligent resize, legal pages (About/A3onisLabs, privacy policy,
+  account-deletion info; routed at `/about`, `/privacy-policy`,
+  `/account-deletion` and linked from Settings), shared-install toggle in
+  Submit Job, billing editor inline customer fields with intake prefill,
+  manual intake entry (customer block + per-type units; saving creates the
+  job in the same flow with solo or shared allotment —
+  `JobRepository.createJob(dailyInvoiceId:)`), and an edit-shares sheet on
+  job details (`JobRepository.updateShares`, max 10).
+- Global phones shipped: `PhoneNormalizer`/`PhoneInputField` support all
+  `CountryDialCode.all` countries with a searchable picker; rules accept any
+  `^[A-Z]{2}$` country; WhatsApp uses the scheme-first launcher so the
+  Android chooser offers WhatsApp Business.
+- Customers feature removed with zero traces (screens, model, repository,
+  collection, `/customers` route, `customerId` field, rules block and
+  composite index); sales documents carry inline customer fields. Purged 537
+  orphaned legacy l10n keys from all three ARBs and regenerated.
+- Duct and Cassette types (installs + uninstalls) everywhere; company form no
+  longer requires invoice prefixes or period days; settings/profile fall back
+  to the FirebaseAuth account for name/email.
+- `DailyInvoiceModel` now `explicitToJson` (nested `acUnits` serialize at the
+  model layer); SOLO_CONTRACT amended (global wave), PRD +3 rows / matrix 40
+  features, OPERATIONS_FLOW.md + FEATURE_LIFECYCLE.md binding docs added.
+- Version bumped to 2.10.0+134 with a localized What's New block.
+
+## 2026-12-08 - Cutover: rules deployed, production flushed, 2.9.0+133 built
+
+- Owner explicitly authorized the cutover in-session ("just flush the database
+  to zero … firebase rules and indexes should remain deployed").
+- Emulator rules suite brought to green: 1,005 passed, 0 failed
+  (fixed the import_batches server-timestamp fixture — the repository never
+  writes `updatedAt` on batches). `npm run lint:firestore-rules` passes.
+- Deployed `firestore.rules` and `firestore.indexes.json` to `actechs-d415e`;
+  a second `--force` pass deleted 33 stale pre-pivot composite indexes.
+- Flushed production to zero: `firestore:delete --all-collections` removed the
+  9 legacy root collections (app_settings, companies, device_intake, earnings,
+  expenses, invoice_claims, jobs, shared_install_aggregates, users); all 8
+  legacy Auth accounts deleted via Identity Toolkit `accounts:batchDelete`
+  (verified: `auth:export` now returns zero users).
+- Period lock removed entirely on owner instruction: no code or l10n traces;
+  PRD/ADR/plan/README/blueprint/error-messages/matrix updated; REG-011 retire
+  note resolved; FEATURE_TEST_MATRIX now 37 features (36 covered, 1 gap:
+  offline persistence).
+- Removed dead Drive-era dependencies (`google_sign_in`, `http`) from pubspec.
+- Built `flutter build apk --release --split-per-abi --no-tree-shake-icons`:
+  armeabi-v7a 39.1 MB, arm64-v8a 44.4 MB, x86_64 46.3 MB (version 2.9.0+133).
+- Play upload remains pending owner go (D-004); no AAB uploaded.
+
+## 2026-12-08 - Wave 3 screens, test green-up, release prep for 2.9.0+133
+
+- Recovered the interrupted Wave 3: relaunched 15 screen agents plus the two
+  backend verifiers; all 29 contract screens (auth, shell/router, today, jobs,
+  roster, companies, payments, money, reports, invoices intake, billing docs
+  and setup, import wizard, settings) replaced their stubs with full
+  implementations, each with behaviour widget tests.
+- Deleted the pre-pivot legacy tree (85 files: admin/technician/expenses
+  features, workspace auth screens, role constants, month-closure and
+  approval-config settings, legacy widgets and their tests) and rewrote the
+  stale unit suites (app_exception, excel_export, job_providers,
+  phone_input_field, job_share, sign_out_isolation) against the solo APIs.
+- Fixed real defects found by the suites: Urdu invoice PDFs now fit one page
+  (merged Arabic/Urdu label lines plus compact Urdu type in
+  invoice_pdf_builder); ArcticShimmer no longer overflows constrained slots;
+  `AppConstants.noCompanyKey` restored to the frozen `no-company` token;
+  ledger repository test generics corrected; Riverpod 3 pause/retry semantics
+  handled in the test harness (`retry: null`, listener keep-alives,
+  fork-aware `appLocalizationsDelegates` in `lib/l10n/l10n.dart`).
+- Removed dead Drive-era dependencies (`google_sign_in`, `http`), stale junk
+  (debug.log, scratch dirs, spent l10n pending files), and verified the stack
+  is at the newest mutually resolvable versions (five pins documented in
+  pubspec: excel blocks xml 7/archive 4; file_picker pins cross_file).
+- Evidence: `flutter analyze --no-pub --fatal-infos` → "No issues found!";
+  `flutter test` → 952 passing, 0 failing; `npm run lint:firestore-rules`
+  passes.
+- Bumped `pubspec.yaml` to 2.9.0+133 and synchronized CHANGELOG, PRD,
+  MASTER_BLUEPRINT, and the 2.9.0 What's New entries (en/ur/ar).
+
+## 2026-12-08 - Solo/free-for-all pivot: audit wave and master plan
+
+- Read the 888-line UX backlog attachment (now available) and the pivot
+  request. The attachment's Django/PostgreSQL tenant and Supervisor
+  specification conflicts with D-001 and is not adopted; its roster, shared-job
+  checksum, multi-visit, and bilingual-invoice ideas are kept as requirements.
+- Ran 14 read-only domain audits (models, rules/indexes, auth/router, jobs,
+  technician/expenses UI, admin UI, settings, shell/widgets, services, l10n,
+  release/dependencies, tests, governance) plus an official Firebase-limits
+  review. No product code was changed.
+- Added [SOLO_MODEL_PLAN.md](docs/governance/SOLO_MODEL_PLAN.md): per-owner
+  `users/{uid}/...` data contract, job lifecycle with reassignable roster
+  technicians, single AppShell with a floating auto-hiding bar and central
+  bottom inset, account lifecycle, Spark capacity math, 100 work packages in
+  eight gated waves, and dual orchestration (builder plus independent verifier
+  with veto).
+- Recorded D-008 (supersedes D-002 and D-005), blocked the superseded SaaS
+  tasks, and added 12 `solo-*` queue tasks.
+- Key finding: Spark quotas are per project (50k reads/day, 3,000 Auth daily
+  active users, 150 password-reset emails/day), so a free public app supports
+  roughly 300 to 1,000 daily users at best; owner decision G-1 (Spark soft
+  launch versus Blaze with budget alerts) is open.
+- No production data, accounts, rules, indexes, release build, or install were
+  touched; the destructive transition stays gated by D-004. Existing unrelated
+  worktree changes were preserved.
+
+## 2026-11-13 - Resume pending backlog and Reports Hub verification
+
+- Recollected the durable queue (26 tasks: 4 done, 7 in progress, 10 pending,
+  5 blocked) and the session todo list (44 records: 22 done, 7 in progress,
+  10 pending, 5 blocked). Added
+  five delivery waves to [WORK_QUEUE.json](docs/governance/WORK_QUEUE.json) so
+  requirement reconciliation, architecture approvals, implementation,
+  release, and production cutover are sequenced by their real gates.
+- Prior evidence says both pasted specifications were read at 888 and 973
+  lines, but their raw attachments are not available in this workspace. The
+  current request repeats the broad backlog; its unavailable attachment
+  contents were not reconstructed. SaaS tenant implementation and production
+  account changes remain blocked by D-002/D-004 review, identity mapping,
+  backup, restore, and dry-run requirements.
+- Added four Reports Hub widget tests and fixed the underlying first-emission
+  auth race by awaiting the current-user provider and returning a typed expired
+  session error when no profile exists. Kept report Excel actions structurally
+  stable while generation is busy, avoiding a conditional `Positioned` child
+  beneath a `Column`.
+- The Reports Hub widget suite passed 4 tests. The full serial Flutter suite
+  passed 691 tests; strict analysis and the governance/feature-matrix/Firestore
+  emulator suite passed. Coverage is 39.98% (9,697/24,253), so D-007's 85% gate
+  remains open. The matrix remains 12 covered, 24 partial, 4 missing, 1
+  not-shipped. No production data changes, deployment, release build, or
+  installation occurred.
+- Hot reload/restart was not available because no app was connected to DTD.
+  Android-device and fresh browser runtime checks remain outstanding.
+
+## 2026-11-12 - Historical import screen coverage continuation
+
+- Reconciled the current queue, D-001 through D-007, governance policy, feature
+  matrix, and active coverage todos before continuing. The prior 888-line and
+  973-line pasted attachments remain unavailable in this workspace; their
+  contents were not reconstructed.
+- Added widget tests for historical import's available company choices,
+  active-technician filtering and name ordering, and required-keyword validation
+  before file selection. The feature matrix now links the screen test; existing
+  parser/service tests and positive/negative Firestore authorization emulator
+  cases remain in place.
+- The focused widget suite passed 2 tests. The full serial Flutter suite passed
+  685 tests. `flutter analyze --no-pub --fatal-infos` passed. The coverage gate
+  reports 39.14% (9,492/24,250), below the accepted D-007 85% floor. The npm
+  governance, matrix, work-queue, coverage-contract, environment, and Firestore
+  emulator suite passed.
+- No production account/data changes, deploy, release build, or install were
+  performed. Hot reload could not run because no Flutter app is connected to
+  the workspace DTD instance. Existing Android/web runtime verification gaps
+  remain open.
+
+## 2026-11-12 - SaaS tenant boundary proposal
+
+- Reconciled the SaaS continuation against D-001 through D-004, the current
+  PRD, transition assessment, active queue, and source. The existing
+  `UserModel`/`UserRepository` still treats technicians as Firebase Auth users;
+  source and rules have no `workspaceId` or platform-superadmin authorization
+  contract.
+- Added [SAAS_TENANT_MODEL.md](docs/governance/SAAS_TENANT_MODEL.md) as a
+  reviewable proposal for workspace membership, role/resource scope,
+  tenant-filtered queries, test cases, and staged backup/dry-run/rollback
+  gates. It is not a new accepted decision and does not claim implementation.
+- Verified account emails/UIDs and complete role-to-identity mapping are not
+  present in the checked-in assessment. Supervisor directory permissions and
+  phone duplicate policy also remain unresolved. No Auth account, Firestore
+  record, rule, index, or production resource was changed.
+- Production creation, role changes, deletion, and reset remain blocked by
+  D-004. Implementation remains gated on owner/security review, tenant-scoped
+  code and emulator evidence, verified backup/restore, nonproduction dry run,
+  exact account mapping, 85% coverage, and release sign-off.
+
+## 2026-11-12 - Transfer screen coverage and regression fixes
+
+- Added bulk-transfer UI tests for technician selection, double confirmation,
+  success, and failure feedback with the selection preserved. Fixed the screen
+  to watch `currentUserProvider` and await its first value when needed instead
+  of silently skipping a transfer when `.value` is initially null.
+- Added admin pending-transfer approval and rejection widget tests, including
+  approval error feedback. They exposed that the empty-state predicate ignored
+  pending transfer requests; the screen now renders the request card when it
+  is the only pending item. Recorded the regression as REG-029.
+- Added technician transfer UI tests for empty and failing technician streams
+  and for settlement/period-locked jobs. Existing repository tests and Firestore
+  emulator cases cover transfer data changes and authorization. The matrix now
+  records 12 covered, 23 partial, 5 missing, and 1 not shipped.
+- The full serial Flutter run passed 675 tests. Coverage is 36.80%
+  (8,923/24,250), so the D-007 85% gate remains failed. Strict analyzer and
+  `npm --prefix scripts test` passed.
+- Windows desktop launch was unavailable because this repository has no
+  Windows desktop project. Chrome debug launch and DTD hot reload succeeded;
+  DTD hot restart failed in the Chrome DevTools bridge. Runtime inspection
+  before shutdown was empty, but forced shutdown emitted the known disposed
+  `EngineFlutterView` assertion. Android-device and short-viewport verification
+  remain open. No production data, deployment, release build, or install was
+  performed.
+
+## 2026-11-12 - Technician transfer selector race and widget coverage
+
+- Added widget coverage for technician transfer requests, direct transfers,
+  and cancellation of a pending request. This exposed that the selector read a
+  lazily created stream before it had a subscription; a scoped `Consumer` now
+  owns the active-technician stream only while the eligible transfer action is
+  visible. Recorded the regression as REG-028 and updated the feature matrix.
+- The focused job-details suite passed 7 tests. The full serial Flutter run
+  passed 664 tests; strict analysis and governance/matrix validation passed.
+  Coverage measured 35.66% (8,640/24,227), so the accepted D-007 85% gate
+  remains failed. The feature matrix remains 9 covered, 25 partial, 6 missing,
+  and 1 not shipped.
+- A fresh `flutter run -d chrome` did not connect to the debug service and DTD
+  had no active app; the attempted hot restart could not run. Fresh web runtime
+  and Android device validation remain open. No Firestore rules changed in this
+  batch, and no deployment, production data change, release build, or install
+  was performed.
+
+## 2026-11-12 - Transfer workflows and direct-transfer rule correction
+
+- Continued the prior audit of all four workspace prompt files (audit, post-implementation
+  verification, requirements intake, and governance remediation) against the
+  durable queue, active session todos, PRD feature matrix, and D-001 through
+  D-007. Prior session evidence confirms Pasted text #1 and #2 were read at 888
+  and 973 lines; their raw attachments are not available in the current
+  session files, so no additional contents were inferred.
+- Current queue contains 25 tasks: 3 done, 7 in progress, 10 pending, and 5
+  blocked. The 41-row current-PRD matrix contains 9 covered, 25 partial, 6
+  missing, and 1 not shipped. The 24-section UX and 38-area reporting
+  specifications are tracked as separate roadmap and reporting tasks; detailed
+  target mapping and implementation remain open.
+- Reconciled the queue's dependency-modernization scope to include both
+  Flutter/Dart and npm/Node, and consolidated the duplicate 85%-coverage todo
+  under the queue-matching `stabilize-quality-baseline` item. Open task IDs now
+  align with the queue; coverage remains active, not complete.
+- Completed a behavior-focused batch for technician job edit requests: added
+  repository success/input-validation tests, Firestore emulator
+  owner-allow/cross-user-deny cases, and detail-screen tests for cancel,
+  confirmation, success/error feedback, pending-request gating, and staying on
+  the detail screen. The matrix row now records coverage at all three layers.
+- Added admin job-transfer coverage: repository tests assert target ownership,
+  audit fields, request clearing, and settlement-lock rejection; emulator tests
+  assert admin authorization and deny a technician's attempt.
+- Added technician transfer-request, cancellation, pending-stream, admin
+  approval/rejection, and locked-period repository tests with emulator
+  owner/admin allow and unauthorized denial cases.
+- The new direct-transfer emulator case exposed a Firestore rule mismatch:
+  direct transfers wrote `transferredByTechId`, while the rule did not whitelist
+  or verify that actor field. The rule now allows only the matching caller UID
+  when the direct-transfer policy is enabled; emulator tests reject actor
+  spoofing and policy-disabled direct transfers. Rules were linted and tested
+  in the emulator; no production deployment was requested or performed.
+- Validation: focused job repository and widget tests passed; `npm test` passed,
+  including governance and Firestore emulator tests. The full serial Flutter
+  suite passed 661 tests. Strict analyzer passed. Refreshed coverage is 35.26%
+  (8,539/24,220); the required 85% coverage gate remains failed. The feature
+  matrix validates 9 covered, 25 partial, 6 missing, and 1 not shipped. No
+  production data, deployment, release, or installation was touched.
+
+## 2026-11-11 - Runtime regression and SaaS cutover reconciliation
+
+- Fixed unsupported-platform invoice OCR disposal so web/desktop teardown does
+  not call the native ML Kit channel; added focused unit coverage.
+- Guarded monthly-statement routes against missing or wrong-type arguments:
+  technicians fall back to Monthly Summary, admins to Team. Added router
+  regression tests and recorded REG-026/REG-027.
+- The desktop technician navigation rail now uses its scrollable mode. Focused
+  router/OCR tests passed (20), strict `flutter analyze --no-pub
+  --fatal-infos` passed, governance synchronization passed, and `git diff
+  --check` passed.
+- Chrome startup reached the login route and hot reload succeeded. A hot restart
+  attempt failed in Chrome DevTools and emitted the previously observed
+  `Trying to render a disposed EngineFlutterView` assertion; authenticated
+  short-viewport navigation is not verified. No credentials were submitted.
+- The user reaffirmed that the accepted SaaS account/role cutover is not done.
+  Reconciled this against D-002 and D-004: design and reset tasks remain open or
+  blocked until tenant isolation, backup/restore verification, emulator or
+  nonproduction dry run, exact account-role mapping, and post-migration checks
+  pass. No Firebase Auth accounts or Firestore data were modified or deleted.
+- At the time of this entry, the latest complete Flutter suite was 642 tests
+  with 34.34% coverage (8,314/24,213), below the accepted 85% floor. No
+  emulator suite was needed for the local routing/OCR changes; no production
+  reset, build, or deployment was performed.
+
+## 2026-11-11 - Monthly summary error and behavior coverage
+
+- Fixed `MonthlySummaryScreen` so monthly provider failures display a localized
+  `ErrorCard` with a retry action that invalidates all three monthly data
+  providers. Refresh and retry now share the same invalidation helper.
+- Added widget tests for loading, typed error/retry, empty, and populated
+  monthly summaries, including category totals. Added TeamScreen widget
+  coverage for name/email filtering and the no-results state; updated the
+  feature matrix.
+- Focused widget tests passed (5); the full serial Flutter suite passed (637).
+  Strict `flutter analyze --no-pub --fatal-infos`, governance sync, and `npm
+  test` passed, including the Firestore emulator suite.
+- The application coverage gate remains below target at 33.35%
+  (8,075/24,213; minimum 85%). The matrix now records 6 covered, 23 partial,
+  11 missing, and 1 not-shipped feature.
+- Reconciled the blocked `implement-approved-phases` session todo with a
+  matching durable queue task and the same design/coverage prerequisites.
+- Flutter web hot reload succeeded. A hot-restart attempt failed in DWDS with a
+  Chrome DevTools null exception; runtime inspection reported
+  `Trying to render a disposed EngineFlutterView` during teardown. No release
+  build, deployment, production reset, or install was run.
+
+## 2026-11-11 - Feature test traceability continuation
+
+- Mapped all 41 PRD feature inventory rows and selected user stories in `docs/governance/FEATURE_TEST_MATRIX.json`; current status is 2 covered, 24 partial, 14 missing, and 1 not-shipped feature.
+- Added governance validation for exact PRD parity and existing test references, plus a strict release check that blocks partial or missing shipped-feature coverage.
+- Added five localized English, Urdu, and Arabic What's New dialog widget tests covering rendering, dismissal, version-once persistence, and unknown versions; expanded emulator checks for AC-install auto-approved edits/archives and re-enabled locks.
+- Added phone picker tests for default-country E.164 output, existing prefixes, country search/selection, Eastern digit normalization, and validation; added unit coverage for user name/email/phone search.
+- Focused Flutter tests passed (13); `flutter analyze --no-pub --fatal-infos` passed; `npm test` passed including the AC-install emulator cases.
+- The refreshed serial coverage run stopped at 181 tests after the Dart VM ran out of memory; the prior 540-test pass remains the last complete-suite evidence.
+- Hot restart was attempted, but no Flutter app was registered with the connected DTD.
+- Release remains blocked by the feature matrix and scoped coverage gaps; no deployment or build was run.
+
+## 2026-11-11 - Central prompt intake and engineering work queue
+
+- Added `docs/governance/WORK_QUEUE.json` as the durable, prioritized task
+  ledger covering the known open SaaS, release, coverage, dependency, image
+  runtime, correction-history, listener, feedback, Playwright, APK diagnostics,
+  user-issue triage, feature-scope pruning, extension-review, and
+  earlier-requirement work.
+- Added the Prompt Intake skill and reusable prompt; workspace guidance,
+  governance instructions, prompts, and governance skill route new or materially
+  changed requests through deduplication against the queue and session todos.
+- Extended `governance_sync_check.js` to validate queue schema, task and
+  decision references, dependency cycles, blocked-task reasons, prompt
+  descriptions, and prompt-intake links.
+- Researched official Playwright, Flutter integration test, Firebase
+  Crashlytics, VS Code extension marketplace, and customization guidance.
+- Confirmed existing localized AppFeedback/AppException and Android release
+  Crashlytics; diagnostics expansion needs a privacy/consent/redaction design.
+  Global extensions were not uninstalled: workspace usage does not establish
+  ownership or justify removal, and they are not Google Drive storage.
+- Added four built-in Node tests for valid queues, duplicate/bad references,
+  dependency cycles, blockers, and missing acceptance criteria; `npm test`
+  passed governance, environment guard, and the complete Firestore emulator
+  runner after this addition.
+- Validation: Problems checks clean on changed files; governance sync check,
+  JavaScript syntax check, JSON parse, focused queue tests, and `git diff
+  --check` passed.
+- All implementation items remain in the durable queue with their real
+  statuses; coverage, npm baseline, device verification, production migration,
+  Playwright implementation, and diagnostics remain open or blocked.
+
+## 2026-11-11 - Expense and earning history integrity
+
+- Added unit assertions for transaction-written expense/earning history actor,
+  action, changed fields, and before/after amounts.
+- Emulator testing exposed a rules gap: any active user could write an audit
+  event below another technician's financial record and spoof the actor.
+- Firestore history creation now requires an existing parent and
+  `changedBy == request.auth.uid`; technician writes additionally require
+  ownership of the parent record. Admin events are supported with the admin's
+  own UID. Added emulator cases for owner/admin allows, other-owner/forged-actor
+  denials, orphan-history denial, and atomic transaction rollback.
+- Recorded REG-025 in `REGRESSION_REGISTRY.md`.
+- Validation: strict Firestore lint passed; focused repository tests passed
+  (8); full `npm test` passed including the Firestore emulator runner; Flutter
+  analyzer reported no issues.
+- Rules were not deployed and no APK/web build or install was attempted;
+  release remains blocked by scoped coverage and the documented safety gates.
+
+## 2026-11-11 - Image storage and governance continuation
+
+- Completed the private admin Google Drive image library, image processing, provider setup guide, and focused unit/widget coverage; no Firestore schema or rule change was needed.
+- Added the modernization governance policy, stable decision register, customization inventory, Copilot coordinator/skill/instruction/remediation prompt, and synchronized Claude guidance.
+- Reworked audit and post-implementation prompts to use current evidence and accepted decisions; repaired stale audit-index references and synchronized PRD/ADR version references.
+- Updated active source, UI copy, tests, and documentation wording without removing persisted-data compatibility behavior; repository search found no occurrences of the retired term.
+- Validation: workspace Problems check and `flutter analyze --no-pub --fatal-infos` passed; serial `flutter test --no-pub --coverage --concurrency=1` passed 540 tests; Firestore rules lint and emulator suite passed; governance sync check passed.
+- Release remains blocked: scoped coverage gate reports 51.03%/100% domain-data-state, 13.30%/85% presentation, and 18.00%/85% shared UI (26.78% overall). No release build, deployment, production reset, or install was run.
+- Hot restart was attempted, but the connected Dart Tooling Daemon reported no running Flutter app. Live OAuth/device verification remains pending.
+
+## 2026-11-11 - 85% coverage continuation
+
+- Added application-root localization/router behavior tests for English, Urdu, and Arabic, plus platform file-picker stub tests; focused tests passed (5 tests).
+- Strict `flutter analyze --no-pub --fatal-infos` passed. Full serial coverage test run passed all 564 Flutter tests. `npm test` passed, including governance, coverage contract, and Firestore emulator tests.
+- The fresh application-wide coverage measurement is 28.30% (6,851/24,206 lines); the required 85% gate still fails. Added focused Base64 image codec and month-palette tests; this remains a material gap and no coverage requirement is claimed complete.
+- Continued with invoice-claim model serialization, settlement breakdown, job search, date-summary, app formatting, invoice normalization, responsive layouts, file-picker IO, centralized feedback, exception translation, role-aware drawer/shell, and shared list-control tests. The full serial suite now passes 630 tests; fresh coverage is 30.93% (7,488/24,206), so D-007 remains unsatisfied and the coverage task stays active.
+- Updated the feature matrix: drawer navigation now has complete local behavior evidence, bringing the inventory to 3 covered, 25 partial, 12 missing, and 1 not shipped. The remaining 37 feature gaps are not represented as complete.
+- Recorded FlutterFire-generated `firebase_options.dart` as an explicit generated-source exclusion, matching the checked-in FlutterFire generator header; all handwritten bootstrap and platform-specific sources remain in scope.
+- Current feature-test inventory is 3 covered, 25 partial, 12 missing, and 1 not shipped. The coverage and feature traceability work remain open.
+- After the final test addition, `flutter analyze --no-pub --fatal-infos` passed and `npm test` passed, including governance and Firestore emulator checks. The 85% coverage gate remains failed at 30.93% (7,488/24,206). No production deployment, release, database reset, commit, or push was performed.
+- Windows desktop launch was unavailable because this repository has no Windows desktop project. Launched the web app in Chrome and successfully hot-reloaded through DTD. On forced debugger shutdown, Flutter web reported `Trying to render a disposed EngineFlutterView`; this was observed during teardown and remains recorded rather than suppressed. Android device verification remains pending.
+
+## 2026-11-11 - Full session requirement reconciliation
+
+- Located and verified the previously referenced full attachments: Pasted text #1 (888 lines) and Pasted text #2 (973 lines), plus the supplied customization catalog snapshot. The text files cover a 24-section UX catalogue with P0/P1/P2 staging and a 38-section enterprise reporting platform; neither is proof that every listed capability is approved or shipped.
+- Reconciled the broad backlog against D-001 through D-007, the PRD, active work queue, and 36 session todos. The pasted Django/PostgreSQL proposal conflicts with accepted Flutter/Firebase Spark D-001; the earlier one-supervisor proposal conflicts with D-002. Preserve accepted decisions unless a formal change request is approved.
+- Added the missing P0 `reporting-platform-contract` queue task, blocked on requirements reconciliation and tenant architecture. Updated `reconcile-earlier-requirements` with attachment evidence, roadmap mapping, and conflict-handling acceptance criteria.
+- Added local widget threshold tests for settlement warnings at 199 vs 200 jobs and updated the PRD feature matrix to 4 covered, 25 partial, 11 missing, and 1 not shipped; the targeted test and matrix validator pass. This closes one local behavior-test gap, not the remaining Firebase-backed matrix gaps.
+- Added the P0 `saas-experience-roadmap` task to cover all 24 UX sections, the P0 `reporting-platform-contract` task for all 38 reporting/workflow areas, and explicit P1/P2 tasks for monetization, Android size/update delivery, and comparable-product/skills research. These remain pending behind requirements and tenant-design prerequisites.
+- The refreshed complete serial Flutter suite passed 632 tests. Coverage is 31.39% (7,599/24,206); the required 85% gate still fails. `flutter analyze --no-pub --fatal-infos` passed, and `npm test` passed governance, feature-matrix, work-queue, coverage-contract, environment, and Firestore emulator checks.
+- The new local settlement-cap tests passed; the feature matrix validates at 4 covered, 25 partial, 11 missing, and 1 not shipped. The matrix remains limited to the current PRD until the target PRD/roadmap is approved.
+- The attached 690-line invoice-reconciliation Dart snapshot is byte-identical to the workspace file; it required no change. Both pasted specifications and both identical customization catalogs were read-only and left untouched.
+- Hot reload had succeeded in Chrome; Android device validation is unavailable. The 85% gate, 36 current-PRD coverage gaps, report/UX planning, SaaS migration, npm modernization, diagnostics, and other queued tasks remain open.
+- Outstanding after reconciliation: 7 active, 10 pending, and 5 blocked session todos; 19 are done (41 total). No release, production reset, or deployment is authorized by this audit.
+
+## 2026-09-24 - Role, claim, supervisor, and drawer hardening v2.8.5+132
+
+- Added live supervisor role badges and centralized shell drawer leading controls.
+- Scoped invoice orphan recovery to the claim owner so real duplicates return the duplicate message instead of permission denied.
+- Added supervisor technician assignment fields and registered/name-only submission validation.
+- Bumped synchronized release metadata for Android and Hosting delivery.
+- Validation: Flutter analyzer clean; focused router/job tests passed; strict Firestore lint passed.
+
 ## 2026-09-24 - Release delivery v2.8.3+130
 
-- Unified Daily Invoice Dispatch Excel intake and removed the legacy Device Intake importer.
+- Unified Daily Invoice Dispatch Excel intake and removed the former Device Intake importer.
 - Added `docs/daily_invoice_upload_sample.xlsx` with internal, external, and mixed-team examples.
 - Analyzer clean; full Flutter suite passed 524/524; strict Firestore lint, governance, and emulator suite passed.
 - Firestore rules/indexes deployed and Hosting released at [actechs-d415e.web.app](https://actechs-d415e.web.app).
@@ -16,7 +689,7 @@
 - Expanded daily invoice records with six installation/uninstallation unit quantities and multiple linked job IDs.
 - Added live company/day reconciliation: one invoice row can match multiple in-house, external, or mixed shared-install job submissions.
 - Daily Excel export now includes the six unit columns and linked job IDs with canonical invoice normalization.
-- Removed Device Intake from operational navigation; legacy links redirect to Daily Invoice Dispatch for one daily workflow.
+- Removed Device Intake from operational navigation; former links redirect to Daily Invoice Dispatch for one daily workflow.
 - Supervisors can read job evidence only for assigned companies; existing technician and external name-only flows remain supported.
 - Validation: analyzer clean, full Flutter suite 538/538, focused tests 34/34, strict rules lint passed, and emulator governance inner suite passed.
 
@@ -540,7 +1213,7 @@ overhaul governance into closed-loop zero-tolerance system, fix P0/P1 findings, 
 - Scope: Stats cards on technician and admin dashboards showing incorrect data; 3 utility files fixed
 - Root cause: All three technician summary utilities were accumulating units, earnings, and expenses for **rejected** entries; `technician_job_summary.dart` also lacked a `isDeleted` guard and used full invoice `totalUnits` for shared installs instead of the technician's own `sharedContributionUnits`.
 - Changes implemented:
-  - **`lib/core/utils/technician_job_summary.dart`**: Added `if (job.isDeleted) continue;` at top of loop; moved unit/bracket accumulation after `if (job.status == JobStatus.rejected) continue;`; shared installs now use `job.sharedContributionUnits` when > 0, falling back to `job.totalUnits` for solo/legacy records.
+  - **`lib/core/utils/technician_job_summary.dart`**: Added `if (job.isDeleted) continue;` at top of loop; moved unit/bracket accumulation after `if (job.status == JobStatus.rejected) continue;`; shared installs now use `job.sharedContributionUnits` when > 0, falling back to `job.totalUnits` for solo records or records without contribution data.
   - **`lib/core/utils/technician_in_out_summary.dart`**: Added `if (earning.isRejected) continue;` in earnings loop and `if (expense.isRejected) continue;` in expenses loop.
   - **`lib/core/utils/technician_day_in_out_summary.dart`**: Added `if (earning.isRejected) continue;` and `if (expense.isRejected) continue;` after the `inRange()` guards in both loops.
   - **`test/unit/utils/technician_job_summary_test.dart`**: Updated stale expectations (`totalUnits 7→5`, `uninstallTotal 3→1`) to match the corrected behavior where rejected jobs are excluded from unit counts.
@@ -721,3 +1394,37 @@ overhaul governance into closed-loop zero-tolerance system, fix P0/P1 findings, 
 - Artifacts:
   - `docs/ultimate_master_audit_report_v6.txt`
   - `docs/ultimate_master_fix_plan_v1.md`
+
+## 2026-12-09 — Payout-history and release-gate verification
+
+- Scope: finish the approved payout-history migration, rerun release-quality gates, reconcile dependency requests, and preserve the release hold until every remaining gate and Play target is verified.
+- Completed:
+  - Payout history now uses bounded active-assignee state and owner-scoped archived records, while preserving legacy embedded history as a read-only compatibility source.
+  - Fixed the `DateTime` archival fallback and legacy/versioned Firestore validation path; added paginated history UI, localization, account/job cleanup, and focused behavior tests.
+  - Updated the feature matrix with job-repository payout-history coverage and real offline-runtime evidence.
+  - Synchronized the durable queue and session todos with verified outcomes and remaining blockers.
+- Verification:
+  - Full serial Flutter suite: **1136 tests passed**; aggregate handwritten `lib/` line coverage **85.25% (15,969/18,732)**.
+  - `flutter analyze --no-pub --fatal-infos`: no issues; Dart formatting check: **383 files, 0 changes**.
+  - Strict Firestore rules lint and canonical emulator suite: **1040 passed / 0 failed**, including archived-history ownership and the all-11-AC-types shared-allocation case.
+  - `npm --prefix scripts run test:offline`: passed real Firebase SDK cache, queued-write replay after a fresh Chrome process, reconnect acknowledgement, and cross-owner denial using isolated emulators.
+  - Strict feature matrix: **40/40 PRD features covered**; governance synchronization check passed.
+  - `flutter pub outdated --show-all`: every requested package is at its current resolvable version; newer requested versions conflict with the current dependency graph. No overrides or substitutions were added.
+  - VS Code Problems still reports **88** entries. The first results reference deleted customer/intake files, and sampled paths are absent from disk; targeted checks for payout migration files are clean and Flutter analyze is clean. The global Problems list has not been fully refreshed/cleared, so this remains an unresolved release gate.
+- Release hold: no APK/AAB build, rules/index deployment, phone install, Play upload, commit, or push. The current Play Console page is a FootWear listing, not verified as AC Techs; required owner declarations/country choices and production web/Android release-surface verification remain open.
+
+## 2026-12-09 — Verified private backup and emulator wipe rehearsal
+
+- Scope: repair the missing backup/restore and emulator wipe-rehearsal evidence gates before release delivery.
+- Completed:
+  - Fixed Firestore `Bytes` serialization without relying on a non-exported Firebase Admin class; added a focused round-trip case.
+  - Exported the current production Firestore/Auth data read-only to the private `%LOCALAPPDATA%\AcTechs\backups` folder.
+  - Verified checksums and post-export source counts: 11 Firestore documents and 1 Auth account.
+  - Restored to isolated demo Auth/Firestore emulators and verified document counts/content hash and Auth UID set. Password credentials remain in the private Auth export and were intentionally not imported into emulator Auth.
+  - With explicit approval for demo-emulator-only deletion, rehearsed cleanup with synthetic records: first pass stopped with data remaining; resumed pass completed and verified zero Firestore documents and zero Auth users.
+  - Stored manifest, restore verification, and wipe-rehearsal evidence outside the repository in the private backup directory.
+- Verification:
+  - Cutover safety tests: 8 passed; test-environment guard passed.
+  - Governance synchronization and feature matrix passed (40/40).
+  - Production remained read-only; emulator-only operations used the dedicated demo project and loopback endpoints.
+- Release hold: no Firestore rules/index deployment or APK/AAB build has run. The complete zero-tolerance release gates still need to be rerun against the current tree; existing global Problems-panel findings and device/Play Console checks remain unresolved.

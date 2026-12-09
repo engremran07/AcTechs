@@ -9,848 +9,31 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
-  String get appName => 'ایئر کنڈیشنر تکنیکی ماہرین';
+  String get about => 'مختصر تعارف';
 
   @override
-  String get techMgmtSystem => 'ٹیکنیشن مینجمنٹ سسٹم';
+  String get aboutUs => 'ہمارے بارے میں';
 
   @override
-  String get signIn => 'سائن ان';
-
-  @override
-  String get signOut => 'سائن آؤٹ';
-
-  @override
-  String get signOutConfirm => 'کیا آپ واقعی سائن آؤٹ کرنا چاہتے ہیں؟';
-
-  @override
-  String get email => 'ای میل';
-
-  @override
-  String get password => 'پاس ورڈ';
-
-  @override
-  String get rememberMe => 'مجھے یاد رکھیں';
-
-  @override
-  String get enterEmail => 'براہ کرم ای میل درج کریں';
-
-  @override
-  String get enterValidEmail => 'براہ کرم درست ای میل درج کریں';
-
-  @override
-  String get enterValidPhone => 'براہ کرم درست فون نمبر درج کریں';
-
-  @override
-  String get enterPassword => 'براہ کرم پاس ورڈ درج کریں';
-
-  @override
-  String get required => 'ضروری ہے';
-
-  @override
-  String get invalidEmail => 'غلط ای میل';
-
-  @override
-  String minChars(int count) {
-    return 'کم از کم $count حروف';
-  }
-
-  @override
-  String get technician => 'ٹیکنیشن';
-
-  @override
-  String get admin => 'ایڈمن';
-
-  @override
-  String get supervisor => 'سپروائزر';
-
-  @override
-  String get administrator => 'ایڈمنسٹریٹر';
-
-  @override
-  String get home => 'ہوم';
-
-  @override
-  String get jobs => 'کام';
-
-  @override
-  String get expenses => 'اخراجات';
-
-  @override
-  String get profile => 'پروفائل';
-
-  @override
-  String get approvals => 'منظوریاں';
-
-  @override
-  String get sharedInstallApprovalRequired => 'شیئرڈ انسٹال منظوری';
-
-  @override
-  String get enforceMinimumBuild => 'کم از کم بلڈ نافذ کریں';
-
-  @override
-  String get minimumSupportedBuild => 'کم از کم سپورٹڈ بلڈ';
-
-  @override
-  String get lockRecordsBefore => 'اس تاریخ سے پہلے ریکارڈ لاک کریں';
-
-  @override
-  String get noPeriodLock => 'ابھی کوئی پیریڈ لاک فعال نہیں ہے۔';
-
-  @override
-  String get clearPeriodLock => 'لاک ہٹائیں';
-
-  @override
-  String get lockedPeriodDescription =>
-      'اس سے پرانے ریکارڈ بن نہیں سکیں گے، تبدیل نہیں ہوں گے، منظور یا مسترد نہیں ہوں گے، اور حذف نہیں ہوں گے۔';
-
-  @override
-  String get analytics => 'تجزیات';
-
-  @override
-  String get team => 'ٹیم';
-
-  @override
-  String get export => 'ایکسپورٹ';
-
-  @override
-  String get submit => 'جمع کریں';
-
-  @override
-  String get submitForApproval => 'منظوری کے لیے جمع کریں';
-
-  @override
-  String get submitting => 'جمع ہو رہا ہے...';
-
-  @override
-  String get approve => 'منظور کریں';
-
-  @override
-  String get reject => 'مسترد کریں';
-
-  @override
-  String get today => 'آج';
-
-  @override
-  String get thisMonth => 'اس مہینے';
-
-  @override
-  String get pending => 'زیر التوا';
-
-  @override
-  String get approved => 'منظور شدہ';
-
-  @override
-  String get rejected => 'مسترد';
-
-  @override
-  String get invoiceNumber => 'انوائس نمبر';
-
-  @override
-  String get invoicePeriod => 'انوائس مدت';
-
-  @override
-  String get invoicePeriodStartDay => 'انوائس مدت شروع ہونے کا دن';
-
-  @override
-  String get invoicePeriodEndDay => 'انوائس مدت ختم ہونے کا دن';
-
-  @override
-  String get invoicePeriodHelp =>
-      'اس کمپنی کے لیے کسٹم بلنگ ونڈو استعمال کریں۔ ڈیفالٹ 1–31 ہے۔ مہینے کے اختتام کے بعد اگلا بلنگ پیریڈ خودکار طور پر اگلے دن سے شروع ہو جاتا ہے۔';
-
-  @override
-  String get clientName => 'کلائنٹ کا نام';
-
-  @override
-  String get clientNameOptional => 'کلائنٹ کا نام (اختیاری)';
-
-  @override
-  String get clientContact => 'کلائنٹ کا رابطہ';
-
-  @override
-  String get clientPhone => 'کلائنٹ فون نمبر';
-
-  @override
-  String get scanInvoice => 'انوائس اسکین کریں';
-
-  @override
-  String get scanWithCamera => 'تصویر لیں';
-
-  @override
-  String get scanFromGallery => 'گیلری سے منتخب کریں';
-
-  @override
-  String get scanningInvoice => 'انوائس پڑھی جا رہی ہے…';
-
-  @override
-  String get scanInvoiceTitle => 'انوائس اسکین کریں';
-
-  @override
-  String get scanInvoiceSubtitle =>
-      'تصویر سے انوائس نمبر، فون اور نام خودکار بھریں۔';
-
-  @override
-  String get scanSuccess =>
-      'انوائس اسکین ہو گئی — براہ کرم تفصیلات کی تصدیق کریں۔';
-
-  @override
-  String get scanNoText =>
-      'انوائس نہیں پڑھی جا سکی۔ براہ کرم تفصیلات دستی درج کریں۔';
-
-  @override
-  String get scanUnsupported => 'اسکیننگ صرف موبائل ایپ پر دستیاب ہے۔';
-
-  @override
-  String get scanFailed => 'اسکین ناکام۔ براہ کرم تفصیلات دستی درج کریں۔';
-
-  @override
-  String get dailyInvoiceUpload => 'روزانہ انوائس شیٹ اپ لوڈ کریں';
-
-  @override
-  String get dailyInvoiceUploaded => 'روزانہ انوائسز کامیابی سے درآمد ہو گئیں۔';
-
-  @override
-  String get dailyInvoiceNoRows => 'روزانہ انوائس کی کوئی درست قطار نہیں ملی۔';
-
-  @override
-  String get dailyDispatchTitle => 'روزانہ انوائس ڈسپیچ';
-
-  @override
-  String get dailyDispatchCreate => 'روزانہ انوائس شامل کریں';
-
-  @override
-  String get splitInstallUnits => 'اسپلٹ انسٹالیشن یونٹس';
-
-  @override
-  String get splitUninstallUnits => 'اسپلٹ ان انسٹالیشن یونٹس';
-
-  @override
-  String get windowInstallUnits => 'ونڈو انسٹالیشن یونٹس';
-
-  @override
-  String get windowUninstallUnits => 'ونڈو ان انسٹالیشن یونٹس';
-
-  @override
-  String get freestandingInstallUnits => 'فری اسٹینڈنگ انسٹالیشن یونٹس';
-
-  @override
-  String get freestandingUninstallUnits => 'فری اسٹینڈنگ ان انسٹالیشن یونٹس';
-
-  @override
-  String get dailyRequestType => 'درخواست کی قسم';
-
-  @override
-  String get requestInstallation => 'تنصیب';
-
-  @override
-  String get requestServicing => 'سروس';
-
-  @override
-  String get requestMaintenance => 'دیکھ بھال';
-
-  @override
-  String get dailyAssignment => 'اسائنمنٹ';
-
-  @override
-  String get unassigned => 'غیر تفویض شدہ';
-
-  @override
-  String get registeredTechnician => 'رجسٹرڈ ٹیکنیشن';
-
-  @override
-  String get nameOnlyTechnician => 'صرف نام والا ٹیکنیشن';
-
-  @override
-  String get assigned => 'تفویض شدہ';
-
-  @override
-  String get accepted => 'قبول شدہ';
-
-  @override
-  String get inProgress => 'جاری ہے';
-
-  @override
-  String get awaitingOutcome => 'نتیجے کا انتظار';
-
-  @override
-  String get postponed => 'ملتوی';
-
-  @override
-  String get completed => 'مکمل';
-
-  @override
-  String get unableToComplete => 'مکمل نہیں ہو سکا';
-
-  @override
-  String get cancelled => 'منسوخ';
-
-  @override
-  String get disputed => 'متنازعہ';
-
-  @override
-  String get closed => 'بند';
-
-  @override
-  String get assignedDailyInvoices => 'میری روزانہ اسائنمنٹس';
-
-  @override
-  String get updateStatus => 'حیثیت اپ ڈیٹ کریں';
-
-  @override
-  String get dailyOutcomeUpdate => 'ٹیکنیشن کا نتیجہ درج کریں';
-
-  @override
-  String get statusNote => 'حیثیت کا نوٹ';
-
-  @override
-  String get dailyApprove => 'روزانہ کام منظور کریں';
-
-  @override
-  String get dailyEdit => 'روزانہ کام میں ترمیم کریں';
-
-  @override
-  String get dailyArchive => 'روزانہ کام محفوظ کریں';
-
-  @override
-  String get dailyClose => 'روزانہ کام بند کریں';
-
-  @override
-  String get dailyHistory => 'روزانہ کام کی تاریخ';
+  String get acInstallations => 'اے سی تنصیب';
 
   @override
   String get acUnits => 'اے سی یونٹس';
 
   @override
-  String get addUnit => 'یونٹ شامل کریں';
-
-  @override
-  String get unitType => 'قسم';
-
-  @override
-  String get quantity => 'تعداد';
-
-  @override
-  String get expenseAmount => 'خرچے کی رقم';
-
-  @override
-  String get expenseNote => 'خرچے کی تفصیل';
-
-  @override
-  String get adminNote => 'ایڈمن نوٹ';
-
-  @override
-  String get rejectReason => 'مسترد کرنے کی وجہ';
-
-  @override
-  String get noJobsYet => 'ابھی تک کوئی کام جمع نہیں ہوا';
-
-  @override
-  String get noDataYet => 'ابھی تک کوئی ڈیٹا نہیں';
-
-  @override
-  String get noJobsToday => 'آج کوئی کام جمع نہیں ہوا';
-
-  @override
-  String get noMatchingJobs => 'کوئی مماثل کام نہیں';
-
-  @override
-  String get noApprovals => 'کوئی زیر التوا منظوری نہیں';
-
-  @override
-  String get noMatchingApprovals => 'کوئی مماثل منظوری نہیں';
-
-  @override
-  String get allCaughtUp => 'سب مکمل!';
-
-  @override
-  String get todaysJobs => 'آج کے کام';
-
-  @override
-  String get totalJobs => 'کل کام';
-
-  @override
-  String get pendingApprovals => 'زیر التوا منظوریاں';
-
-  @override
-  String get approvedJobs => 'منظور شدہ کام';
-
-  @override
-  String get rejectedJobs => 'مسترد شدہ کام';
-
-  @override
-  String get totalExpenses => 'کل اخراجات';
-
-  @override
-  String get teamMembers => 'ٹیم ممبرز';
-
-  @override
-  String get activeMembers => 'فعال ممبرز';
-
-  @override
-  String get jobSubmitted =>
-      'کام کامیابی سے جمع ہو گیا! ایڈمن کی منظوری کا انتظار ہے۔';
-
-  @override
-  String get jobSaved => 'اندراج کامیابی سے شامل ہو گیا۔';
-
-  @override
-  String get jobApproved => 'کام منظور ہو گیا!';
-
-  @override
-  String get jobRejected => 'کام آپ کے تبصرے کے ساتھ واپس بھیج دیا گیا۔';
-
-  @override
-  String get couldNotApprove => 'منظوری نہیں ہو سکی۔ دوبارہ کوشش کریں۔';
-
-  @override
-  String get couldNotReject => 'مسترد نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
-
-  @override
-  String bulkApproveSuccess(int count) {
-    return '$count کام منظور ہو گئے!';
-  }
-
-  @override
-  String bulkRejectSuccess(int count) {
-    return '$count کام مسترد ہو گئے۔';
-  }
-
-  @override
-  String get bulkApproveFailed => 'بلک منظوری ناکام۔ دوبارہ کوشش کریں۔';
-
-  @override
-  String get bulkRejectFailed => 'بلک مسترد ناکام۔ دوبارہ کوشش کریں۔';
-
-  @override
-  String get rejectSelectedJobs => 'منتخب کام مسترد کریں';
-
-  @override
-  String get rejectAll => 'سب مسترد کریں';
-
-  @override
-  String get rejectJob => 'کام مسترد کریں';
-
-  @override
-  String exportSuccess(int count) {
-    return 'ایکسپورٹ تیار! $count کام ایکسل میں بھیجے گئے۔';
-  }
-
-  @override
-  String get exportFailed => 'ایکسپورٹ فائل نہیں بن سکی۔ دوبارہ کوشش کریں۔';
-
-  @override
-  String get noJobsForPeriod =>
-      'اس مدت کے لیے کوئی کام نہیں ملا۔ مختلف تاریخ منتخب کریں۔';
-
-  @override
-  String get exportPdf => 'PDF ایکسپورٹ';
-
-  @override
-  String get exportExcel => 'ایکسل میں ایکسپورٹ';
-
-  @override
-  String get language => 'زبان';
-
-  @override
-  String get english => 'English';
-
-  @override
-  String get urdu => 'اردو';
-
-  @override
-  String get arabic => 'العربية';
-
-  @override
-  String get pressBackAgainToExit => 'ایپ بند کرنے کے لیے دوبارہ بیک دبائیں۔';
-
-  @override
-  String get discardChangesTitle => 'تبدیلیاں چھوڑ دیں؟';
-
-  @override
-  String get discardChangesMessage =>
-      'آپ کی غیر محفوظ تبدیلیاں موجود ہیں۔ کیا آپ یہ صفحہ چھوڑ کر انہیں ضائع کرنا چاہتے ہیں؟';
-
-  @override
-  String get leavePage => 'چھوڑ دیں';
-
-  @override
-  String get settings => 'سیٹنگز';
-
-  @override
-  String get reports => 'رپورٹس';
-
-  @override
-  String get reportsSubtitle => 'PDF اور Excel رپورٹس بنائیں اور شیئر کریں';
-
-  @override
-  String get dailyInOutReport => 'روزانہ آمد/اخراجات رپورٹ';
-
-  @override
-  String get dailyInOutReportDesc => 'آج کی آمدنی اور اخراجات کا خلاصہ';
-
-  @override
-  String get monthlyInOutReport => 'ماہانہ آمد/اخراجات رپورٹ';
-
-  @override
-  String get monthlyInOutReportDesc => 'ماہانہ آمدنی اور اخراجات کا جائزہ';
-
-  @override
-  String get acInstallsReport => 'AC نصب رپورٹ';
-
-  @override
-  String get acInstallsReportDesc =>
-      'تاریخ کی حد کے مطابق نصب شدہ ایئر کنڈیشنرز';
-
-  @override
-  String get sharedInstallReport => 'مشترکہ نصب رپورٹ';
-
-  @override
-  String get sharedInstallReportDesc => 'ٹیم کی مشترکہ تنصیب کی تفصیلات';
-
-  @override
-  String get paymentSettlementReport => 'ادائیگی تصفیہ رپورٹ';
-
-  @override
-  String get paymentSettlementReportDesc =>
-      'وصول شدہ کام کی ادائیگیوں کا خلاصہ';
-
-  @override
-  String get jobsReport => 'کام کی رپورٹ';
-
-  @override
-  String get jobsReportDesc => 'فلٹرز کے ساتھ تفصیلی کام کی تاریخ';
-
-  @override
-  String get selectDateRange => 'تاریخ کی حد منتخب کریں';
-
-  @override
-  String get selectMonth => 'مہینہ منتخب کریں';
-
-  @override
-  String get generateReport => 'رپورٹ بنائیں';
-
-  @override
-  String get noDataForPeriod => 'منتخب مدت کے لیے کوئی ڈیٹا نہیں ملا۔';
-
-  @override
-  String get offline => 'آف لائن';
-
-  @override
-  String get offlineBannerMessage =>
-      'انٹرنیٹ کنکشن موجود نہیں ہے۔ کنکشن واپس آنے تک آپ cached ڈیٹا دیکھ رہے ہیں۔';
-
-  @override
-  String get syncing => 'سنک ہو رہا ہے...';
-
-  @override
-  String get jobHistory => 'کام کی تاریخ';
-
-  @override
-  String get jobDetails => 'کام کی تفصیل';
-
-  @override
-  String get shareViaWhatsApp => 'واٹس ایپ پر شیئر کریں';
-
-  @override
-  String get shareAsImage => 'تصویر کے طور پر شیئر کریں';
-
-  @override
-  String get copyDetails => 'تفصیلات کاپی کریں';
-
-  @override
-  String get detailsCopied => 'کام کی تفصیلات کاپی ہو گئیں۔';
-
-  @override
-  String get location => 'مقام';
-
-  @override
-  String get nothingToShare =>
-      'شیئر کرنے کے لیے کام کی کوئی تفصیل دستیاب نہیں۔';
-
-  @override
-  String get submitJob => 'کام جمع کریں';
-
-  @override
-  String get submitInvoice => 'انوائس جمع کریں';
-
-  @override
-  String get dashboard => 'ڈیش بورڈ';
-
-  @override
-  String get adminPanel => 'ایڈمن پینل';
-
-  @override
-  String get welcomeBack => 'خوش آمدید،';
-
-  @override
-  String get selectDate => 'تاریخ منتخب کریں';
-
-  @override
-  String get tapToChange => 'تبدیل کرنے کے لیے ٹیپ کریں';
-
-  @override
-  String get invoiceDetails => 'انوائس کی تفصیلات';
-
-  @override
-  String get acServices => 'اے سی خدمات';
-
-  @override
-  String get serviceType => 'خدمت کی قسم';
-
-  @override
-  String get add => 'شامل کریں';
-
-  @override
-  String get additionalCharges => 'اضافی چارجز';
-
-  @override
-  String get acOutdoorBracket => 'اے سی آؤٹ ڈور بریکٹ';
-
-  @override
-  String get bracketSubtitle => 'آؤٹ ڈور یونٹ لگانے کے لیے بریکٹ';
-
-  @override
-  String get bracketCharge => 'بریکٹ چارج (ریال)';
-
-  @override
-  String get deliveryCharge => 'ڈیلیوری چارج';
-
-  @override
-  String get deliverySubtitle => 'کسٹمر کا مقام 50 کلومیٹر سے زیادہ دور';
-
-  @override
-  String get deliveryChargeAmount => 'ڈیلیوری چارج (ریال)';
-
-  @override
-  String get locationNote => 'مقام / نوٹ (اختیاری)';
-
-  @override
-  String get addServiceFirst =>
-      'جمع کرنے سے پہلے کم از کم ایک اے سی خدمت شامل کریں۔';
-
-  @override
-  String get cancel => 'منسوخ';
-
-  @override
-  String get confirm => 'تصدیق';
-
-  @override
-  String get confirmImport => 'امپورٹ کی تصدیق';
-
-  @override
-  String get save => 'محفوظ کریں';
-
-  @override
-  String get delete => 'حذف کریں';
-
-  @override
-  String get search => 'تلاش';
-
-  @override
-  String get filter => 'فلٹر';
-
-  @override
-  String get all => 'سب';
+  String get accepted => 'قبول شدہ';
 
   @override
   String get activate => 'فعال کریں';
 
   @override
-  String get deactivate => 'غیر فعال کریں';
-
-  @override
-  String get totalUnits => 'کل یونٹس';
-
-  @override
-  String get date => 'تاریخ';
-
-  @override
-  String get appearance => 'ظاہری شکل';
-
-  @override
-  String get theme => 'تھیم';
-
-  @override
-  String get themeAuto => 'آٹو';
-
-  @override
-  String get themeAutoDesc => 'سسٹم ڈارک/لائٹ سیٹنگ کے مطابق';
-
-  @override
-  String get themeDark => 'ڈارک';
-
-  @override
-  String get themeDarkDesc => 'آرکٹک ڈارک — آنکھوں کے لیے آسان';
-
-  @override
-  String get themeLight => 'لائٹ';
-
-  @override
-  String get themeLightDesc => 'صاف اور روشن — باہری استعمال کے لیے';
-
-  @override
-  String get themeHighContrast => 'ہائی کنٹراسٹ';
-
-  @override
-  String get themeHighContrastDesc => 'زیادہ سے زیادہ پڑھنے کی صلاحیت';
-
-  @override
-  String get about => 'مختصر تعارف';
-
-  @override
-  String get version => 'ورژن';
-
-  @override
-  String get company => 'کمپنی';
-
-  @override
-  String get companyBranding => 'کمپنی برانڈنگ';
-
-  @override
-  String get region => 'خطہ';
-
-  @override
-  String get pakistan => 'پاکستان';
-
-  @override
-  String get saudiArabia => 'سعودی عرب';
-
-  @override
-  String get call => 'کال';
-
-  @override
-  String get whatsApp => 'واٹس ایپ';
-
-  @override
   String get active => 'فعال';
 
   @override
-  String get inactive => 'غیر فعال';
+  String get add => 'شامل کریں';
 
   @override
-  String get total => 'کل';
-
-  @override
-  String get noTeamMembers => 'ابھی تک کوئی ٹیم ممبر نہیں';
-
-  @override
-  String get noMatchingMembers => 'کوئی مماثل ٹیم ممبر نہیں';
-
-  @override
-  String get searchByNameOrEmail => 'نام یا ای میل سے تلاش کریں...';
-
-  @override
-  String get addTechnician => 'ٹیکنیشن شامل کریں';
-
-  @override
-  String get editTechnician => 'ٹیکنیشن میں ترمیم';
-
-  @override
-  String get deleteTechnician => 'ٹیکنیشن حذف کریں';
-
-  @override
-  String deleteConfirm(String name) {
-    return 'کیا آپ واقعی $name کو حذف کرنا چاہتے ہیں؟';
-  }
-
-  @override
-  String get deleteWarning => 'یہ عمل واپس نہیں ہو سکتا۔';
-
-  @override
-  String get name => 'نام';
-
-  @override
-  String get role => 'کردار';
-
-  @override
-  String get userCreated => 'صارف کامیابی سے بنایا گیا!';
-
-  @override
-  String get userUpdated => 'صارف کامیابی سے اپ ڈیٹ ہو گیا!';
-
-  @override
-  String get userDeleted => 'صارف کامیابی سے محفوظ کر کے غیر فعال کر دیا گیا!';
-
-  @override
-  String get duplicateEmailWarningTitle => 'ڈپلیکیٹ ای میل پائی گئی';
-
-  @override
-  String duplicateEmailWarningBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count غیر فعال اکاؤنٹس',
-      one: 'ایک غیر فعال اکاؤنٹ',
-    );
-    return '$_temp0 ایک فعال صارف کے ساتھ ای میل شیئر کرتا ہے۔ ڈیٹا صاف رکھنے کے لیے ڈپلیکیٹ ہٹائیں۔';
-  }
-
-  @override
-  String get removeDuplicateUser => 'ہٹائیں';
-
-  @override
-  String get userPermanentlyDeleted =>
-      'ڈپلیکیٹ صارف مستقل طور پر حذف کر دیا گیا۔';
-
-  @override
-  String get usersActivated => 'صارفین فعال ہو گئے';
-
-  @override
-  String get usersDeactivated => 'صارفین غیر فعال ہو گئے';
-
-  @override
-  String get bulkActivate => 'منتخب کو فعال کریں';
-
-  @override
-  String get bulkDeactivate => 'منتخب کو غیر فعال کریں';
-
-  @override
-  String get bulkDelete => 'منتخب کو حذف کریں';
-
-  @override
-  String selectedCount(int count) {
-    return '$count منتخب';
-  }
-
-  @override
-  String get inOut => 'ان / آؤٹ';
-
-  @override
-  String get monthlySummary => 'ماہانہ خلاصہ';
-
-  @override
-  String get todaysInOut => 'آج کا ان / آؤٹ';
-
-  @override
-  String get todaysEntries => 'آج کی اندراجات';
-
-  @override
-  String get noEntriesToday => 'آج کوئی اندراج نہیں';
-
-  @override
-  String get addFirstEntry => 'اوپر اپنا پہلا ان یا آؤٹ شامل کریں';
-
-  @override
-  String get inEarned => 'ان (کمایا)';
-
-  @override
-  String get outSpent => 'آؤٹ (خرچ)';
-
-  @override
-  String get category => 'زمرہ';
-
-  @override
-  String get amountSar => 'رقم (ریال)';
-
-  @override
-  String get amountMustBePositive => 'رقم صفر سے زیادہ ہونی چاہیے۔';
-
-  @override
-  String get remarksOptional => 'ریمارکس (اختیاری)';
-
-  @override
-  String get saving => 'محفوظ ہو رہا ہے...';
+  String get addCompany => 'کمپنی شامل کریں';
 
   @override
   String get addEarning => 'کمائی شامل کریں';
@@ -859,694 +42,473 @@ class AppLocalizationsUr extends AppLocalizations {
   String get addExpense => 'خرچہ شامل کریں';
 
   @override
-  String get enterAmount => 'رقم درج کریں۔';
+  String get addFirstEntry => 'اوپر اپنا پہلا ان یا آؤٹ شامل کریں';
 
   @override
-  String get enterValidAmount => 'درست مثبت رقم درج کریں۔';
+  String get addServiceFirst =>
+      'جمع کرنے سے پہلے کم از کم ایک اے سی خدمت شامل کریں۔';
 
   @override
-  String get earned => 'ان';
+  String get addTechnician => 'ٹیکنیشن شامل کریں';
 
   @override
-  String get spent => 'آؤٹ';
+  String get addUnit => 'یونٹ شامل کریں';
 
   @override
-  String get profit => 'منافع';
+  String get additionalCharges => 'اضافی چارجز';
 
   @override
-  String get loss => 'نقصان';
+  String get all => 'سب';
 
   @override
-  String get newestFirst => 'نئے پہلے';
+  String get allJobs => 'تمام جابز';
 
   @override
-  String get oldestFirst => 'پرانے پہلے';
+  String get allTechs => 'تمام تکنیکار';
 
   @override
-  String get copyInvoice => 'انوائس نمبر کاپی کریں';
+  String get amountSar => 'رقم (ریال)';
 
   @override
-  String get viewInHistory => 'تاریخ میں دیکھیں';
+  String get appName => 'ایئر کنڈیشنر تکنیکی ماہرین';
 
   @override
-  String get invoiceCopied => 'انوائس نمبر کاپی ہو گیا!';
+  String get appearance => 'ظاہری شکل';
 
   @override
-  String get newJob => 'نیا کام';
+  String get apply => 'لاگو کریں';
 
   @override
-  String get submitAJob => 'کام جمع کریں';
-
-  @override
-  String get sharedInstall => 'شیئرڈ انسٹال';
-
-  @override
-  String get sharedInstallHint =>
-      'جب ایک ہی انوائس کئی ٹیکنیشنز میں تقسیم ہو تو اسے فعال کریں۔';
-
-  @override
-  String get sharedInstallMixHint =>
-      'انوائس کے کل یونٹس قسم کے مطابق درج کریں۔ ہر ٹیکنیشن اپنی مرضی کے مطابق اپنی یونٹ شیئر درج کرے گا۔ صرف ڈیلیوری برابر تقسیم ہوگی۔';
-
-  @override
-  String get flushOperationGuidanceTitle => 'آپ کو کون سا آپریشن چاہیے؟';
-
-  @override
-  String get flushOperationMigrationNote =>
-      'ون ٹائم مائیگریشن یا ہسٹریکل امپورٹ موجودہ ڈیٹا کو محفوظ رکھتا ہے اور پہلی بار ایکسل آن بورڈنگ کے لیے محفوظ انتخاب ہے۔';
-
-  @override
-  String get flushOperationReimportNote =>
-      'فلش پلس ری امپورٹ پہلے آپریشنل ڈیٹا حذف کرتا ہے۔ اسے صرف مکمل ری سیٹ یا جان بوجھ کر ازسرنو تعمیر کے لیے استعمال کریں۔';
-
-  @override
-  String get sharedInvoiceTotalUnits => 'انوائس کے کل یونٹس';
-
-  @override
-  String get sharedInstallLimitError =>
-      'آپ کے درج کردہ یونٹس انوائس کے کل یونٹس سے زیادہ ہیں۔';
-
-  @override
-  String get sharedInvoiceSplitUnits => 'انوائس سپلٹ یونٹس';
-
-  @override
-  String get sharedInvoiceWindowUnits => 'انوائس ونڈو یونٹس';
-
-  @override
-  String get sharedInvoiceFreestandingUnits => 'انوائس اسٹینڈنگ یونٹس';
-
-  @override
-  String get sharedTeamSize => 'مشترکہ ٹیم کی تعداد';
-
-  @override
-  String get sharedInvoiceDeliveryAmount => 'کل ڈیلیوری چارج (انوائس)';
-
-  @override
-  String get sharedDeliverySplitHint =>
-      'یہ ڈیلیوری رقم مشترکہ ٹیم میں برابر تقسیم ہوگی۔';
-
-  @override
-  String get sharedDeliverySplitInvalid =>
-      'مشترکہ ٹیم کی تعداد درج کریں تاکہ ڈیلیوری برابر تقسیم ہو سکے۔';
-
-  @override
-  String get invoiceConflictNeedsReview =>
-      'یہ انوائس کسی دوسری کمپنی میں بھی موجود ہے۔ منظوری سے پہلے جائزہ لیں۔';
-
-  @override
-  String invoiceConflictCompaniesLabel(String companies) {
-    return 'متصادم کمپنیاں: $companies';
-  }
-
-  @override
-  String get splits => 'اسپلٹ';
-
-  @override
-  String get windowAc => 'ونڈو';
-
-  @override
-  String get standing => 'اسٹینڈنگ';
-
-  @override
-  String get cassette => 'کیسیٹ';
-
-  @override
-  String get uninstalls => 'ان انسٹال';
-
-  @override
-  String get uninstallSplit => 'ان انسٹال سپلٹ';
-
-  @override
-  String get uninstallWindow => 'ان انسٹال ونڈو';
-
-  @override
-  String get uninstallStanding => 'ان انسٹال اسٹینڈنگ';
-
-  @override
-  String get jobStatus => 'کام کی حالت';
-
-  @override
-  String get jobsPerTechnician => 'فی ٹیکنیشن کام';
-
-  @override
-  String get technicians => 'ٹیکنیشنز';
-
-  @override
-  String get recentPending => 'حالیہ زیر التوا';
-
-  @override
-  String get invoice => 'انوائس';
-
-  @override
-  String get client => 'کلائنٹ';
-
-  @override
-  String get units => 'یونٹس';
-
-  @override
-  String get expensesSar => 'اخراجات (ریال)';
-
-  @override
-  String get status => 'حالت';
-
-  @override
-  String get sort => 'ترتیب';
-
-  @override
-  String get yourShare => 'آپ کا حصہ';
-
-  @override
-  String get installations => 'تنصیبات';
-
-  @override
-  String get earningsIn => 'آمدنی (ان)';
-
-  @override
-  String get expensesOut => 'اخراجات (آؤٹ)';
-
-  @override
-  String get netProfit => 'خالص منافع';
-
-  @override
-  String get earningsBreakdown => 'آمدنی کی تفصیل';
-
-  @override
-  String get expensesBreakdown => 'اخراجات کی تفصیل';
-
-  @override
-  String get installationsByType => 'قسم کے مطابق تنصیبات';
-
-  @override
-  String get january => 'جنوری';
-
-  @override
-  String get february => 'فروری';
-
-  @override
-  String get march => 'مارچ';
+  String get approved => 'منظور شدہ';
 
   @override
   String get april => 'اپریل';
 
   @override
-  String get may => 'مئی';
+  String get arabic => 'العربية';
 
   @override
-  String get june => 'جون';
-
-  @override
-  String get july => 'جولائی';
+  String get assigned => 'تفویض شدہ';
 
   @override
   String get august => 'اگست';
 
   @override
-  String get september => 'ستمبر';
+  String get authBackToSignIn => 'سائن اِن پر واپس جائیں';
 
   @override
-  String get october => 'اکتوبر';
+  String get authConfirmPasswordRequired => 'پاس ورڈ دوبارہ درج کریں';
 
   @override
-  String get november => 'نومبر';
+  String get authCreateAccount => 'اکاؤنٹ بنائیں';
 
   @override
-  String get december => 'دسمبر';
+  String get authForgotBody =>
+      'وہ ای میل درج کریں جس سے آپ نے اکاؤنٹ بنایا تھا، ہم آپ کو نیا پاس ورڈ بنانے کا لنک بھیجیں گے۔';
 
   @override
-  String get history => 'تاریخ';
+  String get authForgotPasswordLink => 'پاس ورڈ بھول گئے؟';
 
   @override
-  String get searchByClientOrInvoice => 'کلائنٹ یا انوائس سے تلاش کریں...';
+  String get authForgotTitle => 'اپنا پاس ورڈ ری سیٹ کریں';
 
   @override
-  String get searchByTechClientInvoice =>
-      'ٹیکنیشن، کلائنٹ، یا انوائس سے تلاش کریں...';
+  String get authHaveAccountPrompt => 'پہلے سے اکاؤنٹ ہے؟';
 
   @override
-  String get exportAsPdf => 'PDF کے طور پر برآمد';
+  String get authHidePassword => 'پاس ورڈ چھپائیں';
 
   @override
-  String nUnits(int count) {
-    return '$count یونٹس';
+  String get authLoginSubtitle =>
+      'اپنی جابز، انوائسز اور روزانہ حساب سنبھالنے کے لیے سائن اِن کریں۔';
+
+  @override
+  String get authNoAccountPrompt => 'AC Techs پر نئے ہیں؟';
+
+  @override
+  String get authNotVerifiedYet =>
+      'آپ کی ای میل کی ابھی تصدیق نہیں ہوئی۔ بھیجا گیا لنک کھولیں، پھر دوبارہ کوشش کریں۔';
+
+  @override
+  String get authRegisterSubtitle =>
+      'آپ کی جابز، ٹیکنیشنز اور انوائسز کے لیے ایک نجی اکاؤنٹ۔ آپ کا ڈیٹا صرف آپ دیکھ سکتے ہیں۔';
+
+  @override
+  String get authRegisterTitle => 'اپنا اکاؤنٹ بنائیں';
+
+  @override
+  String authResendIn(int seconds) {
+    return '$seconds سیکنڈ بعد دوبارہ بھیجیں';
   }
 
   @override
-  String activeOfTotal(int active, int total) {
-    return '$active / $total فعال';
+  String get authResendVerification => 'تصدیقی ای میل دوبارہ بھیجیں';
+
+  @override
+  String get authResetSendAgain => 'ای میل نہیں ملی؟ دوبارہ بھیجیں';
+
+  @override
+  String get authSendResetLink => 'ری سیٹ لنک بھیجیں';
+
+  @override
+  String get authShowPassword => 'پاس ورڈ دکھائیں';
+
+  @override
+  String get authTermsNote =>
+      'اکاؤنٹ بنا کر آپ ہماری پرائیویسی پالیسی سے اتفاق کرتے ہیں۔';
+
+  @override
+  String get authUseDifferentAccount =>
+      'سائن آؤٹ کریں اور دوسری ای میل استعمال کریں';
+
+  @override
+  String authVerificationSent(String email) {
+    return 'نئی تصدیقی ای میل $email پر بھیج دی گئی ہے۔';
   }
 
   @override
-  String get exportToPdf => 'PDF میں برآمد';
+  String get authVerifiedButton => 'میں نے ای میل کی تصدیق کر لی ہے';
 
   @override
-  String get exportToExcel => 'ایکسل میں برآمد';
+  String get authVerifyAutoCheck =>
+      'ای میل کی تصدیق ہوتے ہی ایپ خود بخود آگے بڑھ جائے گی۔';
 
   @override
-  String get reportPreset => 'رپورٹ پری سیٹ';
-
-  @override
-  String get byTechnician => 'ٹیکنیشن کے مطابق';
-
-  @override
-  String get uninstallRateBreakdown => 'ان انسٹال ریٹ بریک ڈاؤن';
-
-  @override
-  String exportReady(int count) {
-    return 'برآمد تیار! $count جابز ایکسل میں برآمد ہوئیں۔';
+  String authVerifyBody(String email) {
+    return 'ہم نے $email پر تصدیقی لنک بھیجا ہے۔ اکاؤنٹ فعال کرنے کے لیے لنک کھولیں، پھر یہاں واپس آئیں۔';
   }
 
   @override
-  String get couldNotExport => 'برآمد فائل نہیں بن سکی۔ دوبارہ کوشش کریں۔';
+  String get authVerifySpamHint =>
+      'ای میل نہیں ملی؟ اپنا اسپام یا جنک فولڈر دیکھیں۔';
 
   @override
-  String get appSubtitle => 'ٹیکنیشن مینیجمنٹ سسٹم';
+  String get authVerifyTitle => 'اپنی ای میل کی تصدیق کریں';
 
   @override
-  String get resetPassword => 'پاس ورڈ ری سیٹ';
+  String get billingAddItem => 'آئٹم شامل کریں';
 
   @override
-  String passwordResetSent(String email) {
-    return '$email پر پاس ورڈ ری سیٹ ای میل بھیج دی گئی';
+  String get billingAmountPaid => 'ادا شدہ';
+
+  @override
+  String get billingBalanceDue => 'بقایا رقم';
+
+  @override
+  String get billingCustomerNameLabel => 'کسٹمر کا نام';
+
+  @override
+  String get billingCustomerNameRequired => 'کسٹمر کا نام درج کریں۔';
+
+  @override
+  String get billingCustomerSection => 'گاہک';
+
+  @override
+  String get billingDisclaimer =>
+      'AC Techs زاٹکا سے تصدیق شدہ ای-انوائسنگ حل نہیں ہے۔ دستاویزات فیز 1 سطح کی ہیں؛ VAT رجسٹریشن کی حیثیت اور شرحوں کی ذمہ داری آپ پر ہے۔';
+
+  @override
+  String get billingDiscountTotal => 'رعایت';
+
+  @override
+  String get billingDraftSaved => 'مسودہ محفوظ ہو گیا';
+
+  @override
+  String get billingEmptyTitle => 'ابھی کوئی دستاویز نہیں';
+
+  @override
+  String get billingIntakeSearchHint => 'نام، فون یا انوائس نمبر تلاش کریں';
+
+  @override
+  String get billingIssue => 'جاری کریں';
+
+  @override
+  String get billingIssueDateLabel => 'تاریخ اجراء';
+
+  @override
+  String get billingIssuedMessage => 'دستاویز جاری ہو گئی';
+
+  @override
+  String get billingItemDescription => 'تفصیل';
+
+  @override
+  String get billingItemDiscount => 'رعایت';
+
+  @override
+  String get billingItemQuantity => 'مقدار';
+
+  @override
+  String get billingItemUnitPrice => 'فی یونٹ قیمت';
+
+  @override
+  String get billingItemVatRate => 'VAT %';
+
+  @override
+  String get billingItemsInvalid => 'آئٹمز کی مقدار اور رقوم درست کریں۔';
+
+  @override
+  String get billingItemsSection => 'آئٹمز';
+
+  @override
+  String get billingKindCashReceipt => 'نقد رسید';
+
+  @override
+  String get billingKindCreditNote => 'کریڈٹ نوٹ';
+
+  @override
+  String get billingKindDebitNote => 'ڈیبٹ نوٹ';
+
+  @override
+  String get billingKindNonVatInvoice => 'انوائس (بغیر VAT)';
+
+  @override
+  String get billingKindSimplifiedInvoice => 'سادہ ٹیکس انوائس';
+
+  @override
+  String get billingKindTaxInvoice => 'ٹیکس انوائس';
+
+  @override
+  String get billingNoMatches => 'ان فلٹرز سے کوئی دستاویز نہیں ملی';
+
+  @override
+  String get billingNotFound => 'یہ دستاویز موجود نہیں یا ہٹا دی گئی ہے۔';
+
+  @override
+  String get billingNoteLabel => 'نوٹ (اختیاری)';
+
+  @override
+  String get billingOpenInvoiceProfile => 'انوائس پروفائل کھولیں';
+
+  @override
+  String get billingQrTitle => 'ZATCA QR کوڈ';
+
+  @override
+  String get billingReasonLabel => 'وجہ';
+
+  @override
+  String get billingRemoveItem => 'آئٹم ہٹائیں';
+
+  @override
+  String get billingSaveDraft => 'مسودہ محفوظ کریں';
+
+  @override
+  String get billingSellerSection => 'فروخت کنندہ';
+
+  @override
+  String get billingSetupAddressSection => 'پتہ';
+
+  @override
+  String get billingSetupBuildingInvalid => '4 ہندسے درج کریں';
+
+  @override
+  String get billingSetupBuildingLabel => 'عمارت نمبر';
+
+  @override
+  String get billingSetupBusinessNameArLabel => 'کاروبار کا نام (عربی)';
+
+  @override
+  String get billingSetupBusinessNameEnLabel => 'کاروبار کا نام (انگریزی)';
+
+  @override
+  String get billingSetupBusinessNameRequired => 'کاروبار کا نام درج کریں';
+
+  @override
+  String get billingSetupBusinessSection => 'کاروبار';
+
+  @override
+  String get billingSetupCityArLabel => 'شہر (عربی)';
+
+  @override
+  String get billingSetupCityLabel => 'شہر';
+
+  @override
+  String get billingSetupContactSection => 'رابطہ';
+
+  @override
+  String get billingSetupCrNumberLabel => 'کمرشل رجسٹریشن (CR) نمبر';
+
+  @override
+  String billingSetupCrValue(String number) {
+    return 'CR $number';
   }
 
   @override
-  String confirmDeleteUser(String name) {
-    return '$name کو غیر فعال کیا جائے گا اور وہ سائن ان نہیں کر سکیں گے۔ جاری رکھیں؟';
+  String get billingSetupDistrictArLabel => 'ضلع / محلہ (عربی)';
+
+  @override
+  String get billingSetupDistrictLabel => 'ضلع / محلہ';
+
+  @override
+  String get billingSetupFooterArLabel => 'فوٹر (عربی)';
+
+  @override
+  String get billingSetupFooterEnLabel => 'فوٹر (انگریزی)';
+
+  @override
+  String get billingSetupFooterSection => 'انوائس فوٹر';
+
+  @override
+  String get billingSetupInvoicePrefixLabel => 'انوائس پری فکس';
+
+  @override
+  String get billingSetupLogoNote =>
+      'انوائس کا لوگو سیٹنگز میں آپ کی کاروباری برانڈنگ سے لیا جاتا ہے۔ موجودہ پلان پر لوگو کلاؤڈ میں اپ لوڈ نہیں ہو سکتا۔';
+
+  @override
+  String get billingSetupNextNumberInvalid => '1 یا زیادہ درج کریں';
+
+  @override
+  String get billingSetupNextNumberLabel => 'اگلا نمبر';
+
+  @override
+  String get billingSetupNumberingHint =>
+      'نمبر ترتیب وار بغیر وقفے کے جاری ہوتے ہیں۔ اگلا نمبر کم کرنے سے نمبر دہرائے جا سکتے ہیں۔';
+
+  @override
+  String get billingSetupNumberingSection => 'دستاویز نمبرنگ';
+
+  @override
+  String get billingSetupPostalInvalid => '5 ہندسے درج کریں';
+
+  @override
+  String get billingSetupPostalLabel => 'پوسٹل کوڈ';
+
+  @override
+  String get billingSetupPrefixRequired => 'پری فکس درج کریں';
+
+  @override
+  String billingSetupPreviewNextInvoice(String number) {
+    return 'اگلی انوائس: $number';
   }
 
   @override
-  String get addMoreEarning => '+ مزید کمائی شامل کریں';
+  String get billingSetupPreviewSection => 'ہیڈر کا پیش منظر';
 
   @override
-  String get addMoreExpense => '+ مزید خرچہ شامل کریں';
+  String get billingSetupProfileSaved => 'انوائس پروفائل محفوظ ہو گیا';
 
   @override
-  String get companies => 'کمپنیاں';
+  String get billingSetupProfileTitle => 'انوائس پروفائل';
 
   @override
-  String get addCompany => 'کمپنی شامل کریں';
+  String get billingSetupStreetArLabel => 'گلی / سڑک (عربی)';
 
   @override
-  String get editCompany => 'کمپنی میں ترمیم';
+  String get billingSetupStreetLabel => 'گلی / سڑک';
 
   @override
-  String get companyName => 'کمپنی کا نام';
+  String get billingSetupVatInvalid =>
+      '15 ہندسے درج کریں جو 3 سے شروع اور 3 پر ختم ہوں';
 
   @override
-  String get ambiguousCompanyName => 'Aeonis Labs';
+  String get billingSetupVatNumberLabel => 'VAT نمبر';
 
   @override
-  String get companyPhoneNumber => 'کمپنی کا فون نمبر';
+  String get billingSetupVatRateInvalid => '0 اور 100 کے درمیان شرح درج کریں';
 
   @override
-  String get invoicePrefix => 'انوائس پریفکس';
+  String get billingSetupVatRateLabel => 'طے شدہ VAT شرح (%)';
 
   @override
-  String get invoiceSuffix => 'انوائس نمبر';
+  String get billingSetupVatRegistered => 'VAT رجسٹرڈ';
 
   @override
-  String get selectCompany => 'کمپنی منتخب کریں';
+  String get billingSetupVatRegisteredHint =>
+      'VAT کے اطلاق کے ساتھ ٹیکس انوائسز جاری کریں';
 
   @override
-  String get companySelectionRequired =>
-      'جما کرنے سے پہلے کمپنی منتخب کریں apply۔';
+  String get billingSetupVatSection => 'VAT';
 
   @override
-  String get noCompany => 'کوئی کمپنی نہیں';
-
-  @override
-  String get noCompaniesYet => 'ابھی تک کوئی کمپنی شامل نہیں کی گئی';
-
-  @override
-  String get editProfile => 'پروفائل تبدیل کریں';
-
-  @override
-  String get changeYourName => 'اپنا نام تبدیل کریں';
-
-  @override
-  String get profileUpdated => 'پروفائل کامیابی سے اپ ڈیٹ ہو گیا!';
-
-  @override
-  String get companyCreated => 'کمپنی کامیابی سے بن گئی!';
-
-  @override
-  String get companyUpdated => 'کمپنی کامیابی سے اپ ڈیٹ ہو گئی!';
-
-  @override
-  String get companyActivated => 'کمپنی فعال ہو گئی';
-
-  @override
-  String get companyDeactivated => 'کمپنی غیر فعال ہو گئی';
-
-  @override
-  String get manageLogoAndBranding => 'لوگو اور برانڈنگ مینیج کریں';
-
-  @override
-  String get editOwnCompanyBranding => 'بلڈر برانڈنگ تبدیل کریں';
-
-  @override
-  String get manageClientCompanyBranding => 'کلائنٹ کمپنی برانڈنگ مینیج کریں';
-
-  @override
-  String get ownCompanyBrandingUpdated =>
-      'بلڈر برانڈنگ کامیابی سے اپ ڈیٹ ہو گئی!';
-
-  @override
-  String get workExpenses => 'کام کے اخراجات';
-
-  @override
-  String get homeExpenses => 'گھر کے اخراجات';
-
-  @override
-  String get importHistoryData => 'پرانا ڈیٹا امپورٹ کریں';
-
-  @override
-  String get importHistoryDataSubtitle =>
-      'ٹیکنیشن آئی ڈی/ای میل/نام کے مطابق پچھلا انسٹالیشن ڈیٹا امپورٹ کرنے کے لیے ایک یا زیادہ ایکسل فائلیں اپ لوڈ کریں۔';
-
-  @override
-  String get uploadExcel => 'ایکسل اپ لوڈ کریں';
-
-  @override
-  String get importDropFilesTitle => 'Excel فائلیں یہاں ڈریگ اینڈ ڈراپ کریں';
-
-  @override
-  String get importDropFilesSubtitle =>
-      '.xlsx اور .xls فائلیں سپورٹڈ ہیں، یا ایکسل اپ لوڈ بٹن استعمال کریں۔';
-
-  @override
-  String get importUnsupportedFileType =>
-      'صرف Excel کی .xlsx یا .xls فائلیں سپورٹڈ ہیں۔';
-
-  @override
-  String get deleteSourceAfterImport =>
-      'امپورٹ کے بعد سورس فائل حذف کریں (جہاں ممکن ہو)';
-
-  @override
-  String get importInProgress => 'امپورٹ ہو رہا ہے...';
-
-  @override
-  String get importNoFileSelected => 'کوئی فائل منتخب نہیں کی گئی۔';
-
-  @override
-  String get importFailedNoRows => 'امپورٹ کے لیے کوئی درست قطار نہیں ملی۔';
-
-  @override
-  String importCompletedCount(int count) {
-    return '$count قطاریں امپورٹ ہوئیں';
+  String billingSetupVatValue(String number) {
+    return 'VAT $number';
   }
 
   @override
-  String importSkippedCount(int count) {
-    return '$count قطاریں اسکپ ہوئیں';
-  }
+  String get billingShareImage => 'HD تصویر شیئر کریں';
 
   @override
-  String importUnresolvedTechRows(int count) {
-    return '$count قطاریں اسکپ ہوئیں: ٹیکنیشن نہیں ملا';
-  }
+  String get billingSharePdf => 'PDF شیئر کریں';
 
   @override
-  String importRowsWithoutTechName(int count) {
-    return '$count قطاروں میں ٹیکنیشن کا نام موجود نہیں';
-  }
+  String get billingStatusDraft => 'مسودہ';
 
   @override
-  String importUniqueTechNamesCount(int count) {
-    return '$count منفرد ٹیکنیشن نام ملے';
-  }
+  String get billingStatusIssued => 'جاری شدہ';
 
   @override
-  String get importTopTechNamesLabel => 'زیادہ آنے والے ٹیکنیشن نام';
+  String get billingSubtotal => 'ذیلی کل';
 
   @override
-  String importProgressFile(int current, int total, String fileName) {
-    return 'امپورٹ ہو رہا ہے $current/$total: $fileName';
-  }
+  String get billingSupplyDateLabel => 'تاریخ فراہمی';
 
   @override
-  String importInstalledBreakdown(int split, int window, int freestanding) {
-    return 'انسٹال S/W/F: $split/$window/$freestanding';
-  }
+  String get billingTaxableAmount => 'قابلِ ٹیکس رقم';
 
   @override
-  String importUninstallBreakdown(
-    int split,
-    int window,
-    int freestanding,
-    int old,
-  ) {
-    return 'ان انسٹال S/W/F/O: $split/$window/$freestanding/$old';
-  }
+  String get billingTitle => 'بلنگ';
 
   @override
-  String get importSheetRowLimitExceeded =>
-      'قطاروں کی حد پوری ہو گئی؛ صرف پہلی 5000 قطاریں پروسیس کی گئیں۔';
+  String get billingVatAmount => 'VAT';
 
   @override
-  String get importTargetTechnician => 'ٹارگٹ ٹیکنیشن';
+  String get billingVatNumber => 'VAT نمبر';
 
   @override
-  String get importTargetTechnicianRequired =>
-      'وہ ٹیکنیشن منتخب کریں جس کے اکاؤنٹ میں یہ تاریخی ڈیٹا ڈالنا ہے۔';
+  String get billingVatProfileBody =>
+      'ٹیکس اور سادہ انوائسز جاری کرنے سے پہلے انوائس پروفائل میں درست VAT نمبر درکار ہے۔';
 
   @override
-  String get importTechnicianKeyword => 'سورس ٹیکنیشن فلٹر';
+  String get billingWalkInCustomer => 'واک اِن گاہک';
 
   @override
-  String get importTechnicianKeywordHint => 'مثال: نام، ای میل، یا uid';
+  String get bracketLabel => 'بریکٹ';
 
   @override
-  String get importTechnicianKeywordHelp =>
-      'صرف وہ قطاریں امپورٹ ہوں گی جن میں ٹیکنیشن کا نام، ای میل، یا آئی ڈی اس متن سے میچ کرے۔';
+  String get brackets => 'بریکٹس';
 
   @override
-  String get importKeywordRequired =>
-      'غلطی سے بڑی درآمد سے بچنے کے لیے برائے کرم ٹیکنیشن کی طرف سے فلٹر کریں۔';
+  String get call => 'کال';
 
   @override
-  String get importBundledTemplates => 'بنڈل شدہ تاریخی ٹیمپلیٹس امپورٹ کریں';
+  String get cancel => 'منسوخ';
 
   @override
-  String get importBundledTemplatesMissing =>
-      'ایپ پیکیج میں کوئی بنڈل شدہ تاریخی ٹیمپلیٹ نہیں ملا۔';
+  String get cancelled => 'منسوخ';
 
   @override
-  String get dangerZone => 'خطرناک علاقہ';
+  String get capsLockWarning =>
+      'Caps Lock آن ہے۔ پاس ورڈ بڑے اور چھوٹے حروف کو الگ سمجھتے ہیں۔';
 
   @override
-  String get flushDatabase => 'ڈیٹا بیس فلش کریں';
+  String get cassette => 'کیسیٹ';
 
   @override
-  String get flushDatabaseSubtitle =>
-      'تمام ڈیٹا صاف کر کے نئے سرے سے شروع کریں';
-
-  @override
-  String get normalizeStoredInvoices => 'پرانے انوائس نارملائز کریں';
-
-  @override
-  String get normalizeStoredInvoicesSubtitle =>
-      'مکمل فلش کے بغیر محفوظ شدہ انوائس نمبرز سے کمپنی پریفکس ہٹا کر لیجرز دوبارہ بنائیں۔';
-
-  @override
-  String get normalizeStoredInvoicesDescription =>
-      'یہ ایک مرتبہ چلنے والی مائیگریشن محفوظ شدہ job invoices کو درست کرتی ہے، shared group keys کو تازہ کرتی ہے، اور operational data حذف کیے بغیر invoice claims دوبارہ بناتی ہے۔';
-
-  @override
-  String get normalizeStoredInvoicesAction => 'مائیگریشن چلائیں';
-
-  @override
-  String normalizeStoredInvoicesSuccess(int jobs, int conflicts) {
-    return 'انوائس مائیگریشن مکمل ہو گئی۔ $jobs jobs اپ ڈیٹ ہوئیں اور $conflicts متصادم invoice groups نشان زد ہوئے۔';
-  }
-
-  @override
-  String get flushScope => 'فلش اسکوپ';
-
-  @override
-  String get flushAllData => 'تمام ڈیٹا';
-
-  @override
-  String get flushOnlySelectedTechnician =>
-      'صرف منتخب ٹیکنیشن کا ڈیٹا (کام اور ان/آؤٹ) فلش ہوگا۔';
-
-  @override
-  String get flushStep1Title => 'مرحلہ 1 از 2 — ارادے کی تصدیق';
-
-  @override
-  String get flushStep2Title => 'مرحلہ 2 از 2 — حتمی تصدیق';
-
-  @override
-  String get flushWarningIntro =>
-      'آپ درج ذیل ڈیٹا کو مستقل طور پر حذف کرنے والے ہیں:';
-
-  @override
-  String get flushItemJobs => 'تمام کام کے ریکارڈ';
-
-  @override
-  String get flushItemExpenses => 'تمام اخراجات اور آمدنی کے ریکارڈ';
-
-  @override
-  String get flushItemCompanies => 'تمام کمپنی ریکارڈ';
-
-  @override
-  String get flushItemUsers => 'تمام غیر ایڈمن صارف اکاؤنٹس';
-
-  @override
-  String get flushItemUsersOptional => 'غیر ایڈمن صارف اکاؤنٹس (اختیاری)';
-
-  @override
-  String get flushAdminKept => 'ایڈمن اکاؤنٹس محفوظ رہیں گے۔';
-
-  @override
-  String flushProceedIn(int seconds) {
-    return '$seconds سیکنڈ میں آگے بڑھیں';
-  }
-
-  @override
-  String get flushProceed => 'مرحلہ 2 کی طرف بڑھیں';
-
-  @override
-  String get flushEnterPassword => 'تصدیق کے لیے اپنا ایڈمن پاس ورڈ درج کریں';
-
-  @override
-  String flushConfirmIn(int seconds) {
-    return '$seconds سیکنڈ میں تصدیق کریں';
-  }
-
-  @override
-  String get flushConfirm => 'ڈیٹا بیس فلش کریں';
-
-  @override
-  String get flushInProgress => 'ڈیٹا بیس فلش ہو رہی ہے…';
-
-  @override
-  String get flushDeleteUsersOption => 'ٹیکنیشن/یوزر اکاؤنٹس بھی حذف کریں';
-
-  @override
-  String get flushDeleteUsersHelp =>
-      'فعال کرنے پر تمام غیر ایڈمن صارف ڈاکیومنٹس مستقل طور پر حذف ہو جائیں گے۔';
-
-  @override
-  String get flushDeleteUsersEnabledWarning =>
-      'یوزر حذف کرنا فعال ہے۔ اس فلش کے دوران تمام ٹیکنیشن اور دیگر غیر ایڈمن صارف ریکارڈ مستقل طور پر حذف ہو جائیں گے۔';
-
-  @override
-  String get flushSuccess => 'ڈیٹا بیس فلش ہو گئی۔ نئے سرے سے شروع ہو رہے ہیں۔';
-
-  @override
-  String get flushFailed =>
-      'فلش ناکام ہوا۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔';
-
-  @override
-  String get flushRequiresInternetMessage =>
-      'ایڈمن پاس ورڈ ویریفائی کرنے اور ڈیٹا محفوظ طریقے سے فلش کرنے کے لیے لائیو انٹرنیٹ کنکشن ضروری ہے۔';
-
-  @override
-  String get flushPhaseVerifyingPassword =>
-      'ایڈمن پاس ورڈ ویریفائی ہو رہا ہے...';
-
-  @override
-  String get flushPhaseCheckingConnection => 'لائیو کنکشن چیک ہو رہا ہے...';
-
-  @override
-  String get flushPhaseScanningData => 'متاثرہ ریکارڈز اسکین ہو رہے ہیں...';
-
-  @override
-  String get flushPhaseDeletingOperationalData =>
-      'جابز اور آپریشنل ریکارڈز حذف ہو رہے ہیں...';
-
-  @override
-  String get flushPhaseDeletingDerivedData =>
-      'شیئرڈ ایگریگیٹس اور انوائس لیجرز حذف ہو رہے ہیں...';
-
-  @override
-  String get flushPhaseDeletingCompanies => 'کمپنیاں حذف ہو رہی ہیں...';
-
-  @override
-  String get flushPhaseArchivingUsers =>
-      'غیر ایڈمن یوزرز آرکائیو ہو رہے ہیں...';
-
-  @override
-  String get flushPhaseRebuildingDerivedData =>
-      'انوائس لیجرز اور شیئرڈ ٹوٹلز دوبارہ بن رہے ہیں...';
-
-  @override
-  String get flushPhaseClearingLocalCache =>
-      'لوکل cache reset شیڈول ہو رہا ہے...';
-
-  @override
-  String get flushPhaseRefreshingAppData => 'ایپ ڈیٹا ریفریش ہو رہا ہے...';
-
-  @override
-  String flushProgressStep(int current, int total) {
-    return 'مرحلہ $current از $total';
-  }
-
-  @override
-  String get flushWrongPassword => 'غلط پاس ورڈ۔ دوبارہ کوشش کریں۔';
-
-  @override
-  String get currentBuild => 'موجودہ بلڈ';
-
-  @override
-  String get updateRequiredTitle => 'اپ ڈیٹ ضروری ہے';
-
-  @override
-  String updateRequiredBody(int build) {
-    return 'آپ کی ایپ بلڈ ($build) اب سپورٹ نہیں ہے۔ جاری رکھنے کے لیے تازہ APK انسٹال کریں۔';
-  }
-
-  @override
-  String get updateRequiredLoading => 'ایپ ورژن چیک ہو رہا ہے...';
-
-  @override
-  String get iUpdatedRefresh => 'میں نے اپ ڈیٹ کر لیا - ریفریش';
-
-  @override
-  String get catSplitAc => 'اسپلٹ اے سی';
-
-  @override
-  String get catWindowAc => 'ونڈو اے سی';
-
-  @override
-  String get catFreestandingAc => 'فری اسٹینڈنگ اے سی';
+  String get catBreadRoti => 'روٹی / بریڈ';
 
   @override
   String get catCassetteAc => 'کیسیٹ اے سی';
 
   @override
-  String get catUninstallOldAc => 'ان انسٹالیشن (پرانا اے سی)';
+  String get catChicken => 'چکن';
+
+  @override
+  String get catCookingOil => 'کوکنگ آئل';
+
+  @override
+  String get catDuctAc => 'ڈکٹ اے سی';
 
   @override
   String get catFood => 'کھانا';
 
   @override
-  String get catPetrol => 'پٹرول';
-
-  @override
-  String get catPipes => 'پائپس';
-
-  @override
-  String get catTools => 'اوزار';
-
-  @override
-  String get catTape => 'ٹیپ';
-
-  @override
-  String get catInsulation => 'انسولیشن';
+  String get catFreestandingAc => 'فری اسٹینڈنگ اے سی';
 
   @override
   String get catGas => 'گیس';
 
   @override
-  String get catOtherConsumables => 'دیگر سامان';
-
-  @override
   String get catHouseRent => 'مکان کا کرایہ';
-
-  @override
-  String get catOther => 'دیگر';
 
   @override
   String get catInstalledBracket => 'بریکٹ لگایا';
@@ -1555,10 +517,37 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catInstalledExtraPipe => 'اضافی پائپ لگایا';
 
   @override
-  String get catOldAcRemoval => 'پرانا اے سی اتارا';
+  String get catInsulation => 'انسولیشن';
+
+  @override
+  String get catMeat => 'گوشت';
+
+  @override
+  String get catMilk => 'دودھ';
 
   @override
   String get catOldAcInstallation => 'پرانا اے سی لگایا';
+
+  @override
+  String get catOldAcRemoval => 'پرانا اے سی اتارا';
+
+  @override
+  String get catOther => 'دیگر';
+
+  @override
+  String get catOtherConsumables => 'دیگر سامان';
+
+  @override
+  String get catOtherGroceries => 'دیگر کریانہ';
+
+  @override
+  String get catPetrol => 'پٹرول';
+
+  @override
+  String get catPipes => 'پائپس';
+
+  @override
+  String get catRice => 'چاول';
 
   @override
   String get catSoldOldAc => 'پرانا اے سی بیچا';
@@ -1567,103 +556,204 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catSoldScrap => 'کباڑ بیچا';
 
   @override
-  String get catBreadRoti => 'روٹی / بریڈ';
+  String get catSpices => 'مصالحہ جات';
 
   @override
-  String get catMeat => 'گوشت';
-
-  @override
-  String get catChicken => 'چکن';
-
-  @override
-  String get catTea => 'چائے';
+  String get catSplitAc => 'اسپلٹ اے سی';
 
   @override
   String get catSugar => 'چینی';
 
   @override
-  String get catRice => 'چاول';
+  String get catTape => 'ٹیپ';
+
+  @override
+  String get catTea => 'چائے';
+
+  @override
+  String get catTools => 'اوزار';
+
+  @override
+  String get catUninstallOldAc => 'ان انسٹالیشن (پرانا اے سی)';
 
   @override
   String get catVegetables => 'سبزیاں';
 
   @override
-  String get catCookingOil => 'کوکنگ آئل';
+  String get catWindowAc => 'ونڈو اے سی';
 
   @override
-  String get catMilk => 'دودھ';
-
-  @override
-  String get catSpices => 'مصالحہ جات';
-
-  @override
-  String get catOtherGroceries => 'دیگر کریانہ';
-
-  @override
-  String get passwordResetConfirmTitle => 'پاس ورڈ ری سیٹ؟';
-
-  @override
-  String passwordResetConfirmBody(String email) {
-    return '$email پر ری سیٹ لنک بھیجا جائے گا۔ جاری رکھیں؟';
-  }
-
-  @override
-  String get passwordResetEmailSentTitle => 'ای میل بھیج دی گئی';
-
-  @override
-  String passwordResetEmailSentBody(String email) {
-    return '$email پر ری سیٹ لنک بھیج دیا گیا ہے۔\n\nبراہ کرم اپنا ان باکس چیک کریں۔ اگر چند منٹوں میں نظر نہ آئے تو اسپیم یا جنک فولڈر دیکھیں۔\n\nلنک 1 گھنٹے میں ختم ہو جائے گا۔';
-  }
-
-  @override
-  String get passwordResetNetworkError =>
-      'انٹرنیٹ کنکشن نہیں ہے۔ براہ کرم کنکٹ کریں اور دوبارہ کوشش کریں۔';
-
-  @override
-  String get passwordResetRateLimit =>
-      'بہت زیادہ ری سیٹ درخواستیں۔ براہ کرم چند منٹ انتظار کریں اور دوبارہ کوشش کریں۔';
-
-  @override
-  String get capsLockWarning =>
-      'Caps Lock آن ہے۔ پاس ورڈ بڑے اور چھوٹے حروف کو الگ سمجھتے ہیں۔';
-
-  @override
-  String get passwordManagerHint =>
-      'سائن اِن کے بعد آپ کا براؤزر یا ڈیوائس یہ پاس ورڈ محفوظ کر سکتا ہے۔';
-
-  @override
-  String get send => 'بھیجیں';
-
-  @override
-  String get changeEmail => 'ای میل تبدیل کریں';
+  String get category => 'زمرہ';
 
   @override
   String get changePassword => 'پاس ورڈ تبدیل کریں';
 
   @override
-  String get currentPassword => 'موجودہ پاس ورڈ';
+  String get clearFilters => 'فلٹر صاف کریں';
 
   @override
-  String get newPassword => 'نیا پاس ورڈ';
+  String get client => 'کلائنٹ';
 
   @override
-  String get confirmNewPassword => 'نئے پاس ورڈ کی تصدیق';
+  String get clientContact => 'کلائنٹ کا رابطہ';
 
   @override
-  String get passwordsDoNotMatch => 'پاس ورڈ ایک جیسے نہیں ہیں۔';
+  String get clientName => 'کلائنٹ کا نام';
 
   @override
-  String get emailUpdated => 'ای میل کامیابی سے اپ ڈیٹ ہو گئی۔';
+  String get clientPhone => 'کلائنٹ فون نمبر';
 
   @override
-  String get emailChangeVerificationSent =>
-      'تصدیقی ای میل بھیج دی گئی ہے۔ نئی ای میل کی تصدیق کے لیے ان باکس کھولیں۔';
+  String get closed => 'بند';
 
   @override
-  String get passwordUpdated => 'پاس ورڈ کامیابی سے اپ ڈیٹ ہو گیا۔';
+  String get companies => 'کمپنیاں';
+
+  @override
+  String get companiesDayInvalid => '1 سے 31 تک کا دن درج کریں';
+
+  @override
+  String get companiesEmpty => 'ابھی کوئی کمپنی نہیں';
+
+  @override
+  String get companiesEmptyHint =>
+      'وہ کمپنیاں شامل کریں جن کی انوائسز پر آپ تنصیب کرتے ہیں۔';
+
+  @override
+  String get companiesNameRequired => 'کمپنی کا نام درج کریں';
+
+  @override
+  String get companiesNoMatch => 'آپ کی تلاش سے کوئی کمپنی نہیں ملی';
+
+  @override
+  String get company => 'کمپنی';
+
+  @override
+  String get companyActivated => 'کمپنی فعال ہو گئی';
+
+  @override
+  String get companyCreated => 'کمپنی کامیابی سے بن گئی!';
+
+  @override
+  String get companyDeactivated => 'کمپنی غیر فعال ہو گئی';
+
+  @override
+  String get companyFieldLoadError => 'کمپنیاں لوڈ نہیں ہو سکیں';
+
+  @override
+  String get companyLogo => 'کمپنی لوگو';
+
+  @override
+  String get companyName => 'کمپنی کا نام';
+
+  @override
+  String get companyUpdated => 'کمپنی کامیابی سے اپ ڈیٹ ہو گئی!';
+
+  @override
+  String get completed => 'مکمل';
+
+  @override
+  String get confirm => 'تصدیق';
+
+  @override
+  String get confirmPassword => 'پاس ورڈ کی تصدیق کریں';
+
+  @override
+  String get contactLabel => 'رابطہ';
+
+  @override
+  String get copyDetails => 'تفصیلات کاپی کریں';
+
+  @override
+  String get couldNotExport => 'برآمد فائل نہیں بن سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get currentBuild => 'موجودہ بلڈ';
+
+  @override
+  String get dangerZone => 'خطرناک علاقہ';
+
+  @override
+  String get dashboard => 'ڈیش بورڈ';
+
+  @override
+  String get date => 'تاریخ';
+
+  @override
+  String get deactivate => 'غیر فعال کریں';
+
+  @override
+  String get december => 'دسمبر';
+
+  @override
+  String get delete => 'حذف کریں';
+
+  @override
+  String get deleteInstallRecord => 'تنصیب ریکارڈ حذف کریں؟';
+
+  @override
+  String get deleteWarning => 'یہ عمل واپس نہیں ہو سکتا۔';
+
+  @override
+  String get deliveryCharge => 'ڈیلیوری چارج';
+
+  @override
+  String get deliveryLabel => 'ڈیلیوری';
+
+  @override
+  String get detailsCopied => 'کام کی تفصیلات کاپی ہو گئیں۔';
+
+  @override
+  String get discardChangesMessage =>
+      'آپ کی غیر محفوظ تبدیلیاں موجود ہیں۔ کیا آپ یہ صفحہ چھوڑ کر انہیں ضائع کرنا چاہتے ہیں؟';
+
+  @override
+  String get discardChangesTitle => 'تبدیلیاں چھوڑ دیں؟';
+
+  @override
+  String get earned => 'ان';
+
+  @override
+  String get earningsBreakdown => 'آمدنی کی تفصیل';
+
+  @override
+  String get earningsIn => 'آمدنی (ان)';
+
+  @override
+  String get editCompany => 'کمپنی میں ترمیم';
 
   @override
   String get editEntry => 'اندراج میں ترمیم';
+
+  @override
+  String get editJob => 'جاب میں ترمیم کریں';
+
+  @override
+  String get editTechnician => 'ٹیکنیشن میں ترمیم';
+
+  @override
+  String get email => 'ای میل';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get enterAmount => 'رقم درج کریں۔';
+
+  @override
+  String get enterEmail => 'براہ کرم ای میل درج کریں';
+
+  @override
+  String get enterPassword => 'براہ کرم پاس ورڈ درج کریں';
+
+  @override
+  String get enterValidAmount => 'درست مثبت رقم درج کریں۔';
+
+  @override
+  String get enterValidEmail => 'براہ کرم درست ای میل درج کریں';
+
+  @override
+  String get enterValidQuantity => 'درست تعداد درج کریں۔';
 
   @override
   String get entriesSaved => 'اندراجات کامیابی سے محفوظ ہو گئیں۔';
@@ -1675,238 +765,470 @@ class AppLocalizationsUr extends AppLocalizations {
   String get entryUpdated => 'اندراج کامیابی سے اپ ڈیٹ ہو گیا۔';
 
   @override
-  String get selectPdfDateRange => 'PDF کی تاریخ کی حد منتخب کریں';
+  String get expenseNote => 'خرچے کی تفصیل';
 
   @override
-  String get pdfDateRangeMonthOnly =>
-      'براہ کرم منتخب مہینے کے اندر تاریخ کی حد منتخب کریں۔';
+  String get expenses => 'اخراجات';
 
   @override
-  String get exportTodayCompanyInvoices => 'آج کی کمپنی انوائسز PDF برآمد کریں';
+  String get expensesBreakdown => 'اخراجات کی تفصیل';
 
   @override
-  String get noInvoicesToday => 'آج کے لیے کوئی انوائس نہیں ملی۔';
+  String get expensesOut => 'اخراجات (آؤٹ)';
 
   @override
-  String get couldNotOpenSummary =>
-      'خلاصہ اسکرین نہیں کھل سکی۔ دوبارہ کوشش کریں۔';
+  String get export => 'ایکسپورٹ';
 
   @override
-  String get userDataLoading =>
-      'براہ کرم انتظار فرمائیں — آپ کا پروفائل لوڈ ہو رہا ہے...';
+  String get exportExcel => 'ایکسل میں ایکسپورٹ';
 
   @override
-  String get couldNotSubmitJob =>
-      'جمع نہیں ہو سکا۔ براہ کرم سائن آؤٹ کریں اور دوبارہ سائن ان کریں۔';
+  String get exportFailed => 'ایکسپورٹ فائل نہیں بن سکی۔ دوبارہ کوشش کریں۔';
 
   @override
-  String get loadingFailed => 'لوڈ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔';
+  String get exportPdf => 'PDF ایکسپورٹ';
 
   @override
-  String get invoiceSopTitle => 'انوائس SOP فلو';
+  String get exportToExcel => 'ایکسل میں برآمد';
 
   @override
-  String get excelStyleEntry => 'ایکسل اسٹائل انٹری';
+  String get exportToPdf => 'PDF میں برآمد';
 
   @override
-  String get descriptionLabel => 'تفصیل';
+  String get february => 'فروری';
 
   @override
-  String get invoiceSopStep1 => '1) تاریخ اور کمپنی منتخب کریں';
-
-  @override
-  String get invoiceSopStep2 => '2) انوائس، کلائنٹ اور رابطہ شامل کریں';
-
-  @override
-  String get invoiceSopStep3 => '3) اے سی یونٹس اور اضافی چارجز شامل کریں';
-
-  @override
-  String get invoiceSopStep4 => '4) ایڈمن منظوری کے لیے جمع کریں';
-
-  @override
-  String get jobsDetailsReport => 'ملازمتوں کی تفصیل رپورٹ';
-
-  @override
-  String get earningsReport => 'کمائی کی رپورٹ';
-
-  @override
-  String get expensesDetailedReport => 'اخراجات کی رپورٹ (کام اور گھر)';
-
-  @override
-  String get exportJobsAsExcel => 'ملازمتیں Excel میں نکالیں';
-
-  @override
-  String get exportJobsAsPdf => 'ملازمتیں PDF میں نکالیں';
-
-  @override
-  String get exportEarningsAsExcel => 'کمائی Excel میں نکالیں';
-
-  @override
-  String get exportEarningsAsPdf => 'کمائی PDF میں نکالیں';
-
-  @override
-  String get exportExpensesAsExcel => 'اخراجات Excel میں نکالیں';
-
-  @override
-  String get exportExpensesAsPdf => 'اخراجات PDF میں نکالیں';
-
-  @override
-  String get selectReportType => 'رپورٹ کی قسم منتخب کریں';
-
-  @override
-  String get jobsReportTitle => 'ملازمتوں کی رپورٹ';
-
-  @override
-  String get earningsReportTitle => 'کمائی کی رپورٹ';
-
-  @override
-  String get expensesReportTitle => 'اخراجات کی رپورٹ';
-
-  @override
-  String get todayEarned => 'آج کی کمائی';
-
-  @override
-  String get monthEarned => 'ماہ کی کمائی';
-
-  @override
-  String get todayWorkExpenses => 'آج کے کام کے اخراجات';
-
-  @override
-  String get todayHomeExpenses => 'آج کے گھر کے اخراجات';
-
-  @override
-  String get todayTotalExpenses => 'آج کے کل اخراجات';
-
-  @override
-  String get monthWorkExpenses => 'ماہ کے کام کے اخراجات';
-
-  @override
-  String get monthHomeExpenses => 'ماہ کے گھر کے اخراجات';
-
-  @override
-  String get monthTotalExpenses => 'ماہ کے کل اخراجات';
-
-  @override
-  String get workExpensesLabel => 'کام کے اخراجات';
-
-  @override
-  String get homeExpensesLabel => 'گھر کے اخراجات';
-
-  @override
-  String get bracketLabel => 'بریکٹ';
-
-  @override
-  String get deliveryLabel => 'ڈیلیوری';
-
-  @override
-  String get acUnitsLabel => 'AC یونٹس';
-
-  @override
-  String get unitQty => 'تعداد';
-
-  @override
-  String get dateLabel => 'تاریخ';
-
-  @override
-  String get invoiceLabel => 'انوائس';
-
-  @override
-  String get technicianLabel => 'ٹیکنیشن';
-
-  @override
-  String get technicianUidLabel => 'ٹیکنیشن UID';
-
-  @override
-  String get approverUidLabel => 'منظور کرنے والے کا UID';
-
-  @override
-  String get sharedGroup => 'شیئرڈ گروپ';
-
-  @override
-  String get approvedSharedInstalls => 'منظور شدہ شیئرڈ انسٹال';
-
-  @override
-  String get contactLabel => 'رابطہ';
-
-  @override
-  String get statusLabel => 'حالت';
-
-  @override
-  String get notesLabel => 'نوٹس';
-
-  @override
-  String get amountLabel => 'رقم';
-
-  @override
-  String get categoryLabel => 'زمرہ';
-
-  @override
-  String get itemLabel => 'سامان';
-
-  @override
-  String get totalLabel => 'کل';
-
-  @override
-  String get noEarnings => 'کوئی کمائی نہیں';
-
-  @override
-  String get noWorkExpenses => 'کوئی کام کے اخراجات نہیں';
-
-  @override
-  String get noHomeExpenses => 'کوئی گھر کے اخراجات نہیں';
-
-  @override
-  String get generateReports => 'رپورٹیں تیار کریں';
-
-  @override
-  String get acInstallations => 'اے سی تنصیب';
-
-  @override
-  String get logAcInstallations => 'اے سی تنصیب درج کریں';
-
-  @override
-  String get noInstallationsToday => 'آج کوئی تنصیب درج نہیں';
-
-  @override
-  String get noManualInstallLogsToday =>
-      'آج کوئی دستی اے سی تنصیب لاگ درج نہیں کی گئی۔';
-
-  @override
-  String get manualInstallLogDescription =>
-      'یہ اسکرین صرف دستی اے سی تنصیب لاگز دکھاتی ہے۔ انوائس اور شیئرڈ انسٹال جابز کی گنتی اوپر الگ دکھائی جاتی ہے۔';
-
-  @override
-  String get jobInstallationsToday => 'آج کی انسٹال جابز';
-
-  @override
-  String get manualLogsToday => 'آج کے دستی لاگز';
-
-  @override
-  String get entryDetails => 'اندراج کی تفصیل';
-
-  @override
-  String get totalOnInvoice => 'انوائس پر کل';
-
-  @override
-  String get myShare => 'میرا حصہ';
-
-  @override
-  String get splitAcLabel => 'اسپلٹ اے سی';
-
-  @override
-  String get windowAcLabel => 'ونڈو اے سی';
+  String get filter => 'فلٹر';
 
   @override
   String get freestandingAcLabel => 'فری اسٹینڈنگ اے سی';
 
   @override
+  String get from => 'سے';
+
+  @override
+  String get history => 'تاریخ';
+
+  @override
+  String get home => 'ہوم';
+
+  @override
+  String get homeExpenses => 'گھر کے اخراجات';
+
+  @override
+  String get imageStorageInvalidImage =>
+      'یہ تصویر فارمیٹ سپورٹ نہیں ہے۔ PNG، JPEG یا کوئی اور سپورٹڈ راسٹر تصویر منتخب کریں۔';
+
+  @override
+  String get imageStorageProcessing => 'تصویر بہتر بنا کر اپ لوڈ ہو رہی ہے...';
+
+  @override
+  String get importBack => 'واپس';
+
+  @override
+  String importBatchLabel(String id) {
+    return 'بیچ $id';
+  }
+
+  @override
+  String get importBatchRolledBack => 'واپس کی جا چکی';
+
+  @override
+  String importBudgetChecked(String checked) {
+    return 'ڈپلیکیٹ کے لیے $checked انوائس نمبر چیک کیے گئے۔';
+  }
+
+  @override
+  String importBudgetLarge(int count) {
+    return 'اس امپورٹ میں تقریباً $count تحریری عمل ہوں گے۔ بڑی امپورٹ روزانہ کی مشترکہ حد کا بڑا حصہ استعمال کرتی ہے؛ فائل کو کئی دنوں میں تقسیم کرنے پر غور کریں۔';
+  }
+
+  @override
+  String get importBudgetLargeTitle => 'بڑی امپورٹ';
+
+  @override
+  String importBudgetOk(int count) {
+    return 'اس امپورٹ میں تقریباً $count تحریری عمل ہوں گے۔';
+  }
+
+  @override
+  String importBudgetUnchecked(int count) {
+    return '$count انوائس نمبر ڈپلیکیٹ کے لیے چیک نہیں ہوئے؛ جو پہلے سے موجود ہوں گے وہ امپورٹ کے دوران چھوڑ دیے جائیں گے۔';
+  }
+
+  @override
+  String get importCommitCancel => 'امپورٹ روکیں';
+
+  @override
+  String importCommitCancelled(int count) {
+    return 'امپورٹ روک دی گئی۔ $count کام امپورٹ ہوئے اور انہیں واپس کیا جا سکتا ہے۔';
+  }
+
+  @override
+  String importCommitCapReached(int count) {
+    return 'بیچ کی حد پوری ہو گئی۔ $count قطاریں باقی ہیں؛ انہیں نئے بیچ میں امپورٹ کریں۔';
+  }
+
+  @override
+  String importCommitDone(int count) {
+    return '$count کام امپورٹ ہوئے';
+  }
+
+  @override
+  String importCommitProgress(String done, int total) {
+    return '$total میں سے $done امپورٹ ہوئے';
+  }
+
+  @override
+  String get importCommitResume => 'امپورٹ جاری رکھیں';
+
+  @override
+  String importCommitSkippedDuplicates(int count) {
+    return '$count چھوڑے گئے کیونکہ انوائس پہلے سے موجود ہے';
+  }
+
+  @override
+  String get importData => 'ڈیٹا درآمد';
+
+  @override
+  String get importFieldAddress => 'پتہ';
+
+  @override
+  String get importFieldBracketCount => 'بریکٹ کی تعداد';
+
+  @override
+  String get importFieldCassetteUnits => 'کیسیٹ یونٹس';
+
+  @override
+  String get importFieldClientContact => 'گاہک کا فون';
+
+  @override
+  String get importFieldClientName => 'گاہک کا نام';
+
+  @override
+  String get importFieldCompanyName => 'کمپنی کا نام';
+
+  @override
+  String get importFieldDate => 'تاریخ';
+
+  @override
+  String get importFieldDeliveryAmount => 'ڈیلیوری رقم';
+
+  @override
+  String get importFieldExpenses => 'اخراجات';
+
+  @override
+  String get importFieldFreestandingUnits => 'فری اسٹینڈنگ یونٹس';
+
+  @override
+  String get importFieldInvoiceNumber => 'انوائس نمبر';
+
+  @override
+  String get importFieldNote => 'نوٹ';
+
+  @override
+  String get importFieldPaidAt => 'ادائیگی کی تاریخ';
+
+  @override
+  String get importFieldPaymentStatus => 'ادائیگی کی حالت';
+
+  @override
+  String get importFieldSplitUnits => 'اسپلٹ یونٹس';
+
+  @override
+  String get importFieldStatus => 'کام کی حالت';
+
+  @override
+  String get importFieldTechnicianName => 'ٹیکنیشن کا نام';
+
+  @override
+  String get importFieldTechnicianPhone => 'ٹیکنیشن کا فون';
+
+  @override
+  String get importFieldTotalUnits => 'کل یونٹس';
+
+  @override
+  String get importFieldUninstallUnits => 'ان انسٹال یونٹس';
+
+  @override
+  String get importFieldWindowUnits => 'ونڈو یونٹس';
+
+  @override
+  String get importFileTooLarge => 'یہ شیٹ امپورٹ کے لیے بہت بڑی ہے۔';
+
+  @override
+  String get importIgnoreColumn => 'اس کالم کو نظر انداز کریں';
+
+  @override
+  String get importIssuesTitle => 'جن قطاروں پر توجہ درکار ہے';
+
+  @override
+  String get importMapIssueClientNameUnmapped =>
+      'گاہک کے نام کا کوئی کالم منتخب نہیں؛ بغیر نام والی قطاریں امپورٹ نہیں ہو سکتیں';
+
+  @override
+  String importMapIssueDuplicateField(String field) {
+    return '$field ایک سے زیادہ کالم سے منسلک ہے';
+  }
+
+  @override
+  String importMapIssueMissingRequired(String field) {
+    return '$field کے لیے کوئی کالم منتخب نہیں';
+  }
+
+  @override
+  String get importMapIssueMissingUnits =>
+      'کم از کم ایک اے سی یونٹس کالم منتخب کریں';
+
+  @override
+  String get importMappingHint =>
+      'ہر کالم کو کام کی فیلڈ سے ملائیں۔ انوائس نمبر، تاریخ اور کم از کم ایک یونٹس کالم ضروری ہیں۔';
+
+  @override
+  String importMoreIssues(int count) {
+    return '+$count مزید قطاریں';
+  }
+
+  @override
+  String get importNext => 'اگلا';
+
+  @override
+  String get importNothingToImport =>
+      'اس فائل سے کچھ امپورٹ نہیں ہو سکتا۔ نیچے دی گئی قطاریں درست کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String importPresetApplied(String name) {
+    return 'محفوظ ترتیب \"$name\" لاگو کر دی گئی';
+  }
+
+  @override
+  String get importPresetNameLabel => 'ترتیب کا نام';
+
+  @override
+  String get importRecentEmpty => 'ابھی کوئی امپورٹ نہیں';
+
+  @override
+  String get importRecentTitle => 'حالیہ امپورٹس';
+
+  @override
+  String get importReplaceFile => 'دوسری فائل منتخب کریں';
+
+  @override
+  String get importResolutionConfirmCreate => 'یہ ٹیکنیشن بنائیں';
+
+  @override
+  String importResolutionRows(int count) {
+    return '$count قطاریں';
+  }
+
+  @override
+  String get importResolutionUnassigned => 'ٹیکنیشن کے بغیر امپورٹ کریں';
+
+  @override
+  String get importResolutionUseExisting => 'موجودہ ٹیکنیشن استعمال کریں';
+
+  @override
+  String get importRollbackAction => 'واپس کریں';
+
+  @override
+  String importRollbackConfirm(int count) {
+    return 'اس امپورٹ سے بنائے گئے $count کام حذف کریں؟ یہ عمل واپس نہیں ہو سکتا۔';
+  }
+
+  @override
+  String get importRollbackDone => 'امپورٹ واپس کر دی گئی';
+
+  @override
+  String get importRowIssueHijriDate =>
+      'ہجری تاریخیں معاون نہیں؛ عیسوی تاریخ استعمال کریں';
+
+  @override
+  String get importRowIssueInvalidDate => 'تاریخ پڑھی نہیں جا سکی';
+
+  @override
+  String get importRowIssueInvalidNumber => 'ایک عدد پڑھا نہیں جا سکا';
+
+  @override
+  String get importRowIssueInvalidPhone =>
+      'فون نمبر درست پاکستانی/سعودی موبائل نمبر نہیں';
+
+  @override
+  String get importRowIssueMissingDate => 'تاریخ موجود نہیں';
+
+  @override
+  String get importRowIssueUnknownPaymentStatus =>
+      'ادائیگی کی عبارت شناخت نہیں ہو سکی';
+
+  @override
+  String get importRowIssueUnknownStatus => 'حالت کی عبارت شناخت نہیں ہو سکی';
+
+  @override
+  String importRowNumber(int row) {
+    return 'قطار $row';
+  }
+
+  @override
+  String importRowsWillImport(int count) {
+    return '$count قطاریں امپورٹ ہوں گی';
+  }
+
+  @override
+  String get importSavePreset => 'یہ ترتیب اس کمپنی کے لیے یاد رکھیں';
+
+  @override
+  String get importScanningFile => 'فائل چیک ہو رہی ہے…';
+
+  @override
+  String get importSheetLabel => 'ورک شیٹ';
+
+  @override
+  String importSheetRowCount(int count) {
+    return '$count ڈیٹا قطاریں';
+  }
+
+  @override
+  String get importSourceHint =>
+      'پہلے وہ کمپنی منتخب کریں جس کی یہ فائل ہے، پھر اس کی ایکسل فائل اپ لوڈ کریں۔';
+
+  @override
+  String get importStagedDateMissing =>
+      'تاریخ نہیں ہے؛ آج کی تاریخ استعمال ہوگی';
+
+  @override
+  String get importStagedDuplicateExisting =>
+      'یہ انوائس اس کمپنی کے لیے پہلے سے موجود ہے';
+
+  @override
+  String importStagedDuplicateInFile(String row) {
+    return 'قطار $row کی انوائس دہرائی گئی ہے؛ پہلی قطار امپورٹ ہوگی';
+  }
+
+  @override
+  String get importStagedMissingClient => 'کلائنٹ کا نام موجود نہیں';
+
+  @override
+  String get importStagedMissingInvoice => 'انوائس نمبر موجود نہیں';
+
+  @override
+  String get importStagedNoUnits => 'اس قطار میں کوئی اے سی یونٹ نہیں ملا';
+
+  @override
+  String get importStagedStatusDuplicate => 'ڈپلیکیٹ';
+
+  @override
+  String get importStagedStatusInvalid => 'غلط';
+
+  @override
+  String get importStagedStatusReady => 'تیار';
+
+  @override
+  String get importStagedStatusSkipped => 'چھوڑا گیا';
+
+  @override
+  String get importStagedStatusWarning => 'دیکھنا ضروری ہے';
+
+  @override
+  String get importStagedTechnicianAmbiguous =>
+      'اس نام سے کئی ٹیکنیشن ملتے ہیں؛ ایک منتخب کریں';
+
+  @override
+  String get importStagedTechnicianUnmatched =>
+      'ٹیکنیشن آپ کی فہرست میں نہیں ہے';
+
+  @override
+  String importStartCommit(int count) {
+    return '$count کام امپورٹ کریں';
+  }
+
+  @override
+  String get importStartNew => 'نئی امپورٹ شروع کریں';
+
+  @override
+  String get importStepCommit => 'امپورٹ';
+
+  @override
+  String get importStepMapping => 'کالم';
+
+  @override
+  String get importStepPreview => 'جائزہ';
+
+  @override
+  String get importStepSource => 'فائل';
+
+  @override
+  String get importTechniciansTitle => 'اس فائل کے ٹیکنیشن';
+
+  @override
+  String get inEarned => 'ان (کمایا)';
+
+  @override
+  String get inOut => 'ان / آؤٹ';
+
+  @override
+  String get inProgress => 'جاری ہے';
+
+  @override
+  String get inactive => 'غیر فعال';
+
+  @override
+  String get installStatsTitle => 'تنصیب کے اعداد و شمار';
+
+  @override
+  String get installations => 'تنصیبات';
+
+  @override
+  String get installationsByType => 'قسم کے مطابق تنصیبات';
+
+  @override
   String get installationsLogged => 'تنصیب کامیابی سے درج ہو گئی۔';
 
   @override
-  String get deleteInstallRecord => 'تنصیب ریکارڈ حذف کریں؟';
+  String get installsFromJobsTitle => 'مکمل شدہ جابز سے نصب شدہ';
 
   @override
-  String get unitsLabel => 'یونٹ';
+  String installsFromJobsTotal(int count) {
+    return 'مکمل شدہ جابز میں $count یونٹس';
+  }
+
+  @override
+  String get intakeCustomerArea => 'علاقہ';
+
+  @override
+  String get intakeCustomerCity => 'شہر';
+
+  @override
+  String get intakeUploadExcel => 'ایکسل اپ لوڈ کریں';
+
+  @override
+  String get invalidEmail => 'غلط ای میل';
+
+  @override
+  String get invalidPhone => 'درست فون نمبر درج کریں';
+
+  @override
+  String get invoice => 'انوائس';
+
+  @override
+  String get invoiceDetails => 'انوائس کی تفصیلات';
+
+  @override
+  String get invoiceLabel => 'انوائس';
+
+  @override
+  String get invoiceNumber => 'انوائس نمبر';
+
+  @override
+  String get invoicePeriod => 'انوائس مدت';
+
+  @override
+  String get invoicePeriodEndDay => 'انوائس مدت ختم ہونے کا دن';
+
+  @override
+  String get invoicePeriodHelp =>
+      'اس کمپنی کے لیے کسٹم بلنگ ونڈو استعمال کریں۔ ڈیفالٹ 1–31 ہے۔ مہینے کے اختتام کے بعد اگلا بلنگ پیریڈ خودکار طور پر اگلے دن سے شروع ہو جاتا ہے۔';
+
+  @override
+  String get invoicePeriodStartDay => 'انوائس مدت شروع ہونے کا دن';
 
   @override
   String invoiceUnitsLabel(int total) {
@@ -1914,586 +1236,1348 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String myShareUnitsLabel(int share) {
-    return 'میرا حصہ: $share یونٹ';
+  String get january => 'جنوری';
+
+  @override
+  String get jobDetails => 'کام کی تفصیل';
+
+  @override
+  String get jobDetailsAssign => 'ٹیکنیشن مقرر کریں';
+
+  @override
+  String jobDetailsAssignmentFrom(String name) {
+    return '$name سے';
   }
 
   @override
-  String get shareMustNotExceedTotal =>
-      'میرا حصہ انوائس کے کل سے زیادہ نہیں ہو سکتا۔';
+  String get jobDetailsAssignmentHistory => 'تفویض کی تاریخ';
 
   @override
-  String get enterAtLeastOneUnit =>
-      'کم از کم ایک اے سی یونٹ کی تعداد درج کریں۔';
+  String get jobDetailsCancelBody =>
+      'یہ کام آپ کے ریکارڈ میں منسوخ شدہ کے طور پر محفوظ رہے گا۔ آپ بعد میں اس کی حالت دوبارہ بدل سکتے ہیں۔';
 
   @override
-  String get acInstallNote => 'نوٹ (اختیاری)';
+  String get jobDetailsCancelConfirm => 'کام منسوخ کریں';
 
   @override
-  String get companyLogo => 'کمپنی لوگو';
+  String get jobDetailsCancelTitle => 'یہ کام منسوخ کریں؟';
 
   @override
-  String get adminAboutBuiltBy =>
-      'ایپ برانڈ: AC Techs۔ انجینئرنگ اور مینٹیننس: Aeonis Labs۔';
+  String get jobDetailsCreated => 'بنایا گیا';
 
   @override
-  String get developedByMuhammadImran => 'ڈیلیوری پارٹنر: Aeonis Labs';
+  String get jobDetailsEditShares => 'حصوں میں ترمیم کریں';
 
   @override
-  String get tapToUploadLogo => 'لوگو اپ لوڈ کرنے کے لیے ٹیپ کریں';
+  String get jobDetailsKeepJob => 'کام برقرار رکھیں';
 
   @override
-  String get uploadLogo => 'لوگو اپ لوڈ کریں';
+  String get jobDetailsNotFoundBody => 'ممکن ہے یہ کام حذف کر دیا گیا ہو۔';
 
   @override
-  String get replaceLogo => 'لوگو تبدیل کریں';
+  String get jobDetailsNotFoundTitle => 'کام نہیں ملا';
+
+  @override
+  String get jobDetailsPartialTitle => 'جزوی نشان زد کریں';
+
+  @override
+  String get jobDetailsPendingReasonLabel => 'باقی رہنے کی وجہ';
+
+  @override
+  String get jobDetailsReasonLabel => 'وجہ (اختیاری)';
+
+  @override
+  String get jobDetailsReassign => 'ٹیکنیشن تبدیل کریں';
+
+  @override
+  String get jobDetailsReassigned => 'ٹیکنیشن اپ ڈیٹ ہو گیا';
+
+  @override
+  String get jobDetailsShareWork => 'ٹیکنیشنز کے درمیان تقسیم کریں';
+
+  @override
+  String get jobDetailsShares => 'ٹیکنیشن کے حصے';
+
+  @override
+  String get jobDetailsSharesDuplicate =>
+      'یہ ٹیکنیشن پہلے ہی حصوں میں شامل ہے۔';
+
+  @override
+  String get jobDetailsSharesMismatchHint =>
+      'محفوظ کرنے سے پہلے تمام یونٹس تقسیم کریں۔';
+
+  @override
+  String get jobDetailsSharesRemaining => 'باقی';
+
+  @override
+  String get jobDetailsSharesSoloHint =>
+      'تمام ٹیکنیشن ہٹا دیں تو پورا کام تفویض شدہ ٹیکنیشن کے پاس رہے گا۔';
+
+  @override
+  String get jobDetailsSharesUpdated => 'حصوں کی تقسیم اپ ڈیٹ ہو گئی';
+
+  @override
+  String get jobDetailsStatusUpdated => 'حالت اپ ڈیٹ ہو گئی';
+
+  @override
+  String get jobDetailsTimeline => 'ٹائم لائن';
+
+  @override
+  String jobDetailsUnitsPendingInvalid(int max) {
+    return '1 اور $max کے درمیان عدد درج کریں';
+  }
+
+  @override
+  String get jobDetailsUnitsPendingLabel => 'باقی یونٹس';
+
+  @override
+  String get jobDetailsUpdated => 'آخری اپ ڈیٹ';
+
+  @override
+  String get jobDetailsVisitFollowup => 'فالو اپ دورہ';
+
+  @override
+  String get jobDetailsVisitInstall => 'تنصیب کا دورہ';
+
+  @override
+  String get jobDetailsVisitMaintenance => 'مرمت کا دورہ';
+
+  @override
+  String get jobHistory => 'کام کی تاریخ';
+
+  @override
+  String get jobSaved => 'اندراج کامیابی سے شامل ہو گیا۔';
+
+  @override
+  String get jobStatus => 'کام کی حالت';
+
+  @override
+  String get jobType => 'کام کی قسم';
+
+  @override
+  String get jobTypeInstallation => 'تنصیب';
+
+  @override
+  String get jobTypeMaintenance => 'مرمت';
+
+  @override
+  String get ingestTodayJobs => 'جابز درج کریں';
+
+  @override
+  String get shellTabIngest => 'اندراج';
+
+  @override
+  String get jobsLoadMore => 'مزید جابز دکھائیں';
+
+  @override
+  String get importFieldDuctUnits => 'ڈکٹ اے سی یونٹس';
+
+  @override
+  String get importAllocationHint =>
+      'ٹیکنیشن کا کالم ملائیں یا پیش منظر میں تقرری کریں۔ درآمد شدہ تنصیبات سولو ہوتی ہیں؛ متعدد ٹیکنیشن مقرر کرنے کے لیے محفوظ جاب میں مشترکہ تنصیب منتخب کریں۔';
+
+  @override
+  String get importTodayDateHint =>
+      'تمام قطاریں آج کے لیے درج ہوں گی۔ اس موڈ میں فائل کی پرانی تاریخیں استعمال نہیں ہوں گی۔';
+
+  @override
+  String get jobStatusOpen => 'کھلا';
+
+  @override
+  String get jobStatusPartial => 'جزوی';
+
+  @override
+  String get jobs => 'کام';
+
+  @override
+  String get jobsReport => 'کام کی رپورٹ';
+
+  @override
+  String get jobsReportTitle => 'ملازمتوں کی رپورٹ';
+
+  @override
+  String get july => 'جولائی';
+
+  @override
+  String get june => 'جون';
+
+  @override
+  String get language => 'زبان';
+
+  @override
+  String get leavePage => 'چھوڑ دیں';
+
+  @override
+  String get legalAboutContactBody =>
+      'سوالات، رائے یا مدد کے لیے کسی بھی وقت ہمیں ای میل کریں:';
+
+  @override
+  String get legalAboutCopyright => '© 2026 A3onisLabs۔ جملہ حقوق محفوظ ہیں۔';
+
+  @override
+  String get legalAboutLegalSection => 'قانونی';
+
+  @override
+  String get legalAboutProvidedBy => 'A3onisLabs کی جانب سے فراہم کردہ';
+
+  @override
+  String get legalAboutWhatBody =>
+      'AC Techs سولو اے سی سروس کاروبار کے لیے ایک مفت آل اِن ون منیجر ہے: جابز ٹریک کریں، اپنے ٹیکنیشنز کی فہرست رکھیں، کمپنی انوائسز درج کریں، اپنی ذاتی رقم کا کھاتہ سنبھالیں، اور اپنے کسٹمرز کو انوائسز بھیجیں۔';
+
+  @override
+  String get legalAboutWhatTitle => 'AC Techs کیا کرتا ہے';
+
+  @override
+  String get legalDeletionButton => 'ڈیٹا ری سیٹ کھولیں';
+
+  @override
+  String get legalDeletionIntro =>
+      'آپ کسی بھی وقت، براہ راست ایپ کے اندر سے، اپنا AC Techs اکاؤنٹ اور اس کا ہر ریکارڈ مستقل طور پر حذف کر سکتے ہیں۔';
+
+  @override
+  String get legalDeletionNoAccessBody =>
+      'اگر آپ اپنے اکاؤنٹ تک رسائی نہیں رکھتے تو اپنے رجسٹرڈ ای میل پتے سے حذف کی درخواست اس پتے پر بھیجیں:';
+
+  @override
+  String get legalDeletionNoAccessTitle => 'سائن اِن نہیں کر سکتے؟';
+
+  @override
+  String get legalDeletionPermanentBody =>
+      'حذف شدہ ڈیٹا نہ آپ واپس لا سکتے ہیں نہ ہم۔ شروع کرنے سے پہلے جو کچھ درکار ہو اسے ایکسپورٹ کر لیں۔';
+
+  @override
+  String get legalDeletionPermanentTitle => 'حذف مستقل ہے';
+
+  @override
+  String get legalDeletionRemovesBody =>
+      'آپ کا تمام کاروباری ڈیٹا — جابز، ٹیکنیشنز، کمپنیاں، انوائسز، کسٹمرز، کھاتے کے اندراجات اور ترتیبات — اور پھر خود لاگ اِن اکاؤنٹ بھی۔';
+
+  @override
+  String get legalDeletionRemovesTitle => 'کیا کچھ حذف ہوتا ہے';
+
+  @override
+  String get legalDeletionStepsBody =>
+      '1. مزید ٹیب سے ترتیبات کھولیں۔\n2. ڈیٹا ری سیٹ کریں منتخب کریں۔\n3. تصدیقی لفظ اور اپنا پاس ورڈ درج کریں۔\nایپ پہلے تمام ڈیٹا مٹاتی ہے، پھر اکاؤنٹ حذف کر کے آپ کو سائن آؤٹ کر دیتی ہے۔';
+
+  @override
+  String get legalDeletionStepsTitle => 'ایپ میں حذف کرنے کا طریقہ';
+
+  @override
+  String get legalDeletionTitle => 'اکاؤنٹ کا حذف';
+
+  @override
+  String get legalPrivacyAccessBody =>
+      'صرف آپ۔ ہر اکاؤنٹ کا ڈیٹا اس کے اپنے نجی حصے میں رہتا ہے جسے کوئی دوسرا اکاؤنٹ نہیں پڑھ سکتا، اور ہم آپ کے ریکارڈ نہ دیکھتے ہیں نہ بدلتے ہیں۔';
+
+  @override
+  String get legalPrivacyAccessTitle => 'اس تک رسائی کس کی ہے';
+
+  @override
+  String get legalPrivacyChangesBody =>
+      'اگر اس پالیسی میں تبدیلی ہوئی تو تازہ ورژن نئی تاریخ کے ساتھ یہیں دکھایا جائے گا۔ رازداری سے متعلق کسی بھی سوال کے لیے ہمیں ای میل کریں:';
+
+  @override
+  String get legalPrivacyChangesTitle => 'پالیسی میں تبدیلیاں اور رابطہ';
+
+  @override
+  String get legalPrivacyChildrenBody =>
+      'AC Techs ایک کاروباری ٹول ہے اور 13 سال سے کم عمر بچوں کے لیے نہیں ہے۔';
+
+  @override
+  String get legalPrivacyChildrenTitle => 'بچے';
+
+  @override
+  String get legalPrivacyCollectBody =>
+      'آپ کے اکاؤنٹ کا ای میل اور نام، اور وہ کاروباری ریکارڈ جو آپ خود درج کرتے ہیں: جابز، ٹیکنیشنز کے نام اور فون نمبر، کمپنیاں، کسٹمرز کے رابطہ کی تفصیلات، انوائسز اور رقم کے کھاتے کے اندراجات۔';
+
+  @override
+  String get legalPrivacyCollectTitle => 'ہم کون سا ڈیٹا اکٹھا کرتے ہیں';
+
+  @override
+  String get legalPrivacyCrashBody =>
+      'ایپ Firebase Crashlytics کے ذریعے کریش رپورٹس بھیجتی ہے تاکہ ہم خرابیاں تلاش کر کے درست کر سکیں۔ یہ رپورٹس تکنیکی خرابی بیان کرتی ہیں، آپ کے کاروباری ریکارڈ نہیں۔';
+
+  @override
+  String get legalPrivacyCrashTitle => 'کریش رپورٹس';
+
+  @override
+  String get legalPrivacyIntro =>
+      'AC Techs ایک مفت ایپ ہے جس میں کوئی اشتہار نہیں، اور اسے A3onisLabs فراہم کرتا ہے۔ یہ پالیسی بتاتی ہے کہ ایپ کیا محفوظ کرتی ہے اور اس ڈیٹا کی حفاظت کیسے کی جاتی ہے۔';
+
+  @override
+  String get legalPrivacyLastUpdated => 'آخری تازہ کاری: 2026-12-08';
+
+  @override
+  String get legalPrivacyNeverBody =>
+      'ہم آپ کا ڈیٹا کبھی فروخت نہیں کرتے، اشتہار نہیں دکھاتے، اور آپ کے ریکارڈ کسی تیسرے فریق سے شیئر نہیں کرتے۔ واحد پراسیسر Google Cloud ہے جو سروس چلانے کے لیے ڈیٹا ہوسٹ کرتا ہے۔';
+
+  @override
+  String get legalPrivacyNeverTitle => 'ہم کبھی کیا نہیں کرتے';
+
+  @override
+  String get legalPrivacyRetentionBody =>
+      'آپ کا ڈیٹا صرف اس وقت تک رہتا ہے جب تک آپ کا اکاؤنٹ موجود ہے۔ اکاؤنٹ حذف کرنے سے یہ سب ہمارے نظاموں سے ہٹ جاتا ہے۔';
+
+  @override
+  String get legalPrivacyRetentionTitle => 'ہم ڈیٹا کتنی دیر رکھتے ہیں';
+
+  @override
+  String get legalPrivacyRightsBody =>
+      'آپ ایپ کے اندر سے کسی بھی وقت اپنا ڈیٹا دیکھ سکتے، ایکسپورٹ کر سکتے اور حذف کر سکتے ہیں، بشمول پورا اکاؤنٹ حذف کرنے کے۔';
+
+  @override
+  String get legalPrivacyRightsTitle => 'آپ کے حقوق';
+
+  @override
+  String get legalPrivacyStorageBody =>
+      'تمام ڈیٹا Google Firebase (Cloud Firestore) پر محفوظ ہوتا ہے اور آپ کے آلے اور Google کے سرورز کے درمیان منتقلی کے دوران انکرپشن سے محفوظ رہتا ہے۔';
+
+  @override
+  String get legalPrivacyStorageTitle => 'آپ کا ڈیٹا کہاں محفوظ ہوتا ہے';
+
+  @override
+  String get location => 'مقام';
+
+  @override
+  String get logAcInstallations => 'اے سی تنصیب درج کریں';
 
   @override
   String get logoTooLarge =>
       'لوگو بہت بڑا ہے۔ Firestore اسٹوریج صاف رکھنے کے لیے چھوٹی تصویر استعمال کریں۔';
 
   @override
-  String get removeLogo => 'لوگو ہٹائیں';
+  String get loss => 'نقصان';
 
   @override
-  String get enterValidQuantity => 'درست تعداد درج کریں۔';
-
-  @override
-  String get invoiceSettlements => 'انوائس سیٹلمنٹس';
+  String get march => 'مارچ';
 
   @override
   String get markAsPaid => 'ادا شدہ نشان زد کریں';
 
   @override
-  String get paymentInbox => 'ادائیگی ان باکس';
+  String get may => 'مئی';
 
   @override
-  String get awaitingTechnicianConfirmation => 'ٹیکنیشن کی تصدیق کا انتظار';
-
-  @override
-  String get correctionRequired => 'درستگی درکار ہے';
-
-  @override
-  String get paymentConfirmed => 'ادائیگی تصدیق شدہ';
-
-  @override
-  String get paymentMethod => 'ادائیگی کا طریقہ';
-
-  @override
-  String get paymentDisputed => 'ادائیگی متنازع';
-
-  @override
-  String get paidOn => 'ادا کی گئی تاریخ';
-
-  @override
-  String get confirmPaymentReceived => 'ادائیگی موصول ہونے کی تصدیق کریں';
-
-  @override
-  String get rejectPayment => 'ادائیگی مسترد کریں';
-
-  @override
-  String get resubmitPayment => 'ادائیگی دوبارہ بھیجیں';
-
-  @override
-  String get settlementAdminNote => 'ٹیکنیشن کے لیے ایڈمن نوٹ';
-
-  @override
-  String get settlementTechnicianComment => 'ادائیگی پر تبصرہ لکھیں';
-
-  @override
-  String get settlementBatch => 'سیٹلمنٹ بیچ';
-
-  @override
-  String get paymentMarkedForConfirmation =>
-      'ادائیگی ٹیکنیشن کی تصدیق کے لیے نشان زد کر دی گئی ہے۔';
-
-  @override
-  String get paymentConfirmedSuccess => 'ادائیگی کامیابی سے تصدیق ہو گئی۔';
-
-  @override
-  String get paymentRejectedForCorrection =>
-      'ادائیگی ایک درستگی کے مرحلے کے لیے واپس بھیج دی گئی۔';
-
-  @override
-  String get paymentResubmitted => 'ادائیگی دوبارہ ٹیکنیشن کو بھیج دی گئی۔';
-
-  @override
-  String get selectJobsFirst => 'پہلے کم از کم ایک جاب منتخب کریں۔';
-
-  @override
-  String get selectSameTechnicianJobs =>
-      'صرف ایک ہی ٹیکنیشن کی جابز منتخب کریں۔';
-
-  @override
-  String get selectSingleBatchToResubmit =>
-      'دوبارہ بھیجنے کے لیے ایک ہی سیٹلمنٹ بیچ کی جابز منتخب کریں۔';
-
-  @override
-  String get filterByDateRange => 'تاریخ کی حد سے فلٹر کریں';
-
-  @override
-  String get unpaid => 'غیر ادا شدہ';
-
-  @override
-  String get sharedTeamMembers => 'ٹیم کے ارکان';
-
-  @override
-  String get addTeamMember => 'ٹیم ممبر شامل کریں';
-
-  @override
-  String get removeTeamMember => 'ہٹائیں';
-
-  @override
-  String sharedTeamCount(int count) {
-    return 'ٹیم سائز: $count';
+  String minChars(int count) {
+    return 'کم از کم $count حروف';
   }
 
   @override
-  String get notTeamMember =>
-      'آپ کو اس مشترکہ انوائس کی ٹیم میں شامل نہیں کیا گیا۔ پہلے ٹیکنیشن سے کہیں کہ وہ آپ کو ٹیم میں شامل کریں۔';
+  String get monthlyInOutReport => 'ماہانہ آمد/اخراجات رپورٹ';
 
   @override
-  String get yourSharedTeams => 'آپ کی مشترکہ ٹیمیں';
-
-  @override
-  String get pendingSharedInstalls => 'زیر التزام مشترکہ انسٹال';
-
-  @override
-  String get tapToAddYourShare => 'اپنا حصہ شامل کرنے کے لیے ٹیپ کریں';
-
-  @override
-  String get addYourShare => 'اپنا حصہ شامل کریں';
-
-  @override
-  String get preFilledFromSharedInstall =>
-      'انوائس کی معلومات آپ کی ٹیم کے مشترکہ انسٹال سے چھری گئی ہے۔ صرف اپنا یونٹ حصہ درج کریں۔';
-
-  @override
-  String get teamJobPending => 'آپ کی شراکت درکار ہے';
-
-  @override
-  String get teamJobSubmitted => 'آپ کی شراکت جمع ہو گئی';
-
-  @override
-  String get undo => 'واپس کریں';
-
-  @override
-  String get requestEditJob => 'ترمیم کی درخواست';
-
-  @override
-  String get requestEditConfirmTitle => 'ترمیم کی درخواست؟';
-
-  @override
-  String get requestEditConfirmBody =>
-      'یہ کام واپس زیر التزام ہو جائے گا اور تصفیہ سے پہلے منتظم کی دوبارہ منظوری کی ضرورت ہوگی۔';
-
-  @override
-  String get jobEditRequested =>
-      'ترمیم کی درخواست جمع ہو گئی۔ منتظم کی منظوری کا انتظار ہے۔';
-
-  @override
-  String get resubmittedBadge => 'دوبارہ جمع';
-
-  @override
-  String get genericError => 'کچھ غلط ہو گیا۔ براہے کرم دوبارہ کوشش کریں۔';
+  String get monthlyInOutReportDesc => 'ماہانہ آمدنی اور اخراجات کا جائزہ';
 
   @override
   String get monthlyStatement => 'ماہانہ گوشوارہ';
 
   @override
-  String get viewMonthlyStatement => 'ماہانہ گوشوارہ دیکھیں';
+  String get monthlySummary => 'ماہانہ خلاصہ';
 
   @override
-  String get installStatsTitle => 'تنصیب کے اعداد و شمار';
+  String get myShare => 'میرا حصہ';
 
   @override
-  String get pendingPaymentReconciliation => 'زیر التواء ادائیگی اور مطابقت';
+  String nUnits(int count) {
+    return '$count یونٹس';
+  }
 
   @override
-  String get paidConfirmed => 'ادا شدہ اور تصدیق شدہ';
+  String get name => 'نام';
 
   @override
-  String get notYetApproved => 'ابھی منظور نہیں ہوا';
+  String get nameRequired => 'اپنا نام درج کریں';
 
   @override
-  String get noJobsForMonth => 'اس مہینے کے لیے کوئی کام درج نہیں۔';
+  String get netProfit => 'خالص منافع';
 
   @override
-  String get brackets => 'بریکٹس';
+  String get newJob => 'نیا کام';
 
   @override
-  String get settledAmount => 'طے شدہ رقم';
-
-  @override
-  String get closeThisMonth => 'یہ مہینہ بند کریں';
-
-  @override
-  String get previousMonth => 'پچھلا مہینہ';
+  String get newPassword => 'نیا پاس ورڈ';
 
   @override
   String get nextMonth => 'اگلا مہینہ';
 
   @override
-  String get permanentlyDeleteJob => 'کام مستقل حذف کریں';
+  String get noCompany => 'کوئی کمپنی نہیں';
 
   @override
-  String get permanentlyDeleteJobConfirm =>
-      'کیا آپ واقعی یہ کام مستقل حذف کرنا چاہتے ہیں؟ یہ واپس نہیں ہو سکتا۔';
+  String get noDataForPeriod => 'منتخب مدت کے لیے کوئی ڈیٹا نہیں ملا۔';
 
   @override
-  String get permanentlyDeleteJobSharedWarning =>
-      'یہ مشترکہ انسٹال ہے۔ کل تعداد خودبخود درست نہیں ہوگی۔ اگر تصحیح درکار ہو تو منتظم کو بتائیں۔';
+  String get noEntriesToday => 'آج کوئی اندراج نہیں';
 
   @override
-  String get jobDeletedSuccess => 'کام مستقل حذف ہو گیا۔';
-
-  @override
-  String get reconcileInvoices => 'انوائس کا مطابقت';
-
-  @override
-  String get uploadCompanyReport => 'کمپنی رپورٹ اپلوڈ کریں';
-
-  @override
-  String get matchedInvoices => 'ملا';
-
-  @override
-  String get unmatchedInvoices => 'نہیں ملا';
-
-  @override
-  String get uploadedLabel => 'اپ لوڈ شدہ';
-
-  @override
-  String get extraLabel => 'اضافی';
-
-  @override
-  String get extraInUpload => 'اپ لوڈ میں اضافی';
-
-  @override
-  String get openCorrection => 'درستگی کھولیں';
-
-  @override
-  String get alreadyPaidInvoices => 'پہلے سے ادا شدہ';
-
-  @override
-  String get reconcileMarkedSuccess =>
-      'ملی ہوئی انوائس ادا شدہ کے طور پر نشان زد ہو گئیں۔';
-
-  @override
-  String get settlements => 'سیٹلمنٹس';
-
-  @override
-  String get importData => 'ڈیٹا درآمد';
-
-  @override
-  String get reconciliation => 'مفاہمت';
-
-  @override
-  String get staleSharedInstalls => 'پرانی مشترکہ تنصیبات';
-
-  @override
-  String staleSharedInstallsDescription(int count) {
-    return '$count مشترکہ تنصیب(تنصیبات) 30 دن سے زیادہ پرانی نامکمل شراکتوں کے ساتھ۔';
-  }
-
-  @override
-  String get cleanUpStale => 'صاف کریں';
-
-  @override
-  String get cleanUpConfirmTitle => 'پرانی تنصیبات آرکائیو کریں؟';
-
-  @override
-  String cleanUpConfirmMessage(int count) {
-    return 'یہ $count پرانی مشترکہ تنصیب(تنصیبات) اور ان کی متعلقہ ملازمتوں کو آرکائیو کرے گا۔ ایڈمن اسے واپس کر سکتا ہے۔';
-  }
-
-  @override
-  String get staleCleanUpSuccess => 'پرانی تنصیبات کامیابی سے آرکائیو ہو گئیں۔';
-
-  @override
-  String get phone => 'فون نمبر';
-
-  @override
-  String get whatsappNotAvailable => 'اس ڈیوائس پر واٹس ایپ دستیاب نہیں';
-
-  @override
-  String get cassetteAcNotSupportedInSharedInstall =>
-      'کیسٹ اے سی شیئرڈ انسٹال میں استعمال نہیں ہو سکتا';
-
-  @override
-  String get notifyTeamViaWhatsapp => 'واٹس ایپ سے ٹیم کو اطلاع دیں';
-
-  @override
-  String sharedInstallContributionMessage(String invoiceNumber) {
-    return 'السلام علیکم، انوائس $invoiceNumber کے لیے شیئرڈ انسٹال میں آپ کا حصہ درکار ہے۔';
-  }
-
-  @override
-  String get pendingCollaborations => 'زیر التزام شراکتیں';
-
-  @override
-  String pendingCollaborationsDescription(int count) {
-    return '$count مشترکہ انسٹال(تنصیبات) ٹیم کی شراکت کے منتظر ہیں۔';
-  }
-
-  @override
-  String get noPendingCollaborations =>
-      'کوئی زیر التزام مشترکہ انسٹال شراکتیں نہیں۔';
-
-  @override
-  String get tryAgain => 'دوبارہ کوشش کریں';
-
-  @override
-  String get adminEditJob => 'کام میں ترمیم (منتظم)';
-
-  @override
-  String get adminEditedBadge => 'منتظم نے ترمیم کی';
-
-  @override
-  String adminEditedAt(String date) {
-    return 'منتظم نے $date کو ترمیم کی';
-  }
-
-  @override
-  String get transferJob => 'جاب منتقل کریں';
-
-  @override
-  String get transferToTechnician => 'ٹیکنیشن کو منتقل کریں';
-
-  @override
-  String get currentTechnicianLabel => 'موجودہ ٹیکنیشن';
-
-  @override
-  String get transferJobConfirmTitle => 'جاب منتقل کریں؟';
-
-  @override
-  String transferJobConfirmBody(String from, String to) {
-    return 'یہ جاب $from سے $to کو منتقل کریں؟';
-  }
-
-  @override
-  String transferJobSuccess(String name) {
-    return 'جاب $name کو منتقل کر دی گئی';
-  }
-
-  @override
-  String get transferJobNotAllowed =>
-      'فعال سیٹلمنٹ میں موجود جاب منتقل نہیں کی جا سکتی۔';
-
-  @override
-  String get transferredBadge => 'منتقل';
-
-  @override
-  String transferredFrom(String name) {
-    return '$name سے منتقل';
-  }
-
-  @override
-  String get exportBeforeFlushTitle => 'پہلے بیک اپ برآمد کریں';
-
-  @override
-  String get exportBeforeFlushBody =>
-      'یہ عمل ناقابلِ واپسی ہے۔ فلش کرنے سے پہلے اپنا ڈیٹا برآمد کرنا تجویز کیا جاتا ہے۔';
-
-  @override
-  String get exportBeforeFlushCta => 'جابز کو Excel میں برآمد کریں';
-
-  @override
-  String get iHaveExportedConfirm =>
-      'میں نے بیک اپ برآمد کر لیا ہے — بہرحال جاری رکھیں';
-
-  @override
-  String importLockedPeriodWarning(int count, String date) {
-    return '$count جاب(جابز) مقفل مدت سے پہلے ($date سے پہلے) ہیں۔ انہیں مسترد کر دیا جائے گا۔ پہلے ترتیبات میں قفل ہٹائیں۔';
-  }
-
-  @override
-  String bulkTransferSuccess(int count) {
-    return '$count جابز ٹرانسفر ہو گئیں';
-  }
-
-  @override
-  String get bulkTransferFailed => 'بلک ٹرانسفر ناکام ہوا۔ دوبارہ کوشش کریں۔';
-
-  @override
-  String bulkCancelTransferSuccess(int count) {
-    return '$count ٹرانسفر درخواستیں منسوخ ہو گئیں';
-  }
-
-  @override
-  String get bulkCancelTransferFailed =>
-      'بلک منسوخی ناکام ہوئی۔ دوبارہ کوشش کریں۔';
-
-  @override
-  String bulkRequestTransferSuccess(int count) {
-    return '$count جابز کے لیے ٹرانسفر کی درخواست دی گئی';
-  }
-
-  @override
-  String get allJobsLimitNote =>
-      'آخری 150 جابز دکھائی جا رہی ہیں۔ فلٹر استعمال کریں۔';
-
-  @override
-  String get longPressToSelect => 'منتخب کرنے کے لیے دیر تک دبائیں';
-
-  @override
-  String get whatsNewTitle => 'نئی تازہ کاریاں';
-
-  @override
-  String get whatsNewLatest => 'تازہ ترین';
-
-  @override
-  String get whatsNewUpdateType => 'اپ ڈیٹ';
-
-  @override
-  String get whatsNewExplore => 'دیکھیں';
-
-  @override
-  String get whatsNewGotIt => 'سمجھ گیا';
-
-  @override
-  String get allJobs => 'تمام جابز';
-
-  @override
-  String get allTechs => 'تمام تکنیکار';
-
-  @override
-  String get techTransferAllowedToggle => 'تکنیکار کو جاب ٹرانسفر کی اجازت دیں';
-
-  @override
-  String get techTransferAllowedSubtitle =>
-      'تکنیکار ساتھیوں کو جاب منتقل کرنے کی درخواست کر سکتے ہیں';
-
-  @override
-  String get techTransferRequiresApprovalToggle =>
-      'ٹرانسفر کے لیے ایڈمن کی منظوری درکار ہے';
-
-  @override
-  String get techTransferRequiresApprovalSubtitle =>
-      'ٹیک ٹرانسفر درخواستیں ایڈمن کی جانچ کا انتظار کریں گی';
-
-  @override
-  String get requestTransfer => 'ٹرانسفر درخواست';
-
-  @override
-  String get cancelTransferRequest => 'درخواست منسوخ کریں';
-
-  @override
-  String get transferPendingBadge => 'ٹرانسفر زیرِ التواء';
-
-  @override
-  String get transferRequestsTitle => 'ٹرانسفر درخواستیں';
-
-  @override
-  String get noTransferRequests => 'کوئی زیرِ التواء ٹرانسفر درخواست نہیں';
-
-  @override
-  String get approveTransfer => 'منظور کریں';
-
-  @override
-  String get rejectTransfer => 'مسترد کریں';
-
-  @override
-  String get transferTargetTech => 'منتقل کریں';
-
-  @override
-  String get transferRequestSubmitted => 'ٹرانسفر درخواست جمع ہو گئی';
-
-  @override
-  String get transferRequestCancelled => 'ٹرانسفر درخواست منسوخ ہو گئی';
-
-  @override
-  String get transferRequestRejected => 'ٹرانسفر درخواست مسترد کر دی گئی';
-
-  @override
-  String get noActiveTechnicians => 'کوئی فعال تکنیکار دستیاب نہیں';
-
-  @override
-  String get from => 'سے';
+  String get noJobsForMonth => 'اس مہینے کے لیے کوئی کام درج نہیں۔';
 
   @override
   String get noJobsFound => 'کوئی جاب نہیں ملی';
 
   @override
-  String get selectCountryCode => 'ملک کا کوڈ منتخب کریں';
+  String get noJobsToday => 'آج کوئی کام جمع نہیں ہوا';
 
   @override
-  String get phoneLocalHint => 'مقامی نمبر';
+  String get notesLabel => 'نوٹس';
 
   @override
-  String get invalidPhone => 'درست فون نمبر درج کریں';
+  String get nothingToShare =>
+      'شیئر کرنے کے لیے کام کی کوئی تفصیل دستیاب نہیں۔';
 
   @override
-  String get whatsappAppLabel => 'واٹس ایپ';
+  String get november => 'نومبر';
 
   @override
-  String get whatsappBusinessLabel => 'واٹس ایپ بزنس';
+  String get october => 'اکتوبر';
 
   @override
-  String get cancelTransferConfirm => 'یہ ٹرانسفر درخواست منسوخ کریں؟';
+  String get offline => 'آف لائن';
 
   @override
-  String get transferRequestSent => 'ٹرانسفر درخواست بھیج دی گئی';
+  String get offlineBannerMessage =>
+      'انٹرنیٹ کنکشن موجود نہیں ہے۔ کنکشن واپس آنے تک آپ cached ڈیٹا دیکھ رہے ہیں۔';
 
   @override
-  String get jobTransferred => 'جاب کامیابی سے ٹرانسفر ہو گئی';
+  String get outSpent => 'آؤٹ (خرچ)';
 
   @override
-  String get searchByTechClientInvoicePhone =>
-      'تکنیکار، کلائنٹ، انوائس یا فون سے تلاش کریں';
+  String get paidOn => 'ادا کی گئی تاریخ';
 
   @override
-  String get cannotBeUndone => 'یہ عمل واپس نہیں ہو سکتا۔';
+  String get pakistan => 'پاکستان';
 
   @override
-  String get whatsappBusinessSubtitle => 'واٹس ایپ بزنس';
+  String get password => 'پاس ورڈ';
 
   @override
-  String get whatsappPersonalSubtitle => 'ذاتی واٹس ایپ';
+  String passwordResetSent(String email) {
+    return '$email پر پاس ورڈ ری سیٹ ای میل بھیج دی گئی';
+  }
 
   @override
-  String get settlementCapWarning =>
-      'آخری 200 ریکارڈ دکھائے جا رہے ہیں۔ بعض پرانی غیر ادا کی گئی جابز نظر نہیں آ سکتیں — تاریخ فلٹر استعمال کریں۔';
+  String get passwordsDoNotMatch => 'پاس ورڈ ایک جیسے نہیں ہیں۔';
+
+  @override
+  String get paymentMethod => 'ادائیگی کا طریقہ';
+
+  @override
+  String get paymentStatusPaid => 'ادا شدہ';
+
+  @override
+  String get pending => 'زیر التوا';
+
+  @override
+  String get phone => 'فون نمبر';
+
+  @override
+  String get postponed => 'ملتوی';
+
+  @override
+  String get pressBackAgainToExit => 'ایپ بند کرنے کے لیے دوبارہ بیک دبائیں۔';
+
+  @override
+  String get previousMonth => 'پچھلا مہینہ';
 
   @override
   String get privacyPolicy => 'رازداری کی پالیسی';
 
   @override
-  String get contactAdminForHelp => 'مدد کے لیے ایڈمن سے رابطہ کریں';
+  String get profile => 'پروفائل';
 
   @override
-  String get aboutUs => 'ہمارے بارے میں';
+  String get profileUpdated => 'پروفائل کامیابی سے اپ ڈیٹ ہو گیا!';
 
   @override
-  String get closeCompanyMonth => 'کمپنی کا مہینہ بند کریں';
+  String get profit => 'منافع';
 
   @override
-  String get closeMonthSuccess =>
-      'مہینہ کامیابی سے بند ہو گیا۔ نئی انوائسز اگلے مہینے میں شمار ہوں گی۔';
+  String get quantity => 'تعداد';
 
   @override
-  String get selectCompanyMonthTech => 'کمپنی، مہینہ اور ٹیکنیشن منتخب کریں';
+  String get region => 'خطہ';
 
   @override
-  String get noClosedMonths =>
-      'کوئی بند مہینہ نہیں۔ یہاں زیر التواء انوائسز دیکھنے کے لیے ترتیبات → کمپنیاں میں کمپنی کا مہینہ بند کریں۔';
+  String get rejected => 'مسترد';
 
   @override
-  String get settlementFilters => 'سیٹلمنٹ فلٹر';
+  String get remarksOptional => 'ریمارکس (اختیاری)';
 
   @override
-  String get clearFilters => 'فلٹر صاف کریں';
+  String get rememberMe => 'مجھے یاد رکھیں';
 
   @override
-  String get apply => 'لاگو کریں';
+  String get removeLogo => 'لوگو ہٹائیں';
 
   @override
-  String get selectAll => 'سب منتخب کریں';
+  String get replaceLogo => 'لوگو تبدیل کریں';
 
   @override
-  String get clearSelection => 'انتخاب صاف کریں';
+  String get reports => 'رپورٹس';
 
   @override
-  String jobsDue(int count, String amount) {
-    return '$count کام · $amount واجب الادا';
+  String get reportsAllCompanies => 'تمام کمپنیاں';
+
+  @override
+  String get reportsDailyOverview => 'روزانہ جائزہ';
+
+  @override
+  String reportsJobsCount(int count) {
+    return '$count جابز';
   }
+
+  @override
+  String get reportsMonthlyStatementSubtitle =>
+      'ایک ماہ کے جابز، میزان اور ادائیگیاں';
+
+  @override
+  String get reportsPaymentsSubtitle =>
+      'جابز کو ادا شدہ نشان زد کریں اور ماہانہ میزان دیکھیں';
+
+  @override
+  String get reportsPaymentsTitle => 'ادائیگیاں';
+
+  @override
+  String get reportsScopeHint =>
+      'ایک مہینہ منتخب کریں، اور چاہیں تو ایک ٹیکنیشن یا کمپنی بھی۔';
+
+  @override
+  String get reportsSubtitle => 'PDF اور Excel رپورٹس بنائیں اور شیئر کریں';
+
+  @override
+  String get required => 'ضروری ہے';
+
+  @override
+  String get resetPassword => 'پاس ورڈ ری سیٹ';
+
+  @override
+  String get saudiArabia => 'سعودی عرب';
+
+  @override
+  String get save => 'محفوظ کریں';
+
+  @override
+  String get saving => 'محفوظ ہو رہا ہے...';
+
+  @override
+  String get search => 'تلاش';
+
+  @override
+  String get selectCompany => 'کمپنی منتخب کریں';
+
+  @override
+  String get selectCountryCode => 'ملک کا کوڈ منتخب کریں';
+
+  @override
+  String get selectDate => 'تاریخ منتخب کریں';
+
+  @override
+  String get selectMonth => 'مہینہ منتخب کریں';
+
+  @override
+  String selectedCount(int count) {
+    return '$count منتخب';
+  }
+
+  @override
+  String get send => 'بھیجیں';
+
+  @override
+  String get september => 'ستمبر';
+
+  @override
+  String get settings => 'سیٹنگز';
+
+  @override
+  String get settingsBrandingEdit => 'برانڈنگ میں ترمیم کریں';
+
+  @override
+  String get settingsBrandingLogoTooLarge =>
+      'یہ لوگو بہت بڑا ہے۔ چھوٹی تصویر منتخب کریں۔';
+
+  @override
+  String get settingsBrandingNameLabel => 'کاروبار کا نام';
+
+  @override
+  String get settingsBrandingNoName => 'اپنے کاروبار کا نام شامل کریں';
+
+  @override
+  String get settingsBrandingPhoneLabel => 'کاروبار کا فون';
+
+  @override
+  String get settingsBrandingSaved => 'برانڈنگ محفوظ ہو گئی';
+
+  @override
+  String get settingsBrandingSubtitle => 'آپ کی رپورٹس اور انوائسز پر چھپتی ہے';
+
+  @override
+  String get settingsBrandingTitle => 'کاروباری برانڈنگ';
+
+  @override
+  String get settingsCheckForUpdates => 'اپڈیٹس چیک کریں';
+
+  @override
+  String get settingsProfileEmailNotVerified => 'تصدیق شدہ نہیں';
+
+  @override
+  String get settingsProfileEmailVerified => 'تصدیق شدہ';
+
+  @override
+  String get settingsProfilePasswordHint =>
+      'ہم آپ کو نیا پاس ورڈ منتخب کرنے کے لیے ایک محفوظ لنک ای میل کریں گے۔';
+
+  @override
+  String get settingsProfileSendReset => 'پاس ورڈ ری سیٹ ای میل بھیجیں';
+
+  @override
+  String get settingsResetDataAction => 'تمام ڈیٹا مٹا دیں';
+
+  @override
+  String get settingsResetDataDoneBody =>
+      'نئے سرے سے شروع کرنے کے لیے دوبارہ سائن اِن کریں۔';
+
+  @override
+  String get settingsResetDataInProgress =>
+      'آپ کا ڈیٹا مٹایا جا رہا ہے۔ ایپ کھلی رکھیں اور آن لائن رہیں۔';
+
+  @override
+  String get settingsResetDataListTitle => 'کیا کچھ مٹایا جائے گا';
+
+  @override
+  String get settingsResetDataResumeAction => 'مٹانا مکمل کریں';
+
+  @override
+  String get settingsResetDataResumeOffer =>
+      'پچھلا مٹانے کا عمل مکمل نہیں ہوا۔ ایپ استعمال جاری رکھنے کے لیے اسے ابھی مکمل کریں۔';
+
+  @override
+  String get settingsResetDataSubtitle =>
+      'اس اکاؤنٹ کی ہر جاب، انوائس اور ریکارڈ مستقل طور پر مٹا دیں';
+
+  @override
+  String get settingsResetDataTitle => 'تمام ڈیٹا ری سیٹ کریں';
+
+  @override
+  String settingsResetDataTypeLabel(String word) {
+    return 'تصدیق کے لیے $word ٹائپ کریں';
+  }
+
+  @override
+  String get settingsResetDataWarningBody =>
+      'نیچے دی گئی ہر چیز کلاؤڈ سے مٹا دی جائے گی اور واپس نہیں لائی جا سکے گی۔ آپ کا سائن اِن برقرار رہے گا تاکہ آپ نئے سرے سے شروع کر سکیں۔';
+
+  @override
+  String get settingsResetDataWarningTitle =>
+      'اس اکاؤنٹ کا تمام ڈیٹا مستقل طور پر حذف ہو جائے گا';
+
+  @override
+  String get settingsSectionAccount => 'اکاؤنٹ';
+
+  @override
+  String get settingsSignOutFailed => 'سائن آؤٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get settingsWhatsNewSubtitle => 'دیکھیں اس ورژن میں کیا بدلا';
+
+  @override
+  String get settingsWipeCollectionAcInstalls => 'اے سی انسٹالیشنز';
+
+  @override
+  String get settingsWipeCollectionCompanies => 'کمپنیاں';
+
+  @override
+  String get settingsWipeCollectionDailyInvoices => 'روزانہ انوائسز';
+
+  @override
+  String get settingsWipeCollectionEarnings => 'آمدنی';
+
+  @override
+  String get settingsWipeCollectionExpenses => 'اخراجات';
+
+  @override
+  String get settingsWipeCollectionImportBatches => 'امپورٹ ہسٹری';
+
+  @override
+  String get settingsWipeCollectionImportPresets => 'امپورٹ پریسیٹس';
+
+  @override
+  String get settingsWipeCollectionInvoiceClaims => 'انوائس کلیمز';
+
+  @override
+  String get settingsWipeCollectionInvoices => 'انوائسز';
+
+  @override
+  String get settingsWipeCollectionJobs => 'کام';
+
+  @override
+  String get settingsWipeCollectionSettings => 'سیٹنگز';
+
+  @override
+  String get settingsWipeCollectionTechnicians => 'ٹیکنیشنز';
+
+  @override
+  String get settingsWipeDone => 'تمام ڈیٹا مٹا دیا گیا۔';
+
+  @override
+  String get settingsWipePasswordLabel => 'اپنے پاس ورڈ کی تصدیق کریں';
+
+  @override
+  String settingsWipeProgress(String collection, int count) {
+    return '$collection مٹائے جا رہے ہیں: $count ہٹا دیے گئے';
+  }
+
+  @override
+  String get shareAsImage => 'تصویر کے طور پر شیئر کریں';
+
+  @override
+  String get shareViaWhatsApp => 'واٹس ایپ پر شیئر کریں';
+
+  @override
+  String get sharedInstall => 'شیئرڈ انسٹال';
+
+  @override
+  String get sharedInstallDuplicate =>
+      'ہر ٹیکنیشن صرف ایک بار شامل کیا جا سکتا ہے۔';
+
+  @override
+  String get sharedInstallHint =>
+      'جب ایک ہی انوائس کئی ٹیکنیشنز میں تقسیم ہو تو اسے فعال کریں۔';
+
+  @override
+  String get sharedInstallMinTwo =>
+      'مشترکہ تنصیب کے لیے کم از کم دو ٹیکنیشن شامل کریں۔';
+
+  @override
+  String get sharedInstallMismatchHint =>
+      'تمام انوائس یونٹس تقسیم کریں: ہر قسم کے حصے درج کردہ یونٹس کے برابر ہونے چاہئیں۔';
+
+  @override
+  String sharedInstallRemainingForType(String type, int count) {
+    return 'باقی $type: $count';
+  }
+
+  @override
+  String get sharedInstallRowNoUnits =>
+      'ہر ٹیکنیشن کو کم از کم ایک یونٹ لینا ہوگا۔';
+
+  @override
+  String get shellTabMoney => 'مالیات';
+
+  @override
+  String get signIn => 'سائن ان';
+
+  @override
+  String get signOut => 'سائن آؤٹ';
+
+  @override
+  String get signOutConfirm => 'کیا آپ واقعی سائن آؤٹ کرنا چاہتے ہیں؟';
+
+  @override
+  String get sort => 'ترتیب';
+
+  @override
+  String get spent => 'آؤٹ';
+
+  @override
+  String get splitAcLabel => 'اسپلٹ اے سی';
+
+  @override
+  String get splits => 'اسپلٹ';
+
+  @override
+  String get standing => 'اسٹینڈنگ';
+
+  @override
+  String get status => 'حالت';
+
+  @override
+  String get statusLabel => 'حالت';
+
+  @override
+  String get submit => 'جمع کریں';
+
+  @override
+  String get submitJob => 'کام جمع کریں';
+
+  @override
+  String get tapToUploadLogo => 'لوگو اپ لوڈ کرنے کے لیے ٹیپ کریں';
+
+  @override
+  String get techContactCopied => 'نمبر کاپی ہو گیا';
+
+  @override
+  String get techContactNoPhone => 'فون نمبر موجود نہیں';
+
+  @override
+  String get techPickerEmpty =>
+      'ابھی کوئی ٹیکنیشن نہیں۔ پہلا ٹیکنیشن شامل کریں۔';
+
+  @override
+  String get techPickerFieldLabel => 'ٹیکنیشن';
+
+  @override
+  String get techPickerLoadError => 'ٹیکنیشن لوڈ نہیں ہو سکے';
+
+  @override
+  String get techPickerNameRequired => 'ٹیکنیشن کا نام درج کریں';
+
+  @override
+  String get techPickerNoMatches =>
+      'آپ کی تلاش سے کوئی ٹیکنیشن مطابقت نہیں رکھتا';
+
+  @override
+  String get techPickerNone => 'کوئی ٹیکنیشن نہیں';
+
+  @override
+  String get techPickerSearchHint => 'نام یا فون نمبر سے تلاش کریں';
+
+  @override
+  String get techPickerTitle => 'ٹیکنیشن منتخب کریں';
+
+  @override
+  String get technician => 'ٹیکنیشن';
+
+  @override
+  String get technicianLabel => 'ٹیکنیشن';
+
+  @override
+  String technicianPhoneCountryLabel(String country) {
+    return '$country فون';
+  }
+
+  @override
+  String get technicianPhoneHintPk => '3XX XXXXXXX';
+
+  @override
+  String get technicianPhoneHintSa => '5X XXX XXXX';
+
+  @override
+  String get technicianPhoneInvalid =>
+      'منتخب ملک کے لیے درست فون نمبر درج کریں';
+
+  @override
+  String get technicianPhoneInvalidPk =>
+      'پاکستانی موبائل نمبر درست درج کریں (03XX XXXXXXX)';
+
+  @override
+  String get technicianPhoneInvalidSa =>
+      'سعودی موبائل نمبر درست درج کریں (05X XXX XXXX)';
+
+  @override
+  String get technicianPhoneRequired => 'فون نمبر درج کریں';
+
+  @override
+  String get technicians => 'ٹیکنیشنز';
+
+  @override
+  String techniciansActiveTab(int count) {
+    return 'فعال ($count)';
+  }
+
+  @override
+  String get techniciansArchive => 'آرکائیو کریں';
+
+  @override
+  String get techniciansArchiveBody =>
+      'آرکائیو شدہ ٹیکنیشن اپنے پرانے کاموں پر برقرار رہتے ہیں لیکن نیا کام سونپتے وقت نظر نہیں آتے۔';
+
+  @override
+  String techniciansArchiveTitle(String name) {
+    return '$name کو آرکائیو کریں؟';
+  }
+
+  @override
+  String get techniciansArchivedBadge => 'آرکائیو شدہ';
+
+  @override
+  String get techniciansArchivedDone => 'ٹیکنیشن آرکائیو ہو گیا';
+
+  @override
+  String get techniciansArchivedEmpty => 'کوئی آرکائیو شدہ ٹیکنیشن نہیں';
+
+  @override
+  String techniciansArchivedTab(int count) {
+    return 'آرکائیو شدہ ($count)';
+  }
+
+  @override
+  String get techniciansDuplicatePhoneBody =>
+      'یہ فون نمبر پہلے سے کسی دوسرے ٹیکنیشن کا ہے۔ پھر بھی محفوظ کریں؟';
+
+  @override
+  String get techniciansDuplicatePhoneTitle => 'نمبر پہلے سے استعمال میں ہے';
+
+  @override
+  String get techniciansLast30Days => 'آخری 30 دن';
+
+  @override
+  String techniciansMorePhones(int count) {
+    return '+$count مزید';
+  }
+
+  @override
+  String get techniciansNoRecentJobs => 'آخری 30 دنوں میں کوئی کام نہیں';
+
+  @override
+  String get techniciansNotFound => 'ٹیکنیشن نہیں ملا';
+
+  @override
+  String get techniciansNoteLabel => 'نوٹ (اختیاری)';
+
+  @override
+  String get techniciansPhonesTitle => 'فون نمبرز';
+
+  @override
+  String get techniciansPrimaryPhone => 'بنیادی';
+
+  @override
+  String get techniciansRestore => 'بحال کریں';
+
+  @override
+  String get techniciansRestoreBody =>
+      'یہ ٹیکنیشن نیا کام سونپتے وقت دوبارہ دستیاب ہوگا۔';
+
+  @override
+  String techniciansRestoreTitle(String name) {
+    return '$name کو بحال کریں؟';
+  }
+
+  @override
+  String get techniciansRestoredDone => 'ٹیکنیشن بحال ہو گیا';
+
+  @override
+  String get techniciansSaveAnyway => 'پھر بھی محفوظ کریں';
+
+  @override
+  String get techniciansSaved => 'ٹیکنیشن محفوظ ہو گیا';
+
+  @override
+  String get techniciansUnpaidJobs => 'غیر ادا شدہ کام';
+
+  @override
+  String get techniciansViewJobs => 'کام دیکھیں';
+
+  @override
+  String get theme => 'تھیم';
+
+  @override
+  String get themeAuto => 'آٹو';
+
+  @override
+  String get themeDark => 'ڈارک';
+
+  @override
+  String get themeHighContrast => 'ہائی کنٹراسٹ';
+
+  @override
+  String get themeLight => 'لائٹ';
+
+  @override
+  String get thisMonth => 'اس مہینے';
+
+  @override
+  String get today => 'آج';
+
+  @override
+  String get todaysJobs => 'آج کے کام';
+
+  @override
+  String get total => 'کل';
+
+  @override
+  String get totalJobs => 'کل کام';
+
+  @override
+  String get totalOnInvoice => 'انوائس پر کل';
+
+  @override
+  String get totalUnits => 'کل یونٹس';
+
+  @override
+  String get tryAgain => 'دوبارہ کوشش کریں';
+
+  @override
+  String get unassigned => 'غیر تفویض شدہ';
+
+  @override
+  String get undo => 'واپس کریں';
+
+  @override
+  String get uninstallCassette => 'کیسٹ اتارنا';
+
+  @override
+  String get uninstallDuct => 'ڈکٹ اتارنا';
+
+  @override
+  String get uninstallSplit => 'ان انسٹال سپلٹ';
+
+  @override
+  String get uninstallStanding => 'ان انسٹال اسٹینڈنگ';
+
+  @override
+  String get uninstallWindow => 'ان انسٹال ونڈو';
+
+  @override
+  String get uninstalls => 'ان انسٹال';
+
+  @override
+  String get unitType => 'قسم';
+
+  @override
+  String get units => 'یونٹس';
+
+  @override
+  String get unitsLabel => 'یونٹ';
+
+  @override
+  String get unpaid => 'غیر ادا شدہ';
+
+  @override
+  String get updateAvailable => 'نیا ورژن دستیاب ہے۔';
+
+  @override
+  String get updateAvailableBuild => 'دستیاب بلڈ';
+
+  @override
+  String get updateAvailableImportant =>
+      'ایک اہم اپڈیٹ دستیاب ہے۔ براہ کرم ابھی اپڈیٹ کریں۔';
+
+  @override
+  String get updateBannerAction => 'اپڈیٹ';
+
+  @override
+  String get updateBannerDismiss => 'بند کریں';
+
+  @override
+  String get updateBannerMessage => 'نیا ورژن دستیاب ہے';
+
+  @override
+  String get updateCheckAgain => 'دوبارہ چیک کریں';
+
+  @override
+  String get updateCheckFailed =>
+      'اپڈیٹ چیک نہیں ہو سکی۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get updateChecking => 'اپڈیٹس چیک کی جا رہی ہیں…';
+
+  @override
+  String get updateDeclined => 'اپڈیٹ شروع نہیں کی گئی۔';
+
+  @override
+  String get updateDownloading => 'اپڈیٹ ڈاؤن لوڈ ہو رہی ہے…';
+
+  @override
+  String get updateInstalledVersion => 'انسٹال شدہ ورژن';
+
+  @override
+  String get updateInstalling => 'اپڈیٹ انسٹال ہو رہی ہے…';
+
+  @override
+  String get updateNow => 'ابھی اپڈیٹ کریں';
+
+  @override
+  String get updateReadyToInstall =>
+      'اپڈیٹ ڈاؤن لوڈ ہو چکی ہے۔ مکمل کرنے کے لیے ری اسٹارٹ کریں۔';
+
+  @override
+  String get updateRestartToFinish => 'مکمل کرنے کے لیے ری اسٹارٹ کریں';
+
+  @override
+  String get updateScreenTitle => 'ایپ اپڈیٹس';
+
+  @override
+  String get updateStatus => 'حیثیت اپ ڈیٹ کریں';
+
+  @override
+  String get updateUnsupported =>
+      'ایپ کے اندر اپڈیٹ صرف اینڈرائیڈ ایپ کے گوگل پلے ورژن میں دستیاب ہے۔';
+
+  @override
+  String get updateUpToDate => 'آپ کے پاس تازہ ترین ورژن ہے۔';
+
+  @override
+  String get uploadExcel => 'ایکسل اپ لوڈ کریں';
+
+  @override
+  String get uploadLogo => 'لوگو اپ لوڈ کریں';
+
+  @override
+  String get urdu => 'اردو';
+
+  @override
+  String get version => 'ورژن';
+
+  @override
+  String get viewMonthlyStatement => 'ماہانہ گوشوارہ دیکھیں';
+
+  @override
+  String get whatsApp => 'واٹس ایپ';
+
+  @override
+  String get whatsNewContinue => 'جاری رکھیں';
+
+  @override
+  String get whatsNewLatest => 'تازہ ترین';
+
+  @override
+  String get whatsNewTitle => 'نئی تازہ کاریاں';
+
+  @override
+  String get windowAc => 'ونڈو';
+
+  @override
+  String get windowAcLabel => 'ونڈو اے سی';
+
+  @override
+  String get workExpenses => 'کام کے اخراجات';
+
+  @override
+  String get yourShare => 'آپ کا حصہ';
+
+  @override
+  String get shellCompanyPayments => 'کمپنی کی ادائیگیاں';
+
+  @override
+  String get shellCustomerInvoices => 'گاہک کی انوائسز';
+
+  @override
+  String get shellCustomerInvoicesTab => 'انوائسز';
+
+  @override
+  String get companyPaymentsAmbiguous => 'ایک سے زیادہ کام ملے — مسترد';
+
+  @override
+  String get companyPaymentsCompany => 'کمپنی';
+
+  @override
+  String get companyPaymentsConfirmReceipt => 'کمپنی کی وصولیوں کی تصدیق کریں';
+
+  @override
+  String get companyPaymentsDuplicate =>
+      'فائل میں انوائس دہرایا گیا ہے — مسترد';
+
+  @override
+  String get companyPaymentsEmpty => 'اس صفحے پر کوئی کام نہیں۔';
+
+  @override
+  String get companyPaymentsFirstPage => 'پہلے صفحے پر واپس جائیں';
+
+  @override
+  String get companyPaymentsHeader => 'سرخی کی قطار';
+
+  @override
+  String get companyPaymentsLegacy =>
+      'پرانا ادا شدہ اسٹیٹس پہلی منتقلی کے وقت موجودہ مقررہ ٹیکنیشن پر لاگو ہوتا ہے۔ پرانی انفرادی ادائیگیاں دوبارہ معلوم نہیں کی جا سکتیں۔ یہ کمپنی سے وصولی کا ثبوت نہیں۔';
+
+  @override
+  String get companyPaymentsLoadError => 'کمپنی کی ادائیگیاں لوڈ نہیں ہو سکیں۔';
+
+  @override
+  String get companyPaymentsLoading => 'کمپنی کے کام لوڈ ہو رہے ہیں…';
+
+  @override
+  String get companyPaymentsManualReceipt => 'اس وصولی کا پیش منظر';
+
+  @override
+  String get companyPaymentsMatched => 'ملاپ ہو گیا — تصدیق کے لیے تیار';
+
+  @override
+  String get companyPaymentsNextPage => 'اگلے 10 کام لوڈ کریں';
+
+  @override
+  String get companyPaymentsNoCompanies =>
+      'وصولیوں کا ملاپ کرنے سے پہلے کمپنی شامل کریں۔';
+
+  @override
+  String get companyPaymentsNoTechnicians => 'کوئی ٹیکنیشن مقرر نہیں۔';
+
+  @override
+  String get companyPaymentsNotReceived => 'کمپنی سے وصولی کی تصدیق نہیں ہوئی';
+
+  @override
+  String get companyPaymentsPageScope =>
+      'وصولی کا ملاپ اس کمپنی کے انوائس کلیمز سے تمام مہینوں اور صفحات میں ہوتا ہے۔ نیچے کام صرف منتخب مہینے کے دکھائے جاتے ہیں۔ غائب یا متضاد کلیمز کی تصدیق نہیں ہو سکتی۔';
+
+  @override
+  String get companyPaymentsPayoutHelp =>
+      'ہر مقررہ ٹیکنیشن کی ادائیگی الگ نشان زد کریں۔ کام کی ادائیگی صرف تب مکمل ہوگی جب تمام مقررہ ٹیکنیشن کو ادائیگی ہو جائے۔ اس سے کام کی حالت یا کمپنی کی وصولی نہیں بدلتی۔';
+
+  @override
+  String get companyPaymentsPayouts => 'ٹیکنیشن کی ادائیگیاں';
+
+  @override
+  String get companyPaymentsPreview => 'ملاپ کا پیش منظر';
+
+  @override
+  String get companyPaymentsPreviewHelp =>
+      'زیادہ سے زیادہ 5 ملی ہوئی وصولیاں منتخب کرکے تصدیق کریں۔ دہرائی گئی، مبہم یا نامکمل کام والی قطاریں منتخب نہیں ہو سکتیں۔';
+
+  @override
+  String get companyPaymentsReceiptOnly =>
+      'کمپنی سے رقم کی وصولی اور ٹیکنیشن کو ادائیگی الگ ہیں۔ وصولی کی تصدیق سے ٹیکنیشن کو ادائیگی نہیں ہوتی۔';
+
+  @override
+  String get companyPaymentsReceived => 'کمپنی سے وصولی کی تصدیق ہو گئی';
+
+  @override
+  String get companyPaymentsReference => 'کمپنی کی وصولی کا حوالہ (اختیاری)';
+
+  @override
+  String get companyPaymentsRetry => 'دوبارہ کوشش کریں';
+
+  @override
+  String get companyPaymentsSaving => 'محفوظ ہو رہا ہے…';
+
+  @override
+  String get companyPaymentsSheet => 'شیٹ';
+
+  @override
+  String get companyPaymentsTechPaid => 'ٹیکنیشن کو ادائیگی ہو گئی';
+
+  @override
+  String get companyPaymentsTechUnpaid => 'ٹیکنیشن کو ادائیگی نہیں ہوئی';
+
+  @override
+  String get companyPaymentsTitle => 'کمپنی کی ادائیگیاں';
+
+  @override
+  String get companyPaymentsUnfinished => 'مکمل تنصیب نہیں ہے — مسترد';
+
+  @override
+  String get companyPaymentsUnmatched =>
+      'اس کمپنی کے انوائس کلیم سے کوئی غیر محفوظ شدہ کام نہیں ملا';
+
+  @override
+  String get companyPaymentsUpload =>
+      'وصول شدہ ادائیگیوں کی Excel فائل اپ لوڈ کریں (.xlsx)';
+
+  @override
+  String get companyPaymentsWorkbook => 'وصول شدہ ادائیگیوں کی ورک بک';
+
+  @override
+  String get companyPaymentsWorkbookHelp =>
+      'شیٹ، سرخی کی قطار اور انوائس کا کالم منتخب کریں۔ صرف انوائس نمبر درآمد ہوں گے؛ رقم اور ٹیکنیشن کی ادائیگیوں کے کالم نظرانداز ہوں گے۔ زیادہ سے زیادہ 2,000 غیر خالی ڈیٹا قطاریں اور 5 MB؛ بڑی فائلیں مسترد ہوں گی، کاٹی نہیں جائیں گی۔ ایک وقت میں 5 حوالہ جاتی قطاروں کا ملاپ اور تصدیق کریں۔';
+
+  @override
+  String get customerInvoiceBankName => 'بینک کا نام';
+
+  @override
+  String get customerInvoiceBuyerVatOptional =>
+      'گاہک کا وی اے ٹی نمبر (اختیاری)';
+
+  @override
+  String get customerInvoiceCountryCode => 'ملکی کوڈ (2 حروف)';
+
+  @override
+  String get customerInvoiceCreate => 'انوائس بنائیں';
+
+  @override
+  String get customerInvoiceCustomerArabic => 'گاہک کا نام (عربی)';
+
+  @override
+  String get customerInvoiceDescriptionArabic => 'تفصیل (عربی)';
+
+  @override
+  String get customerInvoiceEditDraft => 'مسودے میں ترمیم کریں';
+
+  @override
+  String get customerInvoiceExtraServices => 'اضافی خدمات';
+
+  @override
+  String get customerInvoiceExtraServicesHint =>
+      'بریکٹ، اضافی پائپ، ٹیپ اور مزدوری جیسی اضافی خدمات کی انوائس بنائیں۔ پہلے موجودہ کام منتخب کریں؛ کمپنی کی تنصیب کی ادائیگیاں شامل نہیں ہیں۔ ہر PDF میں انگریزی اور عربی ایک ساتھ شامل ہیں۔';
+
+  @override
+  String get customerInvoiceIban => 'آئی بین';
+
+  @override
+  String get customerInvoiceJobRequired =>
+      'اضافی خدمات شامل کرنے سے پہلے گاہک کے ساتھ موجود کام منتخب کریں۔';
+
+  @override
+  String get customerInvoiceLabour => 'مزدوری';
+
+  @override
+  String get customerInvoiceSelectJob => 'موجودہ کام / گاہک منتخب کریں';
+
+  @override
+  String get customerInvoiceTermsArabic => 'شرائط (عربی)';
+
+  @override
+  String get customerInvoiceTermsEnglish => 'شرائط (انگریزی)';
+
+  @override
+  String get customerInvoiceUnit => 'اکائی';
+
+  @override
+  String get customerInvoicesTitle => 'گاہک کی انوائسز';
+
+  @override
+  String get sharedInstallSplitEvenly => 'مکمل یونٹس برابر بانٹیں';
+
+  @override
+  String get sharedInstallWholeUnitsHint =>
+      'ہر AC کی قسم منتخب کریں اور مکمل یونٹس بانٹیں۔ برابر تقسیم کے بعد باقی یونٹس باہمی اتفاق سے خود تفویض کریں؛ کسر یا پوائنٹس نہیں ہیں۔';
+
+  @override
+  String get companyPaymentsFirstCompanies => 'پہلی کمپنیوں پر واپس جائیں';
+
+  @override
+  String get companyPaymentsNextCompanies => 'اگلی 10 کمپنیاں';
+
+  @override
+  String get companyPaymentsRecordedPayouts =>
+      'محفوظ ادائیگیاں (ہر ٹیکنیشن کا آخری وقت؛ موجودہ ادائیگی کی حالت نہیں)';
+
+  @override
+  String get companyPaymentsArchivedPayouts => 'محفوظ شدہ ادائیگیوں کا ریکارڈ';
+
+  @override
+  String get companyPaymentsNoArchivedPayouts =>
+      'محفوظ شدہ ادائیگیوں کا کوئی ریکارڈ نہیں۔';
+
+  @override
+  String get companyPaymentsLoadingPayoutHistory =>
+      'ادائیگیوں کا ریکارڈ لوڈ ہو رہا ہے…';
+
+  @override
+  String get companyPaymentsLoadMorePayoutHistory =>
+      'ادائیگیوں کا مزید ریکارڈ لوڈ کریں';
+
+  @override
+  String get companyPaymentsBatchRows => 'ورک بک کی حوالہ جاتی قطاریں';
+
+  @override
+  String get companyPaymentsNextBatch =>
+      'اگلی 5 حوالہ جاتی قطاروں کا ملاپ کریں';
+
+  @override
+  String get companyPaymentsPreviousBatch =>
+      'پچھلی 5 حوالہ جاتی قطاروں کا ملاپ کریں';
+
+  @override
+  String get importPaymentSeparate =>
+      'جاب درآمد کرنے سے کمپنی کی وصولی یا ٹیکنیشن کی ادائیگی کی تصدیق نہیں ہوتی۔ فائل کے ادائیگی والے کالم صرف حوالے کے لیے محفوظ رہتے ہیں۔ کمپنی کی ادائیگیوں میں وصولیاں ملائیں اور ہر ٹیکنیشن کی ادائیگی درج کریں۔';
+
+  @override
+  String get ingestHistoricalHint =>
+      'پرانے تنصیب یا مرمت کے کام اصل تاریخ کے ساتھ خود درج کریں، یا ایکسل کی تاریخوں کے ساتھ اپ لوڈ کریں۔';
+
+  @override
+  String get ingestHistoricalMode => 'پرانا ریکارڈ';
+
+  @override
+  String get ingestTodayHint =>
+      'آج کی تنصیب یا مرمت کی جاب درج کریں، یا کمپنی کی ایکسل اپ لوڈ کریں۔';
+
+  @override
+  String get ingestTodayMode => 'آج';
+
+  @override
+  String get whatsNewHistory => 'ریلیز کی تاریخ';
+
+  @override
+  String get whatsNewLoadFailed =>
+      'ریلیز کی تفصیلات نہیں کھل سکیں۔ ترتیبات سے دوبارہ کوشش کریں۔';
 }

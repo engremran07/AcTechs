@@ -8,6 +8,8 @@ class InvoiceClaimModel {
     this.companyName = '',
     this.reuseMode = 'solo',
     this.activeJobCount = 0,
+    this.jobId = '',
+    this.technicianId = '',
     this.createdBy = '',
     this.createdAt,
     this.updatedAt,
@@ -19,6 +21,8 @@ class InvoiceClaimModel {
   final String companyName;
   final String reuseMode;
   final int activeJobCount;
+  final String jobId;
+  final String technicianId;
   final String createdBy;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -31,6 +35,8 @@ class InvoiceClaimModel {
       companyName: (json['companyName'] ?? '').toString(),
       reuseMode: (json['reuseMode'] ?? 'solo').toString(),
       activeJobCount: _asInt(json['activeJobCount']),
+      jobId: (json['jobId'] ?? '').toString(),
+      technicianId: (json['technicianId'] ?? '').toString(),
       createdBy: (json['createdBy'] ?? '').toString(),
       createdAt: _timestampFromJson(json['createdAt']),
       updatedAt: _timestampFromJson(json['updatedAt']),
@@ -50,6 +56,8 @@ class InvoiceClaimModel {
       'companyName': companyName,
       'reuseMode': reuseMode,
       'activeJobCount': activeJobCount,
+      'jobId': jobId,
+      'technicianId': technicianId,
       'createdBy': createdBy,
       'createdAt': _timestampToJson(createdAt),
       'updatedAt': _timestampToJson(updatedAt),

@@ -1,0 +1,309 @@
+import 'dart:typed_data';
+
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:ac_techs/core/data/owner_paths.dart';
+import 'package:ac_techs/core/models/models.dart';
+import 'package:ac_techs/features/companies/providers/company_providers.dart';
+import 'package:ac_techs/features/import/data/import_preset_repository.dart';
+import 'package:ac_techs/features/import/mapping/header_scanner.dart';
+import 'package:ac_techs/features/import/presentation/historical_import_screen.dart';
+import 'package:ac_techs/features/import/presentation/import_file_providers.dart';
+import 'package:ac_techs/features/import/providers/import_mapping_providers.dart';
+import 'package:ac_techs/features/import/providers/import_staging_providers.dart';
+import 'package:ac_techs/features/import/staging/duplicate_detector.dart';
+import 'package:ac_techs/features/import/staging/import_commit_service.dart';
+import 'package:ac_techs/features/import/staging/import_rollback_service.dart';
+import 'package:ac_techs/features/technicians/providers/technician_providers.dart';
+import 'package:ac_techs/l10n/app_localizations.dart';
+
+import '../../helpers/pump_app.dart';
+
+const _company = CompanyModel(id: 'c1', name: 'Cool Air');
+
+const _roster = [
+  TechnicianProfile(
+    id: 't1',
+    name: 'Imran',
+    phones: [
+      TechnicianPhone(e164: '+923001234567', country: 'PK', isPrimary: true),
+    ],
+  ),
+];
+
+const _oldBatch = ImportBatch(
+  id: 'b-old',
+  companyId: 'c1',
+  companyName: 'Cool Air',
+  fileName: 'old.xlsx',
+  importedCount: 3,
+  jobIds: ['x1', 'x2', 'x3'],
+);
+
+const _goodRows = [
+  ['Date', 'Invoice No', 'Client Name', 'Split', 'Technician'],
+  ['12/01/2024', 'INV-1', 'Ali Khan', '2', 'Imran'],
+  ['13/01/2024', 'INV-2', 'Sara Bibi', '1', 'Imran'],
+];
+
+const _unknownRows = [
+  ['AAA', 'BBB', 'CCC'],
+  ['red', 'blue', 'green'],
+  ['rose', 'cyan', 'lime'],
+];
+
+void main() {
+  testWidgets('wizard walks from source to mapping with detected columns', (
+    tester,
+  ) async {
+    final created = <JobModel>[];
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      surfaceSize: const Size(900, 1800),
+      overrides: _overrides(rows: _goodRows, created: created),
+    );
+    await tester.pumpAndSettle();
+    final l = _l10n(tester);
+
+    expect(find.text(l.importSourceHint), findsOneWidget);
+    expect(_nextButton(tester, l.importNext).onPressed, isNull);
+
+    await _selectCompanyAndFile(tester, l);
+    expect(find.text('jobs.xlsx'), findsOneWidget);
+
+    await _tapNext(tester, l.importNext);
+
+    expect(find.text(l.importMappingHint), findsOneWidget);
+    // The header scan + column matcher pre-filled the dropdowns.
+    expect(find.text(l.importFieldInvoiceNumber), findsOneWidget);
+    expect(find.text(l.importFieldSplitUnits), findsOneWidget);
+    expect(_nextButton(tester, l.importNext).onPressed, isNotNull);
+  });
+
+  testWidgets('mapping step blocks on missing required fields', (tester) async {
+    final created = <JobModel>[];
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      surfaceSize: const Size(900, 1800),
+      overrides: _overrides(rows: _unknownRows, created: created),
+    );
+    await tester.pumpAndSettle();
+    final l = _l10n(tester);
+
+    await _selectCompanyAndFile(tester, l);
+    await _tapNext(tester, l.importNext);
+
+    expect(
+      find.text(l.importMapIssueMissingRequired(l.importFieldInvoiceNumber)),
+      findsOneWidget,
+    );
+    expect(
+      find.text(l.importMapIssueMissingRequired(l.importFieldDate)),
+      findsOneWidget,
+    );
+    expect(find.text(l.importMapIssueMissingUnits), findsOneWidget);
+    expect(_nextButton(tester, l.importNext).onPressed, isNull);
+    expect(created, isEmpty);
+  });
+
+  testWidgets('preview stages rows and commit writes jobs with a batch id', (
+    tester,
+  ) async {
+    final created = <JobModel>[];
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      surfaceSize: const Size(900, 1800),
+      overrides: _overrides(
+        rows: _goodRows,
+        created: created,
+        recent: const [_oldBatch],
+      ),
+    );
+    await tester.pumpAndSettle();
+    final l = _l10n(tester);
+
+    await _selectCompanyAndFile(tester, l);
+    await _tapNext(tester, l.importNext);
+    await _tapNext(tester, l.importNext);
+
+    expect(find.text(l.importRowsWillImport(2)), findsOneWidget);
+    expect(find.text(l.importBudgetOk(7)), findsOneWidget);
+
+    await _tapNext(tester, l.importStartCommit(2));
+
+    expect(created.length, 2);
+    // createJob stores the InvoiceUtils-normalized number (frozen contract).
+    expect(created.first.invoiceNumber, '1');
+    expect(created.first.technicianId, 't1');
+    expect(created.first.technicianName, 'Imran');
+    expect(created.first.date, DateTime(2024, 1, 12));
+    expect(created.last.date, DateTime(2024, 1, 13));
+    expect(find.text(l.importCommitDone(2)), findsOneWidget);
+    expect(find.text(l.importBatchLabel('batch-1')), findsOneWidget);
+    // Recent batches are listed with a rollback action.
+    expect(find.text('old.xlsx'), findsOneWidget);
+    expect(find.text(l.importRollbackAction), findsWidgets);
+  });
+
+  for (final todayOnly in [true, false]) {
+    testWidgets('maintenance import keeps selected period ($todayOnly)', (
+      tester,
+    ) async {
+      final created = <JobModel>[];
+      await pumpApp(
+        tester,
+        HistoricalImportScreen(
+          todayOnly: todayOnly,
+          initialJobType: JobType.maintenance,
+        ),
+        surfaceSize: const Size(900, 1800),
+        overrides: _overrides(
+          rows: const [
+            ['Date', 'Invoice No', 'Client Name', 'Technician'],
+            ['12/01/2024', 'INV-1', 'Ali Khan', 'Imran'],
+          ],
+          created: created,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final l = _l10n(tester);
+      await _selectCompanyAndFile(tester, l);
+      await _tapNext(tester, l.importNext);
+      await _tapNext(tester, l.importNext);
+      expect(find.text(l.importRowsWillImport(1)), findsOneWidget);
+      await _tapNext(tester, l.importStartCommit(1));
+      expect(created, hasLength(1));
+      expect(created.single.jobType, JobType.maintenance);
+      expect(created.single.acUnits, isEmpty);
+      final now = DateTime.now();
+      expect(
+        created.single.date,
+        todayOnly
+            ? DateTime(now.year, now.month, now.day)
+            : DateTime(2024, 1, 12),
+      );
+    });
+  }
+
+  testWidgets('mirrors to RTL for Urdu', (tester) async {
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      locale: const Locale('ur'),
+      overrides: _overrides(rows: _goodRows, created: <JobModel>[]),
+    );
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(HistoricalImportScreen));
+    expect(Directionality.of(context), TextDirection.rtl);
+    expect(find.text(_l10n(tester).importSourceHint), findsOneWidget);
+  });
+}
+
+AppLocalizations _l10n(WidgetTester tester) {
+  return AppLocalizations.of(
+    tester.element(find.byType(HistoricalImportScreen)),
+  )!;
+}
+
+FilledButton _nextButton(WidgetTester tester, String label) {
+  return tester.widget<FilledButton>(find.widgetWithText(FilledButton, label));
+}
+
+Future<void> _tapNext(WidgetTester tester, String label) async {
+  await tester.tap(find.widgetWithText(FilledButton, label));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _selectCompanyAndFile(
+  WidgetTester tester,
+  AppLocalizations l,
+) async {
+  await tester.tap(find.byType(DropdownButtonFormField<String>).first);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Cool Air').last);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(l.uploadExcel));
+  await tester.pumpAndSettle();
+}
+
+ScannedSheet _scan(List<List<String>> rows) {
+  final sheet = const HeaderScanner().scan('Sheet1', rows);
+  if (sheet == null) {
+    throw StateError('Test sheet has no detectable header row');
+  }
+  return sheet;
+}
+
+List<Override> _overrides({
+  required List<List<String>> rows,
+  required List<JobModel> created,
+  List<ImportBatch> recent = const [],
+}) {
+  final sheet = _scan(rows);
+  return [
+    companiesProvider.overrideWith(
+      (ref) => Stream.value(const <CompanyModel>[_company]),
+    ),
+    techniciansProvider.overrideWith((ref) => Stream.value(_roster)),
+    importPresetsForCompanyProvider.overrideWith(
+      (ref, companyId) => Stream.value(const <ImportPreset>[]),
+    ),
+    recentImportBatchesProvider.overrideWith((ref) => Stream.value(recent)),
+    importPresetRepositoryProvider.overrideWithValue(_FakePresetRepository()),
+    excelFilePickerProvider.overrideWithValue(
+      () async => PickedExcelFile(name: 'jobs.xlsx', bytes: Uint8List(0)),
+    ),
+    workbookScannerProvider.overrideWithValue((bytes) async => [sheet]),
+    duplicateDetectorProvider.overrideWithValue(
+      DuplicateDetector(
+        lookup: (invoiceNumber, {companyId}) async => const <JobModel>[],
+      ),
+    ),
+    importCommitServiceProvider.overrideWithValue(
+      ImportCommitService(
+        createJob: (job) async {
+          created.add(job);
+          return 'job-${created.length}';
+        },
+        saveTechnician: (profile) async => profile,
+        saveBatch: (batch) async =>
+            batch.id.isEmpty ? batch.copyWith(id: 'batch-1') : batch,
+      ),
+    ),
+    importRollbackServiceProvider.overrideWithValue(
+      ImportRollbackService(
+        deleteJob: (_) async {},
+        markRolledBack: (_) async {},
+      ),
+    ),
+  ];
+}
+
+class _FakePresetRepository implements ImportPresetRepository {
+  final List<ImportPreset> saved = [];
+
+  @override
+  OwnerPaths get paths => throw UnimplementedError();
+
+  @override
+  Stream<List<ImportPreset>> watchForCompany(String companyId) =>
+      Stream.value(const <ImportPreset>[]);
+
+  @override
+  Future<ImportPreset> save(ImportPreset preset) async {
+    final stored = preset.id.isEmpty ? preset.copyWith(id: 'p1') : preset;
+    saved.add(stored);
+    return stored;
+  }
+
+  @override
+  Future<void> delete(String id) async {}
+
+  @override
+  Future<void> markUsed(String id) async {}
+}

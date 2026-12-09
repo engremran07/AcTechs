@@ -9,45 +9,31 @@ part of 'expense_model.dart';
 _ExpenseModel _$ExpenseModelFromJson(Map<String, dynamic> json) =>
     _ExpenseModel(
       id: json['id'] as String? ?? '',
-      techId: json['techId'] as String,
-      techName: json['techName'] as String,
-      category: json['category'] as String,
-      amount: (json['amount'] as num).toDouble(),
+      category: json['category'] as String? ?? '',
+      amount: (json['amount'] as num?)?.toDouble() ?? 0.0,
       note: json['note'] as String? ?? '',
-      status:
-          $enumDecodeNullable(_$ExpenseApprovalStatusEnumMap, json['status']) ??
-          ExpenseApprovalStatus.pending,
-      approvedBy: json['approvedBy'] as String? ?? '',
-      adminNote: json['adminNote'] as String? ?? '',
       expenseType: json['expenseType'] as String? ?? 'work',
-      date: _timestampFromJson(json['date']),
-      createdAt: _timestampFromJson(json['createdAt']),
-      reviewedAt: _timestampFromJson(json['reviewedAt']),
+      technicianId: json['technicianId'] as String? ?? '',
+      technicianName: json['technicianName'] as String? ?? '',
+      date: timestampFromJson(json['date']),
+      createdAt: timestampFromJson(json['createdAt']),
+      updatedAt: timestampFromJson(json['updatedAt']),
       isDeleted: json['isDeleted'] as bool? ?? false,
-      deletedAt: _timestampFromJson(json['deletedAt']),
+      deletedAt: timestampFromJson(json['deletedAt']),
     );
 
 Map<String, dynamic> _$ExpenseModelToJson(_ExpenseModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'techId': instance.techId,
-      'techName': instance.techName,
       'category': instance.category,
       'amount': instance.amount,
       'note': instance.note,
-      'status': _$ExpenseApprovalStatusEnumMap[instance.status]!,
-      'approvedBy': instance.approvedBy,
-      'adminNote': instance.adminNote,
       'expenseType': instance.expenseType,
-      'date': _timestampToJson(instance.date),
-      'createdAt': _timestampToJson(instance.createdAt),
-      'reviewedAt': _timestampToJson(instance.reviewedAt),
+      'technicianId': instance.technicianId,
+      'technicianName': instance.technicianName,
+      'date': timestampToJson(instance.date),
+      'createdAt': timestampToJson(instance.createdAt),
+      'updatedAt': timestampToJson(instance.updatedAt),
       'isDeleted': instance.isDeleted,
-      'deletedAt': _timestampToJson(instance.deletedAt),
+      'deletedAt': timestampToJson(instance.deletedAt),
     };
-
-const _$ExpenseApprovalStatusEnumMap = {
-  ExpenseApprovalStatus.pending: 'pending',
-  ExpenseApprovalStatus.approved: 'approved',
-  ExpenseApprovalStatus.rejected: 'rejected',
-};

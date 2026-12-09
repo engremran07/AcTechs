@@ -20,15 +20,22 @@ class WesternDigitsInputFormatter extends TextInputFormatter {
     final converted = NumeralNormalizer.normalizeForDisplay(newValue.text);
     if (converted == newValue.text) return newValue;
 
-    // The conversion is a 1:1 codepoint swap for digits, so selection offsets
-    // remain valid against the new (same-length or shorter) string.
-    final selectionIndex = newValue.selection.baseOffset.clamp(
-      0,
-      converted.length,
-    );
+    // Separators may be dropped (e.g. U+066C), so remap offsets by converting
+    // the text before each offset with the same rules.
+    int remap(int offset) {
+      if (offset < 0) return offset;
+      final clamped = offset.clamp(0, newValue.text.length);
+      return NumeralNormalizer.normalizeForDisplay(
+        newValue.text.substring(0, clamped),
+      ).length;
+    }
+
     return TextEditingValue(
       text: converted,
-      selection: TextSelection.collapsed(offset: selectionIndex),
+      selection: TextSelection(
+        baseOffset: remap(newValue.selection.baseOffset),
+        extentOffset: remap(newValue.selection.extentOffset),
+      ),
     );
   }
 }

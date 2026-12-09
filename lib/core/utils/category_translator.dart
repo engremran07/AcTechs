@@ -11,10 +11,13 @@ String translateCategory(String key, AppLocalizations l) {
     'Window AC' => l.catWindowAc,
     'Freestanding AC' => l.catFreestandingAc,
     'Cassette AC' => l.catCassetteAc,
+    'Duct AC' => l.catDuctAc,
     'Uninstallation (Old AC)' => l.catUninstallOldAc,
     'Uninstallation Split' => l.uninstallSplit,
     'Uninstallation Window' => l.uninstallWindow,
     'Uninstallation Freestanding' => l.uninstallStanding,
+    'Uninstallation Cassette' => l.uninstallCassette,
+    'Uninstallation Duct' => l.uninstallDuct,
 
     // Expense categories
     'Food' => l.catFood,

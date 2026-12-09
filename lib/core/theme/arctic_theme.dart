@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:ac_techs/core/theme/app_fonts.dart';
 import 'package:ac_techs/core/providers/theme_provider.dart';
@@ -163,18 +163,6 @@ class ArcticTheme {
           horizontal: 16,
           vertical: 14,
         ),
-      ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: arcticSurface,
-        selectedItemColor: arcticBlue,
-        unselectedItemColor: arcticTextSecondary,
-        type: BottomNavigationBarType.fixed,
-        selectedLabelStyle: AppFonts.body(
-          locale,
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-        ),
-        unselectedLabelStyle: AppFonts.body(locale, fontSize: 12),
       ),
       dividerTheme: const DividerThemeData(color: arcticDivider, thickness: 1),
       snackBarTheme: SnackBarThemeData(
@@ -470,19 +458,6 @@ class ArcticTheme {
           vertical: 14,
         ),
       ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: lightSurface,
-        selectedItemColor: lightBlue,
-        unselectedItemColor: lightTextSecondary,
-        type: BottomNavigationBarType.fixed,
-        elevation: 8,
-        selectedLabelStyle: AppFonts.body(
-          locale,
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-        ),
-        unselectedLabelStyle: AppFonts.body(locale, fontSize: 12),
-      ),
       dividerTheme: const DividerThemeData(color: lightDivider, thickness: 1),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: lightCard,
@@ -765,18 +740,6 @@ class ArcticTheme {
           horizontal: 16,
           vertical: 14,
         ),
-      ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: hcSurface,
-        selectedItemColor: hcBlue,
-        unselectedItemColor: hcTextSecondary,
-        type: BottomNavigationBarType.fixed,
-        selectedLabelStyle: AppFonts.body(
-          locale,
-          fontSize: 13,
-          fontWeight: FontWeight.w800,
-        ),
-        unselectedLabelStyle: AppFonts.body(locale, fontSize: 12),
       ),
       dividerTheme: const DividerThemeData(color: hcDivider, thickness: 2),
       snackBarTheme: SnackBarThemeData(

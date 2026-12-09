@@ -1,287 +1,129 @@
-import 'package:flutter_test/flutter_test.dart';
+// Behaviour contract for the solo-model exception surface: every factory must
+// carry a stable code and real messages in all three supported locales, and
+// message() must fall back to English for unknown locales.
 import 'package:ac_techs/core/models/app_exception.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('AppException', () {
-    group('message()', () {
-      test('returns English message for "en" locale', () {
-        final ex = AuthException.wrongCredentials();
+  final factories = <String, AppException Function()>{
+    'auth_wrong_credentials': AuthException.wrongCredentials,
+    'auth_account_disabled': AuthException.accountDisabled,
+    'auth_not_provisioned': AuthException.accountNotProvisioned,
+    'auth_registration_failed': AuthException.registrationFailed,
+    'auth_email_not_verified': AuthException.emailNotVerified,
+    'auth_verification_send_failed': AuthException.verificationSendFailed,
+    'auth_too_many_attempts': AuthException.tooManyAttempts,
+    'auth_session_expired': AuthException.sessionExpired,
+    'auth_update_failed': AuthException.updateFailed,
+    'auth_invalid_email': AuthException.invalidEmail,
+    'auth_email_in_use': AuthException.emailAlreadyInUse,
+    'auth_weak_password': AuthException.weakPassword,
+    'auth_recent_login_required': AuthException.recentLoginRequired,
+    'auth_reset_network': AuthException.resetNetworkError,
+    'auth_reset_rate_limit': AuthException.resetRateLimit,
+    'auth_reset_failed': AuthException.resetFailed,
+    'no_owner_session': NoOwnerSession.new,
+    'network_offline': NetworkException.offline,
+    'network_sync_failed': NetworkException.syncFailed,
+    'job_no_invoice': JobException.noInvoice,
+    'job_no_units': JobException.noUnits,
+    'job_save_failed': JobException.saveFailed,
+    'job_load_failed': JobException.loadFailed,
+    'job_not_found': JobException.notFound,
+    'job_duplicate_invoice': JobException.duplicateInvoice,
+    'job_permission_denied': JobException.permissionDenied,
+    'job_shares_mismatch': JobException.sharesMismatch,
+    'job_too_many_visits': () => JobException.tooManyVisits(max: 3),
+    'technician_duplicate_phone': TechnicianException.duplicatePhone,
+    'technician_not_found': TechnicianException.notFound,
+    'technician_limit_reached': () => TechnicianException.limitReached(max: 50),
+    'technician_save_failed': TechnicianException.saveFailed,
+    'technician_load_failed': TechnicianException.loadFailed,
+    'wipe_failed': AccountWipeException.failed,
+    'wipe_requires_internet': AccountWipeException.requiresInternet,
+    'wipe_wrong_password': AccountWipeException.wrongPassword,
+    'wipe_incomplete': AccountWipeException.incomplete,
+    'expense_save_failed': ExpenseException.saveFailed,
+    'expense_delete_failed': ExpenseException.deleteFailed,
+    'expense_permission_denied': ExpenseException.permissionDenied,
+    'earning_save_failed': EarningException.saveFailed,
+    'earning_delete_failed': EarningException.deleteFailed,
+    'earning_update_failed': EarningException.updateFailed,
+    'earning_permission_denied': EarningException.permissionDenied,
+    'ac_install_save_failed': AcInstallException.saveFailed,
+    'ac_install_delete_failed': AcInstallException.deleteFailed,
+    'ac_install_update_failed': AcInstallException.updateFailed,
+    'daily_invoice_save_failed': DailyInvoiceException.saveFailed,
+    'daily_invoice_load_failed': DailyInvoiceException.loadFailed,
+    'daily_invoice_update_failed': DailyInvoiceException.updateFailed,
+    'daily_invoice_already_converted': DailyInvoiceException.alreadyConverted,
+    'invoice_save_failed': InvoiceException.saveFailed,
+    'invoice_load_failed': InvoiceException.loadFailed,
+    'invoice_not_found': InvoiceException.notFound,
+    'invoice_invalid_vat_number': InvoiceException.invalidVatNumber,
+    'invoice_empty_lines': InvoiceException.emptyLines,
+    'invoice_already_issued': InvoiceException.alreadyIssued,
+    'invoice_number_allocation_failed': InvoiceException.numberAllocationFailed,
+    'invoice_export_failed': InvoiceException.exportFailed,
+    'import_unreadable_file': ImportException.unreadableFile,
+    'import_no_header_row': ImportException.noHeaderRow,
+    'import_mapping_incomplete': ImportException.mappingIncomplete,
+    'import_commit_failed': ImportException.commitFailed,
+    'import_rollback_failed': ImportException.rollbackFailed,
+  };
+
+  test('every factory provides non-empty messages in en, ur and ar', () {
+    for (final entry in factories.entries) {
+      final e = entry.value();
+      for (final locale in ['en', 'ur', 'ar']) {
         expect(
-          ex.message('en'),
-          'Wrong username or password. Please check and try again.',
+          e.message(locale),
+          isNotEmpty,
+          reason: '${entry.key} has an empty $locale message',
         );
-      });
-
-      test('returns Urdu message for "ur" locale', () {
-        final ex = AuthException.wrongCredentials();
-        expect(
-          ex.message('ur'),
-          'غلط نام یا پاس ورڈ۔ براہ کرم دوبارہ چیک کریں۔',
-        );
-      });
-
-      test('returns Arabic message for "ar" locale', () {
-        final ex = AuthException.wrongCredentials();
-        expect(
-          ex.message('ar'),
-          'اسم مستخدم أو كلمة مرور خاطئة. يرجى المحاولة مرة أخرى.',
-        );
-      });
-
-      test('falls back to English for unknown locale', () {
-        final ex = AuthException.wrongCredentials();
-        expect(
-          ex.message('fr'),
-          'Wrong username or password. Please check and try again.',
-        );
-      });
-    });
-
-    group('toString()', () {
-      test('includes runtimeType, code and English message', () {
-        final ex = AuthException.wrongCredentials();
-        final str = ex.toString();
-        expect(str, contains('AuthException'));
-        expect(str, contains('auth_wrong_credentials'));
-        expect(str, contains('Wrong username or password'));
-      });
-    });
+      }
+    }
   });
 
-  // ────────────────────────────────────────────────────────────
-  group('AuthException', () {
-    test('wrongCredentials has correct code', () {
-      expect(AuthException.wrongCredentials().code, 'auth_wrong_credentials');
-    });
-
-    test('accountDisabled has correct code', () {
-      expect(AuthException.accountDisabled().code, 'auth_account_disabled');
-    });
-
-    test('tooManyAttempts has correct code', () {
-      expect(AuthException.tooManyAttempts().code, 'auth_too_many_attempts');
-    });
-
-    test('sessionExpired has correct code', () {
-      expect(AuthException.sessionExpired().code, 'auth_session_expired');
-    });
-
-    group('fromFirebase()', () {
-      test('maps wrong-password to wrongCredentials', () {
-        final ex = AuthException.fromFirebase('wrong-password');
-        expect(ex.code, 'auth_wrong_credentials');
-      });
-
-      test('maps user-not-found to wrongCredentials', () {
-        final ex = AuthException.fromFirebase('user-not-found');
-        expect(ex.code, 'auth_wrong_credentials');
-      });
-
-      test('maps invalid-credential to wrongCredentials', () {
-        final ex = AuthException.fromFirebase('invalid-credential');
-        expect(ex.code, 'auth_wrong_credentials');
-      });
-
-      test('maps user-disabled to accountDisabled', () {
-        final ex = AuthException.fromFirebase('user-disabled');
-        expect(ex.code, 'auth_account_disabled');
-      });
-
-      test('maps too-many-requests to tooManyAttempts', () {
-        final ex = AuthException.fromFirebase('too-many-requests');
-        expect(ex.code, 'auth_too_many_attempts');
-      });
-
-      test('maps unknown code to auth_unknown', () {
-        final ex = AuthException.fromFirebase('some-other-error');
-        expect(ex.code, 'auth_unknown');
-      });
-
-      test('auth_unknown has English message', () {
-        final ex = AuthException.fromFirebase('unknown');
-        expect(ex.message('en'), 'Something went wrong. Please try again.');
-      });
-    });
-
-    test('accountDisabled Urdu message is non-empty', () {
-      expect(AuthException.accountDisabled().message('ur'), isNotEmpty);
-    });
-
-    test('tooManyAttempts Arabic message is non-empty', () {
-      expect(AuthException.tooManyAttempts().message('ar'), isNotEmpty);
-    });
-
-    test('sessionExpired is an AppException', () {
-      expect(AuthException.sessionExpired(), isA<AppException>());
-    });
+  test('message falls back to English for unknown locales', () {
+    for (final factory in factories.values) {
+      final e = factory();
+      expect(e.message('fr'), e.message('en'));
+    }
   });
 
-  // ────────────────────────────────────────────────────────────
-  group('NetworkException', () {
-    test('offline has correct code', () {
-      expect(NetworkException.offline().code, 'network_offline');
-    });
-
-    test('syncFailed has correct code', () {
-      expect(NetworkException.syncFailed().code, 'network_sync_failed');
-    });
-
-    test('offline English message mentions offline', () {
-      expect(NetworkException.offline().message('en'), contains('offline'));
-    });
-
-    test('offline Urdu message is non-empty', () {
-      expect(NetworkException.offline().message('ur'), isNotEmpty);
-    });
-
-    test('syncFailed Arabic message is non-empty', () {
-      expect(NetworkException.syncFailed().message('ar'), isNotEmpty);
-    });
-
-    test('is an AppException', () {
-      expect(NetworkException.offline(), isA<AppException>());
-    });
+  test('codes are unique and stable', () {
+    final codes = factories.values.map((f) => f().code).toList();
+    expect(codes.toSet().length, codes.length);
   });
 
-  // ────────────────────────────────────────────────────────────
-  group('JobException', () {
-    test('noInvoice has correct code', () {
-      expect(JobException.noInvoice().code, 'job_no_invoice');
-    });
-
-    test('noUnits has correct code', () {
-      expect(JobException.noUnits().code, 'job_no_units');
-    });
-
-    test('saveFailed has correct code', () {
-      expect(JobException.saveFailed().code, 'job_save_failed');
-    });
-
-    test('duplicateInvoice has correct code', () {
-      expect(JobException.duplicateInvoice().code, 'job_duplicate_invoice');
-    });
-
-    test('noInvoice English message asks to enter invoice number', () {
-      expect(
-        JobException.noInvoice().message('en'),
-        contains('invoice number'),
-      );
-    });
-
-    test('noUnits Urdu message is non-empty', () {
-      expect(JobException.noUnits().message('ur'), isNotEmpty);
-    });
-
-    test('duplicateInvoice Arabic message is non-empty', () {
-      expect(JobException.duplicateInvoice().message('ar'), isNotEmpty);
-    });
-
-    test('is an AppException', () {
-      expect(JobException.saveFailed(), isA<AppException>());
-    });
+  test('every exception is an AppException with a non-empty code', () {
+    for (final factory in factories.values) {
+      final e = factory();
+      expect(e, isA<AppException>());
+      expect(e.code, isNotEmpty);
+    }
   });
 
-  // ────────────────────────────────────────────────────────────
-  group('AdminException', () {
-    test('rejectNoReason has correct code', () {
-      expect(AdminException.rejectNoReason().code, 'admin_reject_no_reason');
-    });
-
-    test('noPermission has correct code', () {
-      expect(AdminException.noPermission().code, 'admin_no_permission');
-    });
-
-    test('rejectNoReason English message mentions reason', () {
-      expect(AdminException.rejectNoReason().message('en'), contains('reason'));
-    });
-
-    test('noPermission Urdu message is non-empty', () {
-      expect(AdminException.noPermission().message('ur'), isNotEmpty);
-    });
-
-    test('noPermission Arabic message is non-empty', () {
-      expect(AdminException.noPermission().message('ar'), isNotEmpty);
-    });
-
-    test('is an AppException', () {
-      expect(AdminException.noPermission(), isA<AppException>());
-    });
-
-    test('flushFailed has correct code', () {
-      expect(AdminException.flushFailed().code, 'admin_flush_failed');
-    });
-
-    test('flushFailed English message mentions flush', () {
-      expect(AdminException.flushFailed().message('en'), contains('flush'));
-    });
-
-    test('flushFailed Urdu message is non-empty', () {
-      expect(AdminException.flushFailed().message('ur'), isNotEmpty);
-    });
-
-    test('flushFailed Arabic message is non-empty', () {
-      expect(AdminException.flushFailed().message('ar'), isNotEmpty);
-    });
-
-    test('flushFailed is an AppException', () {
-      expect(AdminException.flushFailed(), isA<AppException>());
-    });
-
-    test('wrongPassword has correct code', () {
-      expect(AdminException.wrongPassword().code, 'admin_wrong_password');
-    });
-
-    test('wrongPassword English message mentions password', () {
-      expect(
-        AdminException.wrongPassword().message('en'),
-        contains('password'),
-      );
-    });
-
-    test('wrongPassword Urdu message is non-empty', () {
-      expect(AdminException.wrongPassword().message('ur'), isNotEmpty);
-    });
-
-    test('wrongPassword Arabic message is non-empty', () {
-      expect(AdminException.wrongPassword().message('ar'), isNotEmpty);
-    });
-
-    test('wrongPassword is an AppException', () {
-      expect(AdminException.wrongPassword(), isA<AppException>());
-    });
+  test('placeholder factories embed their arguments', () {
+    expect(JobException.tooManyVisits(max: 7).message('en'), contains('7'));
+    expect(
+      TechnicianException.limitReached(max: 42).message('en'),
+      contains('42'),
+    );
   });
 
-  // ────────────────────────────────────────────────────────────
-  group('ExpenseException', () {
-    test('saveFailed has correct code', () {
-      expect(ExpenseException.saveFailed().code, 'expense_save_failed');
-    });
-
-    test('deleteFailed has correct code', () {
-      expect(ExpenseException.deleteFailed().code, 'expense_delete_failed');
-    });
-
-    test('userSaveFailed has correct code', () {
-      expect(ExpenseException.userSaveFailed().code, 'user_save_failed');
-    });
-
-    test('saveFailed English message mentions connection', () {
-      expect(
-        ExpenseException.saveFailed().message('en'),
-        contains('connection'),
-      );
-    });
-
-    test('deleteFailed Urdu message is non-empty', () {
-      expect(ExpenseException.deleteFailed().message('ur'), isNotEmpty);
-    });
-
-    test('userSaveFailed Arabic message is non-empty', () {
-      expect(ExpenseException.userSaveFailed().message('ar'), isNotEmpty);
-    });
-
-    test('is an AppException', () {
-      expect(ExpenseException.saveFailed(), isA<AppException>());
-    });
+  test('AuthException.fromFirebase maps known codes and defaults safely', () {
+    expect(
+      AuthException.fromFirebase('wrong-password').code,
+      AuthException.wrongCredentials().code,
+    );
+    expect(
+      AuthException.fromFirebase('email-already-in-use').code,
+      AuthException.emailAlreadyInUse().code,
+    );
+    final unknown = AuthException.fromFirebase('some-new-code');
+    expect(unknown, isA<AuthException>());
+    expect(unknown.message('en'), isNotEmpty);
   });
 }

@@ -1,190 +1,146 @@
-// Tests that sign-out invalidates all session-scoped providers, preventing
-// data from a previously logged-in user from leaking into the next session.
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_test/flutter_test.dart';
-import 'package:ac_techs/core/constants/app_constants.dart';
+// Sign-out isolation: owner-scoped providers must follow the signed-in uid and
+// never surface a previous owner's data after sign-out or a user switch.
+import 'dart:async';
+
+import 'package:ac_techs/core/data/owner_paths.dart';
 import 'package:ac_techs/core/models/models.dart';
+import 'package:ac_techs/features/auth/data/auth_repository.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
-import 'package:ac_techs/features/jobs/data/job_repository.dart';
-import 'package:ac_techs/features/jobs/providers/job_providers.dart';
-import 'package:ac_techs/features/expenses/data/earning_repository.dart';
-import 'package:ac_techs/features/expenses/data/expense_repository.dart';
-import 'package:ac_techs/features/expenses/providers/expense_providers.dart';
+import 'package:ac_techs/features/money/providers/ledger_providers.dart';
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderException;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
 
-const _tech1 = UserModel(
-  uid: 'tech-1',
-  name: 'Tech One',
-  email: 'tech1@example.com',
-);
+class _MockAuthRepository extends Mock implements AuthRepository {}
 
-const _tech2 = UserModel(
-  uid: 'tech-2',
-  name: 'Tech Two',
-  email: 'tech2@example.com',
-);
+class _MockUser extends Mock implements User {}
+
+User _user(String uid) {
+  final user = _MockUser();
+  when(() => user.uid).thenReturn(uid);
+  when(() => user.emailVerified).thenReturn(true);
+  return user;
+}
+
+final _day = DateTime(2026, 4, 2);
 
 void main() {
   late FakeFirebaseFirestore firestore;
-  late JobRepository jobRepository;
-  late ExpenseRepository expenseRepository;
-  late EarningRepository earningRepository;
+  late _MockAuthRepository authRepository;
+  late StreamController<User?> authEvents;
+  User? signedIn;
 
   setUp(() {
     firestore = FakeFirebaseFirestore();
-    jobRepository = JobRepository(firestore: firestore);
-    expenseRepository = ExpenseRepository(firestore: firestore);
-    earningRepository = EarningRepository(firestore: firestore);
+    authRepository = _MockAuthRepository();
+    authEvents = StreamController<User?>.broadcast();
+    signedIn = null;
+    when(() => authRepository.firestore).thenReturn(firestore);
+    when(() => authRepository.currentUser).thenAnswer((_) => signedIn);
+    // Mirrors FirebaseAuth.userChanges(): replays the current user on listen.
+    when(() => authRepository.authStateChanges).thenAnswer((_) async* {
+      yield signedIn;
+      yield* authEvents.stream;
+    });
+    addTearDown(authEvents.close);
   });
 
-  Future<void> seedJob(String techId, String invoiceNumber) async {
-    final date = Timestamp.fromDate(DateTime(2026, 4, 2, 9));
-    await firestore.collection(AppConstants.jobsCollection).add({
-      'techId': techId,
-      'techName': 'Tech',
-      'invoiceNumber': invoiceNumber,
-      'clientName': 'Client',
-      'clientContact': '',
-      'acUnits': [
-        {'type': AppConstants.unitTypeSplitAc, 'quantity': 1},
-      ],
-      'status': 'pending',
-      'expenses': 0,
-      'expenseNote': '',
-      'adminNote': '',
-      'approvedBy': '',
-      'isSharedInstall': false,
-      'sharedInstallGroupKey': '',
-      'sharedInvoiceTotalUnits': 0,
-      'sharedContributionUnits': 0,
-      'sharedInvoiceSplitUnits': 0,
-      'sharedInvoiceWindowUnits': 0,
-      'sharedInvoiceFreestandingUnits': 0,
-      'sharedInvoiceBracketCount': 0,
-      'sharedDeliveryTeamCount': 0,
-      'sharedInvoiceDeliveryAmount': 0,
-      'techSplitShare': 0,
-      'techWindowShare': 0,
-      'techFreestandingShare': 0,
-      'techBracketShare': 0,
-      'charges': {
-        'acBracket': false,
-        'bracketCount': 0,
-        'bracketAmount': 0,
-        'deliveryCharge': false,
-        'deliveryAmount': 0,
-        'deliveryNote': '',
-      },
-      'date': date,
-      'submittedAt': date,
-      'reviewedAt': null,
-    });
+  Future<void> seedExpense(String uid, String note) async {
+    await OwnerPaths(firestore, uid).expenses.add(
+      ExpenseModel(
+        category: 'Fuel',
+        amount: 10,
+        note: note,
+        date: _day.add(const Duration(hours: 9)),
+        createdAt: _day,
+      ).toFirestore(),
+    );
   }
 
-  Future<void> seedEarning(String techId) async {
-    final date = Timestamp.fromDate(DateTime(2026, 4, 2, 9));
-    await firestore.collection(AppConstants.earningsCollection).add({
-      'techId': techId,
-      'techName': 'Tech',
-      'category': 'Bracket',
-      'amount': 50,
-      'note': '',
-      'status': 'pending',
-      'approvedBy': '',
-      'adminNote': '',
-      'date': date,
-      'createdAt': date,
-      'reviewedAt': null,
-      'isDeleted': false,
-      'deletedAt': null,
-    });
-  }
-
-  ProviderContainer buildContainer(UserModel user) {
+  ProviderContainer buildContainer() {
     final container = ProviderContainer(
-      overrides: [
-        currentUserProvider.overrideWith((ref) => Stream.value(user)),
-        jobRepositoryProvider.overrideWithValue(jobRepository),
-        expenseRepositoryProvider.overrideWithValue(expenseRepository),
-        earningRepositoryProvider.overrideWithValue(earningRepository),
-      ],
+      overrides: [authRepositoryProvider.overrideWithValue(authRepository)],
     );
     addTearDown(container.dispose);
+    // The app keeps the auth chain alive; Riverpod 3 pauses unlistened streams.
+    final sub = container.listen(ownerUidProvider, (_, _) {});
+    addTearDown(sub.close);
     return container;
   }
 
-  test(
-    'technicianJobsProvider only returns jobs for the current user',
-    () async {
-      await seedJob('tech-1', 'INV-001');
-      await seedJob('tech-1', 'INV-002');
-      await seedJob('tech-2', 'INV-003'); // different tech — must not appear
+  Future<void> switchTo(ProviderContainer container, String? uid) async {
+    signedIn = uid == null ? null : _user(uid);
+    authEvents.add(signedIn);
+    container.read(authSessionResetProvider)();
+    await container.read(authStateProvider.future);
+    await pumpEventQueue();
+  }
 
-      final container = buildContainer(_tech1);
-
-      final sub = container.listen(technicianJobsProvider, (_, _) {});
-      addTearDown(sub.close);
-
-      final jobs = await container.read(technicianJobsProvider.future);
-      expect(jobs, hasLength(2));
-      expect(jobs.every((j) => j.techId == 'tech-1'), isTrue);
-    },
-  );
-
-  test('technicianJobsProvider for tech-2 does not see tech-1 jobs', () async {
-    await seedJob('tech-1', 'INV-100');
-    await seedJob('tech-2', 'INV-200');
-
-    final container = buildContainer(_tech2);
-
-    final sub = container.listen(technicianJobsProvider, (_, _) {});
+  Future<List<ExpenseModel>> dayExpenses(ProviderContainer container) async {
+    final sub = container.listen(dayExpensesProvider(_day), (_, _) {});
     addTearDown(sub.close);
+    return container.read(dayExpensesProvider(_day).future);
+  }
 
-    final jobs = await container.read(technicianJobsProvider.future);
-    expect(jobs, hasLength(1));
-    expect(jobs.single.invoiceNumber, 'INV-200');
+  test('owner sees only their own subtree', () async {
+    await seedExpense('owner-a', 'a1');
+    await seedExpense('owner-a', 'a2');
+    await seedExpense('owner-b', 'b1');
+
+    final container = buildContainer();
+    await switchTo(container, 'owner-a');
+
+    final expenses = await dayExpenses(container);
+    expect(expenses.map((e) => e.note), unorderedEquals(['a1', 'a2']));
   });
 
-  test('technicianJobsProvider is invalidated after sign-out — '
-      'switching users yields a fresh empty state', () async {
-    await seedJob('tech-1', 'INV-001');
+  test('sign-out empties owner-scoped providers and blocks paths', () async {
+    await seedExpense('owner-a', 'a1');
 
-    // Simulate tech-1 session
-    final containerTech1 = buildContainer(_tech1);
-    final sub1 = containerTech1.listen(technicianJobsProvider, (_, _) {});
-    addTearDown(sub1.close);
+    final container = buildContainer();
+    await switchTo(container, 'owner-a');
+    expect(await dayExpenses(container), hasLength(1));
 
-    final jobsBefore = await containerTech1.read(technicianJobsProvider.future);
-    expect(jobsBefore, hasLength(1));
+    await switchTo(container, null);
 
-    // Mark as invalidated (mirrors what signOut() does)
-    containerTech1.invalidate(technicianJobsProvider);
-
-    // Simulate tech-2 session (no jobs seeded for tech-2)
-    final containerTech2 = buildContainer(_tech2);
-    final sub2 = containerTech2.listen(technicianJobsProvider, (_, _) {});
-    addTearDown(sub2.close);
-
-    final jobsAfter = await containerTech2.read(technicianJobsProvider.future);
-    expect(jobsAfter, isEmpty);
+    expect(container.read(ownerUidProvider), isNull);
+    expect(await dayExpenses(container), isEmpty);
+    expect(
+      () => container.read(expenseRepositoryProvider),
+      throwsA(
+        predicate((Object? e) {
+          var cause = e;
+          while (cause is ProviderException) {
+            cause = cause.exception;
+          }
+          return cause is NoOwnerSession;
+        }, 'unwraps to NoOwnerSession'),
+      ),
+    );
   });
 
-  test(
-    'techEarningsProvider only returns earnings for the current user',
-    () async {
-      await seedEarning('tech-1');
-      await seedEarning('tech-1');
-      await seedEarning('tech-2');
+  test('switching owners never leaks the previous owner data', () async {
+    await seedExpense('owner-a', 'a1');
+    await seedExpense('owner-b', 'b1');
 
-      final container = buildContainer(_tech1);
+    final container = buildContainer();
+    await switchTo(container, 'owner-a');
+    final first = await dayExpenses(container);
+    expect(first.single.note, 'a1');
+    final repoA = container.read(expenseRepositoryProvider);
 
-      final sub = container.listen(techEarningsProvider, (_, _) {});
-      addTearDown(sub.close);
+    await switchTo(container, 'owner-b');
 
-      final earnings = await container.read(techEarningsProvider.future);
-      expect(earnings.length, 2);
-      expect(earnings.every((e) => e.techId == 'tech-1'), isTrue);
-    },
-  );
+    expect(container.read(ownerUidProvider), 'owner-b');
+    expect(container.read(ownerPathsProvider).uid, 'owner-b');
+    expect(
+      identical(container.read(expenseRepositoryProvider), repoA),
+      isFalse,
+    );
+    final second = await dayExpenses(container);
+    expect(second.single.note, 'b1');
+  });
 }

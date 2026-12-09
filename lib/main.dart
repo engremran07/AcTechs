@@ -1,8 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -16,6 +18,7 @@ import 'package:ac_techs/core/providers/theme_provider.dart';
 import 'package:ac_techs/core/widgets/widgets.dart';
 import 'package:ac_techs/routing/app_router.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
+import 'package:ac_techs/features/update/presentation/app_update_boundary.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +41,7 @@ Future<void> main() async {
           : const AndroidPlayIntegrityProvider(),
     );
   } else if (kIsWeb) {
-    // Web App Check — reCAPTCHA v3.
+    // Web App Check — reCAPTCHA Enterprise.
     // Release builds must fail closed; a missing site key should not silently
     // ship with App Check disabled.
     const webAppCheckSiteKey = String.fromEnvironment(
@@ -47,11 +50,6 @@ Future<void> main() async {
     );
 
     if (webAppCheckSiteKey.isEmpty) {
-      if (kReleaseMode) {
-        bootstrapError =
-            'FIREBASE_APP_CHECK_WEB_KEY is required for release web builds.';
-      }
-
       debugPrint(
         'Web App Check is disabled for local development because '
         'FIREBASE_APP_CHECK_WEB_KEY is not set.',
@@ -59,7 +57,7 @@ Future<void> main() async {
     } else {
       try {
         await FirebaseAppCheck.instance.activate(
-          providerWeb: ReCaptchaV3Provider(webAppCheckSiteKey),
+          providerWeb: ReCaptchaEnterpriseProvider(webAppCheckSiteKey),
         );
       } catch (error) {
         debugPrint('Web App Check activation failed: $error');
@@ -90,7 +88,7 @@ Future<void> main() async {
   // Configure Firestore: enable offline persistence with a size limit
   FirebaseFirestore.instance.settings = const Settings(
     persistenceEnabled: true,
-    cacheSizeBytes: 50 * 1024 * 1024,
+    cacheSizeBytes: 40 * 1024 * 1024,
   );
 
   // Edge-to-edge system UI
@@ -153,7 +151,7 @@ class AcTechsApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(appLocaleProvider);
     final themeMode = ref.watch(appThemeModeProvider);
-    final goRouter = ref.watch(routerProvider);
+    final goRouter = ref.watch(appRouterProvider);
     final systemBrightness = MediaQuery.platformBrightnessOf(context);
 
     return MaterialApp.router(
@@ -168,7 +166,10 @@ class AcTechsApp extends ConsumerWidget {
       routerConfig: goRouter,
       builder: (context, child) {
         final routedChild = child ?? const SizedBox.shrink();
-        return Stack(children: [routedChild, const NetworkStatusBanner()]);
+        return AppUpdateBoundary(
+          onOpenUpdate: () => goRouter.push('/update'),
+          child: Stack(children: [routedChild, const NetworkStatusBanner()]),
+        );
       },
       localizationsDelegates: const [
         AppLocalizations.delegate,

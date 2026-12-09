@@ -1,11 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ac_techs/features/auth/data/auth_repository.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 
-const _kThemeKey = 'app_theme_mode';
+const _kThemeKey = kThemePrefsKey;
 
 /// Supported theme modes for the app.
 enum AppThemeMode { auto, dark, light, highContrast }
@@ -62,8 +63,9 @@ class ThemeModeNotifier extends Notifier<AppThemeMode> {
     if (user != null) {
       try {
         await ref.read(authRepositoryProvider).updateThemeMode(mode.name);
-      } catch (_) {
-        // Keep local state even if cloud sync fails.
+      } catch (error) {
+        // The local selection stays active; the profile syncs on next change.
+        debugPrint('Theme profile sync failed: $error');
       }
     }
   }

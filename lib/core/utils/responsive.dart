@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Responsive breakpoints and helpers to prevent overflow on
 /// different Android phone brands (small 5", normal 6", tablet 8"+)

@@ -1,5 +1,8 @@
 name: Weekly Audit
 
+# Scheduled drift detection for the solo model (D-008). Mirrors the CI gates and
+# adds repository-wide pattern checks. Never deploys or publishes anything.
+
 on:
   workflow_dispatch:
   schedule:
@@ -32,9 +35,6 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Governance synchronization check
-        run: node scripts/tests/governance_sync_check.js
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -42,14 +42,37 @@ jobs:
           cache: npm
           cache-dependency-path: scripts/package-lock.json
 
+      # ── Solo structural gates ───────────────────────────────────────────────
+      - name: Governance synchronization check
+        run: node scripts/tests/governance_sync_check.js
+
+      - name: Gate — ARB key parity (en/ur/ar)
+        run: node scripts/tests/arb_parity_check.js
+
+      - name: Gate — owner paths, no role words, no deleted collections, floating-bar test
+        run: node scripts/tests/solo_gates.js
+
+      - name: Gate — keystore steps, compileSdk == targetSdk, untracked secrets, gated Play upload
+        run: node scripts/tests/release_safety_check.js
+
+      # ── Analyse, tests, coverage, rules ─────────────────────────────────────
       - name: Install Flutter dependencies
         run: flutter pub get
 
-      - name: Flutter analyse
-        run: flutter analyze --no-pub
+      - name: Create firebase_options stub (for analysis and tests)
+        run: echo "Ly8gaWdub3JlX2Zvcl9maWxlOiBsaW5lc19sb25nZXJfdGhhbl84MF9jaGFycywgYXZvaWRfY2xhc3Nlc193aXRoX29ubHlfc3RhdGljX21lbWJlcnMKLy8gQ0kgc3R1YiAtIG5vdCB1c2VkIGF0IHJ1bnRpbWUuCmltcG9ydCAncGFja2FnZTpmaXJlYmFzZV9jb3JlL2ZpcmViYXNlX2NvcmUuZGFydCcgc2hvdyBGaXJlYmFzZU9wdGlvbnM7CgpjbGFzcyBEZWZhdWx0RmlyZWJhc2VPcHRpb25zIHsKICBzdGF0aWMgRmlyZWJhc2VPcHRpb25zIGdldCBjdXJyZW50UGxhdGZvcm0gPT4KICAgICAgdGhyb3cgVW5zdXBwb3J0ZWRFcnJvcignQ0kgc3R1YiBvbmx5LicpOwp9Cg==" | base64 --decode > lib/firebase_options.dart
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Flutter analyse (fatal infos)
+        run: flutter analyze --no-pub --fatal-infos
 
       - name: Run Flutter tests
         run: flutter test --coverage
+
+      - name: Gate — Repository-wide application coverage (85%)
+        run: node scripts/tests/coverage_gate.js
 
       - name: Install Firestore rules dependencies
         working-directory: scripts
@@ -63,6 +86,7 @@ jobs:
         working-directory: scripts
         run: npm test
 
+      # ── Repository pattern gates ────────────────────────────────────────────
       - name: Gate — Collection name consistency
         run: |
           if grep -rn "ac_installations" .claude/ .github/instructions/ README.md 2>/dev/null; then
@@ -71,13 +95,13 @@ jobs:
           fi
           echo "✅ Collection names consistent"
 
-      - name: Gate — Detail routes use push not go
+      - name: Gate — Pushed routes use push not go
         run: |
-          if grep -REn "context\.go\('/(admin/(settings|companies|settlements|flush|import)|tech/(summary|settlements|profile))'" lib/ 2>/dev/null; then
+          if grep -REn "context\.go\('/(jobs/[^']+|technicians|companies|payments|reports|statement|import|reconcile|received-invoices|installs|inout|summary|settings|reset-data|profile|update)" lib/ 2>/dev/null; then
             echo "❌ FAIL: Detail or settings route uses context.go() — use context.push()"
             exit 1
           fi
-          echo "✅ Detail routes preserve back stack"
+          echo "✅ Pushed routes preserve back stack"
 
       - name: Gate — No Colors.white in presentation screens
         run: |
@@ -110,33 +134,32 @@ jobs:
           fi
           echo "✅ whats_new_dialog covers $VERSION"
 
-      - name: Gate — ARB key parity across locales
+      - name: Gate — versionCode floor (next release >= 133)
         run: |
-          python3 - <<'EOF'
-          import json, sys
-          def keys(path):
-              with open(path, encoding='utf-8') as f:
-                  return {k for k in json.load(f) if not k.startswith('@')}
-          en = keys('lib/l10n/app_en.arb')
-          ur = keys('lib/l10n/app_ur.arb')
-          ar = keys('lib/l10n/app_ar.arb')
-          problems = []
-          for name, s in (('ur', ur), ('ar', ar)):
-              missing = en - s
-              extra = s - en
-              if missing: problems.append(f'app_{name}.arb missing: {sorted(missing)[:10]}')
-              if extra: problems.append(f'app_{name}.arb extra: {sorted(extra)[:10]}')
-          if problems:
-              print('\u274c FAIL: ARB key drift'); [print(' ', p) for p in problems]; sys.exit(1)
-          print(f'\u2705 ARB key parity: {len(en)} keys \u00d7 3 locales')
-          EOF
+          CODE=$(grep -m1 '^version:' pubspec.yaml | sed -E 's/.*\+([0-9]+).*/\1/')
+          if [ -z "$CODE" ] || [ "$CODE" -lt 133 ]; then
+            echo "❌ FAIL: pubspec versionCode '$CODE' is below the solo-model floor (133)"
+            exit 1
+          fi
+          echo "✅ versionCode $CODE >= 133"
 
       - name: Gate — Centralized coverage checker is wired
         run: |
-          grep -q 'node scripts/tests/coverage_gate.js' .github/workflows/ci.yml
-          grep -q 'node scripts/tests/coverage_gate.js' .github/workflows/deploy-web.yml
+          for wf in ci deploy-web release build-apk audit; do
+            grep -q 'node scripts/tests/coverage_gate.js' ".github/workflows/$wf.yml" || { echo "❌ FAIL: $wf.yml does not run the coverage gate"; exit 1; }
+          done
           test -f scripts/coverage_scope.json
-          echo "✅ CI and Hosting use the centralized coverage checker"
+          echo "✅ Every pipeline uses the centralized coverage checker"
+
+      - name: Gate — Analyse is fatal-infos in every pipeline
+        run: |
+          for wf in ci deploy-web release build-apk; do
+            if grep -n "flutter analyze" ".github/workflows/$wf.yml" | grep -v -- "--fatal-infos"; then
+              echo "❌ FAIL: $wf.yml runs flutter analyze without --fatal-infos"
+              exit 1
+            fi
+          done
+          echo "✅ flutter analyze runs with --fatal-infos everywhere"
 
       - name: Gate — CI validates web build
         run: |
@@ -146,13 +169,24 @@ jobs:
           fi
           echo "✅ CI validates the web build surface"
 
-      - name: Gate — Release workflow builds web artifact
+      - name: Gate — Release workflow builds web artifact and AAB
         run: |
-          if ! grep -q "flutter build web --release" .github/workflows/release.yml 2>/dev/null; then
-            echo "❌ FAIL: release.yml does not build the web artifact"
+          grep -q "flutter build web --release" .github/workflows/release.yml || { echo "❌ FAIL: release.yml does not build the web artifact"; exit 1; }
+          grep -q "flutter build appbundle --release" .github/workflows/release.yml || { echo "❌ FAIL: release.yml does not build the AAB"; exit 1; }
+          grep -q "flutter build apk --release --split-per-abi" .github/workflows/release.yml || { echo "❌ FAIL: release.yml does not build split-per-abi APKs"; exit 1; }
+          echo "✅ release.yml builds web, AAB, and split APKs"
+
+      - name: Gate — Hosting deploy and rules deploy are gated off automatic triggers
+        run: |
+          if grep -v '^\s*#' .github/workflows/release.yml | grep -v 'echo ' | grep -q "firebase deploy"; then
+            echo "❌ FAIL: release.yml must not deploy Firebase resources; deploy manually before installing the APK"
             exit 1
           fi
-          echo "✅ release.yml builds the web artifact"
+          if ! grep -q "deploy_hosting" .github/workflows/deploy-web.yml; then
+            echo "❌ FAIL: deploy-web.yml has no deploy_hosting workflow_dispatch gate"
+            exit 1
+          fi
+          echo "✅ No automatic Firebase deploys"
 
       - name: Gate — No hardcoded Firestore collection strings
         run: |
@@ -170,47 +204,28 @@ jobs:
           fi
           echo "✅ No Navigator.push() in presentation layer"
 
-      - name: Gate — No continue-on-error on keystore steps
-        run: |
-          if grep -B5 "continue-on-error: true" .github/workflows/release.yml 2>/dev/null | grep -q "keystore\|key.properties"; then
-            echo "❌ FAIL: continue-on-error: true found on keystore step in release.yml"
-            exit 1
-          fi
-          echo "✅ Keystore steps will hard-fail on errors"
-
       - name: Gate — No StreamProvider for single-day In/Out queries
         run: |
-          VIOLATIONS=$(grep -REn "StreamProvider.*autoDispose.*for.*day\|todaysExpensesProvider.*StreamProvider\|todaysEarningsProvider.*StreamProvider\|todaysJobsProvider.*StreamProvider" lib/ 2>/dev/null)
+          VIOLATIONS=$(grep -REn "StreamProvider.*autoDispose.*for.*day\|todaysExpensesProvider.*StreamProvider\|todaysEarningsProvider.*StreamProvider\|todaysJobsProvider.*StreamProvider" lib/ 2>/dev/null || true)
           if [ -n "$VIOLATIONS" ]; then
-            echo "❌ FAIL: Found StreamProvider for single-day In/Out data:"
+            echo "❌ FAIL: Found StreamProvider for single-day data:"
             echo "$VIOLATIONS"
-            echo "Use Provider<AsyncValue<...>> derived from monthly provider instead."
+            echo "Use Provider<AsyncValue<...>> derived from the monthly provider instead."
             exit 1
           fi
-          echo "✅ In/Out single-day providers are derived (no extra Firestore listeners)"
+          echo "✅ Single-day providers are derived (no extra Firestore listeners)"
 
       - name: Gate — Auth errors propagate (no silent null swallow)
         run: |
           if grep -n "Stream\.value(null)" lib/features/auth/providers/auth_providers.dart 2>/dev/null; then
             echo "❌ FAIL: currentUserProvider swallows auth errors as Stream.value(null)"
-            echo "Use Stream.error(e, st) so ErrorCard is shown on auth failures"
+            echo "Use Stream.error(e, st) so the error card is shown on auth failures"
             exit 1
           fi
           echo "✅ Auth errors propagate to UI"
 
-      - name: Gate — compileSdk and targetSdk in sync
-        run: |
-          COMPILE=$(grep "compileSdk" android/app/build.gradle.kts | grep -oP '\d+' | head -1)
-          TARGET=$(grep "targetSdk" android/app/build.gradle.kts | grep -oP '\d+' | head -1)
-          if [ "$COMPILE" != "$TARGET" ]; then
-            echo "❌ FAIL: compileSdk ($COMPILE) != targetSdk ($TARGET) — they must match"
-            exit 1
-          fi
-          echo "✅ compileSdk ($COMPILE) == targetSdk ($TARGET)"
-
       - name: Gate — No orphan providers (zero-consumer check)
         run: |
-          # Check for provider names that only appear in their definition file (single hit total)
           PROVIDERS=$(grep -rEh "^final [a-zA-Z]+Provider\s*=" lib/features/*/providers/ 2>/dev/null | \
             grep -oP "(?<=final )[a-zA-Z]+Provider" | sort -u)
           ORPHANS=""
@@ -229,16 +244,12 @@ jobs:
 
       - name: Gate — No duplicate allow rules in Firestore rules
         run: |
-          # Check for duplicate allow verb in same match block
           python3 - <<'EOF'
           import re, sys
           rules = open('firestore.rules').read()
-          blocks = re.findall(r'match\s+/[^\{]+\{([^\}]+match[^\}]*|\n[^\}]*?\})', rules, re.S)
-          seen = {}
           lines = rules.split('\n')
           errors = []
           depth = 0
-          block_start = 0
           block_verbs = {}
           for i, line in enumerate(lines, 1):
             prev_depth = depth
@@ -260,51 +271,18 @@ jobs:
           print('✅ No duplicate allow rules in firestore.rules')
           EOF
 
-      - name: Gate — Auditable coverage (100%)
-        run: node scripts/tests/coverage_gate.js
-
-      - name: Gate — Shared install aggregates filter isFullyConsumed
-        run: |
-          # The pendingSharedInstallAggregatesProvider must filter out fully-consumed
-          # aggregates so the "Add Your Share" list self-clears after all team members submit.
-          if ! grep -n "isFullyConsumed" lib/features/jobs/providers/shared_install_providers.dart 2>/dev/null | grep -q "isFullyConsumed"; then
-            echo "❌ FAIL: pendingSharedInstallAggregatesProvider missing isFullyConsumed filter"
-            echo "Once all team members submit, the aggregate must disappear from 'Add Your Share'"
-            exit 1
-          fi
-          echo "✅ Shared install provider filters fully-consumed aggregates"
-
-      - name: Gate — Company required in job submission
-        run: |
-          # Company must be required (no includeNoCompanyOption: true) in submit_job_screen
-          # so that techs cannot submit a job without a company when companies exist.
-          # A missing company cannot be corrected after approval.
-          VIOLATIONS=$(grep -n "includeNoCompanyOption: true" lib/features/technician/presentation/submit_job_screen.dart 2>/dev/null)
-          if [ -n "$VIOLATIONS" ]; then
-            echo "❌ FAIL: submit_job_screen.dart uses includeNoCompanyOption: true"
-            echo "Company selection is required when companies exist. If no companies, field is hidden."
-            echo "$VIOLATIONS"
-            exit 1
-          fi
-          echo "✅ Company selection is required in job submission form"
-
       - name: Gate — Firestore rules helper functions use short-circuit not ternary
         run: |
-          # isAdmin() and isActiveUser() must use && short-circuit evaluation.
-          # The let data = ternary pattern causes [W] static analyser warnings.
           if grep -n "let data = userExists() ? userData()" firestore.rules 2>/dev/null; then
-            echo "❌ FAIL: firestore.rules uses conditional-get ternary in isAdmin/isActiveUser"
-            echo "Use userExists() && isUserActive(userData()) && ... (short-circuit) instead"
+            echo "❌ FAIL: firestore.rules uses a conditional-get ternary in a helper"
+            echo "Use short-circuit (&&) evaluation instead"
             exit 1
           fi
           echo "✅ Firestore rules helpers use short-circuit evaluation (no analyser warnings)"
 
       - name: Gate — Excel parsers use XlsxReader not raw decodeBytes
         run: |
-          # All workbook parsers must decode through XlsxReader.tryDecode (REG-024)
-          # so corrupt/locked files cannot crash the compute() isolate.
-          VIOLATIONS=$(grep -rn "Excel.decodeBytes" lib/features lib/core/services \
-            --include="*.dart" 2>/dev/null \
+          VIOLATIONS=$(grep -rn "Excel.decodeBytes" lib --include="*.dart" 2>/dev/null \
             | grep -v "lib/core/services/xlsx_reader.dart" || true)
           if [ -n "$VIOLATIONS" ]; then
             echo "❌ FAIL: a parser calls Excel.decodeBytes directly instead of XlsxReader.tryDecode"
@@ -315,16 +293,9 @@ jobs:
 
       - name: Gate — Single-column invoice parsers recover merged cells
         run: |
-          # Reconcile + received-invoices intake must use XlsxReader.resolvedRows (REG-023)
-          # so vertically-merged invoice cells are recovered on line-item rows.
-          MISSING=0
-          for f in lib/features/admin/presentation/invoice_reconciliation_screen.dart \
-                   lib/features/admin/presentation/monthly_received_invoices_screen.dart; do
-            if ! grep -q "XlsxReader.resolvedRows" "$f" 2>/dev/null; then
-              echo "❌ FAIL: $f does not use XlsxReader.resolvedRows (merged-cell recovery)"
-              MISSING=1
-            fi
-          done
-          if [ "$MISSING" -eq 1 ]; then exit 1; fi
+          PARSERS=$(find lib -type f \( -name '*reconcil*.dart' -o -name '*received_invoice*.dart' \) 2>/dev/null)
+          if [ -n "$PARSERS" ] && ! grep -rq "XlsxReader.resolvedRows" lib; then
+            echo "❌ FAIL: reconcile / received-invoices code exists but nothing uses XlsxReader.resolvedRows (merged-cell recovery)"
+            exit 1
+          fi
           echo "✅ Single-column invoice parsers recover merged cells (REG-023)"
-

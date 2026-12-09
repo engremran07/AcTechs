@@ -1,1983 +1,1002 @@
 rules_version = '2';
 
+// AC Techs solo model: every document lives under users/{uid}/... and only the
+// signed-in owner can touch it. Writes need a verified email, a strict key
+// allow-list, typed/bounded values and an immutable createdAt. Rules never call
+// get()/exists(); deletes are owner-only (verified or not) so an account wipe
+// can never be blocked. Everything else is denied by default.
+//
+// List elements can only be inspected by index (no loops), so small lists are
+// validated element by element and large append-only logs (visits,
+// assignmentLog) only get type + size caps.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper: check if caller is authenticated
-    function isAuth() {
-      return request.auth != null;
-    }
-
-    function authUidOrEmpty() {
-      return request.auth != null ? request.auth.uid : '';
-    }
-
-    function authEmailOrEmpty() {
-      return request.auth != null && request.auth.token.email is string
-        ? request.auth.token.email
-        : '';
-    }
-
-    function userExists() {
-      return isAuth() &&
-        exists(/databases/$(database)/documents/users/$(request.auth.uid));
-    }
-
-    // Helper: get the caller's user document
-    function userData() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-    }
-
-    // Helper: check whether a resolved user data map has an active account.
-    // Extracted to avoid duplicating the isActive guard in isAdmin() and isActiveUser().
-    // NOTE: Only call after userExists() is confirmed true — never pass a null map.
-    function isUserActive(d) {
-      return !(d.isActive is bool) || d.isActive == true;
-    }
-
-    function isUserAdmin(d) {
-      return isUserActive(d) && d.get('role', '') == 'admin';
-    }
-
-    function isUserSupervisor(d) {
-      return isUserActive(d) && d.get('role', '') == 'supervisor';
-    }
-
-    // Helper: check if caller is admin.
-    // Uses && short-circuit so userData() is only evaluated when userExists() is true,
-    // eliminating the conditional-get ternary that the static analyser cannot model.
-    // Multiple userData() calls are safe: Firestore deduplicates same-path reads per evaluation.
-    function isAdmin() {
-      return userExists() && isUserAdmin(userData());
-    }
-
-    function isSupervisor() {
-      return userExists() && isUserSupervisor(userData());
-    }
-
-    function canManageDailyAssignment(companyId) {
-      return isAdmin() ||
-        (isSupervisor() &&
-          userData().get('supervisorCompanyIds', []).hasAny([companyId]));
-    }
-
-    // Helper: check if caller is an authenticated, active user (any role).
-    function isActiveUser() {
-      return userExists() && isUserActive(userData());
-    }
-
-    function approvalConfigDocPath() {
-      return /databases/$(database)/documents/app_settings/approval_config;
-    }
-
-    function approvalConfigData() {
-      return get(approvalConfigDocPath()).data;
-    }
-
-    function jobApprovalRequired() {
-      return !exists(approvalConfigDocPath()) ||
-        approvalConfigData().get('jobApprovalRequired', true) != false;
-    }
-
-    function inOutApprovalRequired() {
-      return !exists(approvalConfigDocPath()) ||
-        approvalConfigData().get('inOutApprovalRequired', true) != false;
-    }
-
-    function sharedJobApprovalRequired() {
-      return !exists(approvalConfigDocPath()) ||
-        approvalConfigData().get('sharedJobApprovalRequired', true) != false;
-    }
-
-    function hasLockedBefore() {
-      return exists(approvalConfigDocPath()) &&
-        approvalConfigData().get('lockedBefore', null) is timestamp;
-    }
-
-    function dateIsUnlocked(dateValue) {
-      return !(dateValue is timestamp) ||
-        !hasLockedBefore() ||
-        dateValue >= approvalConfigData().get('lockedBefore', null);
-    }
-
-    function isSharedJobCreate() {
-      return request.resource.data.isSharedInstall is bool &&
-        request.resource.data.isSharedInstall;
-    }
-
-    function invoiceClaimDocPath(invoiceNumber) {
-      return /databases/$(database)/documents/invoice_claims/$(invoiceNumber.lower());
-    }
-
-    function invoiceClaimAfterData() {
-      return getAfter(invoiceClaimDocPath(request.resource.data.invoiceNumber)).data;
-    }
-
-    function invoiceClaimAfterExists() {
-      return existsAfter(invoiceClaimDocPath(request.resource.data.invoiceNumber));
-    }
-
-    function requestedInvoiceReuseMode() {
-      return isSharedJobCreate() ? 'shared' : 'solo';
-    }
-
-    function validInvoiceClaimState() {
-      // NOTE: Do NOT add isAdmin() here — it pushes the Firestore 10-read-per-eval budget
-      // over the limit for second-contributor shared installs (12 reads total), permanently
-      // blocking all shared-install second contributions. The admin path goes through
-      // adminJobCreateAllowed() which does not call validInvoiceClaimState().
-      return invoiceClaimAfterExists() &&
-        invoiceClaimAfterData().invoiceNumber == request.resource.data.invoiceNumber &&
-        invoiceClaimAfterData().companyId == request.resource.data.companyId &&
-        invoiceClaimAfterData().companyName == request.resource.data.companyName &&
-        invoiceClaimAfterData().reuseMode == requestedInvoiceReuseMode() &&
-        invoiceClaimAfterData().activeJobCount is int &&
-        invoiceClaimAfterData().activeJobCount > 0 &&
-        invoiceClaimAfterData().createdAt is timestamp &&
-        invoiceClaimAfterData().updatedAt is timestamp;
-    }
-
-    function invoiceClaimHasAllowedKeys(data) {
-      return data.keys().hasOnly([
-        'invoiceNumber',
-        'companyId',
-        'companyName',
-        'reuseMode',
-        'activeJobCount',
-        'createdBy',
-        'createdAt',
-        'updatedAt'
-      ]);
-    }
-
-    function validInvoiceClaimModes(data) {
-      return data.reuseMode in ['shared', 'solo'];
-    }
-
-    function invoiceClaimImmutableFieldsUnchanged() {
-      return request.resource.data.invoiceNumber == resource.data.invoiceNumber &&
-        request.resource.data.companyId == resource.data.companyId &&
-        request.resource.data.companyName == resource.data.companyName &&
-        request.resource.data.reuseMode == resource.data.reuseMode &&
-        request.resource.data.createdBy == resource.data.createdBy &&
-        request.resource.data.createdAt == resource.data.createdAt;
-    }
-
-    function isNonSharedJobCreate() {
-      return request.resource.data.isSharedInstall is bool &&
-        !request.resource.data.isSharedInstall;
-    }
-
-    function validSharedInstallFields() {
-      return request.resource.data.isSharedInstall is bool &&
-        request.resource.data.isSharedInstall &&
-        request.resource.data.sharedInstallGroupKey is string &&
-        request.resource.data.sharedInvoiceTotalUnits is int &&
-        request.resource.data.sharedInvoiceTotalUnits >= 0 &&
-        request.resource.data.sharedContributionUnits is int &&
-        request.resource.data.sharedContributionUnits >= 0 &&
-        request.resource.data.sharedInvoiceSplitUnits is int &&
-        request.resource.data.sharedInvoiceSplitUnits >= 0 &&
-        request.resource.data.sharedInvoiceWindowUnits is int &&
-        request.resource.data.sharedInvoiceWindowUnits >= 0 &&
-        request.resource.data.sharedInvoiceFreestandingUnits is int &&
-        request.resource.data.sharedInvoiceFreestandingUnits >= 0 &&
-        request.resource.data.sharedInvoiceUninstallSplitUnits is int &&
-        request.resource.data.sharedInvoiceUninstallSplitUnits >= 0 &&
-        request.resource.data.sharedInvoiceUninstallWindowUnits is int &&
-        request.resource.data.sharedInvoiceUninstallWindowUnits >= 0 &&
-        request.resource.data.sharedInvoiceUninstallFreestandingUnits is int &&
-        request.resource.data.sharedInvoiceUninstallFreestandingUnits >= 0 &&
-        request.resource.data.sharedInvoiceBracketCount is int &&
-        request.resource.data.sharedInvoiceBracketCount >= 0 &&
-        request.resource.data.sharedDeliveryTeamCount is int &&
-        request.resource.data.sharedDeliveryTeamCount >= 0 &&
-        request.resource.data.sharedInvoiceDeliveryAmount is number &&
-        request.resource.data.sharedInvoiceDeliveryAmount >= 0 &&
-        request.resource.data.sharedInvoiceDeliveryAmount <= 1000000 &&
-        request.resource.data.techSplitShare is int &&
-        request.resource.data.techSplitShare >= 0 &&
-        request.resource.data.techWindowShare is int &&
-        request.resource.data.techWindowShare >= 0 &&
-        request.resource.data.techFreestandingShare is int &&
-        request.resource.data.techFreestandingShare >= 0 &&
-        request.resource.data.techUninstallSplitShare is int &&
-        request.resource.data.techUninstallSplitShare >= 0 &&
-        request.resource.data.techUninstallWindowShare is int &&
-        request.resource.data.techUninstallWindowShare >= 0 &&
-        request.resource.data.techUninstallFreestandingShare is int &&
-        request.resource.data.techUninstallFreestandingShare >= 0 &&
-        request.resource.data.techBracketShare is int &&
-        request.resource.data.techBracketShare >= 0;
-    }
-
-    function validJobSharedState() {
-      return isNonSharedJobCreate() || validSharedInstallFields();
-    }
-
-    function validExpenseCreatePayload() {
-      let approvalRequired = inOutApprovalRequired();
-      return request.resource.data.keys().hasOnly([
-          'techId',
-          'techName',
-          'category',
-          'amount',
-          'note',
-          'expenseType',
-          'status',
-          'approvedBy',
-          'adminNote',
-          'date',
-          'createdAt',
-          'reviewedAt'
-        ]) &&
-        request.resource.data.amount is number &&
-        request.resource.data.amount > 0 &&
-        request.resource.data.amount <= 1000000 &&
-        request.resource.data.expenseType in ['work', 'home'] &&
-        request.resource.data.date is timestamp &&
-        request.resource.data.approvedBy is string &&
-        request.resource.data.adminNote is string &&
-        (
-          (approvalRequired &&
-            request.resource.data.status == 'pending' &&
-            request.resource.data.approvedBy == '' &&
-            request.resource.data.adminNote == '' &&
-            request.resource.data.reviewedAt == null) ||
-          (!approvalRequired &&
-            request.resource.data.status == 'approved' &&
-            request.resource.data.reviewedAt is timestamp)
-        );
-    }
-
-    function validEarningCreatePayload() {
-      let approvalRequired = inOutApprovalRequired();
-      return request.resource.data.keys().hasOnly([
-          'techId',
-          'techName',
-          'category',
-          'amount',
-          'note',
-          'paymentType',
-          'status',
-          'approvedBy',
-          'adminNote',
-          'date',
-          'createdAt',
-          'reviewedAt'
-        ]) &&
-        request.resource.data.amount is number &&
-        request.resource.data.amount > 0 &&
-        request.resource.data.amount <= 1000000 &&
-        request.resource.data.date is timestamp &&
-        request.resource.data.approvedBy is string &&
-        request.resource.data.adminNote is string &&
-        (
-          (approvalRequired &&
-            request.resource.data.status == 'pending' &&
-            request.resource.data.approvedBy == '' &&
-            request.resource.data.adminNote == '' &&
-            request.resource.data.reviewedAt == null) ||
-          (!approvalRequired &&
-            request.resource.data.status == 'approved' &&
-            request.resource.data.reviewedAt is timestamp)
-        );
-    }
-
-    function validAcInstallCreatePayload() {
-      let approvalRequired = inOutApprovalRequired();
-      return request.resource.data.keys().hasOnly([
-          'techId',
-          'techName',
-          'splitTotal',
-          'splitShare',
-          'windowTotal',
-          'windowShare',
-          'freestandingTotal',
-          'freestandingShare',
-          'note',
-          'status',
-          'approvedBy',
-          'adminNote',
-          'date',
-          'createdAt',
-          'reviewedAt'
-        ]) &&
-        validAcInstallCounts(request.resource.data) &&
-        request.resource.data.techName is string &&
-        request.resource.data.note is string &&
-        request.resource.data.date is timestamp &&
-        request.resource.data.createdAt is timestamp &&
-        request.resource.data.approvedBy is string &&
-        request.resource.data.adminNote is string &&
-        (
-          (approvalRequired &&
-            request.resource.data.status == 'pending' &&
-            request.resource.data.approvedBy == '' &&
-            request.resource.data.adminNote == '' &&
-            request.resource.data.reviewedAt == null) ||
-          (!approvalRequired &&
-            request.resource.data.status == 'approved' &&
-            request.resource.data.reviewedAt is timestamp)
-        );
-    }
-
-    function techExpenseUpdateAllowed() {
-      let approvalRequired = inOutApprovalRequired();
-      let changed = request.resource.data.diff(resource.data).affectedKeys();
-      return isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        (
-          changed.hasOnly(['isDeleted', 'deletedAt'])
-            ? ((resource.data.status != 'approved' || !approvalRequired) &&
-              request.resource.data.isDeleted == true &&
-              request.resource.data.deletedAt is timestamp)
-            : (
-          (
-            request.resource.data.status == 'pending' &&
-            resource.data.status == 'pending' &&
-            request.resource.data.approvedBy == '' &&
-            request.resource.data.adminNote == '' &&
-            request.resource.data.reviewedAt == null &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'techName',
-              'category',
-              'amount',
-              'note',
-              'expenseType',
-              'date',
-              'status',
-              'approvedBy',
-              'adminNote',
-              'reviewedAt'
-            ])
-          ) ||
-          (
-            !approvalRequired &&
-            resource.data.status == 'approved' &&
-            request.resource.data.status == 'approved' &&
-            request.resource.data.approvedBy == resource.data.approvedBy &&
-            request.resource.data.adminNote == resource.data.adminNote &&
-            request.resource.data.reviewedAt == resource.data.reviewedAt &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'techName',
-              'category',
-              'amount',
-              'note',
-              'expenseType',
-              'date'
-            ])
-          )
-            )
-        );
-    }
-
-    function techEarningUpdateAllowed() {
-      let approvalRequired = inOutApprovalRequired();
-      let changed = request.resource.data.diff(resource.data).affectedKeys();
-      return isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        (
-          changed.hasOnly(['isDeleted', 'deletedAt'])
-            ? ((resource.data.status != 'approved' || !approvalRequired) &&
-              request.resource.data.isDeleted == true &&
-              request.resource.data.deletedAt is timestamp)
-            : (
-          (
-            request.resource.data.status == 'pending' &&
-            resource.data.status == 'pending' &&
-            request.resource.data.approvedBy == '' &&
-            request.resource.data.adminNote == '' &&
-            request.resource.data.reviewedAt == null &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'techName',
-              'category',
-              'amount',
-              'note',
-              'paymentType',
-              'date',
-              'status',
-              'approvedBy',
-              'adminNote',
-              'reviewedAt'
-            ])
-          ) ||
-          (
-            !approvalRequired &&
-            resource.data.status == 'approved' &&
-            request.resource.data.status == 'approved' &&
-            request.resource.data.approvedBy == resource.data.approvedBy &&
-            request.resource.data.adminNote == resource.data.adminNote &&
-            request.resource.data.reviewedAt == resource.data.reviewedAt &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'techName',
-              'category',
-              'amount',
-              'note',
-              'paymentType',
-              'date'
-            ])
-          )
-            )
-        );
-    }
-
-    function validAcInstallCounts(data) {
-      return data.splitTotal is int &&
-        data.splitTotal >= 0 &&
-        data.splitShare is int &&
-        data.splitShare >= 0 &&
-        data.splitShare <= data.splitTotal &&
-        data.windowTotal is int &&
-        data.windowTotal >= 0 &&
-        data.windowShare is int &&
-        data.windowShare >= 0 &&
-        data.windowShare <= data.windowTotal &&
-        data.freestandingTotal is int &&
-        data.freestandingTotal >= 0 &&
-        data.freestandingShare is int &&
-        data.freestandingShare >= 0 &&
-        data.freestandingShare <= data.freestandingTotal &&
-        (data.splitTotal + data.windowTotal + data.freestandingTotal) > 0;
-    }
-
-    function techAcInstallUpdateAllowed() {
-      let approvalRequired = inOutApprovalRequired();
-      let countsValid = validAcInstallCounts(request.resource.data);
-      return isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.createdAt == resource.data.createdAt &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        (
-          (
-            request.resource.data.status == 'pending' &&
-            resource.data.status == 'pending' &&
-            request.resource.data.approvedBy == '' &&
-            request.resource.data.adminNote == '' &&
-            request.resource.data.reviewedAt == null &&
-            countsValid &&
-            request.resource.data.techName is string &&
-            request.resource.data.note is string &&
-            approvalRequired &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'techName',
-              'splitTotal',
-              'splitShare',
-              'windowTotal',
-              'windowShare',
-              'freestandingTotal',
-              'freestandingShare',
-              'note',
-              'date',
-              'status',
-              'approvedBy',
-              'adminNote',
-              'reviewedAt'
-            ])
-          ) ||
-          (
-            !approvalRequired &&
-            resource.data.status == 'approved' &&
-            request.resource.data.status == 'approved' &&
-            request.resource.data.approvedBy == resource.data.approvedBy &&
-            request.resource.data.adminNote == resource.data.adminNote &&
-            request.resource.data.reviewedAt == resource.data.reviewedAt &&
-            countsValid &&
-            request.resource.data.techName is string &&
-            request.resource.data.note is string &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-              'techName',
-              'splitTotal',
-              'splitShare',
-              'windowTotal',
-              'windowShare',
-              'freestandingTotal',
-              'freestandingShare',
-              'note',
-              'date'
-            ])
-          ) ||
-          (
-            (resource.data.status != 'approved' || !approvalRequired) &&
-            request.resource.data.isDeleted == true &&
-            request.resource.data.deletedAt is timestamp &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])
-          )
-        );
-    }
-
-    function validJobCreatePayload() {
-      return request.resource.data.keys().hasAll([
-        'techId',
-        'techName',
-        'companyId',
-        'companyName',
-        'invoiceNumber',
-        'clientName',
-        'acUnits',
-        'status',
-        'expenses',
-        'date',
-        'submittedAt'
-      ]) &&
-      request.resource.data.companyId is string &&
-      request.resource.data.companyName is string &&
-      request.resource.data.invoiceNumber is string &&
-      request.resource.data.invoiceNumber.size() > 0 &&
-      // F-C014: cap invoice number length to prevent oversized payloads
-      request.resource.data.invoiceNumber.size() <= 50 &&
-      request.resource.data.clientName is string &&
-      // F-C008: prevent arbitrarily long client strings
-      request.resource.data.clientName.size() <= 200 &&
-      request.resource.data.get('clientContact', '').size() <= 50 &&
-      request.resource.data.acUnits is list &&
-      request.resource.data.acUnits.size() > 0 &&
-      request.resource.data.expenses is number &&
-      request.resource.data.expenses >= 0 &&
-      request.resource.data.expenses <= 1000000;
-    }
-
-    function settlementStatusOf(data) {
-      return data.keys().hasAny(['settlementStatus']) && data.settlementStatus is string
-        ? data.settlementStatus
-        : 'unpaid';
-    }
-
-    function settlementFieldsUnchanged() {
-      let oldStatus = settlementStatusOf(resource.data);
-      let nextStatus = settlementStatusOf(request.resource.data);
-      return nextStatus == oldStatus &&
-        request.resource.data.get('settlementBatchId', null) == resource.data.get('settlementBatchId', null) &&
-        request.resource.data.get('settlementRound', null) == resource.data.get('settlementRound', null) &&
-        request.resource.data.get('settlementAdminNote', null) == resource.data.get('settlementAdminNote', null) &&
-        request.resource.data.get('settlementTechnicianComment', null) == resource.data.get('settlementTechnicianComment', null) &&
-        request.resource.data.get('settlementRequestedBy', null) == resource.data.get('settlementRequestedBy', null) &&
-        request.resource.data.get('settlementAmount', null) == resource.data.get('settlementAmount', null) &&
-        request.resource.data.get('settlementPaymentMethod', null) == resource.data.get('settlementPaymentMethod', null) &&
-        request.resource.data.get('settlementRequestedAt', null) == resource.data.get('settlementRequestedAt', null) &&
-        request.resource.data.get('settlementRespondedAt', null) == resource.data.get('settlementRespondedAt', null) &&
-        request.resource.data.get('settlementPaidAt', null) == resource.data.get('settlementPaidAt', null) &&
-        request.resource.data.get('settlementCorrectedAt', null) == resource.data.get('settlementCorrectedAt', null);
-    }
-
-    function settlementFieldsOnlyChanged() {
-      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-        'settlementStatus',
-        'settlementBatchId',
-        'settlementRound',
-        'settlementAmount',
-        'settlementPaymentMethod',
-        'settlementAdminNote',
-        'settlementTechnicianComment',
-        'settlementRequestedBy',
-        'settlementRequestedAt',
-        'settlementRespondedAt',
-        'settlementPaidAt',
-        'settlementCorrectedAt'
-      ]);
-    }
-
-    function technicianExpectedEditedStatus() {
-      return (request.resource.data.isSharedInstall is bool && request.resource.data.isSharedInstall)
-        ? (sharedJobApprovalRequired() ? 'pending' : 'approved')
-        : (jobApprovalRequired() ? 'pending' : 'approved');
-    }
-
-    function technicianCanEditApprovedJob() {
-      return resource.data.status == 'approved' &&
-        settlementStatusOf(resource.data) == 'unpaid' &&
-        ((resource.data.isSharedInstall is bool && resource.data.isSharedInstall)
-          ? !sharedJobApprovalRequired()
-          : !jobApprovalRequired());
-    }
-
-    function technicianMutableJobUpdate() {
-      return isActiveUser() &&
-        isOwner(resource.data.techId) &&
-        request.resource.data.techId == resource.data.techId &&
-        request.resource.data.submittedAt == resource.data.submittedAt &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        validJobSharedState() &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techName',
-          'companyId',
-          'companyName',
-          'invoiceNumber',
-          'clientName',
-          'clientContact',
-          'acUnits',
-          'isSharedInstall',
-          'sharedInstallGroupKey',
-          'sharedInvoiceTotalUnits',
-          'sharedContributionUnits',
-          'sharedInvoiceSplitUnits',
-          'sharedInvoiceWindowUnits',
-          'sharedInvoiceFreestandingUnits',
-          'sharedInvoiceUninstallSplitUnits',
-          'sharedInvoiceUninstallWindowUnits',
-          'sharedInvoiceUninstallFreestandingUnits',
-          'sharedInvoiceBracketCount',
-          'sharedDeliveryTeamCount',
-          'sharedInvoiceDeliveryAmount',
-          'techSplitShare',
-          'techWindowShare',
-          'techFreestandingShare',
-          'techUninstallSplitShare',
-          'techUninstallWindowShare',
-          'techUninstallFreestandingShare',
-          'techBracketShare',
-          'charges',
-          'date',
-          'expenses',
-          'expenseNote',
-          'status',
-          'approvedBy',
-          'reviewedAt',
-          'adminNote',
-          'editRequestedAt'
-        ]);
-    }
-
-    function technicianApprovalFlowUpdate() {
-      let currentSettlementStatus = settlementStatusOf(resource.data);
-      let changed = request.resource.data.diff(resource.data).affectedKeys();
-      return technicianMutableJobUpdate() && (
-        (
-          resource.data.status == 'pending' &&
-          request.resource.data.status == 'pending' &&
-          request.resource.data.approvedBy == resource.data.approvedBy &&
-          request.resource.data.reviewedAt == resource.data.reviewedAt &&
-          request.resource.data.adminNote == resource.data.adminNote &&
-          settlementFieldsUnchanged() &&
-          changed.hasOnly([
-            'techName', 'companyId', 'companyName', 'invoiceNumber', 'clientName', 'clientContact',
-            'acUnits', 'date', 'expenses', 'expenseNote', 'status', 'approvedBy', 'reviewedAt',
-            'adminNote', 'editRequestedAt'
-          ])
-        ) || (
-          resource.data.status == 'rejected' &&
-          request.resource.data.status == technicianExpectedEditedStatus() &&
-          request.resource.data.approvedBy == null &&
-          request.resource.data.reviewedAt == null &&
-          request.resource.data.adminNote == '' &&
-          settlementStatusOf(request.resource.data) == 'unpaid' &&
-          changed.hasOnly([
-            'techName', 'companyId', 'companyName', 'invoiceNumber', 'clientName', 'clientContact',
-            'acUnits', 'date', 'expenses', 'expenseNote', 'status', 'approvedBy', 'reviewedAt',
-            'adminNote', 'editRequestedAt'
-          ])
-        ) || (
-          technicianCanEditApprovedJob() &&
-          request.resource.data.status == 'approved' &&
-          request.resource.data.approvedBy == resource.data.approvedBy &&
-          request.resource.data.reviewedAt == resource.data.reviewedAt &&
-          request.resource.data.adminNote == resource.data.adminNote &&
-          settlementFieldsUnchanged() &&
-          changed.hasOnly([
-            'techName', 'companyId', 'companyName', 'invoiceNumber', 'clientName', 'clientContact',
-            'acUnits', 'date', 'expenses', 'expenseNote', 'status', 'approvedBy', 'reviewedAt',
-            'adminNote', 'editRequestedAt'
-          ])
-        ) || (
-          resource.data.status == 'approved' &&
-          currentSettlementStatus == 'unpaid' &&
-          jobApprovalRequired() &&
-          !(resource.data.get('isSharedInstall', false) is bool && resource.data.get('isSharedInstall', false)) &&
-          request.resource.data.status == 'pending' &&
-          request.resource.data.get('approvedBy', null) == null &&
-          request.resource.data.get('reviewedAt', null) == null &&
-          request.resource.data.adminNote == '' &&
-          settlementFieldsUnchanged() &&
-          request.resource.data.editRequestedAt is timestamp &&
-          changed.hasOnly([
-            'techName', 'companyId', 'companyName', 'invoiceNumber', 'clientName', 'clientContact',
-            'acUnits', 'date', 'expenses', 'expenseNote', 'status', 'approvedBy', 'reviewedAt',
-            'adminNote', 'editRequestedAt'
-          ])
-        )
-      );
-    }
-
-    function adminSettlementUpdate() {
-      return resource.data.status == 'approved' &&
-        request.resource.data.status == resource.data.status &&
-        settlementFieldsOnlyChanged() &&
-        dateIsUnlocked(resource.data.date) &&
-        validAdminSettlementTransition();
-    }
-
-    function technicianSettlementUpdate() {
-      // NOTE: dateIsUnlocked() is intentionally OMITTED here.
-      // A tech responding to a payment notification is NOT a data edit.
-      // Locking a period must not block settlement responses for jobs in that period.
-      return isActiveUser() &&
-        isOwner(resource.data.techId) &&
-        resource.data.status == 'approved' &&
-        settlementStatusOf(resource.data) == 'awaiting_technician' &&
-        settlementFieldsOnlyChanged() &&
-        validTechSettlementTransition();
-    }
-
-    function technicianJobCreateAllowed() {
-      return isActiveUser() &&
-        dateIsUnlocked(request.resource.data.date) &&
-        request.resource.data.techId == request.auth.uid &&
-        request.resource.data.status == (
-          isSharedJobCreate()
-            ? (sharedJobApprovalRequired() ? 'pending' : 'approved')
-            : (jobApprovalRequired() ? 'pending' : 'approved')
-        ) &&
-        validJobCreatePayload() &&
-        validJobSharedState() &&
-        validInvoiceClaimState();
-    }
-
-    function adminJobCreateAllowed() {
-      return dateIsUnlocked(request.resource.data.date) &&
-        validJobCreatePayload() &&
-        validJobSharedState() &&
-        validInvoiceClaimState() &&
-        request.resource.data.status in ['pending', 'approved', 'rejected'];
-    }
-
-    function adminGeneralJobUpdateAllowed() {
-      return dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        resource.data.status != 'approved' &&
-        // F-C002: restrict which fields admin can touch on non-approved jobs.
-        // Immutable fields (techId, submittedAt, isDeleted, settlement*) are excluded.
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techName', 'companyId', 'companyName', 'invoiceNumber',
-          'clientName', 'clientContact', 'acUnits', 'charges', 'date',
-          'expenses', 'expenseNote', 'adminNote', 'status',
-          'approvedBy', 'reviewedAt',
-          'isSharedInstall', 'sharedInstallGroupKey',
-          'sharedInvoiceTotalUnits', 'sharedContributionUnits',
-          'sharedInvoiceSplitUnits', 'sharedInvoiceWindowUnits',
-          'sharedInvoiceFreestandingUnits',
-          'sharedInvoiceUninstallSplitUnits', 'sharedInvoiceUninstallWindowUnits',
-          'sharedInvoiceUninstallFreestandingUnits',
-          'sharedInvoiceBracketCount', 'sharedDeliveryTeamCount',
-          'sharedInvoiceDeliveryAmount',
-          'techSplitShare', 'techWindowShare', 'techFreestandingShare',
-          'techUninstallSplitShare', 'techUninstallWindowShare',
-          'techUninstallFreestandingShare', 'techBracketShare',
-          'adminEditedBy', 'adminEditedAt', 'editRequestedAt'
-        ]);
-    }
-
-    // Admin can correct data on already-approved jobs that are not yet in a
-    // settlement flow. Status stays 'approved'; settlement fields are untouched.
-    function adminApprovedJobUpdate() {
-      return resource.data.status == 'approved' &&
-        request.resource.data.status == resource.data.status &&
-        settlementStatusOf(resource.data) == 'unpaid' &&
-        dateIsUnlocked(resource.data.date) &&
-        dateIsUnlocked(request.resource.data.date) &&
-        settlementFieldsUnchanged() &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techName', 'companyId', 'companyName', 'invoiceNumber',
-          'clientName', 'clientContact', 'acUnits', 'charges', 'date',
-          'expenses', 'expenseNote', 'adminNote',
-          'isSharedInstall', 'sharedInstallGroupKey',
-          'sharedInvoiceTotalUnits', 'sharedContributionUnits',
-          'sharedInvoiceSplitUnits', 'sharedInvoiceWindowUnits',
-          'sharedInvoiceFreestandingUnits',
-          'sharedInvoiceUninstallSplitUnits', 'sharedInvoiceUninstallWindowUnits',
-          'sharedInvoiceUninstallFreestandingUnits',
-          'sharedInvoiceBracketCount', 'sharedDeliveryTeamCount',
-          'sharedInvoiceDeliveryAmount',
-          'techSplitShare', 'techWindowShare', 'techFreestandingShare',
-          'techUninstallSplitShare', 'techUninstallWindowShare',
-          'techUninstallFreestandingShare', 'techBracketShare',
-          'adminEditedBy', 'adminEditedAt'
-        ]);
-    }
-
-    // Admin can transfer a job to a different technician.
-    // Allowed for any job not locked in settlement (confirmed / disputed_final).
-    // Clears pending transfer-request fields on completion.
-    function adminJobTransferAllowed() {
-      let s = settlementStatusOf(resource.data);
-      return s != 'confirmed' && s != 'disputed_final' &&
-        request.resource.data.techId is string &&
-        request.resource.data.techId.size() > 0 &&
-        request.resource.data.techName is string &&
-        request.resource.data.techName.size() > 0 &&
-        request.resource.data.transferredAt == request.time &&
-        request.resource.data.transferredByAdminId == request.auth.uid &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techId', 'techName', 'transferredFromTechId', 'transferredFromTechName',
-          'transferredAt', 'transferredByAdminId',
-          'transferStatus', 'transferTargetTechId', 'transferTargetTechName'
-        ]);
-    }
-
-    // Tech can request a transfer of their own job to a target tech.
-    function techTransferRequestAllowed() {
-      return isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        resource.data.transferStatus == '' &&
-        request.resource.data.transferStatus == 'transfer_pending' &&
-        request.resource.data.transferTargetTechId is string &&
-        request.resource.data.transferTargetTechId.size() > 0 &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'transferStatus', 'transferTargetTechId', 'transferTargetTechName'
-        ]);
-    }
-
-    // Tech can cancel their own pending transfer request.
-    function techCancelTransferAllowed() {
-      return isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        resource.data.transferStatus == 'transfer_pending' &&
-        request.resource.data.transferStatus == '' &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'transferStatus', 'transferTargetTechId', 'transferTargetTechName'
-        ]);
-    }
-
-    // Admin approves a pending tech transfer request — executes the transfer.
-    function adminTransferApprovalAllowed() {
-      let s = settlementStatusOf(resource.data);
-      return resource.data.transferStatus == 'transfer_pending' &&
-        s != 'confirmed' && s != 'disputed_final' &&
-        request.resource.data.techId is string &&
-        request.resource.data.techId.size() > 0 &&
-        request.resource.data.transferStatus == '' &&
-        request.resource.data.transferredAt == request.time &&
-        request.resource.data.transferredByAdminId == request.auth.uid &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techId', 'techName', 'transferredFromTechId', 'transferredFromTechName',
-          'transferredAt', 'transferredByAdminId',
-          'transferStatus', 'transferTargetTechId', 'transferTargetTechName'
-        ]);
-    }
-
-    // Admin rejects a pending tech transfer request — clears request fields.
-    function adminTransferRejectionAllowed() {
-      return resource.data.transferStatus == 'transfer_pending' &&
-        request.resource.data.transferStatus == '' &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'transferStatus', 'transferTargetTechId', 'transferTargetTechName'
-        ]);
-    }
-
-    // Tech performs a direct (no-pending) transfer on their own job when
-    // techTransferRequiresApproval == false in the approval config.
-    // approvalConfigData() is already deduplicated — no extra Firestore read.
-    function techDirectTransferAllowed() {
-      let s = settlementStatusOf(resource.data);
-      return isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        exists(approvalConfigDocPath()) &&
-        approvalConfigData().get('techTransferAllowed', false) == true &&
-        approvalConfigData().get('techTransferRequiresApproval', true) == false &&
-        s != 'confirmed' && s != 'disputed_final' &&
-        request.resource.data.techId is string &&
-        request.resource.data.techId.size() > 0 &&
-        request.resource.data.transferredAt == request.time &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'techId', 'techName', 'transferredFromTechId', 'transferredFromTechName',
-          'transferredAt', 'transferredByAdminId',
-          'transferStatus', 'transferTargetTechId', 'transferTargetTechName'
-        ]);
-    }
-
-    function techJobArchiveAllowed() {
-      return isActiveUser() &&
-        resource.data.techId == request.auth.uid &&
-        dateIsUnlocked(resource.data.date) &&
-        resource.data.status != 'approved' &&
-        !(resource.data.isSharedInstall is bool && resource.data.isSharedInstall) &&
-        request.resource.data.isDeleted == true &&
-        request.resource.data.deletedAt is timestamp &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'isDeleted', 'deletedAt'
-        ]);
-    }
-
-    function adminJobRestoreAllowed() {
-      return request.resource.data.isDeleted == false &&
-        request.resource.data.deletedAt == null &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'isDeleted', 'deletedAt'
-        ]);
-    }
-
-    function jobUpdateAllowed() {
-      let changed = request.resource.data.diff(resource.data).affectedKeys();
-      return isAdmin()
-        ? (changed.hasAny([
-             'settlementStatus',
-             'settlementBatchId',
-             'settlementRound',
-             'settlementAmount',
-             'settlementPaymentMethod',
-             'settlementAdminNote',
-             'settlementTechnicianComment',
-             'settlementRequestedBy',
-             'settlementRequestedAt',
-             'settlementRespondedAt',
-             'settlementPaidAt',
-             'settlementCorrectedAt'
-           ])
-             ? adminSettlementUpdate()
-             : changed.hasAny([
-                 'techId',
-                 'techName',
-                 'transferredFromTechId',
-                 'transferredFromTechName',
-                 'transferredAt',
-                 'transferredByAdminId',
-                 'transferStatus',
-                 'transferTargetTechId',
-                 'transferTargetTechName'
-               ])
-                 ? (adminJobTransferAllowed() ||
-                    adminTransferApprovalAllowed() ||
-                    adminTransferRejectionAllowed())
-                 : (changed.hasOnly(['isDeleted', 'deletedAt'])
-                       ? adminJobRestoreAllowed()
-                       : (adminApprovedJobUpdate() ||
-                          adminGeneralJobUpdateAllowed())))
-        : (changed.hasAny([
-             'settlementStatus',
-             'settlementBatchId',
-             'settlementRound',
-             'settlementAmount',
-             'settlementPaymentMethod',
-             'settlementAdminNote',
-             'settlementTechnicianComment',
-             'settlementRequestedBy',
-             'settlementRequestedAt',
-             'settlementRespondedAt',
-             'settlementPaidAt',
-             'settlementCorrectedAt'
-           ])
-             ? technicianSettlementUpdate()
-             : changed.hasAny([
-                 'transferStatus',
-                 'transferTargetTechId',
-                 'transferTargetTechName',
-                 'techId',
-                 'techName',
-                 'transferredFromTechId',
-                 'transferredFromTechName',
-                 'transferredAt',
-                 'transferredByAdminId'
-               ])
-                 ? (techTransferRequestAllowed() ||
-                    techCancelTransferAllowed() ||
-                    techDirectTransferAllowed())
-                 : (changed.hasOnly(['isDeleted', 'deletedAt'])
-                       ? techJobArchiveAllowed()
-                       : technicianApprovalFlowUpdate()));
-    }
-
-    function validAdminSettlementTransition() {
-      let oldStatus = settlementStatusOf(resource.data);
-      let nextStatus = settlementStatusOf(request.resource.data);
-      return (
-        oldStatus == 'unpaid' &&
-        nextStatus == 'awaiting_technician' &&
-        request.resource.data.settlementRound == 1 &&
-        request.resource.data.settlementAmount is number &&
-        request.resource.data.settlementAmount >= 0 &&
-        request.resource.data.settlementPaymentMethod is string &&
-        request.resource.data.settlementPaymentMethod.size() > 0 &&
-        request.resource.data.settlementBatchId is string &&
-        request.resource.data.settlementBatchId.size() > 0 &&
-        request.resource.data.settlementRequestedBy == request.auth.uid &&
-        request.resource.data.settlementRequestedAt is timestamp &&
-        request.resource.data.settlementRequestedAt <= request.time &&
-        request.resource.data.settlementRespondedAt == null &&
-        request.resource.data.settlementPaidAt is timestamp &&
-        request.resource.data.settlementPaidAt <= request.time &&
-        request.resource.data.settlementCorrectedAt == null &&
-        request.resource.data.settlementTechnicianComment is string
-      ) || (
-        oldStatus == 'correction_required' &&
-        nextStatus == 'awaiting_technician' &&
-        request.resource.data.settlementRound == 2 &&
-        request.resource.data.get('settlementAmount', null) == resource.data.get('settlementAmount', null) &&
-        request.resource.data.get('settlementPaymentMethod', null) == resource.data.get('settlementPaymentMethod', null) &&
-        request.resource.data.get('settlementBatchId', null) == resource.data.get('settlementBatchId', null) &&
-        request.resource.data.get('settlementRequestedBy', null) == request.auth.uid &&
-        request.resource.data.settlementRequestedAt is timestamp &&
-        request.resource.data.settlementRequestedAt <= request.time &&
-        request.resource.data.settlementRespondedAt == null &&
-        request.resource.data.get('settlementPaidAt', null) == resource.data.get('settlementPaidAt', null) &&
-        request.resource.data.settlementCorrectedAt is timestamp &&
-        request.resource.data.settlementCorrectedAt <= request.time
-      ) || (
-        oldStatus == 'disputed_final' &&
-        nextStatus == 'confirmed' &&
-        request.resource.data.get('settlementRound', null) == resource.data.get('settlementRound', null) &&
-        request.resource.data.get('settlementAmount', null) == resource.data.get('settlementAmount', null) &&
-        request.resource.data.get('settlementPaymentMethod', null) == resource.data.get('settlementPaymentMethod', null) &&
-        request.resource.data.get('settlementBatchId', null) == resource.data.get('settlementBatchId', null) &&
-        request.resource.data.get('settlementRequestedBy', null) == resource.data.get('settlementRequestedBy', null) &&
-        request.resource.data.get('settlementRequestedAt', null) == resource.data.get('settlementRequestedAt', null) &&
-        request.resource.data.get('settlementRespondedAt', null) == resource.data.get('settlementRespondedAt', null) &&
-        request.resource.data.get('settlementPaidAt', null) == resource.data.get('settlementPaidAt', null) &&
-        request.resource.data.settlementCorrectedAt is timestamp &&
-        request.resource.data.settlementCorrectedAt <= request.time
-      );
-    }
-
-    function validTechSettlementTransition() {
-      let nextStatus = settlementStatusOf(request.resource.data);
-      return request.resource.data.get('settlementBatchId', null) == resource.data.get('settlementBatchId', null) &&
-        request.resource.data.get('settlementRound', null) == resource.data.get('settlementRound', null) &&
-        request.resource.data.get('settlementAmount', null) == resource.data.get('settlementAmount', null) &&
-        request.resource.data.get('settlementPaymentMethod', null) == resource.data.get('settlementPaymentMethod', null) &&
-        request.resource.data.get('settlementAdminNote', null) == resource.data.get('settlementAdminNote', null) &&
-        request.resource.data.get('settlementRequestedBy', null) == resource.data.get('settlementRequestedBy', null) &&
-        request.resource.data.get('settlementRequestedAt', null) == resource.data.get('settlementRequestedAt', null) &&
-        request.resource.data.get('settlementCorrectedAt', null) == resource.data.get('settlementCorrectedAt', null) &&
-        request.resource.data.get('settlementPaidAt', null) == resource.data.get('settlementPaidAt', null) &&
-        request.resource.data.settlementRespondedAt is timestamp &&
-        request.resource.data.settlementRespondedAt <= request.time &&
-        (
-          nextStatus == 'confirmed' ||
-          (
-            nextStatus == 'correction_required' &&
-            request.resource.data.settlementRound < 2 &&
-            request.resource.data.settlementTechnicianComment is string &&
-            request.resource.data.settlementTechnicianComment.size() > 0
-          ) ||
-          (
-            nextStatus == 'disputed_final' &&
-            request.resource.data.settlementRound >= 2 &&
-            request.resource.data.settlementTechnicianComment is string &&
-            request.resource.data.settlementTechnicianComment.size() > 0
-          )
-        );
-    }
-
-    function validSharedAggregateTotals(data) {
-      return data.sharedInvoiceSplitUnits is int &&
-        data.sharedInvoiceSplitUnits >= 0 &&
-        data.sharedInvoiceWindowUnits is int &&
-        data.sharedInvoiceWindowUnits >= 0 &&
-        data.sharedInvoiceFreestandingUnits is int &&
-        data.sharedInvoiceFreestandingUnits >= 0 &&
-        data.sharedInvoiceUninstallSplitUnits is int &&
-        data.sharedInvoiceUninstallSplitUnits >= 0 &&
-        data.sharedInvoiceUninstallWindowUnits is int &&
-        data.sharedInvoiceUninstallWindowUnits >= 0 &&
-        data.sharedInvoiceUninstallFreestandingUnits is int &&
-        data.sharedInvoiceUninstallFreestandingUnits >= 0 &&
-        data.sharedInvoiceBracketCount is int &&
-        data.sharedInvoiceBracketCount >= 0 &&
-        data.sharedDeliveryTeamCount is int &&
-        data.sharedDeliveryTeamCount >= 0 &&
-        data.sharedInvoiceDeliveryAmount is number &&
-        data.sharedInvoiceDeliveryAmount >= 0 &&
-        data.consumedSplitUnits is int &&
-        data.consumedSplitUnits >= 0 &&
-        data.consumedSplitUnits <= data.sharedInvoiceSplitUnits &&
-        data.consumedWindowUnits is int &&
-        data.consumedWindowUnits >= 0 &&
-        data.consumedWindowUnits <= data.sharedInvoiceWindowUnits &&
-        data.consumedFreestandingUnits is int &&
-        data.consumedFreestandingUnits >= 0 &&
-        data.consumedFreestandingUnits <= data.sharedInvoiceFreestandingUnits &&
-        data.consumedUninstallSplitUnits is int &&
-        data.consumedUninstallSplitUnits >= 0 &&
-        data.consumedUninstallSplitUnits <= data.sharedInvoiceUninstallSplitUnits &&
-        data.consumedUninstallWindowUnits is int &&
-        data.consumedUninstallWindowUnits >= 0 &&
-        data.consumedUninstallWindowUnits <= data.sharedInvoiceUninstallWindowUnits &&
-        data.consumedUninstallFreestandingUnits is int &&
-        data.consumedUninstallFreestandingUnits >= 0 &&
-        data.consumedUninstallFreestandingUnits <= data.sharedInvoiceUninstallFreestandingUnits &&
-        data.consumedBracketCount is int &&
-        data.consumedBracketCount >= 0 &&
-        data.consumedBracketCount <= data.sharedInvoiceBracketCount &&
-        data.consumedDeliveryAmount is number &&
-        data.consumedDeliveryAmount >= 0 &&
-        data.consumedDeliveryAmount <= data.sharedInvoiceDeliveryAmount + 0.01;
-    }
-
-    function validSharedAggregateCreatePayload() {
-      return request.resource.data.keys().hasOnly([
-          'groupKey',
-          'companyId',
-          'companyName',
-          'clientName',
-          'clientContact',
-          'sharedInvoiceSplitUnits',
-          'sharedInvoiceWindowUnits',
-          'sharedInvoiceFreestandingUnits',
-          'sharedInvoiceUninstallSplitUnits',
-          'sharedInvoiceUninstallWindowUnits',
-          'sharedInvoiceUninstallFreestandingUnits',
-          'sharedInvoiceBracketCount',
-          'sharedDeliveryTeamCount',
-          'sharedInvoiceDeliveryAmount',
-          'consumedSplitUnits',
-          'consumedWindowUnits',
-          'consumedFreestandingUnits',
-          'consumedUninstallSplitUnits',
-          'consumedUninstallWindowUnits',
-          'consumedUninstallFreestandingUnits',
-          'consumedBracketCount',
-          'consumedDeliveryAmount',
-          'createdBy',
-          'createdAt',
-          'updatedAt',
-          'teamMemberIds',
-          'teamMemberNames'
-        ]) &&
-        request.resource.data.get('clientName', '') is string &&
-        request.resource.data.get('clientContact', '') is string &&
-        request.resource.data.groupKey is string &&
-        request.resource.data.groupKey.size() > 0 &&
-        request.resource.data.get('companyId', '') is string &&
-        request.resource.data.get('companyName', '') is string &&
-        request.resource.data.createdBy is string &&
-        request.resource.data.createdBy == request.auth.uid &&
-        request.resource.data.createdAt is timestamp &&
-        request.resource.data.updatedAt is timestamp &&
-        // Team roster: must include creator as first member, max 10
-        request.resource.data.teamMemberIds is list &&
-        request.resource.data.teamMemberIds.size() >= 1 &&
-        request.resource.data.teamMemberIds.size() <= 10 &&
-        request.resource.data.teamMemberIds[0] == request.auth.uid &&
-        request.resource.data.teamMemberNames is list &&
-        request.resource.data.teamMemberNames.size() == request.resource.data.teamMemberIds.size() &&
-        validSharedAggregateTotals(request.resource.data);
-    }
-
-    function sharedAggregateStaticFieldsUnchanged() {
-      let changed = request.resource.data.diff(resource.data).affectedKeys();
-      return changed.hasOnly([
-        'companyName',
-        'clientName',
-        'clientContact',
-        'consumedSplitUnits',
-        'consumedWindowUnits',
-        'consumedFreestandingUnits',
-        'consumedUninstallSplitUnits',
-        'consumedUninstallWindowUnits',
-        'consumedUninstallFreestandingUnits',
-        'consumedBracketCount',
-        'consumedDeliveryAmount',
-        'updatedAt'
-      ]);
-    }
-
-    function validSharedAggregateAdminUpdatePayload() {
-      let next = request.resource.data;
-      return sharedAggregateStaticFieldsUnchanged() &&
-        next.updatedAt is timestamp &&
-        next.consumedSplitUnits is int &&
-        next.consumedSplitUnits >= 0 &&
-        next.consumedSplitUnits <= next.sharedInvoiceSplitUnits &&
-        next.consumedWindowUnits is int &&
-        next.consumedWindowUnits >= 0 &&
-        next.consumedWindowUnits <= next.sharedInvoiceWindowUnits &&
-        next.consumedFreestandingUnits is int &&
-        next.consumedFreestandingUnits >= 0 &&
-        next.consumedFreestandingUnits <= next.sharedInvoiceFreestandingUnits &&
-        next.consumedUninstallSplitUnits is int &&
-        next.consumedUninstallSplitUnits >= 0 &&
-        next.consumedUninstallSplitUnits <= next.sharedInvoiceUninstallSplitUnits &&
-        next.consumedUninstallWindowUnits is int &&
-        next.consumedUninstallWindowUnits >= 0 &&
-        next.consumedUninstallWindowUnits <= next.sharedInvoiceUninstallWindowUnits &&
-        next.consumedUninstallFreestandingUnits is int &&
-        next.consumedUninstallFreestandingUnits >= 0 &&
-        next.consumedUninstallFreestandingUnits <= next.sharedInvoiceUninstallFreestandingUnits &&
-        next.consumedBracketCount is int &&
-        next.consumedBracketCount >= 0 &&
-        next.consumedBracketCount <= next.sharedInvoiceBracketCount &&
-        next.consumedDeliveryAmount is number &&
-        next.consumedDeliveryAmount >= 0 &&
-        next.consumedDeliveryAmount <= next.sharedInvoiceDeliveryAmount + 0.01;
-    }
-
-    function sharedAggregateTechCounterIncreaseAllowed(currentValue, newValue, maxValue) {
-      return newValue is int &&
-        newValue >= currentValue &&
-        newValue >= 0 &&
-        newValue <= maxValue;
-    }
-
-    function sharedAggregateTechRosterUnchanged() {
-      return request.resource.data.get('teamMemberIds', []) == resource.data.get('teamMemberIds', []) &&
-        request.resource.data.get('teamMemberNames', []) == resource.data.get('teamMemberNames', []);
-    }
-
-    function sharedAggregateUpdateAllowed() {
-      return isAdmin()
-        ? validSharedAggregateAdminUpdatePayload()
-        : (isActiveUser() && validSharedAggregateTechUpdatePayload());
-    }
-
-    function validSharedAggregateTechCounterDelta(oldValue, nextValue, maxValue) {
-      return sharedAggregateTechCounterIncreaseAllowed(oldValue, nextValue, maxValue);
-    }
-
-    function validSharedAggregateTechUpdatePayload() {
-      let old = resource.data;
-      let next = request.resource.data;
-      let changed = next.diff(old).affectedKeys();
-      return next.get('clientName', '') is string &&
-        next.get('clientContact', '') is string &&
-        authUidOrEmpty() in old.get('teamMemberIds', [old.createdBy]) &&
-        changed.hasOnly([
-          'companyName',
-          'clientName',
-          'clientContact',
-          'consumedSplitUnits',
-          'consumedWindowUnits',
-          'consumedFreestandingUnits',
-          'consumedUninstallSplitUnits',
-          'consumedUninstallWindowUnits',
-          'consumedUninstallFreestandingUnits',
-          'consumedBracketCount',
-          'consumedDeliveryAmount',
-          'updatedAt'
-        ]) &&
-        sharedAggregateTechRosterUnchanged() &&
-        next.updatedAt is timestamp &&
-        validSharedAggregateTechCounterDelta(old.consumedSplitUnits, next.consumedSplitUnits, old.sharedInvoiceSplitUnits) &&
-        validSharedAggregateTechCounterDelta(old.consumedWindowUnits, next.consumedWindowUnits, old.sharedInvoiceWindowUnits) &&
-        validSharedAggregateTechCounterDelta(old.consumedFreestandingUnits, next.consumedFreestandingUnits, old.sharedInvoiceFreestandingUnits) &&
-        validSharedAggregateTechCounterDelta(old.consumedUninstallSplitUnits, next.consumedUninstallSplitUnits, old.sharedInvoiceUninstallSplitUnits) &&
-        validSharedAggregateTechCounterDelta(old.consumedUninstallWindowUnits, next.consumedUninstallWindowUnits, old.sharedInvoiceUninstallWindowUnits) &&
-        validSharedAggregateTechCounterDelta(old.consumedUninstallFreestandingUnits, next.consumedUninstallFreestandingUnits, old.sharedInvoiceUninstallFreestandingUnits) &&
-        validSharedAggregateTechCounterDelta(old.consumedBracketCount, next.consumedBracketCount, old.sharedInvoiceBracketCount) &&
-        next.consumedDeliveryAmount is number &&
-        next.consumedDeliveryAmount + 0.01 >= old.consumedDeliveryAmount &&
-        next.consumedDeliveryAmount >= 0 &&
-        next.consumedDeliveryAmount <= old.sharedInvoiceDeliveryAmount + 0.01;
-    }
-
-    function invoiceClaimCreatePayloadAllowed() {
-      let admin = isAdmin();
-      let active = isActiveUser();
-      return (admin || active) &&
-        request.resource.data.keys().hasAll([
-          'invoiceNumber',
-          'companyId',
-          'companyName',
-          'reuseMode',
-          'activeJobCount',
-          'createdBy',
-          'createdAt',
-          'updatedAt'
-        ]) &&
-        invoiceClaimHasAllowedKeys(request.resource.data) &&
-        request.resource.data.companyId is string &&
-        request.resource.data.companyName is string &&
-        validInvoiceClaimModes(request.resource.data) &&
-        request.resource.data.activeJobCount is int &&
-        request.resource.data.activeJobCount > 0 &&
-        request.resource.data.createdAt is timestamp &&
-        request.resource.data.updatedAt is timestamp &&
-        (
-          admin || (
-            active &&
-            request.resource.data.createdBy == authUidOrEmpty()
-          )
-        );
-    }
-
-    function invoiceClaimUpdateAllowed() {
-      let admin = isAdmin();
-      let active = isActiveUser();
-      return (admin || active) &&
-        request.resource.data.keys().hasAll([
-          'invoiceNumber',
-          'companyId',
-          'companyName',
-          'reuseMode',
-          'activeJobCount',
-          'createdBy',
-          'createdAt',
-          'updatedAt'
-        ]) &&
-        invoiceClaimHasAllowedKeys(request.resource.data) &&
-        invoiceClaimImmutableFieldsUnchanged() &&
-        request.resource.data.activeJobCount is int &&
-        request.resource.data.activeJobCount >= 0 &&
-        request.resource.data.updatedAt is timestamp &&
-        (
-          admin || (
-            active &&
-            request.resource.data.activeJobCount >= resource.data.activeJobCount - 1 &&
-            request.resource.data.activeJobCount <= resource.data.activeJobCount + 1
-          )
-        );
-    }
-
-    // Helper: check if caller is the document owner
+    // ---- Access helpers -------------------------------------------------
     function isOwner(uid) {
-      return isAuth() && request.auth.uid == uid;
+      return request.auth != null && request.auth.uid == uid;
     }
 
-    function validSelfLanguage(value) {
-      return value in ['en', 'ur', 'ar'];
+    function canWrite(uid) {
+      return isOwner(uid) && request.auth.token.email_verified == true;
     }
 
-    function validSelfThemeMode(value) {
-      return value in ['auto', 'dark', 'light', 'highContrast'];
+    function keepsImmutable(keys) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(keys);
     }
 
-    function validOwnUserUpdate(userId) {
-      let changedKeys = request.resource.data.diff(resource.data).affectedKeys();
-      return isOwner(userId) &&
-        changedKeys.hasOnly([
-          'language',
-          'name',
-          'email',
-          'emailLower',
-          'themeMode',
-          'phone'
+    // ---- Field validators (d = candidate document map) -------------------
+    function reqStr(d, k, max) {
+      let v = d.get(k, '');
+      return v is string && v.size() >= 1 && v.size() <= max;
+    }
+
+    function optStr(d, k, max) {
+      let v = d.get(k, '');
+      return v is string && v.size() <= max;
+    }
+
+    function optBool(d, k) {
+      return d.get(k, false) is bool;
+    }
+
+    function optInt(d, k, max) {
+      let v = d.get(k, 0);
+      return v is int && v >= 0 && v <= max;
+    }
+
+    function optMoney(d, k) {
+      let v = d.get(k, 0);
+      return v is number && v >= 0 && v <= 10000000;
+    }
+
+    function reqTs(d, k) {
+      return d.get(k, null) is timestamp;
+    }
+
+    function optTs(d, k) {
+      let v = d.get(k, null);
+      return v == null || v is timestamp;
+    }
+
+    function optIn(d, k, allowed) {
+      return !(k in d) || (d[k] is string && d[k] in allowed);
+    }
+    // Technician attribution shared by jobs, installs, expenses and earnings.
+    function validAttribution(d) {
+      return optStr(d, 'technicianId', 128) && optStr(d, 'technicianName', 200);
+    }
+
+    function validArchiveFlags(d) {
+      return optBool(d, 'isDeleted') && optTs(d, 'deletedAt');
+    }
+
+    // ---- users/{uid} -----------------------------------------------------
+    function validUser(uid, d) {
+      return d.keys().hasOnly(['uid', 'name', 'email', 'language', 'themeMode',
+          'phone', 'deletionState', 'createdAt', 'updatedAt']) &&
+        d.keys().hasAll(['name', 'email', 'createdAt']) &&
+        d.get('uid', uid) == uid &&
+        reqStr(d, 'name', 200) &&
+        reqStr(d, 'email', 320) &&
+        optIn(d, 'language', ['en', 'ur', 'ar']) &&
+        optIn(d, 'themeMode', ['dark', 'light', 'system']) &&
+        optStr(d, 'phone', 40) &&
+        optIn(d, 'deletionState', ['', 'wiping']) &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt');
+    }
+
+    // ---- jobs ----------------------------------------------------------------
+    // Element-wise unit validation blows the 1000-expression budget on a full
+    // job (measured in the emulator), so units only get type + size caps; the
+    // client model (`AcUnit`) owns the element shape.
+    function validAcUnits(l) {
+      return l is list && l.size() <= 20;
+    }
+
+    function validCharges(c) {
+      return c == null || (c is map && validJobChargeValues(c));
+    }
+
+    function validJobChargeValues(c) {
+      let bracket = c.get('acBracket', false);
+      let count = c.get('bracketCount', 0);
+      let amount = c.get('bracketAmount', 0);
+      let delivery = c.get('deliveryCharge', false);
+      let deliveryAmount = c.get('deliveryAmount', 0);
+      let note = c.get('deliveryNote', '');
+      return c.keys().hasOnly(['acBracket', 'bracketCount', 'bracketAmount',
+          'deliveryCharge', 'deliveryAmount', 'deliveryNote']) &&
+        [bracket is bool, count is int, amount is number, delivery is bool,
+          deliveryAmount is number, note is string].hasOnly([true]) &&
+        [count >= 0, count <= 10000, amount >= 0, amount <= 10000000,
+          deliveryAmount >= 0, deliveryAmount <= 10000000,
+          note.size() <= 500].hasOnly([true]);
+    }
+
+    function validShare(s, pattern) {
+      let id = s.get('technicianId', '');
+      return s.keys().hasOnly(['technicianId', 'technicianName', 'technicianPhone',
+          'units', 'bracketCount']) &&
+        id.replace('[\\x{10000}-\\x{10FFFF}]', 'xx').matches(pattern);
+    }
+
+    function validShares(l, versioned) {
+      let n = l.size();
+      let pattern = versioned ? '(?s).{1,128}' : '(?s).{0,128}';
+      return l is list && n <= 10 &&
+        (n == 0 || (validShare(l[0], pattern) &&
+        (n == 1 || (validShare(l[1], pattern) &&
+        (n == 2 || (validShare(l[2], pattern) &&
+        (n == 3 || (validShare(l[3], pattern) &&
+        (n == 4 || (validShare(l[4], pattern) &&
+        (n == 5 || (validShare(l[5], pattern) &&
+        (n == 6 || (validShare(l[6], pattern) &&
+        (n == 7 || (validShare(l[7], pattern) &&
+        (n == 8 || (validShare(l[8], pattern) &&
+        (n == 9 || validShare(l[9], pattern))))))))))))))))))));
+    }
+
+    function validNewJobLists(d) {
+      let visits = d.get('visits', []);
+      let assignments = d.get('assignmentLog', []);
+      let meta = d.get('importMeta', {});
+      return validAcUnits(d.get('acUnits', [])) &&
+        validShares(d.get('technicianShares', []), d.get('payoutsVersioned', false) == true) &&
+        visits is list && visits.size() <= 50 &&
+        assignments is list && assignments.size() <= 50 &&
+        meta is map && meta.size() <= 30;
+    }
+
+    function validJobLists(d, changed) {
+      let visits = d.get('visits', []);
+      let assignments = d.get('assignmentLog', []);
+      let meta = d.get('importMeta', {});
+      return (!changed.hasAny(['acUnits']) || validAcUnits(d.get('acUnits', []))) &&
+        (!changed.hasAny(['technicianShares']) ||
+          validShares(d.get('technicianShares', []), d.get('payoutsVersioned', false) == true)) &&
+        (!changed.hasAny(['visits']) || (visits is list && visits.size() <= 50)) &&
+        (!changed.hasAny(['assignmentLog']) || (assignments is list && assignments.size() <= 50)) &&
+        (!changed.hasAny(['importMeta']) || (meta is map && meta.size() <= 30));
+    }
+
+    function payoutTimestampTail(v) {
+      let n = v.size();
+      return v[0] is timestamp &&
+        (n == 1 || (v[1] is timestamp &&
+        (n == 2 || (v[2] is timestamp &&
+        (n == 3 || (v[3] is timestamp &&
+        (n == 4 || (v[4] is timestamp &&
+        (n == 5 || (v[5] is timestamp &&
+        (n == 6 || (v[6] is timestamp &&
+        (n == 7 || (v[7] is timestamp &&
+        (n == 8 || v[8] is timestamp)))))))))))))));
+    }
+
+    function validPayoutKeys(k) {
+      let a129 = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab';
+      let b129 = 'ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccd';
+      // Separators are unbordered, so boundaries cannot slide; disjoint
+      // alphabets keep an overlong key from imitating both encodings.
+      // Expand astral characters to preserve UTF-16 length constraints.
+      return k.join(a129).replace('[\\x{10000}-\\x{10FFFF}]', 'xx')
+          .matches('(?s).{0,128}(a{128}b.{0,128})*') &&
+        k.join(b129).replace('[\\x{10000}-\\x{10FFFF}]', 'xx')
+          .matches('(?s).{0,128}(c{128}d.{0,128})*');
+    }
+
+    function validPayoutHistory(p) {
+      let n = p.size();
+      let v = p.values();
+      let k = p.keys();
+      return n == 0 || (validPayoutKeys(k) &&
+        (n < 10 ? payoutTimestampTail(v) : [
+          v[0] is timestamp, v[1] is timestamp, v[2] is timestamp,
+          v[3] is timestamp, v[4] is timestamp, v[5] is timestamp,
+          v[6] is timestamp, v[7] is timestamp, v[8] is timestamp,
+          v[9] is timestamp
+        ].hasOnly([true])) &&
+        (n <= 10 || (n < 20
+          ? payoutTimestampTail(v[10:n])
+          : [v[10] is timestamp, v[11] is timestamp, v[12] is timestamp,
+             v[13] is timestamp, v[14] is timestamp, v[15] is timestamp,
+             v[16] is timestamp, v[17] is timestamp, v[18] is timestamp,
+             v[19] is timestamp].hasOnly([true]))) &&
+        (n <= 20 || (n < 30
+          ? payoutTimestampTail(v[20:n])
+          : [v[20] is timestamp, v[21] is timestamp, v[22] is timestamp,
+             v[23] is timestamp, v[24] is timestamp, v[25] is timestamp,
+             v[26] is timestamp, v[27] is timestamp, v[28] is timestamp,
+             v[29] is timestamp].hasOnly([true]))) &&
+        (n <= 30 || (n < 40
+          ? payoutTimestampTail(v[30:n])
+          : [v[30] is timestamp, v[31] is timestamp, v[32] is timestamp,
+             v[33] is timestamp, v[34] is timestamp, v[35] is timestamp,
+             v[36] is timestamp, v[37] is timestamp, v[38] is timestamp,
+             v[39] is timestamp].hasOnly([true]))) &&
+        (n <= 40 || (n < 50
+          ? payoutTimestampTail(v[40:n])
+          : [v[40] is timestamp, v[41] is timestamp, v[42] is timestamp,
+             v[43] is timestamp, v[44] is timestamp, v[45] is timestamp,
+             v[46] is timestamp, v[47] is timestamp, v[48] is timestamp,
+             v[49] is timestamp].hasOnly([true]))));
+    }
+
+    function payoutAssignees(d) {
+      let s = d.get('technicianShares', []);
+      let n = s.size();
+      let lead = d.get('technicianId', '');
+      // Do not pad a small roster to ten entries: each consumer of the
+      // returned rules expression otherwise re-evaluates ten nested lookups.
+      return n == 0 ? (lead == '' ? [] : [lead]) :
+        n == 1 ? [s[0].technicianId] :
+        n == 2 ? [s[0].technicianId, s[1].technicianId] :
+        n == 3 ? [s[0].technicianId, s[1].technicianId, s[2].technicianId] :
+        n == 4 ? [s[0].technicianId, s[1].technicianId, s[2].technicianId, s[3].technicianId] :
+        n == 5 ? [s[0].technicianId, s[1].technicianId, s[2].technicianId, s[3].technicianId, s[4].technicianId] :
+        n == 6 ? [s[0].technicianId, s[1].technicianId, s[2].technicianId, s[3].technicianId, s[4].technicianId, s[5].technicianId] :
+        n == 7 ? [s[0].technicianId, s[1].technicianId, s[2].technicianId, s[3].technicianId, s[4].technicianId, s[5].technicianId, s[6].technicianId] :
+        n == 8 ? [s[0].technicianId, s[1].technicianId, s[2].technicianId, s[3].technicianId, s[4].technicianId, s[5].technicianId, s[6].technicianId, s[7].technicianId] :
+        n == 9 ? [s[0].technicianId, s[1].technicianId, s[2].technicianId, s[3].technicianId, s[4].technicianId, s[5].technicianId, s[6].technicianId, s[7].technicianId, s[8].technicianId] :
+        [s[0].technicianId, s[1].technicianId, s[2].technicianId, s[3].technicianId, s[4].technicianId, s[5].technicianId, s[6].technicianId, s[7].technicianId, s[8].technicianId, s[9].technicianId];
+    }
+
+    function validActivePayout(d, records, active, assigned) {
+      let paidAt = d.get('paidAt', null);
+      return active.size() <= 10 && active.toSet().size() == active.size() &&
+        active.hasOnly(records.keys()) &&
+        (assigned.toSet().size() == active.size()
+          ? (d.paymentStatus == 'paid' && paidAt is timestamp)
+          : (d.paymentStatus == 'unpaid' && paidAt == null));
+    }
+
+    function validVersionedPayout(d, p, active, checkHistory) {
+      let records = d.get('activeTechnicianPayouts', {});
+      let paidAt = d.get('paidAt', null);
+      let assigned = payoutAssignees(d);
+      return (active.size() == 0
+        ? (d.paymentStatus == 'unpaid' && paidAt == null)
+        : validActivePayout(d, records, active, assigned)) &&
+        validActivePayoutRecords(records, assigned) &&
+        (!checkHistory || p.size() == 0 || validPayoutHistory(p));
+    }
+
+    function validExplicitJobPayments(d, checkHistory) {
+      let p = d.get('technicianPayouts', {});
+      let records = d.get('activeTechnicianPayouts', {});
+      let active = d.get('paidTechnicianIds', []);
+      let versioned = d.get('payoutsVersioned', false);
+      return versioned is bool && p is map && p.size() <= 50 &&
+        !('' in p) &&
+        records is map &&
+        active is list &&
+        (versioned ? validVersionedPayout(d, p, active, checkHistory) :
+          (p.size() == 0 && records.size() == 0 && active.size() == 0));
+    }
+
+    function validJobReceipt(d) {
+      let received = d.get('companyReceivedAt', null);
+      // The job schema already validates the company's type and length.
+      return (received == null || received is timestamp) &&
+        (received == null || d.get('companyId', '') != '') &&
+        optStr(d, 'companyReceiptReference', 200);
+    }
+
+    function validTechnicianPayoutHistory(d) {
+      return d.keys().hasOnly([
+          'jobId', 'technicianId', 'paidAt', 'createdAt', 'updatedAt'
         ]) &&
-        request.resource.data.get('name', '') is string &&
-        request.resource.data.get('name', '').size() > 0 &&
-        request.resource.data.get('language', 'en') is string &&
-        validSelfLanguage(request.resource.data.get('language', 'en')) &&
-        (
-          !changedKeys.hasAny(['themeMode']) ||
-          (
-            request.resource.data.themeMode is string &&
-            validSelfThemeMode(request.resource.data.themeMode)
-          )
-        ) &&
-        (
-          !changedKeys.hasAny(['email', 'emailLower']) ||
-          (
-            request.resource.data.email is string &&
-            authEmailOrEmpty() != '' &&
-            request.resource.data.email == authEmailOrEmpty() &&
-            request.resource.data.emailLower is string &&
-            request.resource.data.emailLower == request.resource.data.email.lower()
-          )
-        );
+        d.keys().hasAll(['jobId', 'technicianId', 'paidAt', 'createdAt']) &&
+        reqStr(d, 'jobId', 128) &&
+        reqStr(d, 'technicianId', 128) &&
+        reqTs(d, 'paidAt') &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt');
     }
 
-    function validAdminUserUpdate() {
-      return request.resource.data.get('role', 'technician') in [
-          'admin', 'supervisor', 'technician'
-        ] &&
-        request.resource.data.get('supervisorCompanyIds', []).size() <= 30 &&
-        (request.resource.data.get('role', 'technician') == 'supervisor' ||
-          request.resource.data.get('supervisorCompanyIds', []).size() == 0);
+    function validJobPayments(d, changed) {
+      return !d.keys().hasAny([
+          'technicianPayouts', 'activeTechnicianPayouts', 'paidTechnicianIds',
+          'payoutsVersioned', 'companyReceivedAt', 'companyReceiptReference'
+        ]) || (validJobReceipt(d) &&
+        (!changed.hasAny([
+          'paymentStatus', 'paidAt', 'technicianPayouts',
+          'activeTechnicianPayouts', 'paidTechnicianIds', 'payoutsVersioned',
+          'technicianId', 'technicianShares'
+        ]) || validExplicitJobPayments(d,
+          changed.hasAny(['technicianPayouts']))));
     }
 
-    // ─── Users ───
-    match /users/{userId} {
-      // get: own profile or admin
-      allow get: if isOwner(userId) || isAdmin();
-      // list: any active user may query the users collection (needed for team selector dropdown)
-      // Safe: this is a closed private employee system — all users are company staff
-      allow list: if isAdmin() || isActiveUser();
-      allow create: if isAdmin();
-      // Admins can update anything; users can update their own profile fields.
-      allow update: if (isAdmin() && validAdminUserUpdate()) ||
-        validOwnUserUpdate(userId);
-      allow delete: if isAdmin();
+    function keepsJobPaymentChanges(changed) {
+      let before = resource.data;
+      let after = request.resource.data;
+      let hadReceipt = before.get('companyReceivedAt', null) != null;
+      let hasReceipt = after.get('companyReceivedAt', null) != null;
+      let recordedPaidIds = before.get('paidTechnicianIds', []);
+      let oldPaidIds = before.get('payoutsVersioned', false)
+        ? recordedPaidIds
+        : (before.paymentStatus == 'paid' ? payoutAssignees(before) : []);
+      let afterVersioned = after.get('payoutsVersioned', false);
+      return (!before.get('payoutsVersioned', false) || afterVersioned) &&
+        (hadReceipt || after.get('paidTechnicianIds', []).hasOnly(oldPaidIds)) &&
+        (!changed.hasAny([
+          'paymentStatus', 'paidAt', 'technicianPayouts',
+          'activeTechnicianPayouts', 'paidTechnicianIds', 'technicianId',
+          'technicianShares'
+        ]) || after.get('payoutsVersioned', false)) &&
+        after.get('technicianPayouts', {}).keys()
+          .hasAll(before.get('technicianPayouts', {}).keys()) &&
+        (!changed.hasAny(['activeTechnicianPayouts']) ||
+          changed.hasAny(['technicianId', 'technicianShares']) ||
+          after.get('activeTechnicianPayouts', {}).keys()
+            .hasAll(before.get('activeTechnicianPayouts', {}).keys())) &&
+        (!hadReceipt || (
+          after.get('companyReceivedAt', null) == before.companyReceivedAt &&
+          after.companyId == before.companyId &&
+          after.invoiceNumber == before.invoiceNumber)) &&
+        (hadReceipt || !hasReceipt ||
+          (after.status == 'completed' && after.get('jobType', 'installation') == 'installation'));
+    }
 
-      match /role_history/{historyId} {
-        allow read: if isAdmin() || isOwner(userId);
-        allow create: if isAdmin() &&
-          request.resource.data.keys().hasOnly([
-            'action',
-            'changedBy',
-            'changedByName',
-            'changedAt',
-            'previousRole',
-            'newRole',
-            'previousCompanyIds',
-            'newCompanyIds',
-            'reason'
-          ]) &&
-          request.resource.data.action == 'role_changed' &&
-          request.resource.data.changedBy == request.auth.uid &&
-          request.resource.data.changedAt is timestamp &&
-          request.resource.data.previousRole in [
-            'admin', 'supervisor', 'technician'
-          ] &&
-          request.resource.data.newRole in [
-            'admin', 'supervisor', 'technician'
-          ] &&
-          request.resource.data.previousCompanyIds is list &&
-          request.resource.data.newCompanyIds is list;
-        allow update: if false;
-        allow delete: if false;
+    function keepsJobPayments(changed) {
+      return !changed.hasAny([
+          'paymentStatus', 'paidAt', 'technicianPayouts',
+          'activeTechnicianPayouts', 'paidTechnicianIds', 'technicianId',
+          'technicianShares', 'payoutsVersioned', 'companyReceivedAt',
+          'companyId', 'invoiceNumber'
+        ]) || keepsJobPaymentChanges(changed);
+    }
+
+    function validJobUpdate() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let d = request.resource.data;
+      return changed.hasOnly([
+          'paymentStatus', 'paidAt', 'technicianPayouts',
+          'activeTechnicianPayouts', 'paidTechnicianIds', 'payoutsVersioned',
+          'companyReceivedAt', 'companyReceiptReference', 'updatedAt'
+        ])
+        ? validJobKeys(d) &&
+          (d.get('updatedAt', null) == null || d.get('updatedAt', null) is timestamp) &&
+          validJobPayments(d, changed) && keepsJobPayments(changed)
+        : validJobCore(d) &&
+          (!changed.hasAny(['charges']) || validCharges(d.get('charges', null))) &&
+          validJobLists(d, changed) && validJobPayments(d, changed) &&
+          keepsJobPayments(changed);
+    }
+
+    function validJobOptionalValues(d) {
+      let paidAt = d.get('paidAt', null);
+      let units = d.get('unitsPending', 0);
+      let reason = d.get('pendingReason', '');
+      let expenses = d.get('expenses', 0);
+      let expenseNote = d.get('expenseNote', '');
+      let note = d.get('note', '');
+      let updated = d.get('updatedAt', null);
+      let deleted = d.get('deletedAt', null);
+      let archived = d.get('isDeleted', false);
+      return (paidAt == null || paidAt is timestamp) &&
+        units is int && units >= 0 && units <= 10000 &&
+        reason is string && reason.size() <= 500 &&
+        expenses is number && expenses >= 0 && expenses <= 10000000 &&
+        expenseNote is string && expenseNote.size() <= 1000 &&
+        note is string && note.size() <= 2000 &&
+        (updated == null || updated is timestamp) &&
+        (deleted == null || deleted is timestamp) && archived is bool;
+    }
+
+    function validJobKeys(d) {
+      return d.keys().hasOnly(['companyId', 'companyName', 'invoiceNumber',
+          'clientName', 'clientContact', 'customerCity', 'customerArea',
+          'jobType', 'acUnits', 'charges', 'date',
+          'technicianId', 'technicianName', 'technicianPhone', 'status',
+          'paymentStatus', 'paidAt', 'unitsPending', 'pendingReason', 'visits',
+          'assignmentLog', 'technicianShares', 'expenses', 'expenseNote', 'note',
+          'sourceDailyInvoiceId', 'importMeta', 'createdAt', 'updatedAt',
+          'isDeleted', 'deletedAt', 'technicianPayouts', 'paidTechnicianIds',
+          'activeTechnicianPayouts', 'payoutsVersioned', 'companyReceivedAt',
+          'companyReceiptReference']) &&
+        d.keys().hasAll(['invoiceNumber', 'clientName', 'date', 'status',
+          'paymentStatus', 'createdAt']);
+    }
+
+    function validCompleteJobOptional(d) {
+      return [
+        d.paidAt == null || d.paidAt is timestamp,
+        d.unitsPending is int, d.pendingReason is string,
+        d.expenses is number, d.expenseNote is string, d.note is string,
+        d.updatedAt == null || d.updatedAt is timestamp,
+        d.deletedAt == null || d.deletedAt is timestamp,
+        d.isDeleted is bool
+      ].hasOnly([true]) && [
+        d.unitsPending >= 0, d.unitsPending <= 10000,
+        d.pendingReason.size() <= 500,
+        d.expenses >= 0, d.expenses <= 10000000,
+        d.expenseNote.size() <= 1000, d.note.size() <= 2000
+      ].hasOnly([true]);
+    }
+
+    function validCompleteJob(d) {
+      return validJobKeys(d) && [
+        d.companyId is string, d.companyName is string,
+        d.invoiceNumber is string, d.clientName is string,
+        d.clientContact is string, d.customerCity is string,
+        d.customerArea is string,
+        d.jobType in ['installation', 'maintenance'],
+        (d.jobType != 'maintenance' ||
+          (d.get('technicianShares', []) is list &&
+           d.get('technicianShares', []).size() == 0)),
+        d.date is timestamp,
+        d.technicianId is string, d.technicianName is string,
+        d.technicianPhone is string,
+        d.status in ['open', 'completed', 'partial', 'postponed', 'cancelled'],
+        d.paymentStatus in ['unpaid', 'paid'],
+        d.sourceDailyInvoiceId is string,
+        d.createdAt is timestamp
+      ].hasOnly([true]) && [
+        d.companyId.size() <= 128, d.companyName.size() <= 200,
+        d.invoiceNumber.size() >= 1, d.invoiceNumber.size() <= 200,
+        d.clientName.size() >= 1, d.clientName.size() <= 200,
+        d.clientContact.size() <= 200,
+        d.customerCity.size() <= 120, d.customerArea.size() <= 120,
+        d.technicianId.size() <= 128, d.technicianName.size() <= 200,
+        d.technicianPhone.size() <= 40, d.sourceDailyInvoiceId.size() <= 128
+      ].hasOnly([true]) && validCompleteJobOptional(d);
+    }
+
+    function validNewJob(d) {
+      return validJobCore(d) && validCharges(d.get('charges', null)) &&
+        validNewJobLists(d) &&
+        d.get('technicianPayouts', {}).size() == 0 &&
+        d.get('activeTechnicianPayouts', {}).size() == 0 &&
+        (!d.keys().hasAny([
+          'technicianPayouts', 'paidTechnicianIds', 'payoutsVersioned',
+          'companyReceivedAt', 'companyReceiptReference'
+        ]) || (validJobReceipt(d) && validExplicitJobPayments(d, true)));
+    }
+
+    function validJobCore(d) {
+      return d.keys().hasAll([
+          'companyId', 'companyName', 'clientContact', 'customerCity',
+          'customerArea', 'jobType', 'technicianId', 'technicianName',
+          'technicianPhone', 'paidAt', 'unitsPending', 'pendingReason',
+          'expenses', 'expenseNote', 'note', 'sourceDailyInvoiceId',
+          'updatedAt', 'deletedAt', 'isDeleted'
+        ]) ? validCompleteJob(d) : validSparseJob(d);
+    }
+
+    function validSparseJob(d) {
+      let city = d.get('customerCity', '');
+      let area = d.get('customerArea', '');
+      let jobType = d.get('jobType', 'installation');
+      let companyId = d.get('companyId', '');
+      let companyName = d.get('companyName', '');
+      let technicianId = d.get('technicianId', '');
+      let technicianName = d.get('technicianName', '');
+      let technicianPhone = d.get('technicianPhone', '');
+      let contact = d.get('clientContact', '');
+      let sourceId = d.get('sourceDailyInvoiceId', '');
+      return validJobKeys(d) &&
+        companyId is string && companyId.size() <= 128 &&
+        companyName is string && companyName.size() <= 200 &&
+        d.invoiceNumber is string &&
+        d.invoiceNumber.size() >= 1 && d.invoiceNumber.size() <= 200 &&
+        d.clientName is string &&
+        d.clientName.size() >= 1 && d.clientName.size() <= 200 &&
+        contact is string && contact.size() <= 200 &&
+        city is string && city.size() <= 120 &&
+        area is string && area.size() <= 120 &&
+        jobType in ['installation', 'maintenance'] &&
+        (jobType != 'maintenance' ||
+          (d.get('technicianShares', []) is list &&
+           d.get('technicianShares', []).size() == 0)) &&
+        d.date is timestamp &&
+        technicianId is string && technicianId.size() <= 128 &&
+        technicianName is string && technicianName.size() <= 200 &&
+        technicianPhone is string && technicianPhone.size() <= 40 &&
+        d.status in ['open', 'completed', 'partial', 'postponed', 'cancelled'] &&
+        d.paymentStatus in ['unpaid', 'paid'] &&
+        validJobOptionalValues(d) &&
+        sourceId is string && sourceId.size() <= 128 &&
+        d.createdAt is timestamp;
+    }
+
+    // ---- technicians (roster profiles) -------------------------------------
+    function validPhone(p) {
+      return p is map &&
+        p.keys().hasOnly(['e164', 'country', 'isPrimary']) &&
+        p.get('e164', '') is string && p.get('e164', '').matches('^\\+[0-9]{7,15}$') &&
+        // Any ISO 3166-1 alpha-2 country: the app is used globally.
+        p.get('country', '') is string && p.get('country', '').matches('^[A-Z]{2}$') &&
+        optBool(p, 'isPrimary');
+    }
+
+    function validPhones(l) {
+      return l is list && l.size() <= 4 &&
+        (l.size() < 1 || validPhone(l[0])) &&
+        (l.size() < 2 || validPhone(l[1])) &&
+        (l.size() < 3 || validPhone(l[2])) &&
+        (l.size() < 4 || validPhone(l[3]));
+    }
+
+    function validTechnician(d) {
+      return d.keys().hasOnly(['name', 'phones', 'note', 'archived', 'createdAt',
+          'updatedAt']) &&
+        d.keys().hasAll(['name', 'createdAt']) &&
+        reqStr(d, 'name', 200) &&
+        validPhones(d.get('phones', [])) &&
+        optStr(d, 'note', 1000) &&
+        optBool(d, 'archived') &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt');
+    }
+
+    // ---- companies ---------------------------------------------------------
+    function validDay(d, k) {
+      return d.get(k, 1) is int && d.get(k, 1) >= 1 && d.get(k, 1) <= 31;
+    }
+
+    function validCompany(d) {
+      return d.keys().hasOnly(['name', 'invoicePeriodStartDay',
+          'invoicePeriodEndDay', 'isActive', 'logoBase64', 'createdAt',
+          'updatedAt']) &&
+        d.keys().hasAll(['name', 'createdAt']) &&
+        reqStr(d, 'name', 200) &&
+        validDay(d, 'invoicePeriodStartDay') &&
+        validDay(d, 'invoicePeriodEndDay') &&
+        optBool(d, 'isActive') &&
+        optStr(d, 'logoBase64', 300000) &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt');
+    }
+
+    // ---- invoice_claims ------------------------------------------------------
+    function validInvoiceClaim(d) {
+      return d.keys().hasOnly(['invoiceNumber', 'companyId', 'companyName',
+          'reuseMode', 'activeJobCount', 'createdBy', 'jobId', 'technicianId',
+          'createdAt', 'updatedAt']) &&
+        d.keys().hasAll(['invoiceNumber', 'createdAt']) &&
+        reqStr(d, 'invoiceNumber', 200) &&
+        optStr(d, 'companyId', 128) &&
+        optStr(d, 'companyName', 200) &&
+        optStr(d, 'reuseMode', 20) &&
+        optInt(d, 'activeJobCount', 100000) &&
+        optStr(d, 'createdBy', 128) &&
+        optStr(d, 'jobId', 128) &&
+        optStr(d, 'technicianId', 128) &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt');
+    }
+
+    // ---- daily_invoices ------------------------------------------------------
+    function validDailyInvoice(d) {
+      return d.keys().hasOnly(['companyId', 'companyName', 'invoiceNumber',
+          'clientName', 'clientContact', 'customerCity', 'customerArea',
+          'jobType', 'acUnits', 'unitsExpected', 'date', 'technicianId',
+          'technicianName', 'technicianPhone', 'status', 'jobId', 'source', 'note',
+          'createdAt', 'updatedAt']) &&
+        d.keys().hasAll(['invoiceNumber', 'date', 'status', 'createdAt']) &&
+        optStr(d, 'companyId', 128) &&
+        optStr(d, 'companyName', 200) &&
+        reqStr(d, 'invoiceNumber', 200) &&
+        optStr(d, 'clientName', 200) &&
+        optStr(d, 'clientContact', 200) &&
+        optStr(d, 'customerCity', 120) &&
+        optStr(d, 'customerArea', 120) &&
+        optIn(d, 'jobType', ['installation', 'maintenance']) &&
+        validAcUnits(d.get('acUnits', [])) &&
+        optInt(d, 'unitsExpected', 10000) &&
+        reqTs(d, 'date') &&
+        validAttribution(d) &&
+        optStr(d, 'technicianPhone', 40) &&
+        d.status in ['pending', 'converted', 'dismissed'] &&
+        optStr(d, 'jobId', 128) &&
+        optIn(d, 'source', ['manual', 'excel', 'ocr']) &&
+        optStr(d, 'note', 2000) &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt');
+    }
+
+    // ---- ac_installs ---------------------------------------------------------
+    function validAcInstall(d) {
+      return d.keys().hasOnly(['technicianId', 'technicianName', 'splitTotal',
+          'splitShare', 'windowTotal', 'windowShare', 'freestandingTotal',
+          'freestandingShare', 'note', 'date', 'createdAt', 'updatedAt',
+          'isDeleted', 'deletedAt']) &&
+        d.keys().hasAll(['date', 'createdAt']) &&
+        validAttribution(d) &&
+        optInt(d, 'splitTotal', 10000) &&
+        optInt(d, 'splitShare', 10000) &&
+        optInt(d, 'windowTotal', 10000) &&
+        optInt(d, 'windowShare', 10000) &&
+        optInt(d, 'freestandingTotal', 10000) &&
+        optInt(d, 'freestandingShare', 10000) &&
+        optStr(d, 'note', 1000) &&
+        reqTs(d, 'date') &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt') &&
+        validArchiveFlags(d);
+    }
+
+    // ---- expenses / earnings ---------------------------------------------------
+    function validExpense(d) {
+      return d.keys().hasOnly(['technicianId', 'technicianName', 'category',
+          'amount', 'note', 'expenseType', 'date', 'createdAt', 'updatedAt',
+          'isDeleted', 'deletedAt']) &&
+        d.keys().hasAll(['category', 'amount', 'date', 'createdAt']) &&
+        validAttribution(d) &&
+        reqStr(d, 'category', 100) &&
+        optMoney(d, 'amount') &&
+        optStr(d, 'note', 1000) &&
+        optIn(d, 'expenseType', ['work', 'home']) &&
+        reqTs(d, 'date') &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt') &&
+        validArchiveFlags(d);
+    }
+
+    function validEarning(d) {
+      return d.keys().hasOnly(['technicianId', 'technicianName', 'category',
+          'amount', 'note', 'paymentType', 'date', 'createdAt', 'updatedAt',
+          'isDeleted', 'deletedAt']) &&
+        d.keys().hasAll(['category', 'amount', 'date', 'createdAt']) &&
+        validAttribution(d) &&
+        reqStr(d, 'category', 100) &&
+        optMoney(d, 'amount') &&
+        optStr(d, 'note', 1000) &&
+        optStr(d, 'paymentType', 30) &&
+        reqTs(d, 'date') &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt') &&
+        validArchiveFlags(d);
+    }
+
+    // ---- settings/branding -------------------------------------------------
+    function validBranding(d) {
+      return d.keys().hasOnly(['companyName', 'phoneNumber', 'logoBase64',
+          'updatedAt']) &&
+        optStr(d, 'companyName', 200) &&
+        optStr(d, 'phoneNumber', 40) &&
+        optStr(d, 'logoBase64', 300000) &&
+        optTs(d, 'updatedAt');
+    }
+
+    // ---- settings/invoice_profile ------------------------------------------
+    function optMatch(d, k, pattern) {
+      let v = d.get(k, '');
+      return v is string && v.matches(pattern);
+    }
+
+    function optNumberIn(d, k, min, max) {
+      let v = d.get(k, min);
+      return v is number && v >= min && v <= max;
+    }
+
+    function validInvoiceProfile(d) {
+      return d.keys().hasOnly(['sellerNameEn', 'sellerNameAr', 'vatNumber',
+          'vatRegistered', 'crNumber', 'streetEn', 'streetAr', 'buildingNumber',
+          'districtEn', 'districtAr', 'cityEn', 'cityAr', 'postalCode', 'country',
+          'phone', 'email', 'bankName', 'iban', 'termsEn', 'termsAr', 'footerEn',
+          'footerAr', 'defaultVatRate', 'invoicePrefix', 'receiptPrefix',
+          'creditPrefix', 'debitPrefix', 'defaultLanguage',
+          'zatcaPhase2Enabled', 'updatedAt']) &&
+        optStr(d, 'sellerNameEn', 200) &&
+        optStr(d, 'sellerNameAr', 200) &&
+        optMatch(d, 'vatNumber', '^(3[0-9]{13}3)?$') &&
+        optBool(d, 'vatRegistered') &&
+        optStr(d, 'crNumber', 30) &&
+        optStr(d, 'streetEn', 200) &&
+        optStr(d, 'streetAr', 200) &&
+        optMatch(d, 'buildingNumber', '^([0-9]{4})?$') &&
+        optStr(d, 'districtEn', 200) &&
+        optStr(d, 'districtAr', 200) &&
+        optStr(d, 'cityEn', 200) &&
+        optStr(d, 'cityAr', 200) &&
+        optMatch(d, 'postalCode', '^([0-9]{5})?$') &&
+        optStr(d, 'country', 2) &&
+        optStr(d, 'phone', 40) &&
+        optStr(d, 'email', 320) &&
+        optStr(d, 'bankName', 200) &&
+        optStr(d, 'iban', 40) &&
+        optStr(d, 'termsEn', 2000) &&
+        optStr(d, 'termsAr', 2000) &&
+        optStr(d, 'footerEn', 1000) &&
+        optStr(d, 'footerAr', 1000) &&
+        optNumberIn(d, 'defaultVatRate', 0, 100) &&
+        optStr(d, 'invoicePrefix', 10) &&
+        optStr(d, 'receiptPrefix', 10) &&
+        optStr(d, 'creditPrefix', 10) &&
+        optStr(d, 'debitPrefix', 10) &&
+        optIn(d, 'defaultLanguage', ['ar', 'ur']) &&
+        optBool(d, 'zatcaPhase2Enabled') &&
+        optTs(d, 'updatedAt');
+    }
+
+    // ---- settings/invoice_sequence -------------------------------------------
+    function seqInt(d, k) {
+      let v = d.get(k, 1);
+      return v is int && v >= 1 && v <= 999999999;
+    }
+
+    function validInvoiceSequence(d) {
+      return d.keys().hasOnly(['invoiceNext', 'receiptNext', 'creditNext',
+          'debitNext', 'icv', 'lastHash', 'year', 'updatedAt']) &&
+        seqInt(d, 'invoiceNext') &&
+        seqInt(d, 'receiptNext') &&
+        seqInt(d, 'creditNext') &&
+        seqInt(d, 'debitNext') &&
+        optInt(d, 'icv', 999999999) &&
+        optStr(d, 'lastHash', 88) &&
+        optInt(d, 'year', 9999) &&
+        optTs(d, 'updatedAt');
+    }
+
+    // The ICV chain never moves backwards. Number counters never move
+    // backwards inside a year; a later year may restart them.
+    function sequenceAdvances(n, o) {
+      return n.get('icv', 0) >= o.get('icv', 0) &&
+        (n.get('year', 0) > o.get('year', 0) ||
+          (n.get('year', 0) == o.get('year', 0) &&
+            n.get('invoiceNext', 1) >= o.get('invoiceNext', 1) &&
+            n.get('receiptNext', 1) >= o.get('receiptNext', 1) &&
+            n.get('creditNext', 1) >= o.get('creditNext', 1) &&
+            n.get('debitNext', 1) >= o.get('debitNext', 1)));
+    }
+
+    // ---- invoices --------------------------------------------------------------
+    function optSigned(d, k) {
+      let v = d.get(k, 0);
+      return v is number && v >= -1000000000 && v <= 1000000000;
+    }
+
+    function validInvoice(d) {
+      return d.keys().hasOnly(['number', 'kind', 'status', 'vatMode', 'issueDate',
+          'supplyDate', 'dueDate', 'customerName', 'customerNameAr',
+          'customerVat', 'customerPhone', 'customerAddress', 'linkedJobId',
+          'linkedCompanyInvoiceNumber', 'referenceInvoiceId', 'referenceReason',
+          'lines', 'subtotal', 'discountTotal', 'taxableAmount', 'vatAmount',
+          'total', 'amountPaid', 'paymentMethod', 'language', 'uuid', 'icv',
+          'previousHash', 'invoiceHash', 'qrBase64', 'zatcaStatus', 'note',
+          'createdAt', 'updatedAt', 'isDeleted', 'deletedAt']) &&
+        d.keys().hasAll(['kind', 'status', 'issueDate', 'createdAt']) &&
+        optStr(d, 'number', 40) &&
+        d.kind in ['taxInvoice', 'simplifiedInvoice', 'nonVatInvoice',
+            'creditNote', 'debitNote', 'cashReceipt'] &&
+        d.status in ['draft', 'issued', 'cancelled'] &&
+        optIn(d, 'vatMode', ['vat', 'nonVat']) &&
+        reqTs(d, 'issueDate') &&
+        optTs(d, 'supplyDate') &&
+        optTs(d, 'dueDate') &&
+        optStr(d, 'customerName', 200) &&
+        optStr(d, 'customerNameAr', 200) &&
+        optStr(d, 'customerVat', 20) &&
+        optStr(d, 'customerPhone', 20) &&
+        optStr(d, 'customerAddress', 500) &&
+        optStr(d, 'linkedJobId', 128) &&
+        optStr(d, 'linkedCompanyInvoiceNumber', 200) &&
+        optStr(d, 'referenceInvoiceId', 128) &&
+        optStr(d, 'referenceReason', 500) &&
+        d.get('lines', []) is list && d.get('lines', []).size() <= 200 &&
+        optSigned(d, 'subtotal') &&
+        optSigned(d, 'discountTotal') &&
+        optSigned(d, 'taxableAmount') &&
+        optSigned(d, 'vatAmount') &&
+        optSigned(d, 'total') &&
+        optSigned(d, 'amountPaid') &&
+        optIn(d, 'paymentMethod', ['cash', 'bank', 'card', 'other']) &&
+        optIn(d, 'language', ['ar', 'ur']) &&
+        optStr(d, 'uuid', 64) &&
+        optInt(d, 'icv', 999999999) &&
+        optStr(d, 'previousHash', 88) &&
+        optStr(d, 'invoiceHash', 88) &&
+        optStr(d, 'qrBase64', 2000) &&
+        optIn(d, 'zatcaStatus', ['notApplicable', 'ready', 'pendingClearance',
+            'cleared', 'reported', 'rejected']) &&
+        optStr(d, 'note', 2000) &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt') &&
+        validArchiveFlags(d);
+    }
+
+    // Issued and cancelled invoices are frozen apart from payment, ZATCA
+    // status, note, cancellation and archive flags. Corrections use credit
+    // and debit notes. Decided from resource.data only (no get()).
+    function invoiceEditAllowed(d) {
+      return !(resource.data.status in ['issued', 'cancelled']) ||
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+            ['status', 'amountPaid', 'zatcaStatus', 'note', 'updatedAt',
+             'isDeleted', 'deletedAt']) &&
+          (d.status == 'cancelled' || (resource.data.status == 'issued' &&
+            d.status == 'issued')));
+    }
+
+    // ---- import presets and batches ------------------------------------------
+    function validImportPreset(d) {
+      return d.keys().hasOnly(['companyId', 'companyName', 'name', 'sheetName',
+          'headerRow', 'fingerprint', 'mappings', 'defaults', 'dateFormat',
+          'hasTotalsRow', 'createdAt', 'updatedAt', 'lastUsedAt']) &&
+        d.keys().hasAll(['name', 'createdAt']) &&
+        optStr(d, 'companyId', 128) &&
+        optStr(d, 'companyName', 200) &&
+        reqStr(d, 'name', 200) &&
+        optStr(d, 'sheetName', 200) &&
+        optInt(d, 'headerRow', 1000) &&
+        optStr(d, 'fingerprint', 500) &&
+        d.get('mappings', {}) is map && d.get('mappings', {}).size() <= 40 &&
+        d.get('defaults', {}) is map && d.get('defaults', {}).size() <= 40 &&
+        optStr(d, 'dateFormat', 40) &&
+        optBool(d, 'hasTotalsRow') &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'updatedAt') &&
+        optTs(d, 'lastUsedAt');
+    }
+
+    function validImportBatch(d) {
+      return d.keys().hasOnly(['companyId', 'companyName', 'fileName', 'presetId',
+          'rowCount', 'importedCount', 'skippedCount', 'jobIds', 'rolledBack',
+          'createdAt', 'rolledBackAt']) &&
+        d.keys().hasAll(['createdAt']) &&
+        optStr(d, 'companyId', 128) &&
+        optStr(d, 'companyName', 200) &&
+        optStr(d, 'fileName', 300) &&
+        optStr(d, 'presetId', 128) &&
+        optInt(d, 'rowCount', 100000) &&
+        optInt(d, 'importedCount', 100000) &&
+        optInt(d, 'skippedCount', 100000) &&
+        d.get('jobIds', []) is list && d.get('jobIds', []).size() <= 2000 &&
+        optBool(d, 'rolledBack') &&
+        reqTs(d, 'createdAt') &&
+        optTs(d, 'rolledBackAt');
+    }
+
+    // ---- Owner subtree -----------------------------------------------------
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if canWrite(uid) && validUser(uid, request.resource.data);
+      allow update: if canWrite(uid) && validUser(uid, request.resource.data) &&
+        keepsImmutable(['createdAt']);
+      allow delete: if isOwner(uid);
+
+      match /jobs/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) &&
+          validNewJob(request.resource.data) &&
+          request.resource.data.paymentStatus == 'unpaid' &&
+          request.resource.data.get('paidAt', null) == null &&
+          request.resource.data.get('paidTechnicianIds', []).size() == 0 &&
+          (request.resource.data.get('companyReceivedAt', null) == null ||
+            (request.resource.data.status == 'completed' &&
+             request.resource.data.get('jobType', 'installation') == 'installation'));
+        allow update: if canWrite(uid) && keepsImmutable(['createdAt']) &&
+          validJobUpdate();
+        allow delete: if isOwner(uid);
+      }
+
+      match /technician_payout_history/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) &&
+          validTechnicianPayoutHistory(request.resource.data);
+        allow update: if canWrite(uid) &&
+          validTechnicianPayoutHistory(request.resource.data) &&
+          keepsImmutable(['jobId', 'technicianId', 'createdAt']);
+        allow delete: if isOwner(uid);
+      }
+
+      match /technicians/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validTechnician(request.resource.data);
+        allow update: if canWrite(uid) && validTechnician(request.resource.data) &&
+          keepsImmutable(['createdAt']);
+        allow delete: if isOwner(uid);
+      }
+
+      match /companies/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validCompany(request.resource.data);
+        allow update: if canWrite(uid) && validCompany(request.resource.data) &&
+          keepsImmutable(['createdAt']);
+        allow delete: if isOwner(uid);
+      }
+
+      match /invoice_claims/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validInvoiceClaim(request.resource.data);
+        allow update: if canWrite(uid) && validInvoiceClaim(request.resource.data) &&
+          keepsImmutable(['createdAt', 'invoiceNumber', 'companyId']);
+        allow delete: if isOwner(uid);
+      }
+
+      match /daily_invoices/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validDailyInvoice(request.resource.data);
+        allow update: if canWrite(uid) && validDailyInvoice(request.resource.data) &&
+          keepsImmutable(['createdAt']);
+        allow delete: if isOwner(uid);
+      }
+
+      match /ac_installs/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validAcInstall(request.resource.data);
+        allow update: if canWrite(uid) && validAcInstall(request.resource.data) &&
+          keepsImmutable(['createdAt']);
+        allow delete: if isOwner(uid);
+      }
+
+      match /expenses/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validExpense(request.resource.data);
+        allow update: if canWrite(uid) && validExpense(request.resource.data) &&
+          keepsImmutable(['createdAt']);
+        allow delete: if isOwner(uid);
+      }
+
+      match /earnings/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validEarning(request.resource.data);
+        allow update: if canWrite(uid) && validEarning(request.resource.data) &&
+          keepsImmutable(['createdAt']);
+        allow delete: if isOwner(uid);
+      }
+
+      match /invoices/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validInvoice(request.resource.data);
+        allow update: if canWrite(uid) && validInvoice(request.resource.data) &&
+          keepsImmutable(['createdAt']) &&
+          invoiceEditAllowed(request.resource.data);
+        allow delete: if isOwner(uid);
+      }
+
+      match /import_presets/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validImportPreset(request.resource.data);
+        allow update: if canWrite(uid) && validImportPreset(request.resource.data) &&
+          keepsImmutable(['createdAt']);
+        allow delete: if isOwner(uid);
+      }
+
+      match /import_batches/{docId} {
+        allow read: if isOwner(uid);
+        allow create: if canWrite(uid) && validImportBatch(request.resource.data);
+        allow update: if canWrite(uid) && validImportBatch(request.resource.data) &&
+          keepsImmutable(['createdAt']);
+        allow delete: if isOwner(uid);
+      }
+
+      // Reads and deletes cover the whole settings collection (list + wipe);
+      // writes are limited to the three known documents below.
+      match /settings/{docId} {
+        allow read: if isOwner(uid);
+        allow delete: if isOwner(uid);
+      }
+
+      match /settings/branding {
+        allow create, update: if canWrite(uid) && validBranding(request.resource.data);
+      }
+
+      match /settings/invoice_profile {
+        allow create, update: if canWrite(uid) &&
+          validInvoiceProfile(request.resource.data);
+      }
+
+      match /settings/invoice_sequence {
+        allow create: if canWrite(uid) && validInvoiceSequence(request.resource.data);
+        allow update: if canWrite(uid) && validInvoiceSequence(request.resource.data) &&
+          sequenceAdvances(request.resource.data, resource.data);
       }
     }
 
-    // ─── Jobs ───
-    match /jobs/{jobId} {
-      allow read: if isAdmin() ||
-        (isSupervisor() &&
-          canManageDailyAssignment(resource.data.get('companyId', ''))) ||
-        (isActiveUser() && resource.data.techId == request.auth.uid);
-
-      match /history/{historyId} {
-        allow read: if isAdmin();
-        // Admins write history for approval/rejection/admin-edit actions.
-        // Techs write history only for their own edits (changedBy must match
-        // their uid) — this enables all technician edit paths to record
-        // history without a permission-denied (BUG A fix).
-        allow create: if isAdmin() ||
-          (isActiveUser() &&
-            request.resource.data.changedBy is string &&
-            request.resource.data.changedBy == request.auth.uid);
-        allow update: if false;
-        allow delete: if isAdmin();
-      }
-
-      allow create: if isAdmin()
-        ? adminJobCreateAllowed()
-        : technicianJobCreateAllowed();
-
-      allow update: if jobUpdateAllowed();
-
-      allow delete: if isAdmin() ||
-        (isActiveUser() &&
-         dateIsUnlocked(resource.data.date) &&
-         resource.data.techId == request.auth.uid &&
-         resource.data.status != 'approved' &&
-         !(resource.data.isSharedInstall is bool && resource.data.isSharedInstall));
-    }
-
-    match /shared_install_aggregates/{aggregateId} {
-      // get: any active user can fetch by known groupKey (low risk — requires
-      // knowing the deterministic companyId-invoiceNumber key).
-      allow get: if isAdmin() || isActiveUser();
-      // list: evaluated per-document by the emulator; each returned document
-      // must pass the teamMemberIds membership check. Restricts enumeration
-      // to members only (H-03). Tech's pendingSharedInstallAggregatesProvider
-      // uses an arrayContains query on teamMemberIds so only member docs are
-      // requested, and each is confirmed by this rule.
-      allow list: if isAdmin() ||
-        (isActiveUser() &&
-          resource.data.teamMemberIds.hasAny([request.auth.uid]));
-
-      allow create: if (isAdmin() || isActiveUser()) &&
-        validSharedAggregateCreatePayload();
-      allow update: if sharedAggregateUpdateAllowed();
-      allow delete: if isAdmin();
-    }
-
-    match /invoice_claims/{claimId} {
-      allow get: if isAdmin() || isActiveUser();
-      allow list: if isAdmin();
-
-      allow create: if request.resource.data.invoiceNumber is string &&
-        request.resource.data.invoiceNumber.lower() == claimId &&
-        invoiceClaimCreatePayloadAllowed();
-
-      allow update: if invoiceClaimUpdateAllowed();
-
-      allow delete: if isAdmin();
-    }
-
-    function validDailyAssignmentAdminUpdate() {
-      return request.resource.data.keys().hasOnly([
-        'companyId',
-        'companyName',
-        'invoiceNumber',
-        'customerName',
-        'customerPhone',
-        'location',
-        'description',
-        'splitInstallUnits',
-        'splitUninstallUnits',
-        'windowInstallUnits',
-        'windowUninstallUnits',
-        'freestandingInstallUnits',
-        'freestandingUninstallUnits',
-        'requestType',
-        'scheduledDate',
-        'assignmentMode',
-        'assignedTechId',
-        'assignedTechName',
-        'assignedTechPhone',
-        'assignedAt',
-        'assignedBy',
-        'assignedByName',
-        'status',
-        'outcome',
-        'approvalStatus',
-        'approvedBy',
-        'approvedByName',
-        'approvedAt',
-        'approvalNote',
-        'failureReason',
-        'statusNote',
-        'rescheduledDate',
-        'linkedJobId',
-        'linkedJobIds',
-        'createdBy',
-        'createdByName',
-        'createdAt',
-        'updatedBy',
-        'updatedByName',
-        'updatedAt',
-        'acceptedAt',
-        'startedAt',
-        'completedAt',
-        'closedBy',
-        'closedByName',
-        'closedAt',
-        'schemaVersion',
-        'isDeleted',
-        'deletedAt'
-      ]) &&
-      request.resource.data.companyId is string &&
-      request.resource.data.invoiceNumber is string &&
-      (!isSupervisor() ||
-        (request.resource.data.companyId == resource.data.companyId &&
-          request.resource.data.invoiceNumber == resource.data.invoiceNumber)) &&
-      request.resource.data.updatedBy == request.auth.uid &&
-      request.resource.data.requestType in ['installation', 'servicing', 'maintenance'] &&
-      request.resource.data.assignmentMode in ['unassigned', 'registered', 'name_only'] &&
-      request.resource.data.get('approvalStatus', 'pending') in [
-        'pending', 'approved', 'rejected', 'needs_correction'
-      ] &&
-      request.resource.data.get('outcome', null) in [
-        null,
-        'completed',
-        'customer_not_answered',
-        'wrong_customer_contact',
-        'customer_postponed',
-        'unable_to_complete',
-        'cancelled'
-      ] &&
-      request.resource.data.status in [
-        'unassigned',
-        'assigned',
-        'accepted',
-        'in_progress',
-        'awaiting_outcome',
-        'postponed',
-        'completed',
-        'unable_to_complete',
-        'cancelled',
-        'disputed',
-        'closed'
-      ] &&
-      request.resource.data.scheduledDate is timestamp &&
-      request.resource.data.createdBy == resource.data.createdBy &&
-      request.resource.data.createdAt == resource.data.createdAt &&
-      (
-        (request.resource.data.assignmentMode == 'registered' &&
-          request.resource.data.assignedTechId is string &&
-          request.resource.data.assignedTechId.size() > 0) ||
-        (request.resource.data.assignmentMode == 'name_only' &&
-          request.resource.data.assignedTechId == '' &&
-          request.resource.data.assignedTechName is string &&
-          request.resource.data.assignedTechName.size() > 0) ||
-        (request.resource.data.assignmentMode == 'unassigned' &&
-          request.resource.data.assignedTechId == '')
-      );
-    }
-
-    function validDailyAssignmentStatusTransition(previousStatus, nextStatus) {
-      return (previousStatus == 'assigned' && nextStatus in ['accepted', 'in_progress', 'unable_to_complete', 'cancelled']) ||
-        (previousStatus == 'accepted' && nextStatus in ['in_progress', 'unable_to_complete']) ||
-        (previousStatus == 'in_progress' && nextStatus in ['awaiting_outcome', 'completed', 'unable_to_complete', 'postponed', 'disputed']) ||
-        (previousStatus == 'awaiting_outcome' && nextStatus in ['completed', 'unable_to_complete', 'postponed', 'cancelled', 'disputed']) ||
-        (previousStatus == 'postponed' && nextStatus in ['assigned', 'cancelled']);
-    }
-
-    function validDailyAssignmentTechUpdate() {
-      let oldStatus = resource.data.status;
-      let nextStatus = request.resource.data.status;
-      return isActiveUser() &&
-        resource.data.get('assignedTechId', '') == request.auth.uid &&
-        request.resource.data.get('assignedTechId', '') == resource.data.get('assignedTechId', '') &&
-        request.resource.data.get('companyId', '') == resource.data.get('companyId', '') &&
-        request.resource.data.get('invoiceNumber', '') == resource.data.get('invoiceNumber', '') &&
-        request.resource.data.get('scheduledDate', null) == resource.data.get('scheduledDate', null) &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'status',
-          'outcome',
-          'approvalStatus',
-          'failureReason',
-          'statusNote',
-          'rescheduledDate',
-          'updatedBy',
-          'updatedByName',
-          'updatedAt',
-          'acceptedAt',
-          'startedAt',
-          'completedAt'
-        ]) &&
-        nextStatus in [
-          'assigned',
-          'accepted',
-          'in_progress',
-          'awaiting_outcome',
-          'postponed',
-          'completed',
-          'unable_to_complete',
-          'disputed'
-        ] &&
-        validDailyAssignmentStatusTransition(oldStatus, nextStatus) &&
-        request.resource.data.get('approvalStatus', 'pending') == 'pending' &&
-        (nextStatus != 'unable_to_complete' ||
-          (request.resource.data.get('failureReason', '') is string &&
-            request.resource.data.get('failureReason', '').size() > 0));
-    }
-
-    // ─── Daily Invoice Assignments ───
-    // Separate dispatch workflow for servicing, maintenance, and installation
-    // requests. Name-only assignees have no Firebase identity and remain
-    // admin-controlled; registered assignees may update outcomes only.
-    match /daily_invoice_assignments/{assignmentId} {
-      allow read: if isAdmin() ||
-        (isSupervisor() &&
-          canManageDailyAssignment(resource.data.get('companyId', ''))) ||
-        (isActiveUser() &&
-          resource.data.get('assignedTechId', '') == request.auth.uid);
-
-      allow create: if (isAdmin() ||
-        (isSupervisor() &&
-          canManageDailyAssignment(request.resource.data.get('companyId', '')))) &&
-        request.resource.data.keys().hasOnly([
-          'companyId',
-          'companyName',
-          'invoiceNumber',
-          'customerName',
-          'customerPhone',
-          'location',
-          'description',
-          'splitInstallUnits',
-          'splitUninstallUnits',
-          'windowInstallUnits',
-          'windowUninstallUnits',
-          'freestandingInstallUnits',
-          'freestandingUninstallUnits',
-          'requestType',
-          'scheduledDate',
-          'assignmentMode',
-          'assignedTechId',
-          'assignedTechName',
-          'assignedTechPhone',
-          'assignedAt',
-          'assignedBy',
-          'assignedByName',
-          'status',
-          'outcome',
-          'approvalStatus',
-          'approvedBy',
-          'approvedByName',
-          'approvedAt',
-          'approvalNote',
-          'failureReason',
-          'statusNote',
-          'rescheduledDate',
-          'linkedJobId',
-          'linkedJobIds',
-          'createdBy',
-          'createdByName',
-          'createdAt',
-          'updatedBy',
-          'updatedByName',
-          'updatedAt',
-          'acceptedAt',
-          'startedAt',
-          'completedAt',
-          'closedBy',
-          'closedByName',
-          'closedAt',
-          'schemaVersion',
-          'isDeleted',
-          'deletedAt'
-        ]) &&
-        request.resource.data.companyId is string &&
-        request.resource.data.invoiceNumber is string &&
-        request.resource.data.requestType in ['installation', 'servicing', 'maintenance'] &&
-        request.resource.data.assignmentMode in ['unassigned', 'registered', 'name_only'] &&
-        request.resource.data.get('approvalStatus', 'pending') in [
-          'pending', 'approved', 'rejected', 'needs_correction'
-        ] &&
-        request.resource.data.get('outcome', null) in [
-          null,
-          'completed',
-          'customer_not_answered',
-          'wrong_customer_contact',
-          'customer_postponed',
-          'unable_to_complete',
-          'cancelled'
-        ] &&
-        request.resource.data.status in [
-          'unassigned',
-          'assigned',
-          'accepted',
-          'in_progress',
-          'awaiting_outcome',
-          'postponed',
-          'completed',
-          'unable_to_complete',
-          'cancelled',
-          'disputed',
-          'closed'
-        ] &&
-        request.resource.data.scheduledDate is timestamp &&
-        request.resource.data.createdBy == request.auth.uid &&
-        request.resource.data.isDeleted == false &&
-        ((request.resource.data.assignmentMode == 'registered' &&
-            request.resource.data.assignedTechId is string &&
-            request.resource.data.assignedTechId.size() > 0) ||
-          (request.resource.data.assignmentMode == 'name_only' &&
-            request.resource.data.assignedTechId == '' &&
-            request.resource.data.assignedTechName is string &&
-            request.resource.data.assignedTechName.size() > 0) ||
-          (request.resource.data.assignmentMode == 'unassigned' &&
-            request.resource.data.assignedTechId == ''));
-
-      allow update: if ((canManageDailyAssignment(resource.data.get('companyId', '')) &&
-        validDailyAssignmentAdminUpdate()) ||
-        (isActiveUser() && validDailyAssignmentTechUpdate()));
-
-      allow delete: if false;
-
-      match /history/{historyId} {
-        allow read: if canManageDailyAssignment(
-          get(/databases/$(database)/documents/daily_invoice_assignments/$(assignmentId)).data.get('companyId', '')
-        ) ||
-          (isActiveUser() &&
-            get(/databases/$(database)/documents/daily_invoice_assignments/$(assignmentId)).data.get('assignedTechId', '') == request.auth.uid);
-        allow create: if request.resource.data.keys().hasOnly([
-          'action',
-          'changedBy',
-          'changedByName',
-          'changedAt',
-          'changedFields',
-          'previousValues',
-          'newValues',
-          'reason'
-        ]) &&
-          request.resource.data.action is string &&
-          request.resource.data.changedBy is string &&
-          request.resource.data.changedBy == request.auth.uid &&
-          request.resource.data.changedAt is timestamp &&
-          request.resource.data.changedFields is list &&
-          request.resource.data.previousValues is map &&
-          request.resource.data.newValues is map &&
-          (canManageDailyAssignment(
-            get(/databases/$(database)/documents/daily_invoice_assignments/$(assignmentId)).data.get('companyId', '')
-          ) ||
-            (isActiveUser() &&
-              request.resource.data.changedBy == request.auth.uid &&
-              get(/databases/$(database)/documents/daily_invoice_assignments/$(assignmentId)).data.get('assignedTechId', '') == request.auth.uid));
-        allow update: if false;
-        allow delete: if isAdmin();
-      }
-    }
-
-    // ─── Expenses ───
-    match /expenses/{expenseId} {
-      match /history/{historyId} {
-        allow read: if isAdmin();
-        allow create: if request.resource.data.keys().hasOnly([
-            'changedBy',
-            'changedAt',
-            'action',
-            'changedFields',
-            'previousValues',
-            'newValues'
-          ]) &&
-          request.resource.data.changedBy is string &&
-          request.resource.data.changedAt is timestamp &&
-          request.resource.data.action is string &&
-          request.resource.data.changedFields is list &&
-          request.resource.data.previousValues is map &&
-          request.resource.data.newValues is map &&
-          (isAdmin() ||
-            (isActiveUser() &&
-              request.resource.data.changedBy == request.auth.uid));
-        allow update: if false;
-        allow delete: if isAdmin();
-      }
-
-      // Techs read own; admins read all
-      allow read: if isAdmin() ||
-        (isActiveUser() && resource.data.techId == request.auth.uid);
-
-      // Techs create own expenses
-      allow create: if isActiveUser() &&
-        dateIsUnlocked(request.resource.data.date) &&
-        request.resource.data.techId == request.auth.uid &&
-        validExpenseCreatePayload();
-
-      allow update: if (
-        (isAdmin() &&
-          dateIsUnlocked(resource.data.date) &&
-          dateIsUnlocked(request.resource.data.date) &&
-          resource.data.status != 'approved') ||
-        (isAdmin() &&
-          request.resource.data.isDeleted == false &&
-          request.resource.data.deletedAt == null &&
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])) ||
-        techExpenseUpdateAllowed()
-      );
-
-      // Hard delete: admin can always delete (needed for flush); techs must use archiveExpense() soft-delete
-      allow delete: if isAdmin();
-    }
-
-    // ─── Earnings ───
-    match /earnings/{earningId} {
-      match /history/{historyId} {
-        allow read: if isAdmin();
-        allow create: if request.resource.data.keys().hasOnly([
-            'changedBy',
-            'changedAt',
-            'action',
-            'changedFields',
-            'previousValues',
-            'newValues'
-          ]) &&
-          request.resource.data.changedBy is string &&
-          request.resource.data.changedAt is timestamp &&
-          request.resource.data.action is string &&
-          request.resource.data.changedFields is list &&
-          request.resource.data.previousValues is map &&
-          request.resource.data.newValues is map &&
-          (isAdmin() ||
-            (isActiveUser() &&
-              request.resource.data.changedBy == request.auth.uid));
-        allow update: if false;
-        allow delete: if isAdmin();
-      }
-
-      // Techs read own; admins read all
-      allow read: if isAdmin() ||
-        (isActiveUser() && resource.data.techId == request.auth.uid);
-
-      // Techs create own earnings
-      allow create: if isActiveUser() &&
-        dateIsUnlocked(request.resource.data.date) &&
-        request.resource.data.techId == request.auth.uid &&
-        validEarningCreatePayload();
-
-      allow update: if (
-        (isAdmin() &&
-          dateIsUnlocked(resource.data.date) &&
-          dateIsUnlocked(request.resource.data.date) &&
-          resource.data.status != 'approved') ||
-        (isAdmin() &&
-          request.resource.data.isDeleted == false &&
-          request.resource.data.deletedAt == null &&
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])) ||
-        techEarningUpdateAllowed()
-      );
-
-      // Hard delete: admin can always delete (needed for flush); techs must use archiveEarning() soft-delete
-      allow delete: if isAdmin();
-    }
-
-    // ─── AC Installs ───
-    match /ac_installs/{installId} {
-      match /history/{historyId} {
-        allow read: if isAdmin();
-        allow create: if isAdmin();
-        allow update: if false;
-        allow delete: if isAdmin();
-      }
-
-      allow read: if isAdmin() ||
-        (isActiveUser() && resource.data.techId == request.auth.uid);
-
-      allow create: if isActiveUser() &&
-        dateIsUnlocked(request.resource.data.date) &&
-        request.resource.data.techId == request.auth.uid &&
-        validAcInstallCreatePayload();
-
-      allow update: if (
-        (isAdmin() &&
-          dateIsUnlocked(resource.data.date) &&
-          dateIsUnlocked(request.resource.data.date) &&
-          resource.data.status != 'approved') ||
-        (isAdmin() &&
-          request.resource.data.isDeleted == false &&
-          request.resource.data.deletedAt == null &&
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDeleted', 'deletedAt'])) ||
-        techAcInstallUpdateAllowed()
-      );
-
-      // Hard delete: admin can always delete (needed for flush); techs must use archiveInstall() soft-delete
-      allow delete: if isAdmin();
-    }
-
-    // ─── Companies ───
-    match /companies/{companyId} {
-      allow read: if isAdmin() || isActiveUser();  // isAuth() too broad — deactivated tokens (live 1h) must not read
-      allow create: if isAdmin() &&
-        request.resource.data.keys().hasOnly([
-          'name',
-          'invoicePrefix',
-          'invoicePeriodStartDay',
-          'invoicePeriodEndDay',
-          'isActive',
-          'logoBase64',
-          'createdAt'
-        ]) &&
-        request.resource.data.name is string &&
-        request.resource.data.name.size() > 0 &&
-        request.resource.data.invoicePrefix is string &&
-        request.resource.data.invoicePeriodStartDay is int &&
-        request.resource.data.invoicePeriodStartDay >= 1 &&
-        request.resource.data.invoicePeriodStartDay <= 31 &&
-        request.resource.data.invoicePeriodEndDay is int &&
-        request.resource.data.invoicePeriodEndDay >= 1 &&
-        request.resource.data.invoicePeriodEndDay <= 31 &&
-        request.resource.data.isActive is bool &&
-        request.resource.data.logoBase64 is string;
-      allow update: if isAdmin() &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'name',
-          'invoicePrefix',
-          'invoicePeriodStartDay',
-          'invoicePeriodEndDay',
-          'isActive',
-          'logoBase64'
-        ]) &&
-        request.resource.data.name is string &&
-        request.resource.data.name.size() > 0 &&
-        request.resource.data.invoicePrefix is string &&
-        request.resource.data.invoicePeriodStartDay is int &&
-        request.resource.data.invoicePeriodStartDay >= 1 &&
-        request.resource.data.invoicePeriodStartDay <= 31 &&
-        request.resource.data.invoicePeriodEndDay is int &&
-        request.resource.data.invoicePeriodEndDay >= 1 &&
-        request.resource.data.invoicePeriodEndDay <= 31 &&
-        request.resource.data.isActive is bool &&
-        request.resource.data.logoBase64 is string;
-      allow delete: if isAdmin();
-    }
-
-    // ─── App Settings ───
-    // NOTE: month closures are stored as an `entries` array on the
-    // app_settings/month_closures document — NOT a separate collection.
-    // This match block therefore also governs all month-closure reads/writes:
-    // admins close months (write), active techs read closures for banners.
-    match /app_settings/{docId} {
-      allow read: if isAdmin() || isActiveUser();  // isAuth() too broad — deactivated tokens (live 1h) must not read
-      allow write: if isAdmin();
+    function validActivePayoutRecords(records, assigned) {
+      let n = records.size();
+      let v = records.values();
+      return records is map && n <= 10 &&
+        records.keys().hasOnly(assigned) &&
+        (n == 0 || (n < 10 ? payoutTimestampTail(v) : [
+          v[0] is timestamp, v[1] is timestamp, v[2] is timestamp,
+          v[3] is timestamp, v[4] is timestamp, v[5] is timestamp,
+          v[6] is timestamp, v[7] is timestamp, v[8] is timestamp,
+          v[9] is timestamp
+        ].hasOnly([true])));
     }
   }
 }

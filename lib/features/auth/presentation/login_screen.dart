@@ -1,17 +1,18 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:ac_techs/core/theme/arctic_theme.dart';
+
+import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/providers/locale_provider.dart';
 import 'package:ac_techs/core/providers/theme_provider.dart';
+import 'package:ac_techs/core/theme/design_tokens.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
-import 'package:ac_techs/core/constants/app_constants.dart';
-import 'package:ac_techs/features/auth/data/auth_repository.dart';
+import 'package:ac_techs/features/auth/presentation/widgets/auth_form_widgets.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
-import 'package:ac_techs/l10n/app_localizations.dart';
+import 'package:ac_techs/l10n/l10n.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -25,9 +26,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _passwordController = TextEditingController();
   final _passwordFocusNode = FocusNode();
   final _formKey = GlobalKey<FormState>();
-  bool _obscurePassword = true;
-  bool _isLoading = false;
-  bool _sendingReset = false;
   bool _rememberMe = false;
   bool _capsLockOn = false;
 
@@ -83,445 +81,255 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return KeyEventResult.ignored;
   }
 
-  Future<void> _handleSignIn() async {
-    if (!_formKey.currentState!.validate()) return;
+  Future<void> _submit() async {
+    if (ref.read(signInProvider).isLoading) return;
+    if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    setState(() => _isLoading = true);
+    final email = _emailController.text.trim();
+    final prefs = await SharedPreferences.getInstance();
+    if (_rememberMe) {
+      await prefs.setBool(AppConstants.rememberMeKey, true);
+      await prefs.setString(AppConstants.rememberEmailKey, email);
+    } else {
+      await prefs.remove(AppConstants.rememberMeKey);
+      await prefs.remove(AppConstants.rememberEmailKey);
+    }
 
     try {
-      // Save / clear remember me
-      final prefs = await SharedPreferences.getInstance();
-      if (_rememberMe) {
-        await prefs.setBool(AppConstants.rememberMeKey, true);
-        await prefs.setString(
-          AppConstants.rememberEmailKey,
-          _emailController.text.trim(),
-        );
-      } else {
-        await prefs.remove(AppConstants.rememberMeKey);
-        await prefs.remove(AppConstants.rememberEmailKey);
-      }
-
       await ref
           .read(signInProvider.notifier)
-          .signIn(_emailController.text.trim(), _passwordController.text);
+          .signIn(email, _passwordController.text);
       TextInput.finishAutofillContext(shouldSave: true);
     } on AppException catch (e) {
-      if (mounted) {
-        final locale = Localizations.localeOf(context).languageCode;
-        ErrorSnackbar.show(context, message: e.message(locale));
-      }
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
-  }
-
-  Future<void> _handlePasswordReset() async {
-    final l = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).languageCode;
-    final email = _emailController.text.trim();
-
-    if (email.isEmpty) {
-      ErrorSnackbar.show(context, message: l.enterEmail);
-      return;
-    }
-    if (!email.contains('@')) {
-      ErrorSnackbar.show(context, message: l.enterValidEmail);
-      return;
-    }
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.passwordResetConfirmTitle),
-        content: Text(l.passwordResetConfirmBody(email)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l.send),
-          ),
-        ],
-      ),
-    );
-
-    if (confirmed != true || !mounted) return;
-
-    setState(() => _sendingReset = true);
-    try {
-      await ref.read(authRepositoryProvider).sendPasswordReset(email);
       if (!mounted) return;
-      await showDialog<void>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          icon: const Icon(Icons.mark_email_read_outlined, size: 48),
-          title: Text(l.passwordResetEmailSentTitle),
-          content: Text(l.passwordResetEmailSentBody(email)),
-          actions: [
-            ElevatedButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(l.confirm),
-            ),
-          ],
-        ),
+      AppFeedback.error(
+        context,
+        message: e.message(Localizations.localeOf(context).languageCode),
       );
-    } on AppException catch (e) {
-      if (!mounted) return;
-      ErrorSnackbar.show(context, message: e.message(locale));
-    } finally {
-      if (mounted) setState(() => _sendingReset = false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
     final locale = ref.watch(appLocaleProvider);
     final themeMode = ref.watch(appThemeModeProvider);
-    final l = AppLocalizations.of(context)!;
+    final loading = ref.watch(signInProvider).isLoading;
 
     return Scaffold(
       body: SafeArea(
         child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Form(
-              key: _formKey,
-              child: AutofillGroup(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // ── Language & Theme ──
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // Language popup
-                        PopupMenuButton<String>(
-                          onSelected: (code) => ref
-                              .read(appLocaleProvider.notifier)
-                              .setLocale(code),
-                          icon: const Icon(Icons.language_rounded),
-                          tooltip: l.language,
-                          itemBuilder: (_) => [
-                            PopupMenuItem(
-                              value: 'en',
-                              child: Row(
-                                children: [
-                                  if (locale == 'en')
-                                    Icon(
-                                      Icons.check,
-                                      size: 18,
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.primary,
-                                    ),
-                                  if (locale == 'en') const SizedBox(width: 8),
-                                  Text(l.english),
-                                ],
-                              ),
-                            ),
-                            PopupMenuItem(
-                              value: 'ur',
-                              child: Row(
-                                children: [
-                                  if (locale == 'ur')
-                                    Icon(
-                                      Icons.check,
-                                      size: 18,
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.primary,
-                                    ),
-                                  if (locale == 'ur') const SizedBox(width: 8),
-                                  Text(l.urdu),
-                                ],
-                              ),
-                            ),
-                            PopupMenuItem(
-                              value: 'ar',
-                              child: Row(
-                                children: [
-                                  if (locale == 'ar')
-                                    Icon(
-                                      Icons.check,
-                                      size: 18,
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.primary,
-                                    ),
-                                  if (locale == 'ar') const SizedBox(width: 8),
-                                  Text(l.arabic),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(width: 8),
-                        // Theme popup
-                        PopupMenuButton<AppThemeMode>(
-                          onSelected: (mode) => ref
-                              .read(appThemeModeProvider.notifier)
-                              .setMode(mode),
-                          icon: Icon(_themeIcon(themeMode)),
-                          tooltip: l.theme,
-                          itemBuilder: (_) => [
-                            _themeMenuItem(
-                              AppThemeMode.auto,
-                              Icons.brightness_auto_rounded,
-                              l.themeAuto,
-                              themeMode,
-                            ),
-                            _themeMenuItem(
-                              AppThemeMode.dark,
-                              Icons.dark_mode_rounded,
-                              l.themeDark,
-                              themeMode,
-                            ),
-                            _themeMenuItem(
-                              AppThemeMode.light,
-                              Icons.light_mode_rounded,
-                              l.themeLight,
-                              themeMode,
-                            ),
-                            _themeMenuItem(
-                              AppThemeMode.highContrast,
-                              Icons.contrast_rounded,
-                              l.themeHighContrast,
-                              themeMode,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ).animate().fadeIn(duration: 400.ms),
-                    const SizedBox(height: 24),
-
-                    // Logo
-                    Container(
-                          width: 80,
-                          height: 80,
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [
-                                ArcticTheme.arcticBlue,
-                                ArcticTheme.arcticBlueDark,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: kAuthFormMaxWidth),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: ArcticSpacing.xl,
+                vertical: ArcticSpacing.xl,
+              ),
+              child: Form(
+                key: _formKey,
+                child: AutofillGroup(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AuthEntrance(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            PopupMenuButton<String>(
+                              onSelected: (code) => ref
+                                  .read(appLocaleProvider.notifier)
+                                  .setLocale(code),
+                              icon: const Icon(Icons.language_rounded),
+                              tooltip: l10n.language,
+                              itemBuilder: (_) => [
+                                _localeMenuItem('en', l10n.english, locale),
+                                _localeMenuItem('ur', l10n.urdu, locale),
+                                _localeMenuItem('ar', l10n.arabic, locale),
                               ],
-                              begin: AlignmentDirectional.topStart,
-                              end: AlignmentDirectional.bottomEnd,
                             ),
-                            borderRadius: BorderRadius.circular(20),
-                            boxShadow: [
-                              BoxShadow(
-                                color: ArcticTheme.arcticBlue.withValues(
-                                  alpha: 0.3,
+                            const SizedBox(width: ArcticSpacing.sm),
+                            PopupMenuButton<AppThemeMode>(
+                              onSelected: (mode) => ref
+                                  .read(appThemeModeProvider.notifier)
+                                  .setMode(mode),
+                              icon: Icon(_themeIcon(themeMode)),
+                              tooltip: l10n.theme,
+                              itemBuilder: (_) => [
+                                _themeMenuItem(
+                                  AppThemeMode.auto,
+                                  Icons.brightness_auto_rounded,
+                                  l10n.themeAuto,
+                                  themeMode,
                                 ),
-                                blurRadius: 20,
-                                offset: const Offset(0, 8),
+                                _themeMenuItem(
+                                  AppThemeMode.dark,
+                                  Icons.dark_mode_rounded,
+                                  l10n.themeDark,
+                                  themeMode,
+                                ),
+                                _themeMenuItem(
+                                  AppThemeMode.light,
+                                  Icons.light_mode_rounded,
+                                  l10n.themeLight,
+                                  themeMode,
+                                ),
+                                _themeMenuItem(
+                                  AppThemeMode.highContrast,
+                                  Icons.contrast_rounded,
+                                  l10n.themeHighContrast,
+                                  themeMode,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: ArcticSpacing.xl),
+                      AuthEntrance(
+                        delayMs: 40,
+                        child: AuthHeader(
+                          title: l10n.appName,
+                          subtitle: l10n.authLoginSubtitle,
+                        ),
+                      ),
+                      const SizedBox(height: ArcticSpacing.xxl),
+                      AuthEntrance(
+                        delayMs: 80,
+                        child: AuthEmailField(
+                          controller: _emailController,
+                          enabled: !loading,
+                        ),
+                      ),
+                      const SizedBox(height: ArcticSpacing.lg),
+                      AuthEntrance(
+                        delayMs: 120,
+                        child: Focus(
+                          onKeyEvent: _handlePasswordKeyEvent,
+                          child: AuthPasswordField(
+                            controller: _passwordController,
+                            focusNode: _passwordFocusNode,
+                            label: l10n.password,
+                            autofillHints: const [AutofillHints.password],
+                            enabled: !loading,
+                            validator: (value) =>
+                                (value == null || value.isEmpty)
+                                ? l10n.enterPassword
+                                : null,
+                            onSubmitted: (_) => _submit(),
+                          ),
+                        ),
+                      ),
+                      if (_capsLockOn)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            top: ArcticSpacing.sm,
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.keyboard_capslock_rounded,
+                                size: 18,
+                                color: theme.colorScheme.error,
+                              ),
+                              const SizedBox(width: ArcticSpacing.sm),
+                              Expanded(
+                                child: Text(
+                                  l10n.capsLockWarning,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: theme.colorScheme.error,
+                                  ),
+                                ),
                               ),
                             ],
                           ),
-                          child: Icon(
-                            Icons.ac_unit_rounded,
-                            color: Theme.of(context).colorScheme.onPrimary,
-                            size: 40,
-                          ),
-                        )
-                        .animate()
-                        .fadeIn(duration: 600.ms)
-                        .scale(begin: const Offset(0.5, 0.5)),
-                    const SizedBox(height: 24),
-
-                    // Title
-                    Text(
-                      l.appName,
-                      style: Theme.of(context).textTheme.headlineLarge,
-                    ).animate().fadeIn(delay: 200.ms, duration: 600.ms),
-                    const SizedBox(height: 8),
-                    Text(
-                      l.appSubtitle,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ).animate().fadeIn(delay: 400.ms, duration: 600.ms),
-                    const SizedBox(height: 48),
-
-                    // Email Field
-                    TextFormField(
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      textCapitalization: TextCapitalization.none,
-                      autocorrect: false,
-                      enableSuggestions: false,
-                      autofillHints: const [
-                        AutofillHints.username,
-                        AutofillHints.email,
-                      ],
-                      decoration: InputDecoration(
-                        hintText: l.email,
-                        prefixIcon: const Icon(
-                          Icons.email_outlined,
-                          color: ArcticTheme.arcticTextSecondary,
                         ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return l.enterEmail;
-                        }
-                        if (!value.contains('@')) {
-                          return l.invalidEmail;
-                        }
-                        return null;
-                      },
-                    ).animate().fadeIn(delay: 500.ms).slideX(begin: -0.1),
-                    const SizedBox(height: 16),
-
-                    // Password Field
-                    Focus(
-                      onKeyEvent: _handlePasswordKeyEvent,
-                      child: TextFormField(
-                        controller: _passwordController,
-                        focusNode: _passwordFocusNode,
-                        obscureText: _obscurePassword,
-                        keyboardType: TextInputType.visiblePassword,
-                        textInputAction: TextInputAction.done,
-                        autocorrect: false,
-                        enableSuggestions: false,
-                        autofillHints: const [AutofillHints.password],
-                        decoration: InputDecoration(
-                          hintText: l.password,
-                          prefixIcon: const Icon(
-                            Icons.lock_outline,
-                            color: ArcticTheme.arcticTextSecondary,
-                          ),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscurePassword
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined,
-                              color: ArcticTheme.arcticTextSecondary,
-                            ),
-                            tooltip: _obscurePassword
-                                ? 'Show password'
-                                : 'Hide password',
-                            onPressed: () {
-                              setState(
-                                () => _obscurePassword = !_obscurePassword,
-                              );
-                            },
-                          ),
-                        ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return l.enterPassword;
-                          }
-                          return null;
-                        },
-                        onFieldSubmitted: (_) => _handleSignIn(),
-                      ),
-                    ).animate().fadeIn(delay: 600.ms).slideX(begin: -0.1),
-                    if (_capsLockOn)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 8),
+                      const SizedBox(height: ArcticSpacing.sm),
+                      AuthEntrance(
+                        delayMs: 160,
                         child: Row(
                           children: [
-                            Icon(
-                              Icons.keyboard_capslock_rounded,
-                              size: 18,
-                              color: Theme.of(context).colorScheme.error,
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                l.capsLockWarning,
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.error,
-                                    ),
+                            SizedBox(
+                              width: 24,
+                              height: 24,
+                              child: Checkbox(
+                                value: _rememberMe,
+                                onChanged: (v) =>
+                                    setState(() => _rememberMe = v ?? false),
                               ),
+                            ),
+                            const SizedBox(width: ArcticSpacing.sm),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () =>
+                                    setState(() => _rememberMe = !_rememberMe),
+                                child: Text(
+                                  l10n.rememberMe,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: loading
+                                  ? null
+                                  : () => context.push('/forgot-password'),
+                              child: Text(l10n.authForgotPasswordLink),
                             ),
                           ],
                         ),
-                      ).animate().fadeIn(duration: 180.ms),
-                    Align(
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: TextButton(
-                        onPressed: (_isLoading || _sendingReset)
-                            ? null
-                            : _handlePasswordReset,
-                        child: _sendingReset
-                            ? SizedBox(
-                                width: 16,
-                                height: 16,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Theme.of(context).colorScheme.primary,
-                                ),
-                              )
-                            : Text(l.resetPassword),
                       ),
-                    ).animate().fadeIn(delay: 625.ms),
-                    const SizedBox(height: 12),
-
-                    // Remember Me
-                    Row(
-                      children: [
-                        SizedBox(
-                          height: 24,
-                          width: 24,
-                          child: Checkbox(
-                            value: _rememberMe,
-                            onChanged: (v) =>
-                                setState(() => _rememberMe = v ?? false),
-                            activeColor: ArcticTheme.arcticBlue,
-                          ),
+                      const SizedBox(height: ArcticSpacing.lg),
+                      AuthEntrance(
+                        delayMs: 200,
+                        child: AuthSubmitButton(
+                          label: l10n.signIn,
+                          loading: loading,
+                          onPressed: _submit,
                         ),
-                        const SizedBox(width: 8),
-                        GestureDetector(
-                          onTap: () =>
-                              setState(() => _rememberMe = !_rememberMe),
-                          child: Text(
-                            l.rememberMe,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
+                      ),
+                      const SizedBox(height: ArcticSpacing.md),
+                      AuthEntrance(
+                        delayMs: 240,
+                        child: AuthSwitchLink(
+                          prompt: l10n.authNoAccountPrompt,
+                          actionLabel: l10n.authCreateAccount,
+                          onPressed: loading
+                              ? null
+                              : () => context.push('/register'),
                         ),
-                      ],
-                    ).animate().fadeIn(delay: 650.ms),
-                    const SizedBox(height: 8),
-                    Text(
-                      l.passwordManagerHint,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: ArcticTheme.arcticTextSecondary,
                       ),
-                      textAlign: TextAlign.center,
-                    ).animate().fadeIn(delay: 675.ms),
-                    const SizedBox(height: 24),
-
-                    // Sign In Button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 52,
-                      child: ElevatedButton(
-                        onPressed: _isLoading ? null : _handleSignIn,
-                        child: _isLoading
-                            ? const SizedBox(
-                                width: 24,
-                                height: 24,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: ArcticTheme.arcticDarkBg,
-                                ),
-                              )
-                            : Text(l.signIn),
-                      ),
-                    ).animate().fadeIn(delay: 700.ms).slideY(begin: 0.2),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  PopupMenuItem<String> _localeMenuItem(
+    String code,
+    String label,
+    String current,
+  ) {
+    final selected = code == current;
+    return PopupMenuItem(
+      value: code,
+      child: Row(
+        children: [
+          if (selected) ...[
+            Icon(
+              Icons.check,
+              size: 18,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(width: ArcticSpacing.sm),
+          ],
+          Text(label),
+        ],
       ),
     );
   }

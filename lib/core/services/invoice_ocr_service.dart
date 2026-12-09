@@ -47,14 +47,23 @@ class InvoiceScanOutcome {
 /// numbers, Saudi mobile numbers) and Latin names, but does not read Arabic
 /// script; the [InvoiceOcrParser] handles that gracefully and the technician
 /// confirms the Arabic client name after the scan pre-fills the form.
+///
+/// Scans are serialized: at most one is in flight, later calls queue behind it,
+/// and [dispose] waits for the running scan before closing the recogniser.
+/// Native objects are created lazily, so unsupported platforms never touch a
+/// platform channel.
 class InvoiceOcrService {
   InvoiceOcrService({ImagePicker? picker, TextRecognizer? recognizer})
-    : _picker = picker ?? ImagePicker(),
-      _recognizer =
-          recognizer ?? TextRecognizer(script: TextRecognitionScript.latin);
+    : _picker = picker,
+      _recognizer = recognizer;
 
-  final ImagePicker _picker;
-  final TextRecognizer _recognizer;
+  /// Longest image side, in pixels, handed to the recogniser.
+  static const double maxImageSide = 1600;
+
+  ImagePicker? _picker;
+  TextRecognizer? _recognizer;
+  Future<void> _tail = Future<void>.value();
+  bool _disposed = false;
 
   /// True only where on-device OCR is available (Android/iOS, not web).
   static bool get isSupported {
@@ -70,25 +79,49 @@ class InvoiceOcrService {
   Future<InvoiceScanOutcome> scan({
     required InvoiceImageSource source,
     String? companyHint,
-  }) async {
+  }) {
     if (!isSupported) {
-      return const InvoiceScanOutcome(InvoiceOcrStatus.unsupported);
+      return Future.value(
+        const InvoiceScanOutcome(InvoiceOcrStatus.unsupported),
+      );
+    }
+
+    final run = _tail.then((_) => _scanNow(source, companyHint));
+    _tail = run.then<void>((_) {}, onError: (Object _) {});
+    return run;
+  }
+
+  Future<InvoiceScanOutcome> _scanNow(
+    InvoiceImageSource source,
+    String? companyHint,
+  ) async {
+    if (_disposed) {
+      return const InvoiceScanOutcome(
+        InvoiceOcrStatus.error,
+        null,
+        'OCR service disposed',
+      );
     }
 
     try {
-      final XFile? file = await _picker.pickImage(
+      final picker = _picker ??= ImagePicker();
+      final XFile? file = await picker.pickImage(
         source: source == InvoiceImageSource.camera
             ? ImageSource.camera
             : ImageSource.gallery,
         imageQuality: 100,
-        maxWidth: 2400,
+        maxWidth: maxImageSide,
+        maxHeight: maxImageSide,
       );
       if (file == null) {
         return const InvoiceScanOutcome(InvoiceOcrStatus.cancelled);
       }
 
       final inputImage = InputImage.fromFilePath(file.path);
-      final recognized = await _recognizer.processImage(inputImage);
+      final recognizer = _recognizer ??= TextRecognizer(
+        script: TextRecognitionScript.latin,
+      );
+      final recognized = await recognizer.processImage(inputImage);
       final rawText = recognized.text;
 
       if (rawText.trim().isEmpty) {
@@ -105,8 +138,15 @@ class InvoiceOcrService {
     }
   }
 
-  /// Release native ML Kit resources. Call from the owning widget's dispose.
+  /// Release native ML Kit resources once any scan in flight has finished.
+  /// Call from the owning widget's dispose; safe to call more than once.
   Future<void> dispose() async {
-    await _recognizer.close();
+    if (_disposed) return;
+    _disposed = true;
+    await _tail;
+    final recognizer = _recognizer;
+    _recognizer = null;
+    if (!isSupported || recognizer == null) return;
+    await recognizer.close();
   }
 }

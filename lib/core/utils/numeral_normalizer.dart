@@ -14,6 +14,11 @@
 /// Separators handled:
 /// - Arabic decimal separator   U+066B (٫) → `.`
 /// - Arabic thousands separator U+066C (٬) → removed
+/// - Full-width full stop U+FF0E (．) → `.`, comma U+FF0C (，) → `,`,
+///   hyphen-minus U+FF0D (－) → `-`
+///
+/// [tryParseDouble]/[tryParseInt] additionally treat the Arabic comma
+/// U+060C (،) as a thousands separator and U+2212 (−) as a minus sign.
 class NumeralNormalizer {
   NumeralNormalizer._();
 
@@ -27,6 +32,11 @@ class NumeralNormalizer {
 
   static const String _arabicDecimalSeparator = '\u066B'; // ٫
   static const String _arabicThousandsSeparator = '\u066C'; // ٬
+  static const String _arabicComma = '\u060C'; // ،
+  static const String _fullWidthPeriod = '\uFF0E'; // ．
+  static const String _fullWidthComma = '\uFF0C'; // ，
+  static const String _fullWidthMinus = '\uFF0D'; // －
+  static const String _unicodeMinus = '\u2212'; // −
 
   /// Converts every Eastern/full-width digit in [input] to a Western digit.
   /// Non-digit characters are preserved. Returns `''` for null/empty input.
@@ -47,7 +57,10 @@ class NumeralNormalizer {
     final digits = toWesternDigits(input);
     return digits
         .replaceAll(_arabicDecimalSeparator, '.')
-        .replaceAll(_arabicThousandsSeparator, '');
+        .replaceAll(_arabicThousandsSeparator, '')
+        .replaceAll(_fullWidthPeriod, '.')
+        .replaceAll(_fullWidthComma, ',')
+        .replaceAll(_fullWidthMinus, '-');
   }
 
   /// Parses a possibly Eastern-numeral string into a [double].
@@ -112,8 +125,11 @@ class NumeralNormalizer {
       ),
       '',
     );
-    // Western thousands separators.
-    text = text.replaceAll(',', '');
+    // Western and Arabic-comma thousands separators; Unicode minus → hyphen.
+    text = text
+        .replaceAll(',', '')
+        .replaceAll(_arabicComma, '')
+        .replaceAll(_unicodeMinus, '-');
     // Keep only digits, sign and decimal point.
     text = text.replaceAll(RegExp(r'[^0-9.\-+]'), '');
     // Collapse repeated decimal points to the first.

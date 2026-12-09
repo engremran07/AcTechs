@@ -1,9 +1,11 @@
 // ignore_for_file: invalid_annotation_target
 import 'dart:math';
 
-import 'package:flutter/material.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'model_json.dart';
 
 part 'company_model.freezed.dart';
 part 'company_model.g.dart';
@@ -14,12 +16,11 @@ abstract class CompanyModel with _$CompanyModel {
   const factory CompanyModel({
     @Default('') String id,
     required String name,
-    @Default('') String invoicePrefix,
     @Default(1) int invoicePeriodStartDay,
     @Default(31) int invoicePeriodEndDay,
     @Default(true) bool isActive,
     @Default('') String logoBase64,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)
     DateTime? createdAt,
   }) = _CompanyModel;
 
@@ -28,19 +29,11 @@ abstract class CompanyModel with _$CompanyModel {
 
   factory CompanyModel.fromFirestore(DocumentSnapshot doc) {
     final data = doc.data() as Map<String, dynamic>? ?? {};
-    return CompanyModel.fromJson({'id': doc.id, ...data});
+    return CompanyModel.fromJson({
+      ...withStringDefaults(data, const ['name']),
+      'id': doc.id,
+    });
   }
-}
-
-DateTime? _timestampFromJson(dynamic value) {
-  if (value is Timestamp) return value.toDate();
-  if (value is String) return DateTime.tryParse(value);
-  return null;
-}
-
-dynamic _timestampToJson(DateTime? date) {
-  if (date == null) return null;
-  return Timestamp.fromDate(date);
 }
 
 extension CompanyModelX on CompanyModel {

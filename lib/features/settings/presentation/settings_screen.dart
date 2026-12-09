@@ -1,1780 +1,283 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:file_picker/file_picker.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:ac_techs/core/constants/app_constants.dart';
-import 'package:ac_techs/core/utils/base64_image_codec.dart';
-import 'package:ac_techs/core/utils/app_formatters.dart';
-import 'package:ac_techs/core/utils/secure_screen.dart';
-import 'package:ac_techs/core/theme/arctic_theme.dart';
-import 'package:ac_techs/core/models/models.dart';
-import 'package:ac_techs/core/providers/theme_provider.dart';
-import 'package:ac_techs/core/providers/locale_provider.dart';
-import 'package:ac_techs/core/widgets/widgets.dart';
-import 'package:ac_techs/core/utils/whatsapp_launcher.dart';
-import 'package:ac_techs/features/auth/providers/auth_providers.dart';
-import 'package:ac_techs/features/auth/data/auth_repository.dart';
-import 'package:ac_techs/features/admin/data/user_repository.dart';
-import 'package:ac_techs/features/settings/providers/approval_config_provider.dart';
-import 'package:ac_techs/features/settings/providers/app_branding_provider.dart';
-import 'package:ac_techs/features/settings/providers/month_closure_provider.dart';
-import 'package:ac_techs/features/settings/data/approval_config_repository.dart';
-import 'package:ac_techs/features/settings/data/app_branding_repository.dart';
-import 'package:ac_techs/features/settings/data/month_closure_repository.dart';
-import 'package:ac_techs/features/admin/providers/company_providers.dart';
-import 'package:ac_techs/core/providers/app_build_provider.dart';
-import 'package:ac_techs/l10n/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 
-class SettingsScreen extends ConsumerStatefulWidget {
+import 'package:ac_techs/core/models/models.dart';
+import 'package:ac_techs/core/providers/app_build_provider.dart';
+import 'package:ac_techs/core/providers/locale_provider.dart';
+import 'package:ac_techs/core/providers/theme_provider.dart';
+import 'package:ac_techs/core/theme/design_tokens.dart';
+import 'package:ac_techs/core/widgets/app_scaffold_body.dart';
+import 'package:ac_techs/core/widgets/snackbars.dart';
+import 'package:ac_techs/core/widgets/whats_new_dialog.dart';
+import 'package:ac_techs/features/auth/providers/auth_providers.dart';
+import 'package:ac_techs/features/settings/presentation/branding_section.dart';
+import 'package:ac_techs/features/settings/presentation/settings_section.dart';
+import 'package:ac_techs/features/update/providers/update_providers.dart';
+import 'package:ac_techs/l10n/app_localizations.dart';
+import 'package:ac_techs/l10n/l10n.dart';
+
+/// Owner settings: account, appearance, branding, about and danger zone.
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  bool _sendingReset = false;
-
-  @override
-  void initState() {
-    super.initState();
-    SecureScreen.enable();
-  }
-
-  @override
-  void dispose() {
-    SecureScreen.disable();
-    super.dispose();
-  }
-
-  String _displayAppBrandingName(
-    AppLocalizations l,
-    AppBrandingConfig branding,
-  ) {
-    final name = branding.companyName.trim();
-    return name.isEmpty ? l.ambiguousCompanyName : name;
-  }
-
-  Future<void> _launchCall(String rawPhone) async {
-    final normalized = rawPhone.replaceAll(RegExp(r'[^0-9+]'), '').trim();
-    if (normalized.isEmpty) return;
-    final uri = Uri(scheme: 'tel', path: normalized);
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
-
-  Future<void> _launchUrl(String rawUrl) async {
-    final url = rawUrl.trim();
-    if (url.isEmpty) return;
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-  }
-
-  Future<bool> _confirmDiscardChangesDialog(BuildContext context) async {
-    final l = AppLocalizations.of(context)!;
-    return (await showDialog<bool>(
-          context: context,
-          builder: (dialogContext) => AlertDialog(
-            title: Text(l.discardChangesTitle),
-            content: Text(l.discardChangesMessage),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.of(dialogContext).pop(false),
-                child: Text(l.cancel),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.of(dialogContext).pop(true),
-                child: Text(l.leavePage),
-              ),
-            ],
-          ),
-        )) ??
-        false;
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final user = ref.watch(currentUserProvider).value;
+    final authUser = ref.watch(authRepositoryProvider).currentUser;
+    // The Firestore profile may lag the Auth account (first run, slow sync),
+    // so fall back to the signed-in Auth user for display.
+    final accountName = (user?.name.trim().isNotEmpty ?? false)
+        ? user!.name.trim()
+        : (authUser?.displayName?.trim() ?? '');
+    final accountEmail = (user?.email.trim().isNotEmpty ?? false)
+        ? user!.email.trim()
+        : (authUser?.email?.trim() ?? '');
     final themeMode = ref.watch(appThemeModeProvider);
     final locale = ref.watch(appLocaleProvider);
-    final approvalConfigAsync = ref.watch(approvalConfigProvider);
-    final appBrandingAsync = ref.watch(appBrandingProvider);
-    final appBuildAsync = ref.watch(appBuildNumberProvider);
-    final appVersionAsync = ref.watch(appVersionLabelProvider);
-    final monthClosuresAsync = ref.watch(monthClosuresProvider);
-    final activeCompanies =
-        ref.watch(activeCompaniesProvider).value ?? const <CompanyModel>[];
-    final l = AppLocalizations.of(context)!;
+    final versionLabel = ref.watch(appVersionLabelProvider).value;
+    final updateInfo = ref.watch(updateInfoProvider).value;
+    final reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
+    Widget animated(Widget child, int index) => reduceMotion
+        ? child
+        : child
+              .animate()
+              .fadeIn(duration: 180.ms, delay: (30 * index).ms)
+              .slideY(begin: 0.02, duration: 180.ms);
 
     return Scaffold(
       appBar: AppBar(title: Text(l.settings)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: AppScaffoldBody.listPadding(
+          context,
+          padding: const EdgeInsets.all(ArcticSpacing.lg),
+        ),
         children: [
-          // ── Profile Card ──
-          _ProfileHeader(
-            name: user?.name ?? 'User',
-            email: user?.email ?? '',
-            role: user?.role ?? 'technician',
-            onEditTap: user == null
-                ? null
-                : () => _showEditProfileDialog(context, user),
-          ).animate().fadeIn(duration: 300.ms),
-          const SizedBox(height: 24),
-
-          if (user?.isAdmin ?? false) ...[
-            _SectionTitle(title: l.closeCompanyMonth),
-            const SizedBox(height: 8),
-            ArcticCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l.invoicePeriodHelp,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: ArcticTheme.arcticTextSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      FilledButton.icon(
-                        onPressed: activeCompanies.isEmpty
-                            ? null
-                            : () => _showCloseMonthDialog(activeCompanies),
-                        icon: const Icon(Icons.event_busy_rounded),
-                        label: Text(l.closeCompanyMonth),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  monthClosuresAsync.when(
-                    data: (items) {
-                      if (items.isEmpty) {
-                        return Text(
-                          l.noPeriodLock,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        );
+          animated(
+            SettingsSection(
+              title: l.settingsSectionAccount,
+              children: [
+                ListTile(
+                  leading: Icon(Icons.person_rounded, color: scheme.primary),
+                  title: Text(accountName),
+                  subtitle: Text(accountEmail),
+                  trailing: const SettingsChevron(),
+                  onTap: () => context.push('/profile'),
+                ),
+              ],
+            ),
+            0,
+          ),
+          animated(
+            SettingsSection(
+              title: l.appearance,
+              children: [
+                ListTile(
+                  leading: Icon(Icons.dark_mode_rounded, color: scheme.primary),
+                  title: Text(l.theme),
+                  trailing: DropdownButton<AppThemeMode>(
+                    key: const ValueKey('settingsThemeDropdown'),
+                    value: themeMode,
+                    underline: const SizedBox.shrink(),
+                    borderRadius: ArcticRadius.mdAll,
+                    onChanged: (mode) {
+                      if (mode != null) {
+                        ref.read(appThemeModeProvider.notifier).setMode(mode);
                       }
-                      final latest = items.first;
-                      return Text(
-                        '${latest.companyName} • ${AppFormatters.monthLabel(l, latest.month)}',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: ArcticTheme.arcticTextSecondary,
-                        ),
-                      );
                     },
-                    loading: () => const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                    error: (_, _) => const SizedBox.shrink(),
-                  ),
-                ],
-              ),
-            ).animate().fadeIn(delay: 210.ms).slideY(begin: 0.03),
-            const SizedBox(height: 24),
-          ],
-
-          // ── Theme Section ──
-          _SectionTitle(title: l.appearance),
-          const SizedBox(height: 8),
-          ArcticCard(
-            child: Column(
-              children: [
-                _ThemeTile(
-                  icon: Icons.brightness_auto_rounded,
-                  label: l.themeAuto,
-                  sublabel: l.themeAutoDesc,
-                  selected: themeMode == AppThemeMode.auto,
-                  onTap: () => ref
-                      .read(appThemeModeProvider.notifier)
-                      .setMode(AppThemeMode.auto),
-                ),
-                const Divider(height: 1),
-                _ThemeTile(
-                  icon: Icons.dark_mode_rounded,
-                  label: l.themeDark,
-                  sublabel: l.themeDarkDesc,
-                  selected: themeMode == AppThemeMode.dark,
-                  onTap: () => ref
-                      .read(appThemeModeProvider.notifier)
-                      .setMode(AppThemeMode.dark),
-                ),
-                const Divider(height: 1),
-                _ThemeTile(
-                  icon: Icons.light_mode_rounded,
-                  label: l.themeLight,
-                  sublabel: l.themeLightDesc,
-                  selected: themeMode == AppThemeMode.light,
-                  onTap: () => ref
-                      .read(appThemeModeProvider.notifier)
-                      .setMode(AppThemeMode.light),
-                ),
-                const Divider(height: 1),
-                _ThemeTile(
-                  icon: Icons.contrast_rounded,
-                  label: l.themeHighContrast,
-                  sublabel: l.themeHighContrastDesc,
-                  selected: themeMode == AppThemeMode.highContrast,
-                  onTap: () => ref
-                      .read(appThemeModeProvider.notifier)
-                      .setMode(AppThemeMode.highContrast),
-                ),
-              ],
-            ),
-          ).animate().fadeIn(delay: 100.ms).slideY(begin: 0.03),
-          const SizedBox(height: 24),
-
-          // ── Language Section ──
-          _SectionTitle(title: l.language),
-          const SizedBox(height: 8),
-          ArcticCard(
-            child: Column(
-              children: [
-                _LanguageTile(
-                  flag: '🇬🇧',
-                  label: l.english,
-                  selected: locale == 'en',
-                  onTap: () => _updateLanguage('en'),
-                ),
-                const Divider(height: 1),
-                _LanguageTile(
-                  flag: '🇵🇰',
-                  label: l.urdu,
-                  selected: locale == 'ur',
-                  onTap: () => _updateLanguage('ur'),
-                ),
-                const Divider(height: 1),
-                _LanguageTile(
-                  flag: '🇸🇦',
-                  label: l.arabic,
-                  selected: locale == 'ar',
-                  onTap: () => _updateLanguage('ar'),
-                ),
-              ],
-            ),
-          ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.03),
-          const SizedBox(height: 24),
-
-          _SectionTitle(title: l.companyBranding),
-          const SizedBox(height: 8),
-          ArcticCard(
-            child: appBrandingAsync.when(
-              data: (branding) {
-                final displayName = _displayAppBrandingName(l, branding);
-                final logoBase64 = branding.logoBase64.trim();
-                final phoneNumber = branding.phoneNumber.trim();
-
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: ArcticTheme.arcticBlue.withValues(
-                              alpha: 0.12,
-                            ),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          clipBehavior: Clip.antiAlias,
-                          child: logoBase64.isNotEmpty
-                              ? _BrandLogoPreview(logoBase64: logoBase64)
-                              : const Icon(
-                                  Icons.apartment_rounded,
-                                  color: ArcticTheme.arcticBlue,
-                                ),
+                    items: [
+                      for (final mode in AppThemeMode.values)
+                        DropdownMenuItem(
+                          value: mode,
+                          child: Text(_themeModeLabel(l, mode)),
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                displayName,
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                '${l.region}: ${l.pakistan}',
-                                style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(
-                                      color: ArcticTheme.arcticTextSecondary,
-                                    ),
-                              ),
-                              if (phoneNumber.isNotEmpty) ...[
-                                const SizedBox(height: 4),
-                                Text(
-                                  phoneNumber,
-                                  style: Theme.of(context).textTheme.bodySmall
-                                      ?.copyWith(
-                                        color: ArcticTheme.arcticTextSecondary,
-                                      ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                        const _PakistanFlagBadge(),
-                      ],
-                    ),
-                    if (user?.isAdmin ?? false) ...[
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: [
-                          OutlinedButton.icon(
-                            onPressed: () => _showAppBrandingDialog(branding),
-                            icon: const Icon(Icons.business_rounded),
-                            label: Text(l.editOwnCompanyBranding),
-                          ),
-                          OutlinedButton.icon(
-                            onPressed: () => context.push('/admin/companies'),
-                            icon: const Icon(Icons.image_outlined),
-                            label: Text(l.manageClientCompanyBranding),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ],
-                );
-              },
-              loading: () => const Padding(
-                padding: EdgeInsets.all(20),
-                child: Center(child: CircularProgressIndicator()),
-              ),
-              error: (_, _) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.apartment_rounded,
-                        color: ArcticTheme.arcticBlue,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          l.ambiguousCompanyName,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ),
-                      const _PakistanFlagBadge(),
                     ],
                   ),
-                  if (user?.isAdmin ?? false) ...[
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: [
-                        OutlinedButton.icon(
-                          onPressed: () => _showAppBrandingDialog(
-                            AppBrandingConfig.defaults(),
-                          ),
-                          icon: const Icon(Icons.business_rounded),
-                          label: Text(l.editOwnCompanyBranding),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: () => context.push('/admin/companies'),
-                          icon: const Icon(Icons.image_outlined),
-                          label: Text(l.manageClientCompanyBranding),
-                        ),
-                      ],
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ).animate().fadeIn(delay: 220.ms).slideY(begin: 0.03),
-          const SizedBox(height: 24),
-
-          if (user?.isAdmin ?? false) ...[
-            _SectionTitle(title: '${l.approvals} ${l.settings}'),
-            const SizedBox(height: 8),
-            ArcticCard(
-              child: approvalConfigAsync.when(
-                data: (config) => Column(
-                  children: [
-                    SwitchListTile.adaptive(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                      title: Text('${l.jobs} ${l.approvals}'),
-                      subtitle: Text(l.required),
-                      value: config.jobApprovalRequired,
-                      onChanged: (value) => _toggleJobApproval(value),
-                    ),
-                    const Divider(height: 1),
-                    SwitchListTile.adaptive(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                      title: Text(l.sharedInstallApprovalRequired),
-                      subtitle: Text(l.required),
-                      value: config.sharedJobApprovalRequired,
-                      onChanged: (value) => _toggleSharedJobApproval(value),
-                    ),
-                    const Divider(height: 1),
-                    SwitchListTile.adaptive(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                      title: Text('${l.inOut} ${l.approvals}'),
-                      subtitle: Text(l.required),
-                      value: config.inOutApprovalRequired,
-                      onChanged: (value) => _toggleInOutApproval(value),
-                    ),
-                    const Divider(height: 1),
-                    SwitchListTile.adaptive(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                      title: Text(l.techTransferAllowedToggle),
-                      subtitle: Text(l.techTransferAllowedSubtitle),
-                      value: config.techTransferAllowed,
-                      onChanged: (value) => _toggleTechTransferAllowed(value),
-                    ),
-                    if (config.techTransferAllowed) ...[
-                      const Divider(height: 1),
-                      SwitchListTile.adaptive(
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 4,
-                        ),
-                        title: Text(l.techTransferRequiresApprovalToggle),
-                        subtitle: Text(l.techTransferRequiresApprovalSubtitle),
-                        value: config.techTransferRequiresApproval,
-                        onChanged: (value) =>
-                            _toggleTechTransferRequiresApproval(value),
-                      ),
-                    ],
-                  ],
                 ),
-                loading: () => const Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-                error: (_, _) => Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(l.couldNotExport),
-                ),
-              ),
-            ).animate().fadeIn(delay: 250.ms).slideY(begin: 0.03),
-            const SizedBox(height: 24),
-          ],
-
-          // ── App Info ──
-          _SectionTitle(title: l.about),
-          const SizedBox(height: 8),
-          ArcticCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        ArcticTheme.arcticBlue.withValues(alpha: 0.18),
-                        ArcticTheme.arcticBlueDark.withValues(alpha: 0.08),
-                      ],
-                      begin: AlignmentDirectional.topStart,
-                      end: AlignmentDirectional.bottomEnd,
-                    ),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(
-                      color: ArcticTheme.arcticBlue.withValues(alpha: 0.2),
-                    ),
+                const Divider(height: 1),
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    ArcticSpacing.lg,
+                    ArcticSpacing.md,
+                    ArcticSpacing.lg,
+                    ArcticSpacing.md,
                   ),
-                  child: Row(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      appBrandingAsync.maybeWhen(
-                        data: (branding) {
-                          final logoBase64 = branding.logoBase64.trim();
-                          return Container(
-                            width: 56,
-                            height: 56,
-                            decoration: BoxDecoration(
-                              color: ArcticTheme.arcticBlue.withValues(
-                                alpha: 0.12,
-                              ),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            clipBehavior: Clip.antiAlias,
-                            child: logoBase64.isNotEmpty
-                                ? _BrandLogoPreview(logoBase64: logoBase64)
-                                : const Icon(
-                                    Icons.ac_unit_rounded,
-                                    color: ArcticTheme.arcticBlue,
-                                  ),
-                          );
-                        },
-                        orElse: () => Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: ArcticTheme.arcticBlue.withValues(
-                              alpha: 0.12,
-                            ),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: const Icon(
-                            Icons.ac_unit_rounded,
-                            color: ArcticTheme.arcticBlue,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              appBrandingAsync.maybeWhen(
-                                data: (branding) =>
-                                    _displayAppBrandingName(l, branding),
-                                orElse: () => l.appName,
-                              ),
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              l.adminAboutBuiltBy,
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(
-                                    color: ArcticTheme.arcticTextSecondary,
-                                  ),
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              children: [
-                                Icon(
-                                  Icons.verified_outlined,
-                                  size: 16,
-                                  color: Theme.of(context).colorScheme.primary,
-                                ),
-                                const SizedBox(width: 6),
-                                Expanded(
-                                  child: Text(
-                                    l.developedByMuhammadImran,
-                                    style: Theme.of(context).textTheme.bodySmall
-                                        ?.copyWith(
-                                          color:
-                                              ArcticTheme.arcticTextSecondary,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: [
-                                _AboutBadge(
-                                  icon: Icons.info_outline_rounded,
-                                  text:
-                                      '${l.version}: ${appVersionAsync.maybeWhen(data: (value) => value, orElse: () => '...')}',
-                                ),
-                                _AboutBadge(
-                                  icon: Icons.numbers_rounded,
-                                  text:
-                                      '${l.currentBuild}: ${appBuildAsync.maybeWhen(data: (value) => '$value', orElse: () => '...')}',
-                                ),
-                              ],
-                            ),
+                      Text(l.language, style: theme.textTheme.bodyLarge),
+                      const SizedBox(height: ArcticSpacing.sm),
+                      SizedBox(
+                        width: double.infinity,
+                        child: SegmentedButton<String>(
+                          segments: [
+                            ButtonSegment(value: 'en', label: Text(l.english)),
+                            ButtonSegment(value: 'ur', label: Text(l.urdu)),
+                            ButtonSegment(value: 'ar', label: Text(l.arabic)),
                           ],
+                          selected: {locale},
+                          showSelectedIcon: false,
+                          onSelectionChanged: (selection) => ref
+                              .read(appLocaleProvider.notifier)
+                              .setLocale(selection.first),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
-                ...appBrandingAsync.maybeWhen(
-                  data: (branding) {
-                    final phone = branding.phoneNumber.trim();
-                    if (phone.isEmpty) return const <Widget>[];
-                    return [
-                      _SupportContactRow(
-                        countryLabel: branding.companyName.trim().isNotEmpty
-                            ? branding.companyName.trim()
-                            : l.contactLabel,
-                        phoneNumber: phone,
-                        onCallTap: () => _launchCall(phone),
-                        onWhatsAppTap: () =>
-                            WhatsAppLauncher.showChooser(context, phone),
-                      ),
-                    ];
-                  },
-                  orElse: () => const <Widget>[],
-                ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: () => _launchUrl(AppConstants.aboutUsUrl),
-                      icon: const Icon(Icons.info_outline_rounded),
-                      label: Text(l.aboutUs),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: () =>
-                          _launchUrl(AppConstants.privacyPolicyUrl),
-                      icon: const Icon(Icons.privacy_tip_outlined),
-                      label: Text(l.privacyPolicy),
-                    ),
-                  ],
-                ),
               ],
             ),
-          ).animate().fadeIn(delay: 300.ms).slideY(begin: 0.03),
-          const SizedBox(height: 24),
-
-          // ── Security ──
-          _SectionTitle(title: l.resetPassword),
-          const SizedBox(height: 8),
-          ArcticCard(
-            child: Column(
+            1,
+          ),
+          animated(const BrandingSection(), 2),
+          animated(
+            SettingsSection(
+              title: l.about,
               children: [
                 ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                  leading: const Icon(Icons.alternate_email_rounded),
-                  title: Text(l.changeEmail),
-                  subtitle: Text(
-                    user?.email ?? '',
-                    style: Theme.of(context).textTheme.bodySmall,
+                  leading: Icon(
+                    Icons.info_outline_rounded,
+                    color: scheme.primary,
                   ),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: user == null
-                      ? null
-                      : () => _showChangeEmailDialog(user),
+                  title: Text(l.version),
+                  trailing: Text(
+                    versionLabel ?? '',
+                    style: theme.textTheme.bodyMedium,
+                  ),
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                  leading: const Icon(Icons.password_rounded),
-                  title: Text(l.changePassword),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: user == null ? null : _showChangePasswordDialog,
+                  leading: Icon(
+                    Icons.new_releases_rounded,
+                    color: scheme.primary,
+                  ),
+                  title: Text(l.whatsNewTitle),
+                  subtitle: Text(l.settingsWhatsNewSubtitle),
+                  onTap: () => _showWhatsNew(context, ref),
                 ),
                 const Divider(height: 1),
                 ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                  leading: _sendingReset
-                      ? const SizedBox(
-                          width: 24,
-                          height: 24,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                  leading: Icon(
+                    Icons.system_update_rounded,
+                    color: scheme.primary,
+                  ),
+                  title: Text(l.settingsCheckForUpdates),
+                  subtitle: (updateInfo?.isAvailable ?? false)
+                      ? Text(
+                          l.updateAvailable,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.primary,
+                          ),
                         )
-                      : const Icon(Icons.lock_reset_rounded),
-                  title: Text(l.resetPassword),
-                  subtitle: Text(
-                    user?.email ?? '',
-                    style: Theme.of(context).textTheme.bodySmall,
+                      : null,
+                  trailing: const SettingsChevron(),
+                  onTap: () => context.push('/update'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.business_rounded, color: scheme.primary),
+                  title: Text(l.about),
+                  trailing: const SettingsChevron(),
+                  onTap: () => context.push('/about'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(
+                    Icons.privacy_tip_outlined,
+                    color: scheme.primary,
                   ),
-                  trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap:
-                      _sendingReset ||
-                          user?.email == null ||
-                          (user?.email.isEmpty ?? true)
-                      ? null
-                      : () => _handlePasswordReset(user!.email),
+                  title: Text(l.privacyPolicy),
+                  trailing: const SettingsChevron(),
+                  onTap: () => context.push('/privacy-policy'),
                 ),
               ],
             ),
-          ).animate().fadeIn(delay: 350.ms).slideY(begin: 0.03),
-          const SizedBox(height: 32),
-
-          // ── Sign Out ──
-          OutlinedButton.icon(
-            onPressed: () async {
-              final confirmed = await _confirmSignOut(context);
-              if (!confirmed) return;
-              await ref.read(signInProvider.notifier).signOut();
-              if (context.mounted) context.go('/login');
-            },
-            icon: const Icon(Icons.logout_rounded),
-            label: Text(l.signOut),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: ArcticTheme.arcticError,
-              side: const BorderSide(color: ArcticTheme.arcticError),
+            3,
+          ),
+          animated(
+            SettingsSection(
+              title: l.dangerZone,
+              titleColor: scheme.error,
+              children: [
+                ListTile(
+                  leading: Icon(Icons.logout_rounded, color: scheme.error),
+                  title: Text(l.signOut),
+                  onTap: () => _signOut(context, ref),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(
+                    Icons.delete_forever_rounded,
+                    color: scheme.error,
+                  ),
+                  title: Text(l.settingsResetDataTitle),
+                  subtitle: Text(l.settingsResetDataSubtitle),
+                  trailing: const SettingsChevron(),
+                  onTap: () => context.push('/reset-data'),
+                ),
+              ],
             ),
-          ).animate().fadeIn(delay: 400.ms),
-          const SizedBox(height: 48),
+            4,
+          ),
         ],
       ),
     );
   }
 
-  void _updateLanguage(String lang) {
-    ref.read(appLocaleProvider.notifier).setLocale(lang);
+  String _themeModeLabel(AppLocalizations l, AppThemeMode mode) {
+    return switch (mode) {
+      AppThemeMode.auto => l.themeAuto,
+      AppThemeMode.dark => l.themeDark,
+      AppThemeMode.light => l.themeLight,
+      AppThemeMode.highContrast => l.themeHighContrast,
+    };
   }
 
-  Future<void> _toggleJobApproval(bool value) async {
-    try {
-      await ref
-          .read(approvalConfigRepositoryProvider)
-          .setJobApprovalRequired(value);
-    } on Exception {
-      if (!mounted) return;
-      ErrorSnackbar.show(
-        context,
-        message: AppLocalizations.of(context)!.genericError,
-      );
-    }
+  Future<void> _showWhatsNew(BuildContext context, WidgetRef ref) async {
+    final info = await ref.read(appPackageInfoProvider.future);
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (_) => WhatsNewDialog(versionName: info.version),
+    );
   }
 
-  Future<void> _toggleInOutApproval(bool value) async {
-    try {
-      await ref
-          .read(approvalConfigRepositoryProvider)
-          .setInOutApprovalRequired(value);
-    } on Exception {
-      if (!mounted) return;
-      ErrorSnackbar.show(
-        context,
-        message: AppLocalizations.of(context)!.genericError,
-      );
-    }
-  }
-
-  Future<void> _toggleSharedJobApproval(bool value) async {
-    try {
-      await ref
-          .read(approvalConfigRepositoryProvider)
-          .setSharedJobApprovalRequired(value);
-    } on Exception {
-      if (!mounted) return;
-      ErrorSnackbar.show(
-        context,
-        message: AppLocalizations.of(context)!.genericError,
-      );
-    }
-  }
-
-  Future<void> _toggleTechTransferAllowed(bool value) async {
-    try {
-      await ref
-          .read(approvalConfigRepositoryProvider)
-          .setTechTransferAllowed(value);
-    } on Exception {
-      if (!mounted) return;
-      ErrorSnackbar.show(
-        context,
-        message: AppLocalizations.of(context)!.genericError,
-      );
-    }
-  }
-
-  Future<void> _toggleTechTransferRequiresApproval(bool value) async {
-    try {
-      await ref
-          .read(approvalConfigRepositoryProvider)
-          .setTechTransferRequiresApproval(value);
-    } on Exception {
-      if (!mounted) return;
-      ErrorSnackbar.show(
-        context,
-        message: AppLocalizations.of(context)!.genericError,
-      );
-    }
-  }
-
-  Future<void> _handlePasswordReset(String email) async {
-    final l = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).languageCode;
-
-    // Confirmation dialog
+  Future<void> _signOut(BuildContext context, WidgetRef ref) async {
+    final l = context.l10n;
+    final languageCode = Localizations.localeOf(context).languageCode;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.passwordResetConfirmTitle),
-        content: Text(l.passwordResetConfirmBody(email)),
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l.signOut),
+        content: Text(l.signOutConfirm),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
             child: Text(l.cancel),
           ),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l.send),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l.signOut),
           ),
         ],
       ),
     );
-
-    if (confirmed != true || !mounted) return;
-
-    setState(() => _sendingReset = true);
-    try {
-      await ref.read(userRepositoryProvider).sendPasswordReset(email);
-      if (!mounted) return;
-      // Rich success dialog with spam-folder guidance
-      await showDialog<void>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          icon: const Icon(Icons.mark_email_read_outlined, size: 48),
-          title: Text(l.passwordResetEmailSentTitle),
-          content: Text(l.passwordResetEmailSentBody(email)),
-          actions: [
-            ElevatedButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(l.confirm),
-            ),
-          ],
-        ),
-      );
-    } on AppException catch (e) {
-      if (!mounted) return;
-      ErrorSnackbar.show(context, message: e.message(locale));
-    } finally {
-      if (mounted) setState(() => _sendingReset = false);
-    }
-  }
-
-  Future<void> _showEditProfileDialog(
-    BuildContext context,
-    UserModel user,
-  ) async {
-    final l = AppLocalizations.of(context)!;
-    final nameCtrl = TextEditingController(text: user.name);
-    final formKey = GlobalKey<FormState>();
-    final locale = Localizations.localeOf(context).languageCode;
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.editProfile),
-        content: Form(
-          key: formKey,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(l.changeYourName, style: Theme.of(ctx).textTheme.bodySmall),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: nameCtrl,
-                autofocus: true,
-                textInputAction: TextInputAction.done,
-                enableInteractiveSelection: true,
-                decoration: InputDecoration(
-                  hintText: l.name,
-                  prefixIcon: const Icon(Icons.person_outline),
-                ),
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? l.required : null,
-              ),
-              const SizedBox(height: 8),
-              // Email is display-only (changing auth email requires reauth)
-              ListTile(
-                dense: true,
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.email_outlined),
-                title: Text(
-                  user.email,
-                  style: Theme.of(ctx).textTheme.bodySmall,
-                ),
-                subtitle: Text(
-                  l.changeEmail,
-                  style: Theme.of(ctx).textTheme.labelSmall,
-                ),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              if (formKey.currentState!.validate()) {
-                Navigator.pop(ctx, true);
-              }
-            },
-            child: Text(l.save),
-          ),
-        ],
-      ),
-    );
-
     if (confirmed != true || !context.mounted) return;
-
     try {
-      await ref
-          .read(authRepositoryProvider)
-          .updateDisplayName(nameCtrl.text.trim());
-      if (!context.mounted) return;
-      AppFeedback.success(context, message: l.profileUpdated);
-    } on AppException catch (e) {
-      if (!context.mounted) return;
-      AppFeedback.error(context, message: e.message(locale));
-    }
-  }
-
-  Future<void> _showChangeEmailDialog(UserModel user) async {
-    final l = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).languageCode;
-    final emailCtrl = TextEditingController(text: user.email);
-    final currentPasswordCtrl = TextEditingController();
-    final formKey = GlobalKey<FormState>();
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.changeEmail),
-        content: Form(
-          key: formKey,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextFormField(
-                controller: emailCtrl,
-                keyboardType: TextInputType.emailAddress,
-                textInputAction: TextInputAction.next,
-                enableInteractiveSelection: true,
-                decoration: InputDecoration(
-                  hintText: l.email,
-                  prefixIcon: const Icon(Icons.alternate_email_rounded),
-                ),
-                validator: (v) {
-                  if (v == null || v.trim().isEmpty) return l.enterEmail;
-                  if (!v.contains('@')) return l.invalidEmail;
-                  return null;
-                },
-              ),
-              const SizedBox(height: 12),
-              TextFormField(
-                controller: currentPasswordCtrl,
-                obscureText: true,
-                textInputAction: TextInputAction.done,
-                enableInteractiveSelection: true,
-                decoration: InputDecoration(
-                  hintText: l.currentPassword,
-                  prefixIcon: const Icon(Icons.lock_outline),
-                ),
-                validator: (v) =>
-                    (v == null || v.isEmpty) ? l.enterPassword : null,
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              if (formKey.currentState!.validate()) {
-                Navigator.pop(ctx, true);
-              }
-            },
-            child: Text(l.save),
-          ),
-        ],
-      ),
-    );
-
-    if (confirmed != true || !mounted) return;
-
-    try {
-      await ref
-          .read(authRepositoryProvider)
-          .updateEmail(
-            newEmail: emailCtrl.text.trim(),
-            currentPassword: currentPasswordCtrl.text,
-          );
-      if (!mounted) return;
-      AppFeedback.success(context, message: l.emailChangeVerificationSent);
-    } on AppException catch (e) {
-      if (!mounted) return;
-      AppFeedback.error(context, message: e.message(locale));
-    } finally {
-      emailCtrl.dispose();
-      currentPasswordCtrl.dispose();
-    }
-  }
-
-  Future<void> _showCloseMonthDialog(List<CompanyModel> companies) async {
-    final l = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).languageCode;
-    CompanyModel? selectedCompany = companies.firstOrNull;
-    DateTime selectedMonth = DateTime(
-      DateTime.now().year,
-      DateTime.now().month,
-    );
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
-          title: Text(l.closeCompanyMonth),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              DropdownButtonFormField<CompanyModel>(
-                initialValue: selectedCompany,
-                decoration: InputDecoration(labelText: l.company),
-                items: companies
-                    .map(
-                      (company) => DropdownMenuItem<CompanyModel>(
-                        value: company,
-                        child: Text(company.name),
-                      ),
-                    )
-                    .toList(growable: false),
-                onChanged: (value) =>
-                    setDialogState(() => selectedCompany = value),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: () async {
-                  final picked = await showDatePicker(
-                    context: ctx,
-                    initialDate: selectedMonth,
-                    firstDate: DateTime(DateTime.now().year - 2, 1, 1),
-                    lastDate: DateTime(DateTime.now().year + 1, 12, 31),
-                    initialDatePickerMode: DatePickerMode.year,
-                  );
-                  if (picked == null) return;
-                  setDialogState(() {
-                    selectedMonth = DateTime(picked.year, picked.month);
-                  });
-                },
-                icon: const Icon(Icons.calendar_month_rounded),
-                label: Text(AppFormatters.monthLabel(l, selectedMonth)),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(l.cancel),
-            ),
-            FilledButton(
-              onPressed: selectedCompany == null
-                  ? null
-                  : () => Navigator.pop(ctx, true),
-              child: Text(l.save),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    if (confirmed != true || selectedCompany == null || !mounted) return;
-    try {
-      final admin = ref.read(currentUserProvider).value;
-      if (admin == null) return;
-      await ref
-          .read(monthClosureRepositoryProvider)
-          .closeCompanyMonth(
-            company: selectedCompany!,
-            month: selectedMonth,
-            adminUid: admin.uid,
-          );
-      if (!mounted) return;
-      AppFeedback.success(context, message: l.closeMonthSuccess);
+      await ref.read(signInProvider.notifier).signOut();
     } on AppException catch (error) {
-      if (!mounted) return;
-      AppFeedback.error(context, message: error.message(locale));
+      if (context.mounted) {
+        AppFeedback.error(context, message: error.message(languageCode));
+      }
+    } catch (_) {
+      if (context.mounted) {
+        AppFeedback.error(context, message: l.settingsSignOutFailed);
+      }
     }
-  }
-
-  Future<void> _showChangePasswordDialog() async {
-    final l = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).languageCode;
-    final currentPasswordCtrl = TextEditingController();
-    final newPasswordCtrl = TextEditingController();
-    final confirmPasswordCtrl = TextEditingController();
-    final formKey = GlobalKey<FormState>();
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l.changePassword),
-        content: AutofillGroup(
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextFormField(
-                  controller: currentPasswordCtrl,
-                  obscureText: true,
-                  textInputAction: TextInputAction.next,
-                  enableInteractiveSelection: true,
-                  autofillHints: const [AutofillHints.password],
-                  decoration: InputDecoration(
-                    hintText: l.currentPassword,
-                    prefixIcon: const Icon(Icons.lock_outline),
-                  ),
-                  validator: (v) =>
-                      (v == null || v.isEmpty) ? l.enterPassword : null,
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: newPasswordCtrl,
-                  obscureText: true,
-                  textInputAction: TextInputAction.next,
-                  enableInteractiveSelection: true,
-                  autofillHints: const [AutofillHints.newPassword],
-                  decoration: InputDecoration(
-                    hintText: l.newPassword,
-                    prefixIcon: const Icon(Icons.password_rounded),
-                  ),
-                  validator: (v) {
-                    if (v == null || v.isEmpty) return l.enterPassword;
-                    if (v.length < 6) return l.minChars(6);
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: confirmPasswordCtrl,
-                  obscureText: true,
-                  textInputAction: TextInputAction.done,
-                  enableInteractiveSelection: true,
-                  autofillHints: const [AutofillHints.newPassword],
-                  decoration: InputDecoration(
-                    hintText: l.confirmNewPassword,
-                    prefixIcon: const Icon(Icons.verified_user_outlined),
-                  ),
-                  validator: (v) {
-                    if (v == null || v.isEmpty) return l.required;
-                    if (v != newPasswordCtrl.text) return l.passwordsDoNotMatch;
-                    return null;
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l.cancel),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              if (formKey.currentState!.validate()) {
-                TextInput.finishAutofillContext(shouldSave: true);
-                Navigator.pop(ctx, true);
-              }
-            },
-            child: Text(l.save),
-          ),
-        ],
-      ),
-    );
-
-    if (confirmed != true || !mounted) return;
-
-    try {
-      await ref
-          .read(authRepositoryProvider)
-          .updatePassword(
-            currentPassword: currentPasswordCtrl.text,
-            newPassword: newPasswordCtrl.text,
-          );
-      if (!mounted) return;
-      AppFeedback.success(context, message: l.passwordUpdated);
-    } on AppException catch (e) {
-      if (!mounted) return;
-      AppFeedback.error(context, message: e.message(locale));
-    } finally {
-      currentPasswordCtrl.dispose();
-      newPasswordCtrl.dispose();
-      confirmPasswordCtrl.dispose();
-    }
-  }
-
-  Future<bool> _confirmSignOut(BuildContext context) async {
-    final l = AppLocalizations.of(context)!;
-    return await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: Text(l.signOut),
-            content: Text(l.signOutConfirm),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: Text(l.cancel),
-              ),
-              ElevatedButton(
-                onPressed: () => Navigator.pop(context, true),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: ArcticTheme.arcticError,
-                ),
-                child: Text(l.signOut),
-              ),
-            ],
-          ),
-        ) ??
-        false;
-  }
-
-  Future<void> _showAppBrandingDialog(AppBrandingConfig branding) async {
-    final l = AppLocalizations.of(context)!;
-    final locale = Localizations.localeOf(context).languageCode;
-    final nameCtrl = TextEditingController(text: branding.companyName);
-    final phoneCtrl = TextEditingController(text: branding.phoneNumber);
-    final formKey = GlobalKey<FormState>();
-    String pendingLogo = branding.logoBase64;
-
-    final confirmed = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) {
-          final hasChanges =
-              nameCtrl.text.trim() != branding.companyName.trim() ||
-              phoneCtrl.text.trim() != branding.phoneNumber.trim() ||
-              pendingLogo != branding.logoBase64;
-
-          Future<void> maybeCloseDialog() async {
-            if (!hasChanges) {
-              Navigator.pop(ctx, false);
-              return;
-            }
-
-            final discard = await _confirmDiscardChangesDialog(ctx);
-            if (discard && ctx.mounted) {
-              Navigator.pop(ctx, false);
-            }
-          }
-
-          return PopScope(
-            canPop: !hasChanges,
-            onPopInvokedWithResult: (didPop, _) async {
-              if (didPop) return;
-              await maybeCloseDialog();
-            },
-            child: AlertDialog(
-              title: Text(l.editOwnCompanyBranding),
-              content: SingleChildScrollView(
-                child: Form(
-                  key: formKey,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      GestureDetector(
-                        onTap: () async {
-                          final result = await FilePicker.pickFiles(
-                            type: FileType.image,
-                            withData: true,
-                          );
-                          if (result == null) return;
-                          final bytes = result.files.first.bytes;
-                          if (bytes == null) return;
-                          if (!Base64ImageCodec.isWithinRecommendedLogoLimit(
-                            bytes,
-                          )) {
-                            if (ctx.mounted) {
-                              AppFeedback.error(ctx, message: l.logoTooLarge);
-                            }
-                            return;
-                          }
-                          setDialogState(
-                            () => pendingLogo = Base64ImageCodec.encode(bytes),
-                          );
-                        },
-                        child: Container(
-                          width: double.infinity,
-                          height: 88,
-                          decoration: BoxDecoration(
-                            color: ArcticTheme.arcticCard,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: ArcticTheme.arcticBlue.withValues(
-                                alpha: 0.3,
-                              ),
-                            ),
-                          ),
-                          child: pendingLogo.isEmpty
-                              ? Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    const Icon(
-                                      Icons.add_photo_alternate_outlined,
-                                      color: ArcticTheme.arcticBlue,
-                                      size: 28,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      l.tapToUploadLogo,
-                                      style: Theme.of(ctx).textTheme.bodySmall,
-                                    ),
-                                  ],
-                                )
-                              : Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(11),
-                                      child: _BrandLogoPreview(
-                                        logoBase64: pendingLogo,
-                                      ),
-                                    ),
-                                    Positioned(
-                                      top: 4,
-                                      right: 4,
-                                      child: GestureDetector(
-                                        onTap: () => setDialogState(
-                                          () => pendingLogo = '',
-                                        ),
-                                        child: Container(
-                                          padding: const EdgeInsets.all(2),
-                                          decoration: const BoxDecoration(
-                                            color: ArcticTheme.arcticError,
-                                            shape: BoxShape.circle,
-                                          ),
-                                          child: Icon(
-                                            Icons.close,
-                                            size: 14,
-                                            color: Theme.of(
-                                              ctx,
-                                            ).colorScheme.onError,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: [
-                          OutlinedButton.icon(
-                            onPressed: () async {
-                              final result = await FilePicker.pickFiles(
-                                type: FileType.image,
-                                withData: true,
-                              );
-                              if (result == null) return;
-                              final bytes = result.files.first.bytes;
-                              if (bytes == null) return;
-                              if (!Base64ImageCodec.isWithinRecommendedLogoLimit(
-                                bytes,
-                              )) {
-                                if (ctx.mounted) {
-                                  AppFeedback.error(
-                                    ctx,
-                                    message: l.logoTooLarge,
-                                  );
-                                }
-                                return;
-                              }
-                              setDialogState(
-                                () => pendingLogo = Base64ImageCodec.encode(
-                                  bytes,
-                                ),
-                              );
-                            },
-                            icon: const Icon(Icons.upload_file_outlined),
-                            label: Text(
-                              pendingLogo.isEmpty
-                                  ? l.uploadLogo
-                                  : l.replaceLogo,
-                            ),
-                          ),
-                          if (pendingLogo.isNotEmpty)
-                            OutlinedButton.icon(
-                              onPressed: () =>
-                                  setDialogState(() => pendingLogo = ''),
-                              icon: const Icon(Icons.delete_outline_rounded),
-                              label: Text(l.removeLogo),
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: ArcticTheme.arcticError,
-                                side: const BorderSide(
-                                  color: ArcticTheme.arcticError,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      TextFormField(
-                        controller: nameCtrl,
-                        textInputAction: TextInputAction.next,
-                        enableInteractiveSelection: true,
-                        onChanged: (_) => setDialogState(() {}),
-                        decoration: InputDecoration(
-                          hintText: l.companyName,
-                          prefixIcon: const Icon(Icons.business_rounded),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      PhoneInputField(
-                        initialValue: phoneCtrl.text,
-                        onChanged: (e164) {
-                          phoneCtrl.text = e164;
-                          setDialogState(() {});
-                        },
-                        labelText: l.companyPhoneNumber,
-                        optional: true,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              actions: [
-                TextButton(onPressed: maybeCloseDialog, child: Text(l.cancel)),
-                ElevatedButton(
-                  onPressed: () {
-                    if (formKey.currentState!.validate()) {
-                      Navigator.pop(ctx, true);
-                    }
-                  },
-                  child: Text(l.save),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-
-    if (confirmed != true || !mounted) return;
-
-    try {
-      await ref
-          .read(appBrandingRepositoryProvider)
-          .saveConfig(
-            AppBrandingConfig(
-              companyName: nameCtrl.text.trim(),
-              phoneNumber: phoneCtrl.text.trim(),
-              logoBase64: pendingLogo,
-            ),
-          );
-      if (!mounted) return;
-      AppFeedback.success(context, message: l.ownCompanyBrandingUpdated);
-    } on AppException catch (error) {
-      if (!mounted) return;
-      AppFeedback.error(context, message: error.message(locale));
-    }
-  }
-}
-
-// ── Private Widgets ──
-
-class _ProfileHeader extends StatelessWidget {
-  const _ProfileHeader({
-    required this.name,
-    required this.email,
-    required this.role,
-    this.onEditTap,
-  });
-
-  final String name;
-  final String email;
-  final String role;
-  final VoidCallback? onEditTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final isAdmin = role == 'admin';
-    return ArcticCard(
-      onTap: onEditTap,
-      child: Row(
-        children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: isAdmin
-                    ? [ArcticTheme.arcticWarning, ArcticTheme.arcticWarningDark]
-                    : [ArcticTheme.arcticBlue, ArcticTheme.arcticBlueDark],
-              ),
-              shape: BoxShape.circle,
-            ),
-            child: Center(
-              child: Text(
-                name.isNotEmpty ? name[0].toUpperCase() : '?',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimary,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name, style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 2),
-                Text(email, style: Theme.of(context).textTheme.bodySmall),
-                const SizedBox(height: 4),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 2,
-                  ),
-                  decoration: BoxDecoration(
-                    color:
-                        (isAdmin
-                                ? ArcticTheme.arcticWarning
-                                : ArcticTheme.arcticBlue)
-                            .withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    isAdmin
-                        ? (AppLocalizations.of(context)?.administrator ??
-                              'Administrator')
-                        : (AppLocalizations.of(context)?.technician ??
-                              'Technician'),
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: isAdmin
-                          ? ArcticTheme.arcticWarning
-                          : ArcticTheme.arcticBlue,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (onEditTap != null)
-            const Icon(
-              Icons.edit_rounded,
-              size: 18,
-              color: ArcticTheme.arcticTextSecondary,
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.title});
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(title, style: Theme.of(context).textTheme.titleLarge);
-  }
-}
-
-class _ThemeTile extends StatelessWidget {
-  const _ThemeTile({
-    required this.icon,
-    required this.label,
-    required this.sublabel,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final String sublabel;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-      leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
-      title: Text(label, style: Theme.of(context).textTheme.titleSmall),
-      subtitle: Text(sublabel, style: Theme.of(context).textTheme.bodySmall),
-      trailing: selected
-          ? Icon(
-              Icons.check_circle,
-              color: Theme.of(context).colorScheme.primary,
-            )
-          : const Icon(Icons.circle_outlined),
-      onTap: onTap,
-    );
-  }
-}
-
-class _LanguageTile extends StatelessWidget {
-  const _LanguageTile({
-    required this.flag,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String flag;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-      leading: Text(
-        flag,
-        style: Theme.of(
-          context,
-        ).textTheme.headlineSmall?.copyWith(fontSize: 24),
-      ),
-      title: Text(label, style: Theme.of(context).textTheme.titleSmall),
-      trailing: selected
-          ? Icon(
-              Icons.check_circle,
-              color: Theme.of(context).colorScheme.primary,
-            )
-          : const Icon(Icons.circle_outlined),
-      onTap: onTap,
-    );
-  }
-}
-
-class _AboutBadge extends StatelessWidget {
-  const _AboutBadge({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: ArcticTheme.arcticBlue.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(
-          color: ArcticTheme.arcticBlue.withValues(alpha: 0.16),
-        ),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: ArcticTheme.arcticBlue),
-          const SizedBox(width: 6),
-          Text(
-            text,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SupportContactRow extends StatelessWidget {
-  const _SupportContactRow({
-    required this.countryLabel,
-    required this.phoneNumber,
-    required this.onCallTap,
-    required this.onWhatsAppTap,
-  });
-
-  final String countryLabel;
-  final String phoneNumber;
-  final VoidCallback onCallTap;
-  final VoidCallback onWhatsAppTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final actions = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton(
-          constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-          padding: EdgeInsets.zero,
-          visualDensity: VisualDensity.compact,
-          onPressed: onCallTap,
-          tooltip: AppLocalizations.of(context)!.call,
-          icon: const Icon(Icons.call_rounded, size: 18),
-        ),
-        IconButton(
-          constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-          padding: EdgeInsets.zero,
-          visualDensity: VisualDensity.compact,
-          onPressed: onWhatsAppTap,
-          tooltip: AppLocalizations.of(context)!.whatsApp,
-          icon: const FaIcon(FontAwesomeIcons.whatsapp, size: 16),
-        ),
-      ],
-    );
-
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(countryLabel, style: textTheme.titleSmall),
-              const SizedBox(height: 4),
-              Text(phoneNumber, style: textTheme.bodyMedium),
-            ],
-          ),
-        ),
-        const SizedBox(width: 8),
-        actions,
-      ],
-    );
-  }
-}
-
-class _BrandLogoPreview extends StatelessWidget {
-  const _BrandLogoPreview({required this.logoBase64});
-
-  final String logoBase64;
-
-  @override
-  Widget build(BuildContext context) {
-    final bytes = Base64ImageCodec.tryDecodeBytes(logoBase64);
-    if (bytes == null) {
-      return const Icon(
-        Icons.broken_image_outlined,
-        color: ArcticTheme.arcticTextSecondary,
-      );
-    }
-
-    final svgText = Base64ImageCodec.tryDecodeSvgBytes(bytes);
-    if (svgText != null) {
-      return SvgPicture.memory(bytes, fit: BoxFit.contain);
-    }
-
-    return Image.memory(bytes, fit: BoxFit.contain);
-  }
-}
-
-class _PakistanFlagBadge extends StatelessWidget {
-  const _PakistanFlagBadge();
-
-  static const String _flagSvg = '''
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
-  <rect width="640" height="480" fill="#01411C"/>
-  <rect width="160" height="480" fill="#fff"/>
-  <circle cx="390" cy="220" r="110" fill="#fff"/>
-  <circle cx="420" cy="200" r="100" fill="#01411C"/>
-  <path d="M430 110l22 64h67l-54 39 20 64-55-40-55 40 21-64-55-39h68z" fill="#fff"/>
-</svg>
-''';
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(4),
-      child: SizedBox(
-        width: 28,
-        height: 20,
-        child: SvgPicture.string(_flagSvg, fit: BoxFit.cover),
-      ),
-    );
   }
 }

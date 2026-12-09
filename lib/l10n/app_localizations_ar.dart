@@ -9,841 +9,31 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'فنيين تكييف';
+  String get about => 'حول';
 
   @override
-  String get techMgmtSystem => 'نظام إدارة الفنيين';
+  String get aboutUs => 'من نحن';
 
   @override
-  String get signIn => 'تسجيل الدخول';
-
-  @override
-  String get signOut => 'تسجيل الخروج';
-
-  @override
-  String get signOutConfirm => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
-
-  @override
-  String get email => 'البريد الإلكتروني';
-
-  @override
-  String get password => 'كلمة المرور';
-
-  @override
-  String get rememberMe => 'تذكرني';
-
-  @override
-  String get enterEmail => 'يرجى إدخال بريدك الإلكتروني';
-
-  @override
-  String get enterValidEmail => 'يرجى إدخال بريد إلكتروني صالح';
-
-  @override
-  String get enterValidPhone => 'يرجى إدخال رقم هاتف صالح';
-
-  @override
-  String get enterPassword => 'يرجى إدخال كلمة المرور';
-
-  @override
-  String get required => 'مطلوب';
-
-  @override
-  String get invalidEmail => 'بريد إلكتروني غير صالح';
-
-  @override
-  String minChars(int count) {
-    return 'الحد الأدنى $count أحرف';
-  }
-
-  @override
-  String get technician => 'فني';
-
-  @override
-  String get admin => 'مسؤول';
-
-  @override
-  String get supervisor => 'مشرف';
-
-  @override
-  String get administrator => 'مسؤول إداري';
-
-  @override
-  String get home => 'الرئيسية';
-
-  @override
-  String get jobs => 'الأعمال';
-
-  @override
-  String get expenses => 'المصروفات';
-
-  @override
-  String get profile => 'الملف الشخصي';
-
-  @override
-  String get approvals => 'الموافقات';
-
-  @override
-  String get sharedInstallApprovalRequired => 'موافقات التركيبات المشتركة';
-
-  @override
-  String get enforceMinimumBuild => 'فرض الحد الأدنى للبناء';
-
-  @override
-  String get minimumSupportedBuild => 'أدنى بناء مدعوم';
-
-  @override
-  String get lockRecordsBefore => 'اقفل السجلات قبل';
-
-  @override
-  String get noPeriodLock => 'لا يوجد قفل فترة مفعل حالياً.';
-
-  @override
-  String get clearPeriodLock => 'إزالة القفل';
-
-  @override
-  String get lockedPeriodDescription =>
-      'لن يمكن إنشاء السجلات الأقدم أو تعديلها أو اعتمادها أو رفضها أو حذفها.';
-
-  @override
-  String get analytics => 'التحليلات';
-
-  @override
-  String get team => 'الفريق';
-
-  @override
-  String get export => 'تصدير';
-
-  @override
-  String get submit => 'إرسال';
-
-  @override
-  String get submitForApproval => 'إرسال للموافقة';
-
-  @override
-  String get submitting => 'جارٍ الإرسال...';
-
-  @override
-  String get approve => 'موافقة';
-
-  @override
-  String get reject => 'رفض';
-
-  @override
-  String get today => 'اليوم';
-
-  @override
-  String get thisMonth => 'هذا الشهر';
-
-  @override
-  String get pending => 'قيد الانتظار';
-
-  @override
-  String get approved => 'موافق عليه';
-
-  @override
-  String get rejected => 'مرفوض';
-
-  @override
-  String get invoiceNumber => 'رقم الفاتورة';
-
-  @override
-  String get invoicePeriod => 'فترة الفاتورة';
-
-  @override
-  String get invoicePeriodStartDay => 'اليوم الأول لفترة الفاتورة';
-
-  @override
-  String get invoicePeriodEndDay => 'اليوم الأخير لفترة الفاتورة';
-
-  @override
-  String get invoicePeriodHelp =>
-      'استخدم نافذة فوترة مخصصة لهذه الشركة. الافتراضي هو 1–31. بعد إغلاق نهاية الشهر، تبدأ فترة الفوترة التالية تلقائياً من اليوم التالي.';
-
-  @override
-  String get clientName => 'اسم العميل';
-
-  @override
-  String get clientNameOptional => 'اسم العميل (اختياري)';
-
-  @override
-  String get clientContact => 'اتصال العميل';
-
-  @override
-  String get clientPhone => 'رقم هاتف العميل';
-
-  @override
-  String get scanInvoice => 'مسح الفاتورة';
-
-  @override
-  String get scanWithCamera => 'التقاط صورة';
-
-  @override
-  String get scanFromGallery => 'اختيار من المعرض';
-
-  @override
-  String get scanningInvoice => 'جارٍ قراءة الفاتورة…';
-
-  @override
-  String get scanInvoiceTitle => 'مسح الفاتورة';
-
-  @override
-  String get scanInvoiceSubtitle =>
-      'تعبئة رقم الفاتورة والهاتف والاسم تلقائيًا من صورة.';
-
-  @override
-  String get scanSuccess => 'تم مسح الفاتورة — يرجى التحقق من التفاصيل.';
-
-  @override
-  String get scanNoText => 'تعذّرت قراءة الفاتورة. يرجى إدخال التفاصيل يدويًا.';
-
-  @override
-  String get scanUnsupported => 'المسح متاح فقط على تطبيق الجوال.';
-
-  @override
-  String get scanFailed => 'فشل المسح. يرجى إدخال التفاصيل يدويًا.';
-
-  @override
-  String get dailyInvoiceUpload => 'رفع ملف الفواتير اليومية';
-
-  @override
-  String get dailyInvoiceUploaded => 'تم استيراد الفواتير اليومية بنجاح.';
-
-  @override
-  String get dailyInvoiceNoRows => 'لم يتم العثور على صفوف فواتير يومية صالحة.';
-
-  @override
-  String get dailyDispatchTitle => 'توزيع الفواتير اليومية';
-
-  @override
-  String get dailyDispatchCreate => 'إضافة فاتورة يومية';
-
-  @override
-  String get splitInstallUnits => 'وحدات تركيب سبليت';
-
-  @override
-  String get splitUninstallUnits => 'وحدات فك سبليت';
-
-  @override
-  String get windowInstallUnits => 'وحدات تركيب شباك';
-
-  @override
-  String get windowUninstallUnits => 'وحدات فك شباك';
-
-  @override
-  String get freestandingInstallUnits => 'وحدات تركيب فري ستاند';
-
-  @override
-  String get freestandingUninstallUnits => 'وحدات فك فري ستاند';
-
-  @override
-  String get dailyRequestType => 'نوع الطلب';
-
-  @override
-  String get requestInstallation => 'تركيب';
-
-  @override
-  String get requestServicing => 'خدمة';
-
-  @override
-  String get requestMaintenance => 'صيانة';
-
-  @override
-  String get dailyAssignment => 'التكليف';
-
-  @override
-  String get unassigned => 'غير مكلّف';
-
-  @override
-  String get registeredTechnician => 'فني مسجل';
-
-  @override
-  String get nameOnlyTechnician => 'فني بالاسم فقط';
-
-  @override
-  String get assigned => 'مكلّف';
-
-  @override
-  String get accepted => 'مقبول';
-
-  @override
-  String get inProgress => 'قيد التنفيذ';
-
-  @override
-  String get awaitingOutcome => 'بانتظار النتيجة';
-
-  @override
-  String get postponed => 'مؤجل';
-
-  @override
-  String get completed => 'مكتمل';
-
-  @override
-  String get unableToComplete => 'تعذر الإكمال';
-
-  @override
-  String get cancelled => 'ملغى';
-
-  @override
-  String get disputed => 'متنازع عليه';
-
-  @override
-  String get closed => 'مغلق';
-
-  @override
-  String get assignedDailyInvoices => 'تكليفاتي اليومية';
-
-  @override
-  String get updateStatus => 'تحديث الحالة';
-
-  @override
-  String get dailyOutcomeUpdate => 'تسجيل نتيجة الفني';
-
-  @override
-  String get statusNote => 'ملاحظة الحالة';
-
-  @override
-  String get dailyApprove => 'اعتماد المهمة اليومية';
-
-  @override
-  String get dailyEdit => 'تعديل المهمة اليومية';
-
-  @override
-  String get dailyArchive => 'أرشفة المهمة اليومية';
-
-  @override
-  String get dailyClose => 'إغلاق المهمة اليومية';
-
-  @override
-  String get dailyHistory => 'سجل المهمة اليومية';
+  String get acInstallations => 'تركيبات التكييف';
 
   @override
   String get acUnits => 'وحدات التكييف';
 
   @override
-  String get addUnit => 'إضافة وحدة';
-
-  @override
-  String get unitType => 'النوع';
-
-  @override
-  String get quantity => 'الكمية';
-
-  @override
-  String get expenseAmount => 'مبلغ المصروف';
-
-  @override
-  String get expenseNote => 'ملاحظة المصروف';
-
-  @override
-  String get adminNote => 'ملاحظة المسؤول';
-
-  @override
-  String get rejectReason => 'سبب الرفض';
-
-  @override
-  String get noJobsYet => 'لم يتم إرسال أعمال بعد';
-
-  @override
-  String get noDataYet => 'لا توجد بيانات بعد';
-
-  @override
-  String get noJobsToday => 'لا توجد أعمال اليوم';
-
-  @override
-  String get noMatchingJobs => 'لا توجد أعمال مطابقة';
-
-  @override
-  String get noApprovals => 'لا توجد موافقات معلقة';
-
-  @override
-  String get noMatchingApprovals => 'لا توجد موافقات مطابقة';
-
-  @override
-  String get allCaughtUp => 'لا شيء معلق!';
-
-  @override
-  String get todaysJobs => 'أعمال اليوم';
-
-  @override
-  String get totalJobs => 'إجمالي الأعمال';
-
-  @override
-  String get pendingApprovals => 'الموافقات المعلقة';
-
-  @override
-  String get approvedJobs => 'الأعمال الموافق عليها';
-
-  @override
-  String get rejectedJobs => 'الأعمال المرفوضة';
-
-  @override
-  String get totalExpenses => 'إجمالي المصروفات';
-
-  @override
-  String get teamMembers => 'أعضاء الفريق';
-
-  @override
-  String get activeMembers => 'الأعضاء النشطون';
-
-  @override
-  String get jobSubmitted => 'تم إرسال العمل بنجاح! في انتظار موافقة المسؤول.';
-
-  @override
-  String get jobSaved => 'تمت إضافة الإدخال بنجاح.';
-
-  @override
-  String get jobApproved => 'تمت الموافقة على العمل!';
-
-  @override
-  String get jobRejected => 'تم إرجاع العمل مع ملاحظاتك.';
-
-  @override
-  String get couldNotApprove => 'تعذرت الموافقة. حاول مرة أخرى.';
-
-  @override
-  String get couldNotReject => 'تعذر الرفض. حاول مرة أخرى.';
-
-  @override
-  String bulkApproveSuccess(int count) {
-    return 'تمت الموافقة على $count عمل!';
-  }
-
-  @override
-  String bulkRejectSuccess(int count) {
-    return 'تم رفض $count عمل.';
-  }
-
-  @override
-  String get bulkApproveFailed => 'فشلت الموافقة الجماعية. حاول مرة أخرى.';
-
-  @override
-  String get bulkRejectFailed => 'فشل الرفض الجماعي. حاول مرة أخرى.';
-
-  @override
-  String get rejectSelectedJobs => 'رفض الأعمال المحددة';
-
-  @override
-  String get rejectAll => 'رفض الكل';
-
-  @override
-  String get rejectJob => 'رفض العمل';
-
-  @override
-  String exportSuccess(int count) {
-    return 'التصدير جاهز! تم تصدير $count عمل إلى Excel.';
-  }
-
-  @override
-  String get exportFailed => 'تعذر إنشاء ملف التصدير. حاول مرة أخرى.';
-
-  @override
-  String get noJobsForPeriod =>
-      'لا توجد أعمال لهذه الفترة. جرب نطاق تاريخ مختلف.';
-
-  @override
-  String get exportPdf => 'تصدير PDF';
-
-  @override
-  String get exportExcel => 'تصدير إلى Excel';
-
-  @override
-  String get language => 'اللغة';
-
-  @override
-  String get english => 'English';
-
-  @override
-  String get urdu => 'اردو';
-
-  @override
-  String get arabic => 'العربية';
-
-  @override
-  String get pressBackAgainToExit => 'اضغط رجوع مرة أخرى لإغلاق التطبيق.';
-
-  @override
-  String get discardChangesTitle => 'هل تريد تجاهل التغييرات؟';
-
-  @override
-  String get discardChangesMessage =>
-      'لديك تغييرات غير محفوظة. هل تريد مغادرة هذه الصفحة وفقدانها؟';
-
-  @override
-  String get leavePage => 'مغادرة';
-
-  @override
-  String get settings => 'الإعدادات';
-
-  @override
-  String get reports => 'التقارير';
-
-  @override
-  String get reportsSubtitle => 'إنشاء ومشاركة تقارير PDF وExcel';
-
-  @override
-  String get dailyInOutReport => 'تقرير الدخل/المصروفات اليومي';
-
-  @override
-  String get dailyInOutReportDesc => 'ملخص الأرباح والمصروفات اليوم';
-
-  @override
-  String get monthlyInOutReport => 'تقرير الدخل/المصروفات الشهري';
-
-  @override
-  String get monthlyInOutReportDesc =>
-      'نظرة عامة على الأرباح والمصروفات الشهرية';
-
-  @override
-  String get acInstallsReport => 'تقرير تركيبات المكيفات';
-
-  @override
-  String get acInstallsReportDesc => 'المكيفات المركبة حسب نطاق التاريخ';
-
-  @override
-  String get sharedInstallReport => 'تقرير التركيب المشترك';
-
-  @override
-  String get sharedInstallReportDesc => 'تفاصيل التركيب المشترك للفريق';
-
-  @override
-  String get paymentSettlementReport => 'تقرير تسوية المدفوعات';
-
-  @override
-  String get paymentSettlementReportDesc => 'ملخص مدفوعات الأعمال المستلمة';
-
-  @override
-  String get jobsReport => 'تقرير الأعمال';
-
-  @override
-  String get jobsReportDesc => 'سجل الأعمال المفصل مع الفلاتر';
-
-  @override
-  String get selectDateRange => 'اختر نطاق التاريخ';
-
-  @override
-  String get selectMonth => 'اختر الشهر';
-
-  @override
-  String get generateReport => 'إنشاء تقرير';
-
-  @override
-  String get noDataForPeriod => 'لم يتم العثور على بيانات للفترة المحددة.';
-
-  @override
-  String get offline => 'غير متصل';
-
-  @override
-  String get offlineBannerMessage =>
-      'لا يوجد اتصال بالإنترنت. أنت تشاهد بيانات مخزنة مؤقتاً حتى يعود الاتصال.';
-
-  @override
-  String get syncing => 'جارٍ المزامنة...';
-
-  @override
-  String get jobHistory => 'سجل الأعمال';
-
-  @override
-  String get jobDetails => 'تفاصيل العمل';
-
-  @override
-  String get shareViaWhatsApp => 'مشاركة عبر واتساب';
-
-  @override
-  String get shareAsImage => 'مشاركة كصورة';
-
-  @override
-  String get copyDetails => 'نسخ التفاصيل';
-
-  @override
-  String get detailsCopied => 'تم نسخ تفاصيل العمل.';
-
-  @override
-  String get location => 'الموقع';
-
-  @override
-  String get nothingToShare => 'لا توجد تفاصيل عمل متاحة للمشاركة.';
-
-  @override
-  String get submitJob => 'إرسال عمل';
-
-  @override
-  String get submitInvoice => 'إرسال فاتورة';
-
-  @override
-  String get dashboard => 'لوحة التحكم';
-
-  @override
-  String get adminPanel => 'لوحة المسؤول';
-
-  @override
-  String get welcomeBack => 'مرحباً بعودتك،';
-
-  @override
-  String get selectDate => 'اختر التاريخ';
-
-  @override
-  String get tapToChange => 'اضغط للتغيير';
-
-  @override
-  String get invoiceDetails => 'تفاصيل الفاتورة';
-
-  @override
-  String get acServices => 'خدمات التكييف';
-
-  @override
-  String get serviceType => 'نوع الخدمة';
-
-  @override
-  String get add => 'إضافة';
-
-  @override
-  String get additionalCharges => 'رسوم إضافية';
-
-  @override
-  String get acOutdoorBracket => 'حامل الوحدة الخارجية';
-
-  @override
-  String get bracketSubtitle => 'حامل لتركيب الوحدة الخارجية';
-
-  @override
-  String get bracketCharge => 'رسوم الحامل (ريال)';
-
-  @override
-  String get deliveryCharge => 'رسوم التوصيل';
-
-  @override
-  String get deliverySubtitle => 'موقع العميل أبعد من 50 كم';
-
-  @override
-  String get deliveryChargeAmount => 'رسوم التوصيل (ريال)';
-
-  @override
-  String get locationNote => 'الموقع / ملاحظة (اختياري)';
-
-  @override
-  String get addServiceFirst => 'أضف خدمة تكييف واحدة على الأقل قبل الإرسال.';
-
-  @override
-  String get cancel => 'إلغاء';
-
-  @override
-  String get confirm => 'تأكيد';
-
-  @override
-  String get confirmImport => 'تأكيد الاستيراد';
-
-  @override
-  String get save => 'حفظ';
-
-  @override
-  String get delete => 'حذف';
-
-  @override
-  String get search => 'بحث';
-
-  @override
-  String get filter => 'تصفية';
-
-  @override
-  String get all => 'الكل';
+  String get accepted => 'مقبول';
 
   @override
   String get activate => 'تفعيل';
 
   @override
-  String get deactivate => 'تعطيل';
-
-  @override
-  String get totalUnits => 'إجمالي الوحدات';
-
-  @override
-  String get date => 'التاريخ';
-
-  @override
-  String get appearance => 'المظهر';
-
-  @override
-  String get theme => 'السمة';
-
-  @override
-  String get themeAuto => 'تلقائي';
-
-  @override
-  String get themeAutoDesc => 'اتباع إعداد النظام الداكن/الفاتح';
-
-  @override
-  String get themeDark => 'داكن';
-
-  @override
-  String get themeDarkDesc => 'أزرق قطبي — مريح للعين';
-
-  @override
-  String get themeLight => 'فاتح';
-
-  @override
-  String get themeLightDesc => 'نظيف ومشرق — للاستخدام الخارجي';
-
-  @override
-  String get themeHighContrast => 'تباين عالي';
-
-  @override
-  String get themeHighContrastDesc => 'أقصى درجة قراءة وحدود عريضة';
-
-  @override
-  String get about => 'حول';
-
-  @override
-  String get version => 'الإصدار';
-
-  @override
-  String get company => 'الشركة';
-
-  @override
-  String get companyBranding => 'هوية الشركة';
-
-  @override
-  String get region => 'المنطقة';
-
-  @override
-  String get pakistan => 'باكستان';
-
-  @override
-  String get saudiArabia => 'المملكة العربية السعودية';
-
-  @override
-  String get call => 'اتصال';
-
-  @override
-  String get whatsApp => 'واتساب';
-
-  @override
   String get active => 'نشط';
 
   @override
-  String get inactive => 'غير نشط';
+  String get add => 'إضافة';
 
   @override
-  String get total => 'الإجمالي';
-
-  @override
-  String get noTeamMembers => 'لا يوجد أعضاء في الفريق بعد';
-
-  @override
-  String get noMatchingMembers => 'لا يوجد أعضاء مطابقون';
-
-  @override
-  String get searchByNameOrEmail => 'البحث بالاسم أو البريد الإلكتروني...';
-
-  @override
-  String get addTechnician => 'إضافة فني';
-
-  @override
-  String get editTechnician => 'تعديل فني';
-
-  @override
-  String get deleteTechnician => 'حذف فني';
-
-  @override
-  String deleteConfirm(String name) {
-    return 'هل أنت متأكد أنك تريد حذف $name؟';
-  }
-
-  @override
-  String get deleteWarning => 'لا يمكن التراجع عن هذا الإجراء.';
-
-  @override
-  String get name => 'الاسم';
-
-  @override
-  String get role => 'الدور';
-
-  @override
-  String get userCreated => 'تم إنشاء المستخدم بنجاح!';
-
-  @override
-  String get userUpdated => 'تم تحديث المستخدم بنجاح!';
-
-  @override
-  String get userDeleted => 'تمت أرشفة المستخدم بنجاح!';
-
-  @override
-  String get duplicateEmailWarningTitle => 'تم اكتشاف بريد إلكتروني مكرر';
-
-  @override
-  String duplicateEmailWarningBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count حسابات غير نشطة تشارك',
-      one: 'حساب غير نشط يشارك',
-    );
-    return '$_temp0 البريد الإلكتروني مع مستخدم نشط. احذف التكرار للحفاظ على نظافة البيانات.';
-  }
-
-  @override
-  String get removeDuplicateUser => 'إزالة';
-
-  @override
-  String get userPermanentlyDeleted => 'تمت إزالة المستخدم المكرر نهائياً.';
-
-  @override
-  String get usersActivated => 'تم تفعيل المستخدمين';
-
-  @override
-  String get usersDeactivated => 'تم تعطيل المستخدمين';
-
-  @override
-  String get bulkActivate => 'تفعيل المحددين';
-
-  @override
-  String get bulkDeactivate => 'تعطيل المحددين';
-
-  @override
-  String get bulkDelete => 'حذف المحددين';
-
-  @override
-  String selectedCount(int count) {
-    return '$count محدد';
-  }
-
-  @override
-  String get inOut => 'دخول / خروج';
-
-  @override
-  String get monthlySummary => 'الملخص الشهري';
-
-  @override
-  String get todaysInOut => 'دخول / خروج اليوم';
-
-  @override
-  String get todaysEntries => 'إدخالات اليوم';
-
-  @override
-  String get noEntriesToday => 'لا توجد إدخالات اليوم';
-
-  @override
-  String get addFirstEntry => 'أضف أول دخول أو خروج أعلاه';
-
-  @override
-  String get inEarned => 'دخول (مكتسب)';
-
-  @override
-  String get outSpent => 'خروج (مصروف)';
-
-  @override
-  String get category => 'الفئة';
-
-  @override
-  String get amountSar => 'المبلغ (ريال)';
-
-  @override
-  String get amountMustBePositive => 'يجب أن يكون المبلغ أكبر من صفر.';
-
-  @override
-  String get remarksOptional => 'ملاحظات (اختياري)';
-
-  @override
-  String get saving => 'جارٍ الحفظ...';
+  String get addCompany => 'إضافة شركة';
 
   @override
   String get addEarning => 'إضافة دخل';
@@ -852,694 +42,470 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addExpense => 'إضافة مصروف';
 
   @override
-  String get enterAmount => 'أدخل مبلغاً.';
+  String get addFirstEntry => 'أضف أول دخول أو خروج أعلاه';
 
   @override
-  String get enterValidAmount => 'أدخل مبلغاً موجباً صالحاً.';
+  String get addServiceFirst => 'أضف خدمة تكييف واحدة على الأقل قبل الإرسال.';
 
   @override
-  String get earned => 'دخول';
+  String get addTechnician => 'إضافة فني';
 
   @override
-  String get spent => 'خروج';
+  String get addUnit => 'إضافة وحدة';
 
   @override
-  String get profit => 'ربح';
+  String get additionalCharges => 'رسوم إضافية';
 
   @override
-  String get loss => 'خسارة';
+  String get all => 'الكل';
 
   @override
-  String get newestFirst => 'الأحدث أولاً';
+  String get allJobs => 'جميع المهام';
 
   @override
-  String get oldestFirst => 'الأقدم أولاً';
+  String get allTechs => 'جميع الفنيين';
 
   @override
-  String get copyInvoice => 'نسخ رقم الفاتورة';
+  String get amountSar => 'المبلغ (ريال)';
 
   @override
-  String get viewInHistory => 'عرض في السجل';
+  String get appName => 'فنيين تكييف';
 
   @override
-  String get invoiceCopied => 'تم نسخ رقم الفاتورة!';
+  String get appearance => 'المظهر';
 
   @override
-  String get newJob => 'عمل جديد';
+  String get apply => 'تطبيق';
 
   @override
-  String get submitAJob => 'إرسال عمل';
-
-  @override
-  String get sharedInstall => 'تركيب مشترك';
-
-  @override
-  String get sharedInstallHint =>
-      'فعّل هذا الخيار عندما يتم تقسيم الفاتورة نفسها بين عدة فنيين.';
-
-  @override
-  String get sharedInstallMixHint =>
-      'أدخل إجمالي وحدات الفاتورة حسب النوع. سيُدخل كل فني حصته من الوحدات يدوياً. فقط رسوم التوصيل تُقسم بالتساوي.';
-
-  @override
-  String get flushOperationGuidanceTitle => 'ما العملية التي تحتاجها؟';
-
-  @override
-  String get flushOperationMigrationNote =>
-      'الترحيل لمرة واحدة أو الاستيراد التاريخي يحافظ على البيانات الحالية وهو الخيار الآمن عند بدء النقل من Excel لأول مرة.';
-
-  @override
-  String get flushOperationReimportNote =>
-      'المسح ثم إعادة الاستيراد يحذف البيانات التشغيلية أولاً. استخدمه فقط لإعادة ضبط كاملة أو عندما تحتاج عمدًا إلى إعادة البناء من الصفر.';
-
-  @override
-  String get sharedInvoiceTotalUnits => 'إجمالي وحدات الفاتورة';
-
-  @override
-  String get sharedInstallLimitError =>
-      'الوحدات التي أدخلتها تتجاوز إجمالي وحدات الفاتورة.';
-
-  @override
-  String get sharedInvoiceSplitUnits => 'وحدات السبليت في الفاتورة';
-
-  @override
-  String get sharedInvoiceWindowUnits => 'وحدات الشباك في الفاتورة';
-
-  @override
-  String get sharedInvoiceFreestandingUnits => 'وحدات القائم في الفاتورة';
-
-  @override
-  String get sharedTeamSize => 'عدد أعضاء الفريق المشترك';
-
-  @override
-  String get sharedInvoiceDeliveryAmount => 'إجمالي رسوم التوصيل للفاتورة';
-
-  @override
-  String get sharedDeliverySplitHint =>
-      'سيتم تقسيم مبلغ التوصيل هذا بالتساوي على الفريق المشترك.';
-
-  @override
-  String get sharedDeliverySplitInvalid =>
-      'أدخل عدد أعضاء الفريق المشترك ليتم تقسيم رسوم التوصيل بالتساوي.';
-
-  @override
-  String get invoiceConflictNeedsReview =>
-      'هذه الفاتورة موجودة أيضاً في شركة أخرى. راجعها قبل الموافقة.';
-
-  @override
-  String invoiceConflictCompaniesLabel(String companies) {
-    return 'الشركات المتعارضة: $companies';
-  }
-
-  @override
-  String get splits => 'سبليت';
-
-  @override
-  String get windowAc => 'نافذة';
-
-  @override
-  String get standing => 'قائم';
-
-  @override
-  String get cassette => 'كاسيت';
-
-  @override
-  String get uninstalls => 'إزالة';
-
-  @override
-  String get uninstallSplit => 'فك تركيب سبليت';
-
-  @override
-  String get uninstallWindow => 'فك تركيب شباك';
-
-  @override
-  String get uninstallStanding => 'فك تركيب قائم';
-
-  @override
-  String get jobStatus => 'حالة العمل';
-
-  @override
-  String get jobsPerTechnician => 'أعمال لكل فني';
-
-  @override
-  String get technicians => 'الفنيون';
-
-  @override
-  String get recentPending => 'المعلقة مؤخراً';
-
-  @override
-  String get invoice => 'فاتورة';
-
-  @override
-  String get client => 'عميل';
-
-  @override
-  String get units => 'وحدات';
-
-  @override
-  String get expensesSar => 'مصروفات (ريال)';
-
-  @override
-  String get status => 'الحالة';
-
-  @override
-  String get sort => 'ترتيب';
-
-  @override
-  String get yourShare => 'حصتك';
-
-  @override
-  String get installations => 'تركيبات';
-
-  @override
-  String get earningsIn => 'الإيرادات (دخول)';
-
-  @override
-  String get expensesOut => 'المصروفات (خروج)';
-
-  @override
-  String get netProfit => 'صافي الربح';
-
-  @override
-  String get earningsBreakdown => 'تفصيل الإيرادات';
-
-  @override
-  String get expensesBreakdown => 'تفصيل المصروفات';
-
-  @override
-  String get installationsByType => 'التركيبات حسب النوع';
-
-  @override
-  String get january => 'يناير';
-
-  @override
-  String get february => 'فبراير';
-
-  @override
-  String get march => 'مارس';
+  String get approved => 'موافق عليه';
 
   @override
   String get april => 'أبريل';
 
   @override
-  String get may => 'مايو';
+  String get arabic => 'العربية';
 
   @override
-  String get june => 'يونيو';
-
-  @override
-  String get july => 'يوليو';
+  String get assigned => 'مكلّف';
 
   @override
   String get august => 'أغسطس';
 
   @override
-  String get september => 'سبتمبر';
+  String get authBackToSignIn => 'العودة إلى تسجيل الدخول';
 
   @override
-  String get october => 'أكتوبر';
+  String get authConfirmPasswordRequired => 'أعد إدخال كلمة المرور';
 
   @override
-  String get november => 'نوفمبر';
+  String get authCreateAccount => 'إنشاء حساب';
 
   @override
-  String get december => 'ديسمبر';
+  String get authForgotBody =>
+      'أدخل البريد الإلكتروني الذي سجّلت به وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.';
 
   @override
-  String get history => 'السجل';
+  String get authForgotPasswordLink => 'نسيت كلمة المرور؟';
 
   @override
-  String get searchByClientOrInvoice => 'البحث بالعميل أو الفاتورة...';
+  String get authForgotTitle => 'إعادة تعيين كلمة المرور';
 
   @override
-  String get searchByTechClientInvoice =>
-      'البحث بالفني أو العميل أو الفاتورة...';
+  String get authHaveAccountPrompt => 'لديك حساب بالفعل؟';
 
   @override
-  String get exportAsPdf => 'تصدير كـ PDF';
+  String get authHidePassword => 'إخفاء كلمة المرور';
 
   @override
-  String nUnits(int count) {
-    return '$count وحدات';
+  String get authLoginSubtitle =>
+      'سجّل الدخول لإدارة أعمالك وفواتيرك وحساباتك اليومية.';
+
+  @override
+  String get authNoAccountPrompt => 'جديد في AC Techs؟';
+
+  @override
+  String get authNotVerifiedYet =>
+      'لم يتم تأكيد بريدك الإلكتروني بعد. افتح الرابط الذي أرسلناه ثم حاول مرة أخرى.';
+
+  @override
+  String get authRegisterSubtitle =>
+      'حساب خاص واحد لأعمالك وفنييك وفواتيرك. لا يرى بياناتك أحد سواك.';
+
+  @override
+  String get authRegisterTitle => 'أنشئ حسابك';
+
+  @override
+  String authResendIn(int seconds) {
+    return 'إعادة الإرسال بعد $seconds ث';
   }
 
   @override
-  String activeOfTotal(int active, int total) {
-    return '$active / $total نشط';
+  String get authResendVerification => 'إعادة إرسال رسالة التحقق';
+
+  @override
+  String get authResetSendAgain => 'لم تصلك الرسالة؟ أرسل مرة أخرى';
+
+  @override
+  String get authSendResetLink => 'إرسال رابط إعادة التعيين';
+
+  @override
+  String get authShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get authTermsNote =>
+      'بإنشاء حساب، فإنك توافق على سياسة الخصوصية الخاصة بنا.';
+
+  @override
+  String get authUseDifferentAccount => 'سجّل الخروج واستخدم بريداً آخر';
+
+  @override
+  String authVerificationSent(String email) {
+    return 'تم إرسال رسالة تحقق جديدة إلى $email.';
   }
 
   @override
-  String get exportToPdf => 'تصدير إلى PDF';
+  String get authVerifiedButton => 'لقد أكّدت بريدي الإلكتروني';
 
   @override
-  String get exportToExcel => 'تصدير إلى Excel';
+  String get authVerifyAutoCheck =>
+      'سنتابع تلقائياً بمجرد تأكيد بريدك الإلكتروني.';
 
   @override
-  String get reportPreset => 'إعداد التقرير';
-
-  @override
-  String get byTechnician => 'حسب الفني';
-
-  @override
-  String get uninstallRateBreakdown => 'تفصيل معدل الإزالة';
-
-  @override
-  String exportReady(int count) {
-    return 'التصدير جاهز! تم تصدير $count وظائف إلى Excel.';
+  String authVerifyBody(String email) {
+    return 'أرسلنا رابط تحقق إلى $email. افتح الرابط لتفعيل حسابك ثم عد إلى هنا.';
   }
 
   @override
-  String get couldNotExport =>
-      'تعذر إنشاء ملف التصدير. يرجى المحاولة مرة أخرى.';
+  String get authVerifySpamHint =>
+      'لم تجد الرسالة؟ تحقق من مجلد الرسائل غير المرغوب فيها.';
 
   @override
-  String get appSubtitle => 'نظام إدارة الفنيين';
+  String get authVerifyTitle => 'أكّد بريدك الإلكتروني';
 
   @override
-  String get resetPassword => 'إعادة تعيين كلمة المرور';
+  String get billingAddItem => 'إضافة بند';
 
   @override
-  String passwordResetSent(String email) {
-    return 'تم إرسال بريد إعادة تعيين كلمة المرور إلى $email';
+  String get billingAmountPaid => 'المدفوع';
+
+  @override
+  String get billingBalanceDue => 'الرصيد المستحق';
+
+  @override
+  String get billingCustomerNameLabel => 'اسم العميل';
+
+  @override
+  String get billingCustomerNameRequired => 'أدخل اسم العميل.';
+
+  @override
+  String get billingCustomerSection => 'العميل';
+
+  @override
+  String get billingDisclaimer =>
+      'AC Techs ليس حلاً معتمدًا من هيئة الزكاة والضريبة والجمارك للفوترة الإلكترونية. المستندات بمستوى المرحلة الأولى؛ وتبقى حالة التسجيل الضريبي والنسب مسؤوليتك.';
+
+  @override
+  String get billingDiscountTotal => 'الخصم';
+
+  @override
+  String get billingDraftSaved => 'تم حفظ المسودة';
+
+  @override
+  String get billingEmptyTitle => 'لا توجد مستندات بعد';
+
+  @override
+  String get billingIntakeSearchHint => 'ابحث بالاسم أو الهاتف أو رقم الفاتورة';
+
+  @override
+  String get billingIssue => 'إصدار';
+
+  @override
+  String get billingIssueDateLabel => 'تاريخ الإصدار';
+
+  @override
+  String get billingIssuedMessage => 'تم إصدار المستند';
+
+  @override
+  String get billingItemDescription => 'الوصف';
+
+  @override
+  String get billingItemDiscount => 'الخصم';
+
+  @override
+  String get billingItemQuantity => 'الكمية';
+
+  @override
+  String get billingItemUnitPrice => 'سعر الوحدة';
+
+  @override
+  String get billingItemVatRate => 'نسبة الضريبة %';
+
+  @override
+  String get billingItemsInvalid => 'تحقق من كميات البنود ومبالغها.';
+
+  @override
+  String get billingItemsSection => 'البنود';
+
+  @override
+  String get billingKindCashReceipt => 'سند قبض نقدي';
+
+  @override
+  String get billingKindCreditNote => 'إشعار دائن';
+
+  @override
+  String get billingKindDebitNote => 'إشعار مدين';
+
+  @override
+  String get billingKindNonVatInvoice => 'فاتورة (بدون ضريبة)';
+
+  @override
+  String get billingKindSimplifiedInvoice => 'فاتورة ضريبية مبسطة';
+
+  @override
+  String get billingKindTaxInvoice => 'فاتورة ضريبية';
+
+  @override
+  String get billingNoMatches => 'لا توجد مستندات مطابقة لهذه الفلاتر';
+
+  @override
+  String get billingNotFound => 'هذا المستند غير موجود أو تمت إزالته.';
+
+  @override
+  String get billingNoteLabel => 'ملاحظة (اختياري)';
+
+  @override
+  String get billingOpenInvoiceProfile => 'فتح ملف الفوترة';
+
+  @override
+  String get billingQrTitle => 'رمز QR (زاتكا)';
+
+  @override
+  String get billingReasonLabel => 'السبب';
+
+  @override
+  String get billingRemoveItem => 'إزالة البند';
+
+  @override
+  String get billingSaveDraft => 'حفظ المسودة';
+
+  @override
+  String get billingSellerSection => 'البائع';
+
+  @override
+  String get billingSetupAddressSection => 'العنوان';
+
+  @override
+  String get billingSetupBuildingInvalid => 'أدخل 4 أرقام';
+
+  @override
+  String get billingSetupBuildingLabel => 'رقم المبنى';
+
+  @override
+  String get billingSetupBusinessNameArLabel => 'اسم المنشأة (عربي)';
+
+  @override
+  String get billingSetupBusinessNameEnLabel => 'اسم المنشأة (إنجليزي)';
+
+  @override
+  String get billingSetupBusinessNameRequired => 'أدخل اسم المنشأة';
+
+  @override
+  String get billingSetupBusinessSection => 'المنشأة';
+
+  @override
+  String get billingSetupCityArLabel => 'المدينة (عربي)';
+
+  @override
+  String get billingSetupCityLabel => 'المدينة';
+
+  @override
+  String get billingSetupContactSection => 'التواصل';
+
+  @override
+  String get billingSetupCrNumberLabel => 'رقم السجل التجاري';
+
+  @override
+  String billingSetupCrValue(String number) {
+    return 'السجل التجاري $number';
   }
 
   @override
-  String confirmDeleteUser(String name) {
-    return 'سيتم تعطيل $name ولن يتمكن من تسجيل الدخول. متابعة؟';
+  String get billingSetupDistrictArLabel => 'الحي (عربي)';
+
+  @override
+  String get billingSetupDistrictLabel => 'الحي';
+
+  @override
+  String get billingSetupFooterArLabel => 'التذييل (عربي)';
+
+  @override
+  String get billingSetupFooterEnLabel => 'التذييل (إنجليزي)';
+
+  @override
+  String get billingSetupFooterSection => 'تذييل الفاتورة';
+
+  @override
+  String get billingSetupInvoicePrefixLabel => 'بادئة الفاتورة';
+
+  @override
+  String get billingSetupLogoNote =>
+      'يؤخذ شعار الفاتورة من هوية منشأتك في الإعدادات. رفع الشعار إلى السحابة غير متاح في الخطة الحالية.';
+
+  @override
+  String get billingSetupNextNumberInvalid => 'أدخل 1 أو أكثر';
+
+  @override
+  String get billingSetupNextNumberLabel => 'الرقم التالي';
+
+  @override
+  String get billingSetupNumberingHint =>
+      'تصدر الأرقام بالتسلسل دون فجوات. تخفيض الرقم التالي قد يسبب تكرار الأرقام.';
+
+  @override
+  String get billingSetupNumberingSection => 'ترقيم المستندات';
+
+  @override
+  String get billingSetupPostalInvalid => 'أدخل 5 أرقام';
+
+  @override
+  String get billingSetupPostalLabel => 'الرمز البريدي';
+
+  @override
+  String get billingSetupPrefixRequired => 'أدخل البادئة';
+
+  @override
+  String billingSetupPreviewNextInvoice(String number) {
+    return 'الفاتورة التالية: $number';
   }
 
   @override
-  String get addMoreEarning => '+ إضافة دخل آخر';
+  String get billingSetupPreviewSection => 'معاينة الترويسة';
 
   @override
-  String get addMoreExpense => '+ إضافة مصروف آخر';
+  String get billingSetupProfileSaved => 'تم حفظ ملف الفاتورة';
 
   @override
-  String get companies => 'الشركات';
+  String get billingSetupProfileTitle => 'ملف الفاتورة';
 
   @override
-  String get addCompany => 'إضافة شركة';
+  String get billingSetupStreetArLabel => 'الشارع (عربي)';
 
   @override
-  String get editCompany => 'تعديل شركة';
+  String get billingSetupStreetLabel => 'الشارع';
 
   @override
-  String get companyName => 'اسم الشركة';
+  String get billingSetupVatInvalid => 'أدخل 15 رقمًا يبدأ وينتهي بالرقم 3';
 
   @override
-  String get ambiguousCompanyName => 'Aeonis Labs';
+  String get billingSetupVatNumberLabel => 'الرقم الضريبي';
 
   @override
-  String get companyPhoneNumber => 'رقم هاتف الشركة';
+  String get billingSetupVatRateInvalid => 'أدخل نسبة بين 0 و 100';
 
   @override
-  String get invoicePrefix => 'بادئة الفاتورة';
+  String get billingSetupVatRateLabel => 'نسبة الضريبة الافتراضية (%)';
 
   @override
-  String get invoiceSuffix => 'رقم الفاتورة';
+  String get billingSetupVatRegistered => 'مسجل في ضريبة القيمة المضافة';
 
   @override
-  String get selectCompany => 'اختر الشركة';
+  String get billingSetupVatRegisteredHint =>
+      'إصدار فواتير ضريبية مع تطبيق ضريبة القيمة المضافة';
 
   @override
-  String get companySelectionRequired => 'يرجى اختيار شركة قبل الإرسال.';
+  String get billingSetupVatSection => 'ضريبة القيمة المضافة';
 
   @override
-  String get noCompany => 'بدون شركة';
-
-  @override
-  String get noCompaniesYet => 'لم تتم إضافة شركات بعد';
-
-  @override
-  String get editProfile => 'تعديل الملف الشخصي';
-
-  @override
-  String get changeYourName => 'تغيير اسمك';
-
-  @override
-  String get profileUpdated => 'تم تحديث الملف الشخصي بنجاح!';
-
-  @override
-  String get companyCreated => 'تم إنشاء الشركة بنجاح!';
-
-  @override
-  String get companyUpdated => 'تم تحديث الشركة بنجاح!';
-
-  @override
-  String get companyActivated => 'تم تفعيل الشركة';
-
-  @override
-  String get companyDeactivated => 'تم تعطيل الشركة';
-
-  @override
-  String get manageLogoAndBranding => 'إدارة الشعار وهوية الشركة';
-
-  @override
-  String get editOwnCompanyBranding => 'تعديل هوية الجهة المطورة';
-
-  @override
-  String get manageClientCompanyBranding => 'إدارة هوية شركات العملاء';
-
-  @override
-  String get ownCompanyBrandingUpdated => 'تم تحديث هوية الجهة المطورة بنجاح!';
-
-  @override
-  String get workExpenses => 'مصروفات العمل';
-
-  @override
-  String get homeExpenses => 'مصروفات المنزل';
-
-  @override
-  String get importHistoryData => 'استيراد البيانات السابقة';
-
-  @override
-  String get importHistoryDataSubtitle =>
-      'قم برفع ملف أو أكثر من Excel لاستيراد تركيبات الفنيين السابقة حسب معرف/البريد/الاسم.';
-
-  @override
-  String get uploadExcel => 'رفع Excel';
-
-  @override
-  String get importDropFilesTitle => 'اسحب ملفات Excel وأفلتها هنا';
-
-  @override
-  String get importDropFilesSubtitle =>
-      'يدعم ملفات .xlsx و .xls، أو استخدم زر رفع Excel.';
-
-  @override
-  String get importUnsupportedFileType =>
-      'الملفات المدعومة فقط هي Excel من نوع .xlsx أو .xls.';
-
-  @override
-  String get deleteSourceAfterImport =>
-      'حذف الملف المصدر بعد الاستيراد (عند الإمكان)';
-
-  @override
-  String get importInProgress => 'جارٍ الاستيراد...';
-
-  @override
-  String get importNoFileSelected => 'لم يتم اختيار ملف.';
-
-  @override
-  String get importFailedNoRows => 'لا توجد صفوف صالحة للاستيراد.';
-
-  @override
-  String importCompletedCount(int count) {
-    return 'تم استيراد $count صف';
+  String billingSetupVatValue(String number) {
+    return 'الرقم الضريبي $number';
   }
 
   @override
-  String importSkippedCount(int count) {
-    return 'تم تخطي $count صف';
-  }
+  String get billingShareImage => 'مشاركة صورة عالية الدقة';
 
   @override
-  String importUnresolvedTechRows(int count) {
-    return 'تم تخطي $count صف: لم يتم العثور على الفني';
-  }
+  String get billingSharePdf => 'مشاركة PDF';
 
   @override
-  String importRowsWithoutTechName(int count) {
-    return '$count صفوف بدون اسم فني';
-  }
+  String get billingStatusDraft => 'مسودة';
 
   @override
-  String importUniqueTechNamesCount(int count) {
-    return 'تم العثور على $count أسماء فنيين فريدة';
-  }
+  String get billingStatusIssued => 'صادرة';
 
   @override
-  String get importTopTechNamesLabel => 'أكثر أسماء الفنيين تكراراً';
+  String get billingSubtotal => 'المجموع الفرعي';
 
   @override
-  String importProgressFile(int current, int total, String fileName) {
-    return 'جارٍ استيراد $current/$total: $fileName';
-  }
+  String get billingSupplyDateLabel => 'تاريخ التوريد';
 
   @override
-  String importInstalledBreakdown(int split, int window, int freestanding) {
-    return 'التركيب S/W/F: $split/$window/$freestanding';
-  }
+  String get billingTaxableAmount => 'المبلغ الخاضع للضريبة';
 
   @override
-  String importUninstallBreakdown(
-    int split,
-    int window,
-    int freestanding,
-    int old,
-  ) {
-    return 'الفك S/W/F/O: $split/$window/$freestanding/$old';
-  }
+  String get billingTitle => 'الفوترة';
 
   @override
-  String get importSheetRowLimitExceeded =>
-      'تم تجاوز حد الصفوف؛ تمت معالجة أول 5000 صف فقط.';
+  String get billingVatAmount => 'ضريبة القيمة المضافة';
 
   @override
-  String get importTargetTechnician => 'الفني المستهدف';
+  String get billingVatNumber => 'الرقم الضريبي';
 
   @override
-  String get importTargetTechnicianRequired =>
-      'اختر الفني الذي يجب أن تُنسب إليه البيانات التاريخية المستوردة.';
+  String get billingVatProfileBody =>
+      'تتطلب الفواتير الضريبية والمبسطة رقمًا ضريبيًا صحيحًا في ملف الفوترة قبل الإصدار.';
 
   @override
-  String get importTechnicianKeyword => 'مرشح الفني المصدر';
+  String get billingWalkInCustomer => 'عميل عابر';
 
   @override
-  String get importTechnicianKeywordHint =>
-      'مثال: الاسم أو البريد الإلكتروني أو uid';
+  String get bracketLabel => 'الحامل';
 
   @override
-  String get importTechnicianKeywordHelp =>
-      'سيتم استيراد الصفوف التي يطابق فيها اسم الفني أو بريده أو معرّفه هذا النص فقط.';
+  String get brackets => 'الحوامل';
 
   @override
-  String get importKeywordRequired =>
-      'يرجى تصفية كلمة مفتاح الفني لمنع التحميل الضخم العرضي.';
+  String get call => 'اتصال';
 
   @override
-  String get importBundledTemplates => 'استيراد القوالب التاريخية المضمنة';
+  String get cancel => 'إلغاء';
 
   @override
-  String get importBundledTemplatesMissing =>
-      'لم يتم العثور على قوالب تاريخية مضمنة داخل حزمة التطبيق.';
+  String get cancelled => 'ملغى';
 
   @override
-  String get dangerZone => 'منطقة الخطر';
+  String get capsLockWarning =>
+      'مفتاح Caps Lock مفعّل. كلمات المرور حساسة لحالة الأحرف.';
 
   @override
-  String get flushDatabase => 'مسح قاعدة البيانات';
+  String get cassette => 'كاسيت';
 
   @override
-  String get flushDatabaseSubtitle =>
-      'إعادة تعيين جميع البيانات إلى حالة نظيفة';
-
-  @override
-  String get normalizeStoredInvoices => 'توحيد الفواتير القديمة';
-
-  @override
-  String get normalizeStoredInvoicesSubtitle =>
-      'إزالة بادئات الشركات المخزنة من أرقام الفواتير وإعادة بناء سجلات الفواتير دون مسح كامل.';
-
-  @override
-  String get normalizeStoredInvoicesDescription =>
-      'هذا ترحيل لمرة واحدة يعيد كتابة أرقام فواتير الوظائف المخزنة، ويحدّث مفاتيح المجموعات المشتركة، ويعيد بناء مطالبات الفواتير دون حذف البيانات التشغيلية.';
-
-  @override
-  String get normalizeStoredInvoicesAction => 'تشغيل الترحيل';
-
-  @override
-  String normalizeStoredInvoicesSuccess(int jobs, int conflicts) {
-    return 'اكتمل ترحيل الفواتير. تم تحديث $jobs وظيفة وتم وضع علامة على $conflicts مجموعات فواتير متعارضة.';
-  }
-
-  @override
-  String get flushScope => 'نطاق التفريغ';
-
-  @override
-  String get flushAllData => 'كل البيانات';
-
-  @override
-  String get flushOnlySelectedTechnician =>
-      'سيتم تفريغ بيانات الفني المحدد فقط (الأعمال والدخول/الخروج).';
-
-  @override
-  String get flushStep1Title => 'الخطوة 1 من 2 — تأكيد النية';
-
-  @override
-  String get flushStep2Title => 'الخطوة 2 من 2 — التأكيد النهائي';
-
-  @override
-  String get flushWarningIntro => 'أنت على وشك حذف البيانات التالية نهائياً:';
-
-  @override
-  String get flushItemJobs => 'جميع سجلات الأعمال';
-
-  @override
-  String get flushItemExpenses => 'جميع سجلات المصروفات والإيرادات';
-
-  @override
-  String get flushItemCompanies => 'جميع سجلات الشركات';
-
-  @override
-  String get flushItemUsers => 'جميع حسابات المستخدمين غير المسؤولين';
-
-  @override
-  String get flushItemUsersOptional =>
-      'حسابات المستخدمين غير المسؤولين (اختياري)';
-
-  @override
-  String get flushAdminKept => 'سيتم الحفاظ على حسابات المسؤولين.';
-
-  @override
-  String flushProceedIn(int seconds) {
-    return 'المتابعة خلال $secondsث';
-  }
-
-  @override
-  String get flushProceed => 'المتابعة إلى الخطوة 2';
-
-  @override
-  String get flushEnterPassword => 'أدخل كلمة مرور المسؤول للتأكيد';
-
-  @override
-  String flushConfirmIn(int seconds) {
-    return 'التأكيد خلال $secondsث';
-  }
-
-  @override
-  String get flushConfirm => 'مسح قاعدة البيانات';
-
-  @override
-  String get flushInProgress => 'جارٍ مسح قاعدة البيانات…';
-
-  @override
-  String get flushDeleteUsersOption => 'احذف أيضاً حسابات الفنيين/المستخدمين';
-
-  @override
-  String get flushDeleteUsersHelp =>
-      'عند التفعيل، سيتم حذف جميع مستندات المستخدمين غير المسؤولين نهائياً.';
-
-  @override
-  String get flushDeleteUsersEnabledWarning =>
-      'حذف المستخدمين مفعّل. سيتم حذف جميع سجلات الفنيين وبقية المستخدمين غير المسؤولين نهائياً أثناء هذا المسح.';
-
-  @override
-  String get flushSuccess => 'تم مسح قاعدة البيانات. جاهز للبدء من جديد.';
-
-  @override
-  String get flushFailed => 'فشل المسح. تحقق من الاتصال وحاول مرة أخرى.';
-
-  @override
-  String get flushRequiresInternetMessage =>
-      'يلزم اتصال مباشر بالإنترنت للتحقق من كلمة مرور المسؤول ومسح البيانات بأمان.';
-
-  @override
-  String get flushPhaseVerifyingPassword =>
-      'جارٍ التحقق من كلمة مرور المسؤول...';
-
-  @override
-  String get flushPhaseCheckingConnection =>
-      'جارٍ التحقق من الاتصال المباشر...';
-
-  @override
-  String get flushPhaseScanningData => 'جارٍ فحص السجلات المتأثرة...';
-
-  @override
-  String get flushPhaseDeletingOperationalData =>
-      'جارٍ حذف الوظائف والسجلات التشغيلية...';
-
-  @override
-  String get flushPhaseDeletingDerivedData =>
-      'جارٍ حذف المجاميع المشتركة ودفاتر الفواتير...';
-
-  @override
-  String get flushPhaseDeletingCompanies => 'جارٍ حذف الشركات...';
-
-  @override
-  String get flushPhaseArchivingUsers =>
-      'جارٍ أرشفة المستخدمين غير المسؤولين...';
-
-  @override
-  String get flushPhaseRebuildingDerivedData =>
-      'جارٍ إعادة بناء دفاتر الفواتير والإجماليات المشتركة...';
-
-  @override
-  String get flushPhaseClearingLocalCache =>
-      'جارٍ جدولة إعادة ضبط التخزين المحلي...';
-
-  @override
-  String get flushPhaseRefreshingAppData => 'جارٍ تحديث بيانات التطبيق...';
-
-  @override
-  String flushProgressStep(int current, int total) {
-    return 'الخطوة $current من $total';
-  }
-
-  @override
-  String get flushWrongPassword => 'كلمة المرور غير صحيحة. حاول مرة أخرى.';
-
-  @override
-  String get currentBuild => 'رقم البناء الحالي';
-
-  @override
-  String get updateRequiredTitle => 'التحديث مطلوب';
-
-  @override
-  String updateRequiredBody(int build) {
-    return 'إصدار التطبيق لديك ($build) لم يعد مدعوماً. يرجى تثبيت أحدث APK للمتابعة.';
-  }
-
-  @override
-  String get updateRequiredLoading => 'جارٍ التحقق من إصدار التطبيق...';
-
-  @override
-  String get iUpdatedRefresh => 'تم التحديث - إعادة تحقق';
-
-  @override
-  String get catSplitAc => 'مكيف سبليت';
-
-  @override
-  String get catWindowAc => 'مكيف نافذة';
-
-  @override
-  String get catFreestandingAc => 'مكيف قائم';
+  String get catBreadRoti => 'خبز';
 
   @override
   String get catCassetteAc => 'مكيف كاسيت';
 
   @override
-  String get catUninstallOldAc => 'إزالة (مكيف قديم)';
+  String get catChicken => 'دجاج';
+
+  @override
+  String get catCookingOil => 'زيت طبخ';
+
+  @override
+  String get catDuctAc => 'مكيف مخفي (دكت)';
 
   @override
   String get catFood => 'طعام';
 
   @override
-  String get catPetrol => 'بنزين';
-
-  @override
-  String get catPipes => 'أنابيب';
-
-  @override
-  String get catTools => 'أدوات';
-
-  @override
-  String get catTape => 'شريط لاصق';
-
-  @override
-  String get catInsulation => 'عزل';
+  String get catFreestandingAc => 'مكيف قائم';
 
   @override
   String get catGas => 'غاز';
 
   @override
-  String get catOtherConsumables => 'مستهلكات أخرى';
-
-  @override
   String get catHouseRent => 'إيجار المنزل';
-
-  @override
-  String get catOther => 'أخرى';
 
   @override
   String get catInstalledBracket => 'تركيب حامل';
@@ -1548,10 +514,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catInstalledExtraPipe => 'تركيب أنبوب إضافي';
 
   @override
-  String get catOldAcRemoval => 'إزالة مكيف قديم';
+  String get catInsulation => 'عزل';
+
+  @override
+  String get catMeat => 'لحم';
+
+  @override
+  String get catMilk => 'حليب';
 
   @override
   String get catOldAcInstallation => 'تركيب مكيف قديم';
+
+  @override
+  String get catOldAcRemoval => 'إزالة مكيف قديم';
+
+  @override
+  String get catOther => 'أخرى';
+
+  @override
+  String get catOtherConsumables => 'مستهلكات أخرى';
+
+  @override
+  String get catOtherGroceries => 'مشتريات أخرى';
+
+  @override
+  String get catPetrol => 'بنزين';
+
+  @override
+  String get catPipes => 'أنابيب';
+
+  @override
+  String get catRice => 'أرز';
 
   @override
   String get catSoldOldAc => 'بيع مكيف قديم';
@@ -1560,103 +553,204 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catSoldScrap => 'بيع خردة';
 
   @override
-  String get catBreadRoti => 'خبز';
+  String get catSpices => 'بهارات';
 
   @override
-  String get catMeat => 'لحم';
-
-  @override
-  String get catChicken => 'دجاج';
-
-  @override
-  String get catTea => 'شاي';
+  String get catSplitAc => 'مكيف سبليت';
 
   @override
   String get catSugar => 'سكر';
 
   @override
-  String get catRice => 'أرز';
+  String get catTape => 'شريط لاصق';
+
+  @override
+  String get catTea => 'شاي';
+
+  @override
+  String get catTools => 'أدوات';
+
+  @override
+  String get catUninstallOldAc => 'إزالة (مكيف قديم)';
 
   @override
   String get catVegetables => 'خضروات';
 
   @override
-  String get catCookingOil => 'زيت طبخ';
+  String get catWindowAc => 'مكيف نافذة';
 
   @override
-  String get catMilk => 'حليب';
-
-  @override
-  String get catSpices => 'بهارات';
-
-  @override
-  String get catOtherGroceries => 'مشتريات أخرى';
-
-  @override
-  String get passwordResetConfirmTitle => 'إعادة تعيين كلمة المرور؟';
-
-  @override
-  String passwordResetConfirmBody(String email) {
-    return 'سيتم إرسال رابط إعادة التعيين إلى $email. متابعة؟';
-  }
-
-  @override
-  String get passwordResetEmailSentTitle => 'تم إرسال البريد الإلكتروني';
-
-  @override
-  String passwordResetEmailSentBody(String email) {
-    return 'تم إرسال رابط إعادة التعيين إلى $email.\n\nيرجى التحقق من صندوق الوارد. إذا لم تجده خلال بضع دقائق، تحقق من مجلد البريد العشوائي.\n\nينتهي صلاحية الرابط خلال ساعة واحدة.';
-  }
-
-  @override
-  String get passwordResetNetworkError =>
-      'لا يوجد اتصال بالإنترنت. يرجى الاتصال والمحاولة مرة أخرى.';
-
-  @override
-  String get passwordResetRateLimit =>
-      'طلبات إعادة تعيين كثيرة جداً. يرجى الانتظار بضع دقائق والمحاولة مرة أخرى.';
-
-  @override
-  String get capsLockWarning =>
-      'مفتاح Caps Lock مفعّل. كلمات المرور حساسة لحالة الأحرف.';
-
-  @override
-  String get passwordManagerHint =>
-      'يمكن للمتصفح أو الجهاز حفظ كلمة المرور هذه بعد تسجيل الدخول.';
-
-  @override
-  String get send => 'إرسال';
-
-  @override
-  String get changeEmail => 'تغيير البريد الإلكتروني';
+  String get category => 'الفئة';
 
   @override
   String get changePassword => 'تغيير كلمة المرور';
 
   @override
-  String get currentPassword => 'كلمة المرور الحالية';
+  String get clearFilters => 'مسح الفلاتر';
 
   @override
-  String get newPassword => 'كلمة المرور الجديدة';
+  String get client => 'عميل';
 
   @override
-  String get confirmNewPassword => 'تأكيد كلمة المرور الجديدة';
+  String get clientContact => 'اتصال العميل';
 
   @override
-  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين.';
+  String get clientName => 'اسم العميل';
 
   @override
-  String get emailUpdated => 'تم تحديث البريد الإلكتروني بنجاح.';
+  String get clientPhone => 'رقم هاتف العميل';
 
   @override
-  String get emailChangeVerificationSent =>
-      'تم إرسال رسالة تحقق. افتح بريدك لتأكيد البريد الإلكتروني الجديد.';
+  String get closed => 'مغلق';
 
   @override
-  String get passwordUpdated => 'تم تحديث كلمة المرور بنجاح.';
+  String get companies => 'الشركات';
+
+  @override
+  String get companiesDayInvalid => 'أدخل يوماً من 1 إلى 31';
+
+  @override
+  String get companiesEmpty => 'لا توجد شركات بعد';
+
+  @override
+  String get companiesEmptyHint => 'أضف الشركات التي تقوم بالتركيب لفواتيرها.';
+
+  @override
+  String get companiesNameRequired => 'أدخل اسم الشركة';
+
+  @override
+  String get companiesNoMatch => 'لا توجد شركات مطابقة لبحثك';
+
+  @override
+  String get company => 'الشركة';
+
+  @override
+  String get companyActivated => 'تم تفعيل الشركة';
+
+  @override
+  String get companyCreated => 'تم إنشاء الشركة بنجاح!';
+
+  @override
+  String get companyDeactivated => 'تم تعطيل الشركة';
+
+  @override
+  String get companyFieldLoadError => 'تعذّر تحميل الشركات';
+
+  @override
+  String get companyLogo => 'شعار الشركة';
+
+  @override
+  String get companyName => 'اسم الشركة';
+
+  @override
+  String get companyUpdated => 'تم تحديث الشركة بنجاح!';
+
+  @override
+  String get completed => 'مكتمل';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get contactLabel => 'الاتصال';
+
+  @override
+  String get copyDetails => 'نسخ التفاصيل';
+
+  @override
+  String get couldNotExport =>
+      'تعذر إنشاء ملف التصدير. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get currentBuild => 'رقم البناء الحالي';
+
+  @override
+  String get dangerZone => 'منطقة الخطر';
+
+  @override
+  String get dashboard => 'لوحة التحكم';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get deactivate => 'تعطيل';
+
+  @override
+  String get december => 'ديسمبر';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get deleteInstallRecord => 'حذف سجل التركيب؟';
+
+  @override
+  String get deleteWarning => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get deliveryCharge => 'رسوم التوصيل';
+
+  @override
+  String get deliveryLabel => 'التوصيل';
+
+  @override
+  String get detailsCopied => 'تم نسخ تفاصيل العمل.';
+
+  @override
+  String get discardChangesMessage =>
+      'لديك تغييرات غير محفوظة. هل تريد مغادرة هذه الصفحة وفقدانها؟';
+
+  @override
+  String get discardChangesTitle => 'هل تريد تجاهل التغييرات؟';
+
+  @override
+  String get earned => 'دخول';
+
+  @override
+  String get earningsBreakdown => 'تفصيل الإيرادات';
+
+  @override
+  String get earningsIn => 'الإيرادات (دخول)';
+
+  @override
+  String get editCompany => 'تعديل شركة';
 
   @override
   String get editEntry => 'تعديل الإدخال';
+
+  @override
+  String get editJob => 'تعديل المهمة';
+
+  @override
+  String get editTechnician => 'تعديل فني';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get enterAmount => 'أدخل مبلغاً.';
+
+  @override
+  String get enterEmail => 'يرجى إدخال بريدك الإلكتروني';
+
+  @override
+  String get enterPassword => 'يرجى إدخال كلمة المرور';
+
+  @override
+  String get enterValidAmount => 'أدخل مبلغاً موجباً صالحاً.';
+
+  @override
+  String get enterValidEmail => 'يرجى إدخال بريد إلكتروني صالح';
+
+  @override
+  String get enterValidQuantity => 'أدخل كمية صحيحة.';
 
   @override
   String get entriesSaved => 'تم حفظ الإدخالات بنجاح.';
@@ -1668,236 +762,469 @@ class AppLocalizationsAr extends AppLocalizations {
   String get entryUpdated => 'تم تحديث الإدخال بنجاح.';
 
   @override
-  String get selectPdfDateRange => 'حدد نطاق تاريخ PDF';
+  String get expenseNote => 'ملاحظة المصروف';
 
   @override
-  String get pdfDateRangeMonthOnly =>
-      'يرجى اختيار نطاق تاريخ ضمن الشهر المحدد.';
+  String get expenses => 'المصروفات';
 
   @override
-  String get exportTodayCompanyInvoices => 'تصدير فواتير الشركات لليوم';
+  String get expensesBreakdown => 'تفصيل المصروفات';
 
   @override
-  String get noInvoicesToday => 'لا توجد فواتير لليوم.';
+  String get expensesOut => 'المصروفات (خروج)';
 
   @override
-  String get couldNotOpenSummary => 'تعذر فتح شاشة الملخص. حاول مرة أخرى.';
+  String get export => 'تصدير';
 
   @override
-  String get userDataLoading => 'يرجى الانتظار — جارٍ تحميل ملفك الشخصي...';
+  String get exportExcel => 'تصدير إلى Excel';
 
   @override
-  String get couldNotSubmitJob =>
-      'تعذر الإرسال. يرجى تسجيل الخروج وإعادة تسجيل الدخول.';
+  String get exportFailed => 'تعذر إنشاء ملف التصدير. حاول مرة أخرى.';
 
   @override
-  String get loadingFailed => 'فشل التحميل. يرجى المحاولة مرة أخرى.';
+  String get exportPdf => 'تصدير PDF';
 
   @override
-  String get invoiceSopTitle => 'تدفق إجراءات الفاتورة';
+  String get exportToExcel => 'تصدير إلى Excel';
 
   @override
-  String get excelStyleEntry => 'إدخال بنمط إكسل';
+  String get exportToPdf => 'تصدير إلى PDF';
 
   @override
-  String get descriptionLabel => 'الوصف';
+  String get february => 'فبراير';
 
   @override
-  String get invoiceSopStep1 => '1) اختر التاريخ والشركة';
-
-  @override
-  String get invoiceSopStep2 => '2) أدخل الفاتورة والعميل والتواصل';
-
-  @override
-  String get invoiceSopStep3 => '3) أضف وحدات التكييف والرسوم الاختيارية';
-
-  @override
-  String get invoiceSopStep4 => '4) أرسل لاعتماد المسؤول';
-
-  @override
-  String get jobsDetailsReport => 'تقرير تفاصيل الوظائف';
-
-  @override
-  String get earningsReport => 'تقرير الأرباح';
-
-  @override
-  String get expensesDetailedReport => 'تقرير النفقات (العمل والمنزل)';
-
-  @override
-  String get exportJobsAsExcel => 'تصدير الوظائف إلى Excel';
-
-  @override
-  String get exportJobsAsPdf => 'تصدير الوظائف إلى PDF';
-
-  @override
-  String get exportEarningsAsExcel => 'تصدير الأرباح إلى Excel';
-
-  @override
-  String get exportEarningsAsPdf => 'تصدير الأرباح إلى PDF';
-
-  @override
-  String get exportExpensesAsExcel => 'تصدير النفقات إلى Excel';
-
-  @override
-  String get exportExpensesAsPdf => 'تصدير النفقات إلى PDF';
-
-  @override
-  String get selectReportType => 'اختر نوع التقرير';
-
-  @override
-  String get jobsReportTitle => 'تقرير الوظائف';
-
-  @override
-  String get earningsReportTitle => 'تقرير الأرباح';
-
-  @override
-  String get expensesReportTitle => 'تقرير النفقات';
-
-  @override
-  String get todayEarned => 'أرباح اليوم';
-
-  @override
-  String get monthEarned => 'أرباح الشهر';
-
-  @override
-  String get todayWorkExpenses => 'نفقات العمل اليوم';
-
-  @override
-  String get todayHomeExpenses => 'نفقات المنزل اليوم';
-
-  @override
-  String get todayTotalExpenses => 'إجمالي النفقات اليوم';
-
-  @override
-  String get monthWorkExpenses => 'نفقات العمل الشهرية';
-
-  @override
-  String get monthHomeExpenses => 'نفقات المنزل الشهرية';
-
-  @override
-  String get monthTotalExpenses => 'إجمالي النفقات الشهرية';
-
-  @override
-  String get workExpensesLabel => 'نفقات العمل';
-
-  @override
-  String get homeExpensesLabel => 'نفقات المنزل';
-
-  @override
-  String get bracketLabel => 'الحامل';
-
-  @override
-  String get deliveryLabel => 'التوصيل';
-
-  @override
-  String get acUnitsLabel => 'وحدات التكييف';
-
-  @override
-  String get unitQty => 'الكمية';
-
-  @override
-  String get dateLabel => 'التاريخ';
-
-  @override
-  String get invoiceLabel => 'الفاتورة';
-
-  @override
-  String get technicianLabel => 'الفني';
-
-  @override
-  String get technicianUidLabel => 'معرّف الفني';
-
-  @override
-  String get approverUidLabel => 'معرّف الموافق';
-
-  @override
-  String get sharedGroup => 'مجموعة التركيب المشترك';
-
-  @override
-  String get approvedSharedInstalls => 'التركيبات المشتركة الموافق عليها';
-
-  @override
-  String get contactLabel => 'الاتصال';
-
-  @override
-  String get statusLabel => 'الحالة';
-
-  @override
-  String get notesLabel => 'الملاحظات';
-
-  @override
-  String get amountLabel => 'المبلغ';
-
-  @override
-  String get categoryLabel => 'الفئة';
-
-  @override
-  String get itemLabel => 'البند';
-
-  @override
-  String get totalLabel => 'الإجمالي';
-
-  @override
-  String get noEarnings => 'لا توجد أرباح';
-
-  @override
-  String get noWorkExpenses => 'لا توجد نفقات عمل';
-
-  @override
-  String get noHomeExpenses => 'لا توجد نفقات منزل';
-
-  @override
-  String get generateReports => 'إنشاء التقارير';
-
-  @override
-  String get acInstallations => 'تركيبات التكييف';
-
-  @override
-  String get logAcInstallations => 'تسجيل تركيبات التكييف';
-
-  @override
-  String get noInstallationsToday => 'لا توجد تركيبات مسجلة اليوم';
-
-  @override
-  String get noManualInstallLogsToday =>
-      'لم تتم إضافة أي سجلات تركيب يدوي اليوم.';
-
-  @override
-  String get manualInstallLogDescription =>
-      'تعرض هذه الشاشة سجلات التركيب اليدوية فقط. يتم احتساب أعمال الفواتير والتركيبات المشتركة بشكل منفصل في الأعلى.';
-
-  @override
-  String get jobInstallationsToday => 'أعمال التركيب اليوم';
-
-  @override
-  String get manualLogsToday => 'السجلات اليدوية اليوم';
-
-  @override
-  String get entryDetails => 'تفاصيل القيد';
-
-  @override
-  String get totalOnInvoice => 'إجمالي في الفاتورة';
-
-  @override
-  String get myShare => 'حصتي';
-
-  @override
-  String get splitAcLabel => 'مكيف سبليت';
-
-  @override
-  String get windowAcLabel => 'مكيف شباك';
+  String get filter => 'تصفية';
 
   @override
   String get freestandingAcLabel => 'مكيف حر';
 
   @override
+  String get from => 'من';
+
+  @override
+  String get history => 'السجل';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get homeExpenses => 'مصروفات المنزل';
+
+  @override
+  String get imageStorageInvalidImage =>
+      'تنسيق الصورة غير مدعوم. اختر PNG أو JPEG أو صورة نقطية أخرى مدعومة.';
+
+  @override
+  String get imageStorageProcessing => 'جارٍ تحسين الصورة ورفعها...';
+
+  @override
+  String get importBack => 'رجوع';
+
+  @override
+  String importBatchLabel(String id) {
+    return 'الدفعة $id';
+  }
+
+  @override
+  String get importBatchRolledBack => 'تم التراجع';
+
+  @override
+  String importBudgetChecked(String checked) {
+    return 'تم فحص $checked رقم فاتورة بحثًا عن التكرار.';
+  }
+
+  @override
+  String importBudgetLarge(int count) {
+    return 'سيستخدم هذا الاستيراد حوالي $count عملية كتابة. الاستيراد الكبير يستهلك جزءًا كبيرًا من الحد اليومي المشترك؛ فكّر في تقسيم الملف على عدة أيام.';
+  }
+
+  @override
+  String get importBudgetLargeTitle => 'استيراد كبير';
+
+  @override
+  String importBudgetOk(int count) {
+    return 'سيستخدم هذا الاستيراد حوالي $count عملية كتابة.';
+  }
+
+  @override
+  String importBudgetUnchecked(int count) {
+    return 'لم يتم فحص $count رقم فاتورة بحثًا عن التكرار؛ وأي رقم موجود بالفعل سيتم تخطيه أثناء الاستيراد.';
+  }
+
+  @override
+  String get importCommitCancel => 'إيقاف الاستيراد';
+
+  @override
+  String importCommitCancelled(int count) {
+    return 'تم إيقاف الاستيراد. تم استيراد $count عملًا ويمكن التراجع عنها.';
+  }
+
+  @override
+  String importCommitCapReached(int count) {
+    return 'تم بلوغ حد الدفعة. بقي $count صفًا؛ استوردها كدفعة جديدة.';
+  }
+
+  @override
+  String importCommitDone(int count) {
+    return 'تم استيراد $count عملًا';
+  }
+
+  @override
+  String importCommitProgress(String done, int total) {
+    return 'تم استيراد $done من $total';
+  }
+
+  @override
+  String get importCommitResume => 'متابعة الاستيراد';
+
+  @override
+  String importCommitSkippedDuplicates(int count) {
+    return 'تم تخطي $count لأن الفاتورة موجودة بالفعل';
+  }
+
+  @override
+  String get importData => 'استيراد البيانات';
+
+  @override
+  String get importFieldAddress => 'العنوان';
+
+  @override
+  String get importFieldBracketCount => 'عدد الحوامل';
+
+  @override
+  String get importFieldCassetteUnits => 'وحدات كاسيت';
+
+  @override
+  String get importFieldClientContact => 'هاتف العميل';
+
+  @override
+  String get importFieldClientName => 'اسم العميل';
+
+  @override
+  String get importFieldCompanyName => 'اسم الشركة';
+
+  @override
+  String get importFieldDate => 'التاريخ';
+
+  @override
+  String get importFieldDeliveryAmount => 'مبلغ التوصيل';
+
+  @override
+  String get importFieldExpenses => 'المصاريف';
+
+  @override
+  String get importFieldFreestandingUnits => 'وحدات دولابي';
+
+  @override
+  String get importFieldInvoiceNumber => 'رقم الفاتورة';
+
+  @override
+  String get importFieldNote => 'ملاحظة';
+
+  @override
+  String get importFieldPaidAt => 'تاريخ الدفع';
+
+  @override
+  String get importFieldPaymentStatus => 'حالة الدفع';
+
+  @override
+  String get importFieldSplitUnits => 'وحدات سبليت';
+
+  @override
+  String get importFieldStatus => 'حالة العمل';
+
+  @override
+  String get importFieldTechnicianName => 'اسم الفني';
+
+  @override
+  String get importFieldTechnicianPhone => 'هاتف الفني';
+
+  @override
+  String get importFieldTotalUnits => 'إجمالي الوحدات';
+
+  @override
+  String get importFieldUninstallUnits => 'وحدات فك';
+
+  @override
+  String get importFieldWindowUnits => 'وحدات شباك';
+
+  @override
+  String get importFileTooLarge => 'هذه الورقة أكبر من أن يتم استيرادها.';
+
+  @override
+  String get importIgnoreColumn => 'تجاهل هذا العمود';
+
+  @override
+  String get importIssuesTitle => 'صفوف تحتاج إلى مراجعة';
+
+  @override
+  String get importMapIssueClientNameUnmapped =>
+      'لا يوجد عمود لاسم العميل؛ الصفوف بدون اسم عميل لا يمكن استيرادها';
+
+  @override
+  String importMapIssueDuplicateField(String field) {
+    return '$field مرتبط بأكثر من عمود';
+  }
+
+  @override
+  String importMapIssueMissingRequired(String field) {
+    return 'لا يوجد عمود مرتبط بـ $field';
+  }
+
+  @override
+  String get importMapIssueMissingUnits =>
+      'اربط عمودًا واحدًا على الأقل لوحدات المكيفات';
+
+  @override
+  String get importMappingHint =>
+      'طابق كل عمود في الجدول مع حقل العمل. رقم الفاتورة والتاريخ وعمود واحد على الأقل للوحدات مطلوبة.';
+
+  @override
+  String importMoreIssues(int count) {
+    return '+$count صفوف أخرى';
+  }
+
+  @override
+  String get importNext => 'التالي';
+
+  @override
+  String get importNothingToImport =>
+      'لا يمكن استيراد أي شيء من هذا الملف. صحح الصفوف أدناه وحاول مرة أخرى.';
+
+  @override
+  String importPresetApplied(String name) {
+    return 'تم تطبيق التخطيط المحفوظ \"$name\"';
+  }
+
+  @override
+  String get importPresetNameLabel => 'اسم التخطيط';
+
+  @override
+  String get importRecentEmpty => 'لا توجد عمليات استيراد بعد';
+
+  @override
+  String get importRecentTitle => 'عمليات الاستيراد الأخيرة';
+
+  @override
+  String get importReplaceFile => 'اختيار ملف آخر';
+
+  @override
+  String get importResolutionConfirmCreate => 'إنشاء هذا الفني';
+
+  @override
+  String importResolutionRows(int count) {
+    return '$count صفوف';
+  }
+
+  @override
+  String get importResolutionUnassigned => 'استيراد بدون فني';
+
+  @override
+  String get importResolutionUseExisting => 'استخدام فني موجود';
+
+  @override
+  String get importRollbackAction => 'تراجع';
+
+  @override
+  String importRollbackConfirm(int count) {
+    return 'حذف $count عملًا أُنشئت بهذا الاستيراد؟ لا يمكن التراجع عن هذا الإجراء.';
+  }
+
+  @override
+  String get importRollbackDone => 'تم التراجع عن الاستيراد';
+
+  @override
+  String get importRowIssueHijriDate =>
+      'التواريخ الهجرية غير مدعومة؛ استخدم التاريخ الميلادي';
+
+  @override
+  String get importRowIssueInvalidDate => 'تعذرت قراءة التاريخ';
+
+  @override
+  String get importRowIssueInvalidNumber => 'تعذرت قراءة أحد الأرقام';
+
+  @override
+  String get importRowIssueInvalidPhone =>
+      'رقم الهاتف ليس رقم جوال باكستانيًا/سعوديًا صالحًا';
+
+  @override
+  String get importRowIssueMissingDate => 'التاريخ مفقود';
+
+  @override
+  String get importRowIssueUnknownPaymentStatus => 'تعذر التعرف على نص الدفع';
+
+  @override
+  String get importRowIssueUnknownStatus => 'تعذر التعرف على نص الحالة';
+
+  @override
+  String importRowNumber(int row) {
+    return 'الصف $row';
+  }
+
+  @override
+  String importRowsWillImport(int count) {
+    return 'سيتم استيراد $count صفًا';
+  }
+
+  @override
+  String get importSavePreset => 'تذكر هذا التخطيط لهذه الشركة';
+
+  @override
+  String get importScanningFile => 'جارٍ فحص الملف…';
+
+  @override
+  String get importSheetLabel => 'ورقة العمل';
+
+  @override
+  String importSheetRowCount(int count) {
+    return '$count صف بيانات';
+  }
+
+  @override
+  String get importSourceHint =>
+      'اختر الشركة التي يخصها هذا الملف، ثم ارفع ملف الإكسل الخاص بها.';
+
+  @override
+  String get importStagedDateMissing =>
+      'لا يوجد تاريخ؛ سيتم استخدام تاريخ اليوم';
+
+  @override
+  String get importStagedDuplicateExisting =>
+      'هذه الفاتورة موجودة بالفعل لهذه الشركة';
+
+  @override
+  String importStagedDuplicateInFile(String row) {
+    return 'تكرر رقم الفاتورة في الصف $row؛ سيتم استيراد الأول فقط';
+  }
+
+  @override
+  String get importStagedMissingClient => 'اسم العميل مفقود';
+
+  @override
+  String get importStagedMissingInvoice => 'رقم الفاتورة مفقود';
+
+  @override
+  String get importStagedNoUnits =>
+      'لم يتم العثور على وحدات مكيفات في هذا الصف';
+
+  @override
+  String get importStagedStatusDuplicate => 'مكرر';
+
+  @override
+  String get importStagedStatusInvalid => 'غير صالح';
+
+  @override
+  String get importStagedStatusReady => 'جاهز';
+
+  @override
+  String get importStagedStatusSkipped => 'تم التخطي';
+
+  @override
+  String get importStagedStatusWarning => 'يحتاج مراجعة';
+
+  @override
+  String get importStagedTechnicianAmbiguous =>
+      'عدة فنيين يطابقون هذا الاسم؛ اختر واحدًا';
+
+  @override
+  String get importStagedTechnicianUnmatched => 'الفني غير موجود في قائمتك';
+
+  @override
+  String importStartCommit(int count) {
+    return 'استيراد $count عملًا';
+  }
+
+  @override
+  String get importStartNew => 'بدء استيراد جديد';
+
+  @override
+  String get importStepCommit => 'الاستيراد';
+
+  @override
+  String get importStepMapping => 'الأعمدة';
+
+  @override
+  String get importStepPreview => 'المراجعة';
+
+  @override
+  String get importStepSource => 'الملف';
+
+  @override
+  String get importTechniciansTitle => 'الفنيون في هذا الملف';
+
+  @override
+  String get inEarned => 'دخول (مكتسب)';
+
+  @override
+  String get inOut => 'دخول / خروج';
+
+  @override
+  String get inProgress => 'قيد التنفيذ';
+
+  @override
+  String get inactive => 'غير نشط';
+
+  @override
+  String get installStatsTitle => 'إحصائيات التركيب';
+
+  @override
+  String get installations => 'تركيبات';
+
+  @override
+  String get installationsByType => 'التركيبات حسب النوع';
+
+  @override
   String get installationsLogged => 'تم تسجيل التركيب بنجاح.';
 
   @override
-  String get deleteInstallRecord => 'حذف سجل التركيب؟';
+  String get installsFromJobsTitle => 'مركّب عبر المهام المكتملة';
 
   @override
-  String get unitsLabel => 'وحدات';
+  String installsFromJobsTotal(int count) {
+    return '$count وحدة ضمن المهام المكتملة';
+  }
+
+  @override
+  String get intakeCustomerArea => 'الحي';
+
+  @override
+  String get intakeCustomerCity => 'المدينة';
+
+  @override
+  String get intakeUploadExcel => 'رفع ملف إكسل';
+
+  @override
+  String get invalidEmail => 'بريد إلكتروني غير صالح';
+
+  @override
+  String get invalidPhone => 'أدخل رقم هاتف صحيحاً';
+
+  @override
+  String get invoice => 'فاتورة';
+
+  @override
+  String get invoiceDetails => 'تفاصيل الفاتورة';
+
+  @override
+  String get invoiceLabel => 'الفاتورة';
+
+  @override
+  String get invoiceNumber => 'رقم الفاتورة';
+
+  @override
+  String get invoicePeriod => 'فترة الفاتورة';
+
+  @override
+  String get invoicePeriodEndDay => 'اليوم الأخير لفترة الفاتورة';
+
+  @override
+  String get invoicePeriodHelp =>
+      'استخدم نافذة فوترة مخصصة لهذه الشركة. الافتراضي هو 1–31. بعد إغلاق نهاية الشهر، تبدأ فترة الفوترة التالية تلقائياً من اليوم التالي.';
+
+  @override
+  String get invoicePeriodStartDay => 'اليوم الأول لفترة الفاتورة';
 
   @override
   String invoiceUnitsLabel(int total) {
@@ -1905,579 +1232,1335 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String myShareUnitsLabel(int share) {
-    return 'حصتي: $share وحدات';
+  String get january => 'يناير';
+
+  @override
+  String get jobDetails => 'تفاصيل العمل';
+
+  @override
+  String get jobDetailsAssign => 'إسناد فني';
+
+  @override
+  String jobDetailsAssignmentFrom(String name) {
+    return 'من $name';
   }
 
   @override
-  String get shareMustNotExceedTotal =>
-      'لا يمكن أن تتجاوز حصتي إجمالي الفاتورة.';
+  String get jobDetailsAssignmentHistory => 'سجل الإسناد';
 
   @override
-  String get enterAtLeastOneUnit => 'أدخل كمية وحدة مكيف واحدة على الأقل.';
+  String get jobDetailsCancelBody =>
+      'سيبقى العمل في سجلاتك كملغى، ويمكنك تغيير حالته مرة أخرى لاحقاً.';
 
   @override
-  String get acInstallNote => 'ملاحظة (اختياري)';
+  String get jobDetailsCancelConfirm => 'إلغاء العمل';
 
   @override
-  String get companyLogo => 'شعار الشركة';
+  String get jobDetailsCancelTitle => 'إلغاء هذا العمل؟';
 
   @override
-  String get adminAboutBuiltBy =>
-      'علامة التطبيق: AC Techs. التطوير والصيانة: Aeonis Labs.';
+  String get jobDetailsCreated => 'تاريخ الإنشاء';
 
   @override
-  String get developedByMuhammadImran => 'شريك التسليم: Aeonis Labs';
+  String get jobDetailsEditShares => 'تعديل توزيع الحصص';
 
   @override
-  String get tapToUploadLogo => 'اضغط لتحميل الشعار';
+  String get jobDetailsKeepJob => 'الاحتفاظ بالعمل';
 
   @override
-  String get uploadLogo => 'رفع الشعار';
+  String get jobDetailsNotFoundBody => 'ربما تم حذف هذا العمل.';
 
   @override
-  String get replaceLogo => 'استبدال الشعار';
+  String get jobDetailsNotFoundTitle => 'العمل غير موجود';
+
+  @override
+  String get jobDetailsPartialTitle => 'وضع علامة كجزئي';
+
+  @override
+  String get jobDetailsPendingReasonLabel => 'سبب عدم الإكمال';
+
+  @override
+  String get jobDetailsReasonLabel => 'السبب (اختياري)';
+
+  @override
+  String get jobDetailsReassign => 'إعادة إسناد الفني';
+
+  @override
+  String get jobDetailsReassigned => 'تم تحديث الفني';
+
+  @override
+  String get jobDetailsShareWork => 'التقسيم بين الفنيين';
+
+  @override
+  String get jobDetailsShares => 'حصص الفنيين';
+
+  @override
+  String get jobDetailsSharesDuplicate => 'هذا الفني مضاف بالفعل في التوزيع.';
+
+  @override
+  String get jobDetailsSharesMismatchHint => 'وزّع جميع الوحدات قبل الحفظ.';
+
+  @override
+  String get jobDetailsSharesRemaining => 'المتبقي';
+
+  @override
+  String get jobDetailsSharesSoloHint =>
+      'أزل جميع الفنيين ليبقى العمل كاملاً مع الفني المعيّن.';
+
+  @override
+  String get jobDetailsSharesUpdated => 'تم تحديث توزيع الحصص';
+
+  @override
+  String get jobDetailsStatusUpdated => 'تم تحديث الحالة';
+
+  @override
+  String get jobDetailsTimeline => 'الخط الزمني';
+
+  @override
+  String jobDetailsUnitsPendingInvalid(int max) {
+    return 'أدخل رقماً بين 1 و $max';
+  }
+
+  @override
+  String get jobDetailsUnitsPendingLabel => 'الوحدات المتبقية';
+
+  @override
+  String get jobDetailsUpdated => 'آخر تحديث';
+
+  @override
+  String get jobDetailsVisitFollowup => 'زيارة متابعة';
+
+  @override
+  String get jobDetailsVisitInstall => 'زيارة تركيب';
+
+  @override
+  String get jobDetailsVisitMaintenance => 'زيارة صيانة';
+
+  @override
+  String get jobHistory => 'سجل الأعمال';
+
+  @override
+  String get jobSaved => 'تمت إضافة الإدخال بنجاح.';
+
+  @override
+  String get jobStatus => 'حالة العمل';
+
+  @override
+  String get jobType => 'نوع المهمة';
+
+  @override
+  String get jobTypeInstallation => 'تركيب';
+
+  @override
+  String get jobTypeMaintenance => 'صيانة';
+
+  @override
+  String get ingestTodayJobs => 'إدخال الأعمال';
+
+  @override
+  String get shellTabIngest => 'إدخال';
+
+  @override
+  String get jobsLoadMore => 'تحميل المزيد من المهام';
+
+  @override
+  String get importFieldDuctUnits => 'وحدات مكيف دكت';
+
+  @override
+  String get importAllocationHint =>
+      'اربط عمود الفني أو حدد التعيينات في المعاينة. تبدأ التركيبات المستوردة بفني واحد؛ افتح المهمة المحفوظة واختر التركيب المشترك لتعيين عدة فنيين.';
+
+  @override
+  String get importTodayDateHint =>
+      'ستُسجل جميع الصفوف لليوم. لا تُستخدم تواريخ الملف السابقة في هذا الوضع.';
+
+  @override
+  String get jobStatusOpen => 'مفتوح';
+
+  @override
+  String get jobStatusPartial => 'جزئي';
+
+  @override
+  String get jobs => 'الأعمال';
+
+  @override
+  String get jobsReport => 'تقرير الأعمال';
+
+  @override
+  String get jobsReportTitle => 'تقرير الوظائف';
+
+  @override
+  String get july => 'يوليو';
+
+  @override
+  String get june => 'يونيو';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get leavePage => 'مغادرة';
+
+  @override
+  String get legalAboutContactBody =>
+      'للأسئلة أو الملاحظات أو الدعم، راسلنا عبر البريد الإلكتروني في أي وقت:';
+
+  @override
+  String get legalAboutCopyright => '© 2026 A3onisLabs. جميع الحقوق محفوظة.';
+
+  @override
+  String get legalAboutLegalSection => 'قانوني';
+
+  @override
+  String get legalAboutProvidedBy => 'مقدَّم من A3onisLabs';
+
+  @override
+  String get legalAboutWhatBody =>
+      'AC Techs مدير مجاني شامل لعمل صيانة مكيفات فردي: تتبّع الأعمال، واحتفظ بقائمة الفنيين، وسجّل فواتير الشركات، وأدر دفتر أموالك الشخصي، وأرسل الفواتير إلى عملائك.';
+
+  @override
+  String get legalAboutWhatTitle => 'ما الذي يقدمه AC Techs';
+
+  @override
+  String get legalDeletionButton => 'فتح إعادة تعيين البيانات';
+
+  @override
+  String get legalDeletionIntro =>
+      'يمكنك في أي وقت حذف حساب AC Techs الخاص بك وكل سجل فيه نهائياً، مباشرة من داخل التطبيق.';
+
+  @override
+  String get legalDeletionNoAccessBody =>
+      'إذا لم تعد قادراً على الوصول إلى حسابك، فأرسل طلب الحذف من بريدك الإلكتروني المسجَّل إلى:';
+
+  @override
+  String get legalDeletionNoAccessTitle => 'لا تستطيع تسجيل الدخول؟';
+
+  @override
+  String get legalDeletionPermanentBody =>
+      'لا يمكن لك أو لنا استعادة البيانات المحذوفة. صدِّر ما تحتاج إليه قبل البدء.';
+
+  @override
+  String get legalDeletionPermanentTitle => 'الحذف نهائي';
+
+  @override
+  String get legalDeletionRemovesBody =>
+      'جميع بياناتك التجارية — الأعمال والفنيون والشركات والفواتير والعملاء وقيود الدفتر والإعدادات — ثم حساب تسجيل الدخول نفسه.';
+
+  @override
+  String get legalDeletionRemovesTitle => 'ما الذي يُحذف';
+
+  @override
+  String get legalDeletionStepsBody =>
+      '1. افتح الإعدادات من تبويب المزيد.\n2. اختر إعادة تعيين البيانات.\n3. اكتب كلمة التأكيد وكلمة المرور.\nيمحو التطبيق كل البيانات أولاً، ثم يحذف الحساب ويسجّل خروجك.';
+
+  @override
+  String get legalDeletionStepsTitle => 'طريقة الحذف داخل التطبيق';
+
+  @override
+  String get legalDeletionTitle => 'حذف الحساب';
+
+  @override
+  String get legalPrivacyAccessBody =>
+      'أنت فقط. تُحفظ بيانات كل حساب في مساحة خاصة به لا يمكن لأي حساب آخر قراءتها، ونحن لا نطّلع على سجلاتك ولا نعدّلها.';
+
+  @override
+  String get legalPrivacyAccessTitle => 'من يمكنه الوصول إليها';
+
+  @override
+  String get legalPrivacyChangesBody =>
+      'إذا تغيّرت هذه السياسة فستظهر النسخة المحدثة هنا بتاريخ جديد. لأي سؤال عن الخصوصية راسلنا عبر البريد الإلكتروني:';
+
+  @override
+  String get legalPrivacyChangesTitle => 'تغييرات السياسة والتواصل';
+
+  @override
+  String get legalPrivacyChildrenBody =>
+      'AC Techs أداة أعمال وليست موجّهة للأطفال دون 13 عاماً.';
+
+  @override
+  String get legalPrivacyChildrenTitle => 'الأطفال';
+
+  @override
+  String get legalPrivacyCollectBody =>
+      'البريد الإلكتروني لحسابك واسمك، إضافة إلى السجلات التجارية التي تدخلها بنفسك: الأعمال، وأسماء الفنيين وأرقام هواتفهم، والشركات، وبيانات التواصل مع العملاء، والفواتير، وقيود دفتر الأموال.';
+
+  @override
+  String get legalPrivacyCollectTitle => 'البيانات التي نجمعها';
+
+  @override
+  String get legalPrivacyCrashBody =>
+      'يرسل التطبيق تقارير الأعطال عبر Firebase Crashlytics لنتمكن من العثور على الأخطاء وإصلاحها. تصف هذه التقارير العطل التقني، لا سجلاتك التجارية.';
+
+  @override
+  String get legalPrivacyCrashTitle => 'تقارير الأعطال';
+
+  @override
+  String get legalPrivacyIntro =>
+      'AC Techs تطبيق مجاني بلا إعلانات تقدمه A3onisLabs. توضح هذه السياسة ما يخزنه التطبيق وكيف تتم حماية هذه البيانات.';
+
+  @override
+  String get legalPrivacyLastUpdated => 'آخر تحديث: 2026-12-08';
+
+  @override
+  String get legalPrivacyNeverBody =>
+      'لا نبيع بياناتك أبداً، ولا نعرض إعلانات، ولا نشارك سجلاتك مع أطراف ثالثة. المعالج الوحيد هو Google Cloud الذي يستضيف البيانات لتشغيل الخدمة.';
+
+  @override
+  String get legalPrivacyNeverTitle => 'ما لا نفعله أبداً';
+
+  @override
+  String get legalPrivacyRetentionBody =>
+      'تبقى بياناتك ما دام حسابك قائماً فقط. وعند حذف الحساب تُزال كلها من أنظمتنا.';
+
+  @override
+  String get legalPrivacyRetentionTitle => 'مدة الاحتفاظ بالبيانات';
+
+  @override
+  String get legalPrivacyRightsBody =>
+      'يمكنك عرض بياناتك وتصديرها وحذفها في أي وقت من داخل التطبيق، بما في ذلك حذف الحساب بالكامل.';
+
+  @override
+  String get legalPrivacyRightsTitle => 'حقوقك';
+
+  @override
+  String get legalPrivacyStorageBody =>
+      'تُخزَّن جميع البيانات على Google Firebase (Cloud Firestore) وتكون مشفَّرة أثناء النقل بين جهازك وخوادم Google.';
+
+  @override
+  String get legalPrivacyStorageTitle => 'أين تُخزَّن بياناتك';
+
+  @override
+  String get location => 'الموقع';
+
+  @override
+  String get logAcInstallations => 'تسجيل تركيبات التكييف';
 
   @override
   String get logoTooLarge =>
       'الشعار كبير جداً. استخدم صورة أصغر للحفاظ على مساحة Firestore نظيفة.';
 
   @override
-  String get removeLogo => 'إزالة الشعار';
+  String get loss => 'خسارة';
 
   @override
-  String get enterValidQuantity => 'أدخل كمية صحيحة.';
-
-  @override
-  String get invoiceSettlements => 'تسويات الفواتير';
+  String get march => 'مارس';
 
   @override
   String get markAsPaid => 'تحديد كمدفوع';
 
   @override
-  String get paymentInbox => 'صندوق تأكيد الدفع';
+  String get may => 'مايو';
 
   @override
-  String get awaitingTechnicianConfirmation => 'بانتظار تأكيد الفني';
-
-  @override
-  String get correctionRequired => 'مطلوب تصحيح';
-
-  @override
-  String get paymentConfirmed => 'تم تأكيد الدفع';
-
-  @override
-  String get paymentMethod => 'طريقة الدفع';
-
-  @override
-  String get paymentDisputed => 'الدفع محل نزاع';
-
-  @override
-  String get paidOn => 'تم الدفع في';
-
-  @override
-  String get confirmPaymentReceived => 'تأكيد استلام الدفع';
-
-  @override
-  String get rejectPayment => 'رفض الدفع';
-
-  @override
-  String get resubmitPayment => 'إعادة إرسال الدفع';
-
-  @override
-  String get settlementAdminNote => 'ملاحظة المشرف للفني';
-
-  @override
-  String get settlementTechnicianComment => 'أضف تعليقاً على الدفع';
-
-  @override
-  String get settlementBatch => 'دفعة التسوية';
-
-  @override
-  String get paymentMarkedForConfirmation =>
-      'تم وضع الدفع بانتظار تأكيد الفني.';
-
-  @override
-  String get paymentConfirmedSuccess => 'تم تأكيد الدفع بنجاح.';
-
-  @override
-  String get paymentRejectedForCorrection =>
-      'تمت إعادة الدفع لجولة تصحيح واحدة.';
-
-  @override
-  String get paymentResubmitted => 'تمت إعادة إرسال الدفع إلى الفني.';
-
-  @override
-  String get selectJobsFirst => 'اختر مهمة واحدة على الأقل أولاً.';
-
-  @override
-  String get selectSameTechnicianJobs => 'اختر مهام الفني نفسه فقط.';
-
-  @override
-  String get selectSingleBatchToResubmit =>
-      'اختر مهام من دفعة تسوية واحدة لإعادة الإرسال.';
-
-  @override
-  String get filterByDateRange => 'تصفية حسب نطاق التاريخ';
-
-  @override
-  String get unpaid => 'غير مدفوع';
-
-  @override
-  String get sharedTeamMembers => 'أعضاء الفريق';
-
-  @override
-  String get addTeamMember => 'إضافة عضو فريق';
-
-  @override
-  String get removeTeamMember => 'إزالة';
-
-  @override
-  String sharedTeamCount(int count) {
-    return 'حجم الفريق: $count';
+  String minChars(int count) {
+    return 'الحد الأدنى $count أحرف';
   }
 
   @override
-  String get notTeamMember =>
-      'أنت لست مدرجاً كعضو في فريق هذه الفاتورة المشتركة. اطلب من الفني الأول الذي قدّم هذه الفاتورة إضافتك إلى الفريق.';
+  String get monthlyInOutReport => 'تقرير الدخل/المصروفات الشهري';
 
   @override
-  String get yourSharedTeams => 'فرقك المشتركة';
-
-  @override
-  String get pendingSharedInstalls => 'تنفيذ مشترك قيد الانتظار';
-
-  @override
-  String get tapToAddYourShare => 'اضغط لإدخال حصتك';
-
-  @override
-  String get addYourShare => 'أضف حصتك';
-
-  @override
-  String get preFilledFromSharedInstall =>
-      'تم تعبئة بيانات الفاتورة مسبقاً من التنفيذ المشترك لفريقك. أدخل حصتك من الوحدات فقط.';
-
-  @override
-  String get teamJobPending => 'في انتظار مساهمتك';
-
-  @override
-  String get teamJobSubmitted => 'تم تقديم مساهمتك';
-
-  @override
-  String get undo => 'تراجع';
-
-  @override
-  String get requestEditJob => 'طلب تعديل';
-
-  @override
-  String get requestEditConfirmTitle => 'طلب تعديل؟';
-
-  @override
-  String get requestEditConfirmBody =>
-      'سيعود هذا العمل إلى قيد الانتظار ويحتاج إلى إعادة موافقة المسؤول قبل التسوية.';
-
-  @override
-  String get jobEditRequested =>
-      'تم تقديم طلب التعديل. في انتظار إعادة موافقة المسؤول.';
-
-  @override
-  String get resubmittedBadge => 'أُعيد تقديمه';
-
-  @override
-  String get genericError => 'حدث خطأ ما. حاول مرة أخرى.';
+  String get monthlyInOutReportDesc =>
+      'نظرة عامة على الأرباح والمصروفات الشهرية';
 
   @override
   String get monthlyStatement => 'كشف شهري';
 
   @override
-  String get viewMonthlyStatement => 'عرض الكشف الشهري';
+  String get monthlySummary => 'الملخص الشهري';
 
   @override
-  String get installStatsTitle => 'إحصائيات التركيب';
+  String get myShare => 'حصتي';
 
   @override
-  String get pendingPaymentReconciliation => 'دفع ومطابقة معلّقة';
+  String nUnits(int count) {
+    return '$count وحدات';
+  }
 
   @override
-  String get paidConfirmed => 'مدفوع ومؤكد';
+  String get name => 'الاسم';
 
   @override
-  String get notYetApproved => 'لم تتم الموافقة بعد';
+  String get nameRequired => 'أدخل اسمك';
 
   @override
-  String get noJobsForMonth => 'لا توجد أعمال مسجلة لهذا الشهر.';
+  String get netProfit => 'صافي الربح';
 
   @override
-  String get brackets => 'الحوامل';
+  String get newJob => 'عمل جديد';
 
   @override
-  String get settledAmount => 'المبلغ المسوّى';
-
-  @override
-  String get closeThisMonth => 'إغلاق هذا الشهر';
-
-  @override
-  String get previousMonth => 'الشهر السابق';
+  String get newPassword => 'كلمة المرور الجديدة';
 
   @override
   String get nextMonth => 'الشهر التالي';
 
   @override
-  String get permanentlyDeleteJob => 'حذف العمل نهائياً';
+  String get noCompany => 'بدون شركة';
 
   @override
-  String get permanentlyDeleteJobConfirm =>
-      'هل تريد حذف هذا العمل نهائياً؟ لا يمكن التراجع عن هذا الإجراء.';
+  String get noDataForPeriod => 'لم يتم العثور على بيانات للفترة المحددة.';
 
   @override
-  String get permanentlyDeleteJobSharedWarning =>
-      'هذا تنفيذ مشترك. لن يتم تعديل الإجماليات تلقائياً. أبلغ المسؤول إذا كانت التصحيحات ضرورية.';
+  String get noEntriesToday => 'لا توجد إدخالات اليوم';
 
   @override
-  String get jobDeletedSuccess => 'تم حذف العمل نهائياً.';
-
-  @override
-  String get reconcileInvoices => 'مطابقة الفواتير';
-
-  @override
-  String get uploadCompanyReport => 'رفع تقرير الشركة';
-
-  @override
-  String get matchedInvoices => 'متطابق';
-
-  @override
-  String get unmatchedInvoices => 'غير موجود';
-
-  @override
-  String get uploadedLabel => 'تم الرفع';
-
-  @override
-  String get extraLabel => 'إضافي';
-
-  @override
-  String get extraInUpload => 'إضافي في الملف المرفوع';
-
-  @override
-  String get openCorrection => 'فتح التصحيح';
-
-  @override
-  String get alreadyPaidInvoices => 'مدفوع مسبقاً';
-
-  @override
-  String get reconcileMarkedSuccess => 'تم تحديد الفواتير المتطابقة كمدفوعة.';
-
-  @override
-  String get settlements => 'التسويات';
-
-  @override
-  String get importData => 'استيراد البيانات';
-
-  @override
-  String get reconciliation => 'المطابقة';
-
-  @override
-  String get staleSharedInstalls => 'تركيبات مشتركة قديمة';
-
-  @override
-  String staleSharedInstallsDescription(int count) {
-    return '$count تركيب(تركيبات) مشتركة أقدم من 30 يومًا مع مساهمات غير مكتملة.';
-  }
-
-  @override
-  String get cleanUpStale => 'تنظيف';
-
-  @override
-  String get cleanUpConfirmTitle => 'أرشفة التركيبات القديمة؟';
-
-  @override
-  String cleanUpConfirmMessage(int count) {
-    return 'سيتم أرشفة $count تركيب(تركيبات) مشتركة قديمة والوظائف المرتبطة بها. يمكن للمسؤول التراجع عن هذا.';
-  }
-
-  @override
-  String get staleCleanUpSuccess => 'تمت أرشفة التركيبات القديمة بنجاح.';
-
-  @override
-  String get phone => 'رقم الهاتف';
-
-  @override
-  String get whatsappNotAvailable => 'WhatsApp غير متوفر على هذا الجهاز';
-
-  @override
-  String get cassetteAcNotSupportedInSharedInstall =>
-      'لا يمكن استخدام مكيف الكاسيت في التركيبات المشتركة';
-
-  @override
-  String get notifyTeamViaWhatsapp => 'إشعار الفريق عبر WhatsApp';
-
-  @override
-  String sharedInstallContributionMessage(String invoiceNumber) {
-    return 'مرحباً، التركيب المشترك للفاتورة $invoiceNumber يحتاج إلى مساهمتك في AC Techs.';
-  }
-
-  @override
-  String get pendingCollaborations => 'التعاونات المعلقة';
-
-  @override
-  String pendingCollaborationsDescription(int count) {
-    return '$count تركيب(تركيبات) مشتركة تنتظر مساهمات الفريق.';
-  }
-
-  @override
-  String get noPendingCollaborations => 'لا توجد تعاونات تركيبات مشتركة معلقة.';
-
-  @override
-  String get tryAgain => 'حاول مجدداً';
-
-  @override
-  String get adminEditJob => 'تعديل الوظيفة (المسؤول)';
-
-  @override
-  String get adminEditedBadge => 'تم التعديل من قبل المسؤول';
-
-  @override
-  String adminEditedAt(String date) {
-    return 'تم التعديل بواسطة المسؤول في $date';
-  }
-
-  @override
-  String get transferJob => 'نقل المهمة';
-
-  @override
-  String get transferToTechnician => 'نقل إلى فني';
-
-  @override
-  String get currentTechnicianLabel => 'الفني الحالي';
-
-  @override
-  String get transferJobConfirmTitle => 'نقل المهمة؟';
-
-  @override
-  String transferJobConfirmBody(String from, String to) {
-    return 'نقل هذه المهمة من $from إلى $to؟';
-  }
-
-  @override
-  String transferJobSuccess(String name) {
-    return 'تم نقل المهمة إلى $name';
-  }
-
-  @override
-  String get transferJobNotAllowed => 'لا يمكن نقل مهمة في تسوية نشطة.';
-
-  @override
-  String get transferredBadge => 'تم النقل';
-
-  @override
-  String transferredFrom(String name) {
-    return 'منقول من $name';
-  }
-
-  @override
-  String get exportBeforeFlushTitle => 'قم بتصدير نسخة احتياطية أولاً';
-
-  @override
-  String get exportBeforeFlushBody =>
-      'هذه العملية لا يمكن التراجع عنها. يُنصح بتصدير بياناتك قبل المتابعة.';
-
-  @override
-  String get exportBeforeFlushCta => 'تصدير الأعمال إلى Excel';
-
-  @override
-  String get iHaveExportedConfirm =>
-      'لقد صدّرت نسخة احتياطية — المتابعة على أي حال';
-
-  @override
-  String importLockedPeriodWarning(int count, String date) {
-    return '$count مهمة(مهام) تقع قبل الفترة المقفلة (قبل $date). سيتم رفضها. افتح القفل من الإعدادات أولاً.';
-  }
-
-  @override
-  String bulkTransferSuccess(int count) {
-    return 'تم نقل $count مهمة';
-  }
-
-  @override
-  String get bulkTransferFailed => 'فشل النقل الجماعي. حاول مرة أخرى.';
-
-  @override
-  String bulkCancelTransferSuccess(int count) {
-    return 'تم إلغاء $count طلب نقل';
-  }
-
-  @override
-  String get bulkCancelTransferFailed => 'فشل الإلغاء الجماعي. حاول مرة أخرى.';
-
-  @override
-  String bulkRequestTransferSuccess(int count) {
-    return 'تم طلب نقل $count مهمة';
-  }
-
-  @override
-  String get allJobsLimitNote =>
-      'عرض آخر 150 مهمة. استخدم الفلاتر لتضييق النتائج.';
-
-  @override
-  String get longPressToSelect => 'اضغط مطولاً لتحديد مهمة';
-
-  @override
-  String get whatsNewTitle => 'ما الجديد';
-
-  @override
-  String get whatsNewLatest => 'الأحدث';
-
-  @override
-  String get whatsNewUpdateType => 'تحديث';
-
-  @override
-  String get whatsNewExplore => 'استكشف';
-
-  @override
-  String get whatsNewGotIt => 'فهمت';
-
-  @override
-  String get allJobs => 'جميع المهام';
-
-  @override
-  String get allTechs => 'جميع الفنيين';
-
-  @override
-  String get techTransferAllowedToggle => 'السماح للفنيين بنقل المهام';
-
-  @override
-  String get techTransferAllowedSubtitle =>
-      'يمكن للفنيين طلب نقل المهام إلى زملائهم';
-
-  @override
-  String get techTransferRequiresApprovalToggle => 'النقل يتطلب موافقة المشرف';
-
-  @override
-  String get techTransferRequiresApprovalSubtitle =>
-      'طلبات النقل تنتظر مراجعة المشرف قبل التنفيذ';
-
-  @override
-  String get requestTransfer => 'طلب نقل';
-
-  @override
-  String get cancelTransferRequest => 'إلغاء الطلب';
-
-  @override
-  String get transferPendingBadge => 'نقل معلق';
-
-  @override
-  String get transferRequestsTitle => 'طلبات النقل';
-
-  @override
-  String get noTransferRequests => 'لا توجد طلبات نقل معلقة';
-
-  @override
-  String get approveTransfer => 'موافقة';
-
-  @override
-  String get rejectTransfer => 'رفض';
-
-  @override
-  String get transferTargetTech => 'نقل إلى';
-
-  @override
-  String get transferRequestSubmitted => 'تم إرسال طلب النقل';
-
-  @override
-  String get transferRequestCancelled => 'تم إلغاء طلب النقل';
-
-  @override
-  String get transferRequestRejected => 'تم رفض طلب النقل';
-
-  @override
-  String get noActiveTechnicians => 'لا يوجد فنيون نشطون متاحون';
-
-  @override
-  String get from => 'من';
+  String get noJobsForMonth => 'لا توجد أعمال مسجلة لهذا الشهر.';
 
   @override
   String get noJobsFound => 'لم يتم العثور على مهام';
 
   @override
-  String get selectCountryCode => 'اختر رمز الدولة';
+  String get noJobsToday => 'لا توجد أعمال اليوم';
 
   @override
-  String get phoneLocalHint => 'رقم محلي';
+  String get notesLabel => 'الملاحظات';
 
   @override
-  String get invalidPhone => 'أدخل رقم هاتف صحيحاً';
+  String get nothingToShare => 'لا توجد تفاصيل عمل متاحة للمشاركة.';
 
   @override
-  String get whatsappAppLabel => 'واتسأب';
+  String get november => 'نوفمبر';
 
   @override
-  String get whatsappBusinessLabel => 'واتسأب بيزنس';
+  String get october => 'أكتوبر';
 
   @override
-  String get cancelTransferConfirm => 'هل تريد إلغاء طلب النقل هذا؟';
+  String get offline => 'غير متصل';
 
   @override
-  String get transferRequestSent => 'تم إرسال طلب النقل';
+  String get offlineBannerMessage =>
+      'لا يوجد اتصال بالإنترنت. أنت تشاهد بيانات مخزنة مؤقتاً حتى يعود الاتصال.';
 
   @override
-  String get jobTransferred => 'تم نقل المهمة بنجاح';
+  String get outSpent => 'خروج (مصروف)';
 
   @override
-  String get searchByTechClientInvoicePhone =>
-      'ابحث بالفني أو العميل أو الفاتورة أو الهاتف';
+  String get paidOn => 'تم الدفع في';
 
   @override
-  String get cannotBeUndone => 'لا يمكن التراجع عن هذا الإجراء.';
+  String get pakistan => 'باكستان';
 
   @override
-  String get whatsappBusinessSubtitle => 'واتسأب للأعمال';
+  String get password => 'كلمة المرور';
 
   @override
-  String get whatsappPersonalSubtitle => 'واتسأب الشخصي';
+  String passwordResetSent(String email) {
+    return 'تم إرسال بريد إعادة تعيين كلمة المرور إلى $email';
+  }
 
   @override
-  String get settlementCapWarning =>
-      'يعرض آخر 200 سجل. قد تكون بعض المهام غير المسوَّاة الأقدم غير ظاهرة — استخدم فلاتر التاريخ.';
+  String get passwordsDoNotMatch => 'كلمتا المرور غير متطابقتين.';
+
+  @override
+  String get paymentMethod => 'طريقة الدفع';
+
+  @override
+  String get paymentStatusPaid => 'مدفوع';
+
+  @override
+  String get pending => 'قيد الانتظار';
+
+  @override
+  String get phone => 'رقم الهاتف';
+
+  @override
+  String get postponed => 'مؤجل';
+
+  @override
+  String get pressBackAgainToExit => 'اضغط رجوع مرة أخرى لإغلاق التطبيق.';
+
+  @override
+  String get previousMonth => 'الشهر السابق';
 
   @override
   String get privacyPolicy => 'سياسة الخصوصية';
 
   @override
-  String get contactAdminForHelp => 'تواصل مع المسؤول للحصول على المساعدة';
+  String get profile => 'الملف الشخصي';
 
   @override
-  String get aboutUs => 'من نحن';
+  String get profileUpdated => 'تم تحديث الملف الشخصي بنجاح!';
 
   @override
-  String get closeCompanyMonth => 'إغلاق شهر الشركة';
+  String get profit => 'ربح';
 
   @override
-  String get closeMonthSuccess =>
-      'تم إغلاق الشهر بنجاح. سيتم احتساب الفواتير الجديدة ضمن الشهر التالي.';
+  String get quantity => 'الكمية';
 
   @override
-  String get selectCompanyMonthTech => 'اختر الشركة والشهر والفني';
+  String get region => 'المنطقة';
 
   @override
-  String get noClosedMonths =>
-      'لا توجد أشهر مغلقة. أغلق شهر الشركة من الإعدادات ← الشركات لعرض الفواتير المعلقة هنا.';
+  String get rejected => 'مرفوض';
 
   @override
-  String get settlementFilters => 'فلاتر التسويات';
+  String get remarksOptional => 'ملاحظات (اختياري)';
 
   @override
-  String get clearFilters => 'مسح الفلاتر';
+  String get rememberMe => 'تذكرني';
 
   @override
-  String get apply => 'تطبيق';
+  String get removeLogo => 'إزالة الشعار';
 
   @override
-  String get selectAll => 'تحديد الكل';
+  String get replaceLogo => 'استبدال الشعار';
 
   @override
-  String get clearSelection => 'إلغاء التحديد';
+  String get reports => 'التقارير';
 
   @override
-  String jobsDue(int count, String amount) {
-    return '$count مهمة · $amount مستحقة';
+  String get reportsAllCompanies => 'كل الشركات';
+
+  @override
+  String get reportsDailyOverview => 'نظرة يومية';
+
+  @override
+  String reportsJobsCount(int count) {
+    return '$count عمل';
   }
+
+  @override
+  String get reportsMonthlyStatementSubtitle =>
+      'أعمال شهر واحد وإجمالياته ومدفوعاته';
+
+  @override
+  String get reportsPaymentsSubtitle =>
+      'علّم الأعمال كمدفوعة وراجع إجماليات الشهر';
+
+  @override
+  String get reportsPaymentsTitle => 'المدفوعات';
+
+  @override
+  String get reportsScopeHint =>
+      'اختر شهراً، واختيارياً فنياً واحداً أو شركة واحدة.';
+
+  @override
+  String get reportsSubtitle => 'إنشاء ومشاركة تقارير PDF وExcel';
+
+  @override
+  String get required => 'مطلوب';
+
+  @override
+  String get resetPassword => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get saudiArabia => 'المملكة العربية السعودية';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get saving => 'جارٍ الحفظ...';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String get selectCompany => 'اختر الشركة';
+
+  @override
+  String get selectCountryCode => 'اختر رمز الدولة';
+
+  @override
+  String get selectDate => 'اختر التاريخ';
+
+  @override
+  String get selectMonth => 'اختر الشهر';
+
+  @override
+  String selectedCount(int count) {
+    return '$count محدد';
+  }
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get september => 'سبتمبر';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get settingsBrandingEdit => 'تعديل الهوية';
+
+  @override
+  String get settingsBrandingLogoTooLarge =>
+      'الشعار كبير جداً. اختر صورة أصغر.';
+
+  @override
+  String get settingsBrandingNameLabel => 'اسم النشاط التجاري';
+
+  @override
+  String get settingsBrandingNoName => 'أضف اسم نشاطك التجاري';
+
+  @override
+  String get settingsBrandingPhoneLabel => 'هاتف النشاط التجاري';
+
+  @override
+  String get settingsBrandingSaved => 'تم حفظ الهوية';
+
+  @override
+  String get settingsBrandingSubtitle => 'تظهر في تقاريرك وفواتيرك';
+
+  @override
+  String get settingsBrandingTitle => 'هوية النشاط التجاري';
+
+  @override
+  String get settingsCheckForUpdates => 'التحقق من التحديثات';
+
+  @override
+  String get settingsProfileEmailNotVerified => 'غير موثّق';
+
+  @override
+  String get settingsProfileEmailVerified => 'موثّق';
+
+  @override
+  String get settingsProfilePasswordHint =>
+      'سنرسل إليك عبر البريد رابطاً آمناً لاختيار كلمة مرور جديدة.';
+
+  @override
+  String get settingsProfileSendReset => 'إرسال بريد إعادة تعيين كلمة المرور';
+
+  @override
+  String get settingsResetDataAction => 'مسح جميع البيانات';
+
+  @override
+  String get settingsResetDataDoneBody => 'سجّل الدخول مرة أخرى لتبدأ من جديد.';
+
+  @override
+  String get settingsResetDataInProgress =>
+      'جارٍ مسح بياناتك. أبقِ التطبيق مفتوحاً وابقَ متصلاً بالإنترنت.';
+
+  @override
+  String get settingsResetDataListTitle => 'ما الذي سيُمسح';
+
+  @override
+  String get settingsResetDataResumeAction => 'إكمال المسح';
+
+  @override
+  String get settingsResetDataResumeOffer =>
+      'لم تكتمل عملية مسح سابقة. أكملها الآن لمتابعة استخدام التطبيق.';
+
+  @override
+  String get settingsResetDataSubtitle =>
+      'امسح نهائياً كل عمل وفاتورة وسجل في هذا الحساب';
+
+  @override
+  String get settingsResetDataTitle => 'إعادة تعيين جميع البيانات';
+
+  @override
+  String settingsResetDataTypeLabel(String word) {
+    return 'اكتب $word للتأكيد';
+  }
+
+  @override
+  String get settingsResetDataWarningBody =>
+      'كل ما هو مدرج أدناه سيُمسح من السحابة ولا يمكن استعادته. يبقى تسجيل دخولك قائماً لتبدأ من جديد.';
+
+  @override
+  String get settingsResetDataWarningTitle =>
+      'سيتم حذف جميع البيانات في هذا الحساب نهائياً';
+
+  @override
+  String get settingsSectionAccount => 'الحساب';
+
+  @override
+  String get settingsSignOutFailed => 'تعذر تسجيل الخروج. حاول مرة أخرى.';
+
+  @override
+  String get settingsWhatsNewSubtitle => 'اطّلع على ما تغيّر في هذا الإصدار';
+
+  @override
+  String get settingsWipeCollectionAcInstalls => 'تركيبات المكيفات';
+
+  @override
+  String get settingsWipeCollectionCompanies => 'الشركات';
+
+  @override
+  String get settingsWipeCollectionDailyInvoices => 'الفواتير اليومية';
+
+  @override
+  String get settingsWipeCollectionEarnings => 'الإيرادات';
+
+  @override
+  String get settingsWipeCollectionExpenses => 'المصروفات';
+
+  @override
+  String get settingsWipeCollectionImportBatches => 'سجل الاستيراد';
+
+  @override
+  String get settingsWipeCollectionImportPresets => 'قوالب الاستيراد';
+
+  @override
+  String get settingsWipeCollectionInvoiceClaims => 'مطالبات الفواتير';
+
+  @override
+  String get settingsWipeCollectionInvoices => 'الفواتير';
+
+  @override
+  String get settingsWipeCollectionJobs => 'الأعمال';
+
+  @override
+  String get settingsWipeCollectionSettings => 'الإعدادات';
+
+  @override
+  String get settingsWipeCollectionTechnicians => 'الفنيون';
+
+  @override
+  String get settingsWipeDone => 'تم مسح جميع البيانات.';
+
+  @override
+  String get settingsWipePasswordLabel => 'أكّد كلمة المرور';
+
+  @override
+  String settingsWipeProgress(String collection, int count) {
+    return 'جارٍ مسح $collection: تمت إزالة $count';
+  }
+
+  @override
+  String get shareAsImage => 'مشاركة كصورة';
+
+  @override
+  String get shareViaWhatsApp => 'مشاركة عبر واتساب';
+
+  @override
+  String get sharedInstall => 'تركيب مشترك';
+
+  @override
+  String get sharedInstallDuplicate => 'يمكن إضافة كل فني مرة واحدة فقط.';
+
+  @override
+  String get sharedInstallHint =>
+      'فعّل هذا الخيار عندما يتم تقسيم الفاتورة نفسها بين عدة فنيين.';
+
+  @override
+  String get sharedInstallMinTwo =>
+      'أضف فنيين اثنين على الأقل للتركيب المشترك.';
+
+  @override
+  String get sharedInstallMismatchHint =>
+      'وزع جميع وحدات الفاتورة: يجب أن يساوي مجموع الحصص لكل نوع الوحدات المدخلة.';
+
+  @override
+  String sharedInstallRemainingForType(String type, int count) {
+    return 'المتبقي $type: $count';
+  }
+
+  @override
+  String get sharedInstallRowNoUnits =>
+      'يجب أن يأخذ كل فني وحدة واحدة على الأقل.';
+
+  @override
+  String get shellTabMoney => 'المالية';
+
+  @override
+  String get signIn => 'تسجيل الدخول';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String get signOutConfirm => 'هل أنت متأكد أنك تريد تسجيل الخروج؟';
+
+  @override
+  String get sort => 'ترتيب';
+
+  @override
+  String get spent => 'خروج';
+
+  @override
+  String get splitAcLabel => 'مكيف سبليت';
+
+  @override
+  String get splits => 'سبليت';
+
+  @override
+  String get standing => 'قائم';
+
+  @override
+  String get status => 'الحالة';
+
+  @override
+  String get statusLabel => 'الحالة';
+
+  @override
+  String get submit => 'إرسال';
+
+  @override
+  String get submitJob => 'إرسال عمل';
+
+  @override
+  String get tapToUploadLogo => 'اضغط لتحميل الشعار';
+
+  @override
+  String get techContactCopied => 'تم نسخ الرقم';
+
+  @override
+  String get techContactNoPhone => 'لا يوجد رقم هاتف';
+
+  @override
+  String get techPickerEmpty => 'لا يوجد فنيون بعد. أضف أول فني.';
+
+  @override
+  String get techPickerFieldLabel => 'الفني';
+
+  @override
+  String get techPickerLoadError => 'تعذّر تحميل الفنيين';
+
+  @override
+  String get techPickerNameRequired => 'أدخل اسم الفني';
+
+  @override
+  String get techPickerNoMatches => 'لا يوجد فني مطابق لبحثك';
+
+  @override
+  String get techPickerNone => 'بدون فني';
+
+  @override
+  String get techPickerSearchHint => 'ابحث بالاسم أو رقم الهاتف';
+
+  @override
+  String get techPickerTitle => 'اختر الفني';
+
+  @override
+  String get technician => 'فني';
+
+  @override
+  String get technicianLabel => 'الفني';
+
+  @override
+  String technicianPhoneCountryLabel(String country) {
+    return 'هاتف $country';
+  }
+
+  @override
+  String get technicianPhoneHintPk => '3XX XXXXXXX';
+
+  @override
+  String get technicianPhoneHintSa => '5X XXX XXXX';
+
+  @override
+  String get technicianPhoneInvalid => 'أدخل رقم هاتف صالحاً للدولة المحددة';
+
+  @override
+  String get technicianPhoneInvalidPk =>
+      'أدخل رقم جوال باكستاني صحيحاً (03XX XXXXXXX)';
+
+  @override
+  String get technicianPhoneInvalidSa =>
+      'أدخل رقم جوال سعودي صحيحاً (05X XXX XXXX)';
+
+  @override
+  String get technicianPhoneRequired => 'أدخل رقم الهاتف';
+
+  @override
+  String get technicians => 'الفنيون';
+
+  @override
+  String techniciansActiveTab(int count) {
+    return 'النشطون ($count)';
+  }
+
+  @override
+  String get techniciansArchive => 'أرشفة';
+
+  @override
+  String get techniciansArchiveBody =>
+      'يبقى الفنيون المؤرشفون على أعمالهم السابقة لكنهم لا يظهرون عند إسناد عمل جديد.';
+
+  @override
+  String techniciansArchiveTitle(String name) {
+    return 'أرشفة $name؟';
+  }
+
+  @override
+  String get techniciansArchivedBadge => 'مؤرشف';
+
+  @override
+  String get techniciansArchivedDone => 'تمت أرشفة الفني';
+
+  @override
+  String get techniciansArchivedEmpty => 'لا يوجد فنيون مؤرشفون';
+
+  @override
+  String techniciansArchivedTab(int count) {
+    return 'المؤرشفون ($count)';
+  }
+
+  @override
+  String get techniciansDuplicatePhoneBody =>
+      'رقم الهاتف هذا مسجل بالفعل لفني آخر. هل تريد الحفظ على أي حال؟';
+
+  @override
+  String get techniciansDuplicatePhoneTitle => 'الرقم مستخدم بالفعل';
+
+  @override
+  String get techniciansLast30Days => 'آخر 30 يوماً';
+
+  @override
+  String techniciansMorePhones(int count) {
+    return '+$count أخرى';
+  }
+
+  @override
+  String get techniciansNoRecentJobs => 'لا توجد أعمال في آخر 30 يوماً';
+
+  @override
+  String get techniciansNotFound => 'لم يتم العثور على الفني';
+
+  @override
+  String get techniciansNoteLabel => 'ملاحظة (اختياري)';
+
+  @override
+  String get techniciansPhonesTitle => 'أرقام الهاتف';
+
+  @override
+  String get techniciansPrimaryPhone => 'أساسي';
+
+  @override
+  String get techniciansRestore => 'استعادة';
+
+  @override
+  String get techniciansRestoreBody =>
+      'سيكون هذا الفني متاحاً مجدداً عند إسناد عمل جديد.';
+
+  @override
+  String techniciansRestoreTitle(String name) {
+    return 'استعادة $name؟';
+  }
+
+  @override
+  String get techniciansRestoredDone => 'تمت استعادة الفني';
+
+  @override
+  String get techniciansSaveAnyway => 'احفظ على أي حال';
+
+  @override
+  String get techniciansSaved => 'تم حفظ الفني';
+
+  @override
+  String get techniciansUnpaidJobs => 'الأعمال غير المدفوعة';
+
+  @override
+  String get techniciansViewJobs => 'عرض الأعمال';
+
+  @override
+  String get theme => 'السمة';
+
+  @override
+  String get themeAuto => 'تلقائي';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeHighContrast => 'تباين عالي';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get thisMonth => 'هذا الشهر';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get todaysJobs => 'أعمال اليوم';
+
+  @override
+  String get total => 'الإجمالي';
+
+  @override
+  String get totalJobs => 'إجمالي الأعمال';
+
+  @override
+  String get totalOnInvoice => 'إجمالي في الفاتورة';
+
+  @override
+  String get totalUnits => 'إجمالي الوحدات';
+
+  @override
+  String get tryAgain => 'حاول مجدداً';
+
+  @override
+  String get unassigned => 'غير مكلّف';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get uninstallCassette => 'فك مكيف كاسيت';
+
+  @override
+  String get uninstallDuct => 'فك مكيف دكت';
+
+  @override
+  String get uninstallSplit => 'فك تركيب سبليت';
+
+  @override
+  String get uninstallStanding => 'فك تركيب قائم';
+
+  @override
+  String get uninstallWindow => 'فك تركيب شباك';
+
+  @override
+  String get uninstalls => 'إزالة';
+
+  @override
+  String get unitType => 'النوع';
+
+  @override
+  String get units => 'وحدات';
+
+  @override
+  String get unitsLabel => 'وحدات';
+
+  @override
+  String get unpaid => 'غير مدفوع';
+
+  @override
+  String get updateAvailable => 'يتوفر إصدار جديد.';
+
+  @override
+  String get updateAvailableBuild => 'رقم البناء المتاح';
+
+  @override
+  String get updateAvailableImportant => 'يتوفر تحديث مهم. يرجى التحديث الآن.';
+
+  @override
+  String get updateBannerAction => 'تحديث';
+
+  @override
+  String get updateBannerDismiss => 'إغلاق';
+
+  @override
+  String get updateBannerMessage => 'يتوفر إصدار جديد';
+
+  @override
+  String get updateCheckAgain => 'تحقق مرة أخرى';
+
+  @override
+  String get updateCheckFailed =>
+      'تعذر التحقق من التحديثات. يرجى المحاولة لاحقاً.';
+
+  @override
+  String get updateChecking => 'جارٍ التحقق من التحديثات…';
+
+  @override
+  String get updateDeclined => 'لم يبدأ التحديث.';
+
+  @override
+  String get updateDownloading => 'جارٍ تنزيل التحديث…';
+
+  @override
+  String get updateInstalledVersion => 'الإصدار المثبّت';
+
+  @override
+  String get updateInstalling => 'جارٍ تثبيت التحديث…';
+
+  @override
+  String get updateNow => 'حدّث الآن';
+
+  @override
+  String get updateReadyToInstall =>
+      'تم تنزيل التحديث. أعد التشغيل لإنهاء التثبيت.';
+
+  @override
+  String get updateRestartToFinish => 'أعد التشغيل لإنهاء التثبيت';
+
+  @override
+  String get updateScreenTitle => 'تحديثات التطبيق';
+
+  @override
+  String get updateStatus => 'تحديث الحالة';
+
+  @override
+  String get updateUnsupported =>
+      'التحديث داخل التطبيق متاح فقط في نسخة Google Play من تطبيق أندرويد.';
+
+  @override
+  String get updateUpToDate => 'أنت تستخدم أحدث إصدار.';
+
+  @override
+  String get uploadExcel => 'رفع Excel';
+
+  @override
+  String get uploadLogo => 'رفع الشعار';
+
+  @override
+  String get urdu => 'اردو';
+
+  @override
+  String get version => 'الإصدار';
+
+  @override
+  String get viewMonthlyStatement => 'عرض الكشف الشهري';
+
+  @override
+  String get whatsApp => 'واتساب';
+
+  @override
+  String get whatsNewContinue => 'متابعة';
+
+  @override
+  String get whatsNewLatest => 'الأحدث';
+
+  @override
+  String get whatsNewTitle => 'ما الجديد';
+
+  @override
+  String get windowAc => 'نافذة';
+
+  @override
+  String get windowAcLabel => 'مكيف شباك';
+
+  @override
+  String get workExpenses => 'مصروفات العمل';
+
+  @override
+  String get yourShare => 'حصتك';
+
+  @override
+  String get shellCompanyPayments => 'دفعات الشركات';
+
+  @override
+  String get shellCustomerInvoices => 'فواتير العملاء';
+
+  @override
+  String get shellCustomerInvoicesTab => 'الفواتير';
+
+  @override
+  String get companyPaymentsAmbiguous => 'تطابق مع عدة أعمال — مرفوض';
+
+  @override
+  String get companyPaymentsCompany => 'الشركة';
+
+  @override
+  String get companyPaymentsConfirmReceipt => 'تأكيد التحصيلات من الشركة';
+
+  @override
+  String get companyPaymentsDuplicate => 'فاتورة مكررة في الملف — مرفوضة';
+
+  @override
+  String get companyPaymentsEmpty => 'لا توجد أعمال في هذه الصفحة.';
+
+  @override
+  String get companyPaymentsFirstPage => 'العودة إلى الصفحة الأولى';
+
+  @override
+  String get companyPaymentsHeader => 'صف العناوين';
+
+  @override
+  String get companyPaymentsLegacy =>
+      'تنطبق الحالة القديمة «مدفوع» على الفنيين المكلّفين حاليًا عند الترحيل الأول. لا يمكن استعادة تفاصيل المدفوعات الفردية الأقدم. وهي ليست إثباتًا للتحصيل من الشركة.';
+
+  @override
+  String get companyPaymentsLoadError => 'تعذّر تحميل مدفوعات الشركات.';
+
+  @override
+  String get companyPaymentsLoading => 'جارٍ تحميل أعمال الشركة…';
+
+  @override
+  String get companyPaymentsManualReceipt => 'معاينة هذا التحصيل';
+
+  @override
+  String get companyPaymentsMatched => 'مطابق — جاهز للتأكيد';
+
+  @override
+  String get companyPaymentsNextPage => 'تحميل 10 أعمال تالية';
+
+  @override
+  String get companyPaymentsNoCompanies => 'أضف شركة قبل مطابقة التحصيلات.';
+
+  @override
+  String get companyPaymentsNoTechnicians => 'لا يوجد فنيون مكلّفون.';
+
+  @override
+  String get companyPaymentsNotReceived => 'لم يُؤكَّد التحصيل من الشركة';
+
+  @override
+  String get companyPaymentsPageScope =>
+      'تطابق التحصيلات حجوزات فواتير هذه الشركة عبر جميع الأشهر والصفحات. تقتصر قائمة الأعمال أدناه على الشهر المحدد. لا يمكن تأكيد الحجوزات المفقودة أو المتعارضة.';
+
+  @override
+  String get companyPaymentsPayoutHelp =>
+      'سجّل دفع مستحقات كل فني مكلّف على حدة. لا يُعد العمل مدفوع المستحقات إلا بعد الدفع لجميع الفنيين المكلّفين. لا يغيّر ذلك حالة العمل أو التحصيل من الشركة.';
+
+  @override
+  String get companyPaymentsPayouts => 'مستحقات الفنيين';
+
+  @override
+  String get companyPaymentsPreview => 'معاينة المطابقة';
+
+  @override
+  String get companyPaymentsPreviewHelp =>
+      'اختر ما يصل إلى 5 تحصيلات مطابقة ثم أكّدها. لا يمكن اختيار الصفوف المكررة أو الملتبسة أو الأعمال غير المكتملة.';
+
+  @override
+  String get companyPaymentsReceiptOnly =>
+      'التحصيل من الشركة وصرف مستحقات الفنيين عمليتان منفصلتان. تأكيد التحصيل لا يصرف مستحقات أي فني.';
+
+  @override
+  String get companyPaymentsReceived => 'تم تأكيد التحصيل من الشركة';
+
+  @override
+  String get companyPaymentsReference => 'مرجع التحصيل من الشركة (اختياري)';
+
+  @override
+  String get companyPaymentsRetry => 'حاول مجددًا';
+
+  @override
+  String get companyPaymentsSaving => 'جارٍ الحفظ…';
+
+  @override
+  String get companyPaymentsSheet => 'الورقة';
+
+  @override
+  String get companyPaymentsTechPaid => 'تم الدفع للفني';
+
+  @override
+  String get companyPaymentsTechUnpaid => 'لم يُدفع للفني';
+
+  @override
+  String get companyPaymentsTitle => 'مدفوعات الشركات';
+
+  @override
+  String get companyPaymentsUnfinished => 'ليس تركيبًا مكتملًا — مرفوض';
+
+  @override
+  String get companyPaymentsUnmatched =>
+      'لم يُعثر على عمل غير مؤرشف عبر حجز فاتورة هذه الشركة';
+
+  @override
+  String get companyPaymentsUpload =>
+      'رفع ملف Excel للمدفوعات المستلمة (.xlsx)';
+
+  @override
+  String get companyPaymentsWorkbook => 'مصنف المدفوعات المستلمة';
+
+  @override
+  String get companyPaymentsWorkbookHelp =>
+      'اختر الورقة وصف العناوين وعمود الفاتورة. تُستورد أرقام الفواتير فقط؛ تُتجاهل المبالغ وأعمدة مستحقات الفنيين. الحد الأقصى 2,000 صف بيانات غير فارغ و5 MB؛ تُرفض الملفات الأكبر دون اقتطاع. طابق وأكّد 5 صفوف مراجع في كل دفعة.';
+
+  @override
+  String get customerInvoiceBankName => 'اسم البنك';
+
+  @override
+  String get customerInvoiceBuyerVatOptional =>
+      'الرقم الضريبي للعميل (اختياري)';
+
+  @override
+  String get customerInvoiceCountryCode => 'رمز الدولة (حرفان)';
+
+  @override
+  String get customerInvoiceCreate => 'إنشاء فاتورة';
+
+  @override
+  String get customerInvoiceCustomerArabic => 'اسم العميل (بالعربية)';
+
+  @override
+  String get customerInvoiceDescriptionArabic => 'الوصف (بالعربية)';
+
+  @override
+  String get customerInvoiceEditDraft => 'تعديل المسودة';
+
+  @override
+  String get customerInvoiceExtraServices => 'خدمات إضافية';
+
+  @override
+  String get customerInvoiceExtraServicesHint =>
+      'أصدر فاتورة بإضافات العميل مثل الحوامل والأنابيب الإضافية والشريط وأجور العمل. اختر عملاً موجوداً أولاً؛ لا تشمل دفعات التركيب الخاصة بالشركة. يتضمن كل PDF الإنجليزية والعربية معاً.';
+
+  @override
+  String get customerInvoiceIban => 'رقم الآيبان';
+
+  @override
+  String get customerInvoiceJobRequired =>
+      'اختر عملاً موجوداً له عميل قبل إضافة الخدمات الإضافية.';
+
+  @override
+  String get customerInvoiceLabour => 'أجور العمل';
+
+  @override
+  String get customerInvoiceSelectJob => 'اختر عملاً / عميلاً موجوداً';
+
+  @override
+  String get customerInvoiceTermsArabic => 'الشروط (بالعربية)';
+
+  @override
+  String get customerInvoiceTermsEnglish => 'الشروط (بالإنجليزية)';
+
+  @override
+  String get customerInvoiceUnit => 'الوحدة';
+
+  @override
+  String get customerInvoicesTitle => 'فواتير العملاء';
+
+  @override
+  String get sharedInstallSplitEvenly => 'توزيع الوحدات الكاملة بالتساوي';
+
+  @override
+  String get sharedInstallWholeUnitsHint =>
+      'اختر كل نوع تكييف ووزّع وحدات كاملة. يترك التوزيع المتساوي أي وحدات متبقية لتعيينها حسب الاتفاق؛ دون كسور أو نقاط.';
+
+  @override
+  String get companyPaymentsFirstCompanies => 'العودة إلى أول الشركات';
+
+  @override
+  String get companyPaymentsNextCompanies => 'الشركات الـ10 التالية';
+
+  @override
+  String get companyPaymentsRecordedPayouts =>
+      'المدفوعات المسجلة (آخر وقت لكل فني؛ وليست حالة الدفع الحالية)';
+
+  @override
+  String get companyPaymentsArchivedPayouts => 'سجلات المدفوعات المؤرشفة';
+
+  @override
+  String get companyPaymentsNoArchivedPayouts =>
+      'لا توجد سجلات مدفوعات مؤرشفة.';
+
+  @override
+  String get companyPaymentsLoadingPayoutHistory => 'جارٍ تحميل سجل المدفوعات…';
+
+  @override
+  String get companyPaymentsLoadMorePayoutHistory =>
+      'تحميل المزيد من سجل المدفوعات';
+
+  @override
+  String get companyPaymentsBatchRows => 'صفوف مراجع المصنف';
+
+  @override
+  String get companyPaymentsNextBatch => 'مطابقة صفوف المراجع الـ5 التالية';
+
+  @override
+  String get companyPaymentsPreviousBatch => 'مطابقة صفوف المراجع الـ5 السابقة';
+
+  @override
+  String get importPaymentSeparate =>
+      'استيراد الأعمال لا يؤكد التحصيل من الشركة أو دفع مستحقات الفنيين. تُحفظ أعمدة الدفع في المصدر كمرجع فقط. طابق التحصيلات وسجّل دفع مستحقات كل فني في مدفوعات الشركة.';
+
+  @override
+  String get ingestHistoricalHint =>
+      'أضف أعمال التركيب أو الصيانة السابقة يدويًا بتاريخها الأصلي، أو ارفع إكسل باستخدام تواريخه المعيّنة.';
+
+  @override
+  String get ingestHistoricalMode => 'سجل سابق';
+
+  @override
+  String get ingestTodayHint =>
+      'أدخل عمل تركيب أو صيانة لليوم، أو ارفع ملف إكسل الشركة.';
+
+  @override
+  String get ingestTodayMode => 'اليوم';
+
+  @override
+  String get whatsNewHistory => 'سجل الإصدارات';
+
+  @override
+  String get whatsNewLoadFailed =>
+      'تعذر فتح ملاحظات الإصدار. أعد المحاولة من الإعدادات.';
 }

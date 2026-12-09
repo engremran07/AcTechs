@@ -9,844 +9,31 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'AC Techs';
+  String get about => 'About';
 
   @override
-  String get techMgmtSystem => 'Technician Management System';
+  String get aboutUs => 'About Us';
 
   @override
-  String get signIn => 'Sign In';
-
-  @override
-  String get signOut => 'Sign Out';
-
-  @override
-  String get signOutConfirm => 'Are you sure you want to sign out?';
-
-  @override
-  String get email => 'Email';
-
-  @override
-  String get password => 'Password';
-
-  @override
-  String get rememberMe => 'Remember Me';
-
-  @override
-  String get enterEmail => 'Please enter your email';
-
-  @override
-  String get enterValidEmail => 'Please enter a valid email';
-
-  @override
-  String get enterValidPhone => 'Please enter a valid phone number';
-
-  @override
-  String get enterPassword => 'Please enter your password';
-
-  @override
-  String get required => 'Required';
-
-  @override
-  String get invalidEmail => 'Invalid email';
-
-  @override
-  String minChars(int count) {
-    return 'Min $count characters';
-  }
-
-  @override
-  String get technician => 'Technician';
-
-  @override
-  String get admin => 'Admin';
-
-  @override
-  String get supervisor => 'Supervisor';
-
-  @override
-  String get administrator => 'Administrator';
-
-  @override
-  String get home => 'Home';
-
-  @override
-  String get jobs => 'Jobs';
-
-  @override
-  String get expenses => 'Expenses';
-
-  @override
-  String get profile => 'Profile';
-
-  @override
-  String get approvals => 'Approvals';
-
-  @override
-  String get sharedInstallApprovalRequired => 'Shared Install Approvals';
-
-  @override
-  String get enforceMinimumBuild => 'Enforce Minimum Build';
-
-  @override
-  String get minimumSupportedBuild => 'Minimum Supported Build';
-
-  @override
-  String get lockRecordsBefore => 'Lock Records Before';
-
-  @override
-  String get noPeriodLock => 'No period lock is active.';
-
-  @override
-  String get clearPeriodLock => 'Clear Lock';
-
-  @override
-  String get lockedPeriodDescription =>
-      'Older records cannot be created, edited, approved, rejected, or deleted.';
-
-  @override
-  String get analytics => 'Analytics';
-
-  @override
-  String get team => 'Team';
-
-  @override
-  String get export => 'Export';
-
-  @override
-  String get submit => 'Submit';
-
-  @override
-  String get submitForApproval => 'Submit for Approval';
-
-  @override
-  String get submitting => 'Submitting...';
-
-  @override
-  String get approve => 'Approve';
-
-  @override
-  String get reject => 'Reject';
-
-  @override
-  String get today => 'Today';
-
-  @override
-  String get thisMonth => 'This Month';
-
-  @override
-  String get pending => 'Pending';
-
-  @override
-  String get approved => 'Approved';
-
-  @override
-  String get rejected => 'Rejected';
-
-  @override
-  String get invoiceNumber => 'Invoice Number';
-
-  @override
-  String get invoicePeriod => 'Invoice Period';
-
-  @override
-  String get invoicePeriodStartDay => 'Invoice Period Start Day';
-
-  @override
-  String get invoicePeriodEndDay => 'Invoice Period End Day';
-
-  @override
-  String get invoicePeriodHelp =>
-      'Use a custom billing window for this company. Default is 1–31. After month-end close, the next billing period starts automatically on the next day.';
-
-  @override
-  String get clientName => 'Client Name';
-
-  @override
-  String get clientNameOptional => 'Client Name (optional)';
-
-  @override
-  String get clientContact => 'Client Contact';
-
-  @override
-  String get clientPhone => 'Client Phone Number';
-
-  @override
-  String get scanInvoice => 'Scan Invoice';
-
-  @override
-  String get scanWithCamera => 'Take Photo';
-
-  @override
-  String get scanFromGallery => 'Choose from Gallery';
-
-  @override
-  String get scanningInvoice => 'Reading invoice…';
-
-  @override
-  String get scanInvoiceTitle => 'Scan Invoice';
-
-  @override
-  String get scanInvoiceSubtitle =>
-      'Auto-fill invoice number, phone and name from a photo.';
-
-  @override
-  String get scanSuccess => 'Invoice scanned — please verify the details.';
-
-  @override
-  String get scanNoText =>
-      'Couldn\'t read the invoice. Please enter the details manually.';
-
-  @override
-  String get scanUnsupported => 'Scanning is only available on the mobile app.';
-
-  @override
-  String get scanFailed => 'Scan failed. Please enter the details manually.';
-
-  @override
-  String get dailyInvoiceUpload => 'Upload daily invoice sheet';
-
-  @override
-  String get dailyInvoiceUploaded => 'Daily invoices imported successfully.';
-
-  @override
-  String get dailyInvoiceNoRows => 'No valid daily invoice rows found.';
-
-  @override
-  String get dailyDispatchTitle => 'Daily Invoice Dispatch';
-
-  @override
-  String get dailyDispatchCreate => 'Add daily invoice';
-
-  @override
-  String get splitInstallUnits => 'Split installation units';
-
-  @override
-  String get splitUninstallUnits => 'Split uninstallation units';
-
-  @override
-  String get windowInstallUnits => 'Window installation units';
-
-  @override
-  String get windowUninstallUnits => 'Window uninstallation units';
-
-  @override
-  String get freestandingInstallUnits => 'Freestanding installation units';
-
-  @override
-  String get freestandingUninstallUnits => 'Freestanding uninstallation units';
-
-  @override
-  String get dailyRequestType => 'Request type';
-
-  @override
-  String get requestInstallation => 'Installation';
-
-  @override
-  String get requestServicing => 'Servicing';
-
-  @override
-  String get requestMaintenance => 'Maintenance';
-
-  @override
-  String get dailyAssignment => 'Assignment';
-
-  @override
-  String get unassigned => 'Unassigned';
-
-  @override
-  String get registeredTechnician => 'Registered technician';
-
-  @override
-  String get nameOnlyTechnician => 'Name-only technician';
-
-  @override
-  String get assigned => 'Assigned';
-
-  @override
-  String get accepted => 'Accepted';
-
-  @override
-  String get inProgress => 'In progress';
-
-  @override
-  String get awaitingOutcome => 'Awaiting outcome';
-
-  @override
-  String get postponed => 'Postponed';
-
-  @override
-  String get completed => 'Completed';
-
-  @override
-  String get unableToComplete => 'Unable to complete';
-
-  @override
-  String get cancelled => 'Cancelled';
-
-  @override
-  String get disputed => 'Disputed';
-
-  @override
-  String get closed => 'Closed';
-
-  @override
-  String get assignedDailyInvoices => 'My Daily Assignments';
-
-  @override
-  String get updateStatus => 'Update status';
-
-  @override
-  String get dailyOutcomeUpdate => 'Record technician outcome';
-
-  @override
-  String get statusNote => 'Status note';
-
-  @override
-  String get dailyApprove => 'Approve daily job';
-
-  @override
-  String get dailyEdit => 'Edit daily job';
-
-  @override
-  String get dailyArchive => 'Archive daily job';
-
-  @override
-  String get dailyClose => 'Close daily job';
-
-  @override
-  String get dailyHistory => 'Daily job history';
+  String get acInstallations => 'AC Installations';
 
   @override
   String get acUnits => 'AC Units';
 
   @override
-  String get addUnit => 'Add Unit';
-
-  @override
-  String get unitType => 'Unit Type';
-
-  @override
-  String get quantity => 'Quantity';
-
-  @override
-  String get expenseAmount => 'Expense Amount';
-
-  @override
-  String get expenseNote => 'Expense Note';
-
-  @override
-  String get adminNote => 'Admin Note';
-
-  @override
-  String get rejectReason => 'Reason for rejection';
-
-  @override
-  String get noJobsYet => 'No jobs submitted yet';
-
-  @override
-  String get noDataYet => 'No data yet';
-
-  @override
-  String get noJobsToday => 'No jobs submitted today';
-
-  @override
-  String get noMatchingJobs => 'No matching jobs';
-
-  @override
-  String get noApprovals => 'No pending approvals';
-
-  @override
-  String get noMatchingApprovals => 'No matching approvals';
-
-  @override
-  String get allCaughtUp => 'All caught up!';
-
-  @override
-  String get todaysJobs => 'Today\'s Jobs';
-
-  @override
-  String get totalJobs => 'Total Jobs';
-
-  @override
-  String get pendingApprovals => 'Pending Approvals';
-
-  @override
-  String get approvedJobs => 'Approved Jobs';
-
-  @override
-  String get rejectedJobs => 'Rejected Jobs';
-
-  @override
-  String get totalExpenses => 'Total Expenses';
-
-  @override
-  String get teamMembers => 'Team Members';
-
-  @override
-  String get activeMembers => 'Active Members';
-
-  @override
-  String get jobSubmitted =>
-      'Job submitted successfully! Waiting for admin approval.';
-
-  @override
-  String get jobSaved => 'Entry added successfully.';
-
-  @override
-  String get jobApproved => 'Job approved!';
-
-  @override
-  String get jobRejected => 'Job returned with your feedback.';
-
-  @override
-  String get couldNotApprove => 'Could not approve. Please try again.';
-
-  @override
-  String get couldNotReject => 'Could not reject. Please try again.';
-
-  @override
-  String bulkApproveSuccess(int count) {
-    return '$count jobs approved!';
-  }
-
-  @override
-  String bulkRejectSuccess(int count) {
-    return '$count jobs rejected.';
-  }
-
-  @override
-  String get bulkApproveFailed => 'Bulk approve failed. Try again.';
-
-  @override
-  String get bulkRejectFailed => 'Bulk reject failed. Try again.';
-
-  @override
-  String get rejectSelectedJobs => 'Reject Selected Jobs';
-
-  @override
-  String get rejectAll => 'Reject All';
-
-  @override
-  String get rejectJob => 'Reject Job';
-
-  @override
-  String exportSuccess(int count) {
-    return 'Export ready! $count jobs exported to Excel.';
-  }
-
-  @override
-  String get exportFailed =>
-      'Couldn\'t create the export file. Please try again.';
-
-  @override
-  String get noJobsForPeriod =>
-      'No jobs found for this period. Try a different date range.';
-
-  @override
-  String get exportPdf => 'Export PDF';
-
-  @override
-  String get exportExcel => 'Export to Excel';
-
-  @override
-  String get language => 'Language';
-
-  @override
-  String get english => 'English';
-
-  @override
-  String get urdu => 'اردو';
-
-  @override
-  String get arabic => 'العربية';
-
-  @override
-  String get pressBackAgainToExit => 'Press back again to exit the app.';
-
-  @override
-  String get discardChangesTitle => 'Discard changes?';
-
-  @override
-  String get discardChangesMessage =>
-      'You have unsaved changes. Leave this page and lose them?';
-
-  @override
-  String get leavePage => 'Leave';
-
-  @override
-  String get settings => 'Settings';
-
-  @override
-  String get reports => 'Reports';
-
-  @override
-  String get reportsSubtitle => 'Generate and share PDF and Excel reports';
-
-  @override
-  String get dailyInOutReport => 'Daily In/Out Report';
-
-  @override
-  String get dailyInOutReportDesc => 'Today\'s earnings and expenses summary';
-
-  @override
-  String get monthlyInOutReport => 'Monthly In/Out Report';
-
-  @override
-  String get monthlyInOutReportDesc => 'Monthly earnings and expenses overview';
-
-  @override
-  String get acInstallsReport => 'AC Installations Report';
-
-  @override
-  String get acInstallsReportDesc => 'Installed air conditioners by date range';
-
-  @override
-  String get sharedInstallReport => 'Shared Install Report';
-
-  @override
-  String get sharedInstallReportDesc => 'Team shared installation details';
-
-  @override
-  String get paymentSettlementReport => 'Payment Settlement Report';
-
-  @override
-  String get paymentSettlementReportDesc => 'Summary of received job payments';
-
-  @override
-  String get jobsReport => 'Jobs Report';
-
-  @override
-  String get jobsReportDesc => 'Detailed job history with filters';
-
-  @override
-  String get selectDateRange => 'Select Date Range';
-
-  @override
-  String get selectMonth => 'Select Month';
-
-  @override
-  String get generateReport => 'Generate Report';
-
-  @override
-  String get noDataForPeriod => 'No data found for the selected period.';
-
-  @override
-  String get offline => 'Offline';
-
-  @override
-  String get offlineBannerMessage =>
-      'No internet connection. You are viewing cached data until the connection returns.';
-
-  @override
-  String get syncing => 'Syncing...';
-
-  @override
-  String get jobHistory => 'Job History';
-
-  @override
-  String get jobDetails => 'Job Details';
-
-  @override
-  String get shareViaWhatsApp => 'Share via WhatsApp';
-
-  @override
-  String get shareAsImage => 'Share as image';
-
-  @override
-  String get copyDetails => 'Copy details';
-
-  @override
-  String get detailsCopied => 'Job details copied.';
-
-  @override
-  String get location => 'Location';
-
-  @override
-  String get nothingToShare => 'No job details available to share.';
-
-  @override
-  String get submitJob => 'Submit Job';
-
-  @override
-  String get submitInvoice => 'Submit Invoice';
-
-  @override
-  String get dashboard => 'Dashboard';
-
-  @override
-  String get adminPanel => 'Admin Panel';
-
-  @override
-  String get welcomeBack => 'Welcome back,';
-
-  @override
-  String get selectDate => 'Select Date';
-
-  @override
-  String get tapToChange => 'Tap to change';
-
-  @override
-  String get invoiceDetails => 'Invoice Details';
-
-  @override
-  String get acServices => 'AC Services';
-
-  @override
-  String get serviceType => 'Service type';
-
-  @override
-  String get add => 'Add';
-
-  @override
-  String get additionalCharges => 'Additional Charges';
-
-  @override
-  String get acOutdoorBracket => 'Outdoor Bracket';
-
-  @override
-  String get bracketSubtitle => 'Bracket for outdoor unit mounting';
-
-  @override
-  String get bracketCharge => 'Bracket charge (SAR)';
-
-  @override
-  String get deliveryCharge => 'Delivery Charge';
-
-  @override
-  String get deliverySubtitle => 'Customer location >50 km away';
-
-  @override
-  String get deliveryChargeAmount => 'Delivery charge (SAR)';
-
-  @override
-  String get locationNote => 'Location / note (optional)';
-
-  @override
-  String get addServiceFirst =>
-      'Add at least one AC service before submitting.';
-
-  @override
-  String get cancel => 'Cancel';
-
-  @override
-  String get confirm => 'Confirm';
-
-  @override
-  String get confirmImport => 'Confirm import';
-
-  @override
-  String get save => 'Save';
-
-  @override
-  String get delete => 'Delete';
-
-  @override
-  String get search => 'Search';
-
-  @override
-  String get filter => 'Filter';
-
-  @override
-  String get all => 'All';
+  String get accepted => 'Accepted';
 
   @override
   String get activate => 'Activate';
 
   @override
-  String get deactivate => 'Deactivate';
-
-  @override
-  String get totalUnits => 'Total Units';
-
-  @override
-  String get date => 'Date';
-
-  @override
-  String get appearance => 'Appearance';
-
-  @override
-  String get theme => 'Theme';
-
-  @override
-  String get themeAuto => 'Auto';
-
-  @override
-  String get themeAutoDesc => 'Follow system dark/light setting';
-
-  @override
-  String get themeDark => 'Dark';
-
-  @override
-  String get themeDarkDesc => 'Arctic dark — easy on the eyes';
-
-  @override
-  String get themeLight => 'Light';
-
-  @override
-  String get themeLightDesc => 'Clean and bright for outdoor use';
-
-  @override
-  String get themeHighContrast => 'High Contrast';
-
-  @override
-  String get themeHighContrastDesc => 'Maximum readability, bold borders';
-
-  @override
-  String get about => 'About';
-
-  @override
-  String get version => 'Version';
-
-  @override
-  String get company => 'Company';
-
-  @override
-  String get companyBranding => 'Company Branding';
-
-  @override
-  String get region => 'Region';
-
-  @override
-  String get pakistan => 'Pakistan';
-
-  @override
-  String get saudiArabia => 'Saudi Arabia';
-
-  @override
-  String get call => 'Call';
-
-  @override
-  String get whatsApp => 'WhatsApp';
-
-  @override
   String get active => 'Active';
 
   @override
-  String get inactive => 'Inactive';
+  String get add => 'Add';
 
   @override
-  String get total => 'Total';
-
-  @override
-  String get noTeamMembers => 'No team members yet';
-
-  @override
-  String get noMatchingMembers => 'No matching team members';
-
-  @override
-  String get searchByNameOrEmail => 'Search by name or email...';
-
-  @override
-  String get addTechnician => 'Add Technician';
-
-  @override
-  String get editTechnician => 'Edit Technician';
-
-  @override
-  String get deleteTechnician => 'Delete Technician';
-
-  @override
-  String deleteConfirm(String name) {
-    return 'Are you sure you want to delete $name?';
-  }
-
-  @override
-  String get deleteWarning => 'This action cannot be undone.';
-
-  @override
-  String get name => 'Name';
-
-  @override
-  String get role => 'Role';
-
-  @override
-  String get userCreated => 'User created successfully!';
-
-  @override
-  String get userUpdated => 'User updated successfully!';
-
-  @override
-  String get userDeleted => 'User archived successfully!';
-
-  @override
-  String get duplicateEmailWarningTitle => 'Duplicate Email Detected';
-
-  @override
-  String duplicateEmailWarningBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count inactive accounts share',
-      one: '1 inactive account shares',
-    );
-    return '$_temp0 an email with an active user. Remove the duplicate(s) to keep data clean.';
-  }
-
-  @override
-  String get removeDuplicateUser => 'Remove';
-
-  @override
-  String get userPermanentlyDeleted => 'Duplicate user permanently removed.';
-
-  @override
-  String get usersActivated => 'Users activated';
-
-  @override
-  String get usersDeactivated => 'Users deactivated';
-
-  @override
-  String get bulkActivate => 'Activate Selected';
-
-  @override
-  String get bulkDeactivate => 'Deactivate Selected';
-
-  @override
-  String get bulkDelete => 'Delete Selected';
-
-  @override
-  String selectedCount(int count) {
-    return '$count selected';
-  }
-
-  @override
-  String get inOut => 'In / Out';
-
-  @override
-  String get monthlySummary => 'Monthly Summary';
-
-  @override
-  String get todaysInOut => 'Today\'s In / Out';
-
-  @override
-  String get todaysEntries => 'Today\'s Entries';
-
-  @override
-  String get noEntriesToday => 'No entries today';
-
-  @override
-  String get addFirstEntry => 'Add your first IN or OUT above';
-
-  @override
-  String get inEarned => 'IN  (Earned)';
-
-  @override
-  String get outSpent => 'OUT  (Spent)';
-
-  @override
-  String get category => 'Category';
-
-  @override
-  String get amountSar => 'Amount (SAR)';
-
-  @override
-  String get amountMustBePositive => 'Amount must be greater than zero.';
-
-  @override
-  String get remarksOptional => 'Remarks (optional)';
-
-  @override
-  String get saving => 'Saving...';
+  String get addCompany => 'Add Company';
 
   @override
   String get addEarning => 'Add Earning';
@@ -855,690 +42,472 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addExpense => 'Add Expense';
 
   @override
-  String get enterAmount => 'Enter an amount.';
+  String get addFirstEntry => 'Add your first IN or OUT above';
 
   @override
-  String get enterValidAmount => 'Enter a valid positive amount.';
+  String get addServiceFirst =>
+      'Add at least one AC service before submitting.';
 
   @override
-  String get earned => 'IN';
+  String get addTechnician => 'Add Technician';
 
   @override
-  String get spent => 'OUT';
+  String get addUnit => 'Add Unit';
 
   @override
-  String get profit => 'Profit';
+  String get additionalCharges => 'Additional Charges';
 
   @override
-  String get loss => 'Loss';
+  String get all => 'All';
 
   @override
-  String get newestFirst => 'Newest first';
+  String get allJobs => 'All Jobs';
 
   @override
-  String get oldestFirst => 'Oldest first';
+  String get allTechs => 'All Technicians';
 
   @override
-  String get copyInvoice => 'Copy Invoice #';
+  String get amountSar => 'Amount (SAR)';
 
   @override
-  String get viewInHistory => 'View in History';
+  String get appName => 'AC Techs';
 
   @override
-  String get invoiceCopied => 'Invoice number copied!';
+  String get appearance => 'Appearance';
 
   @override
-  String get newJob => 'New Job';
+  String get apply => 'Apply';
 
   @override
-  String get submitAJob => 'Submit a Job';
-
-  @override
-  String get sharedInstall => 'Shared Install';
-
-  @override
-  String get sharedInstallHint =>
-      'Enable when one invoice is split across multiple technicians.';
-
-  @override
-  String get sharedInstallMixHint =>
-      'Enter invoice totals by type. Technicians will enter their own unit share manually. Delivery is split equally only.';
-
-  @override
-  String get flushOperationGuidanceTitle => 'Which operation do you need?';
-
-  @override
-  String get flushOperationMigrationNote =>
-      'One-time migration or historical import keeps existing data and is the safe choice for first-time Excel onboarding.';
-
-  @override
-  String get flushOperationReimportNote =>
-      'Flush plus re-import deletes operational data first. Use it only for a full reset or when you intentionally need to rebuild from scratch.';
-
-  @override
-  String get sharedInvoiceTotalUnits => 'Invoice Total Units';
-
-  @override
-  String get sharedInstallLimitError =>
-      'Your entered units exceed the invoice total units.';
-
-  @override
-  String get sharedInvoiceSplitUnits => 'Invoice Split Units';
-
-  @override
-  String get sharedInvoiceWindowUnits => 'Invoice Window Units';
-
-  @override
-  String get sharedInvoiceFreestandingUnits => 'Invoice Standing Units';
-
-  @override
-  String get sharedTeamSize => 'Shared Team Size';
-
-  @override
-  String get sharedInvoiceDeliveryAmount => 'Total Delivery Charge (Invoice)';
-
-  @override
-  String get sharedDeliverySplitHint =>
-      'This delivery amount will be split equally across the shared team.';
-
-  @override
-  String get sharedDeliverySplitInvalid =>
-      'Enter the shared team size so delivery charges can be split equally.';
-
-  @override
-  String get invoiceConflictNeedsReview =>
-      'This invoice also exists in another company. Review before approval.';
-
-  @override
-  String invoiceConflictCompaniesLabel(String companies) {
-    return 'Conflicting companies: $companies';
-  }
-
-  @override
-  String get splits => 'Splits';
-
-  @override
-  String get windowAc => 'Window';
-
-  @override
-  String get standing => 'Standing';
-
-  @override
-  String get cassette => 'Cassette';
-
-  @override
-  String get uninstalls => 'Uninstalls';
-
-  @override
-  String get uninstallSplit => 'Uninstall Split';
-
-  @override
-  String get uninstallWindow => 'Uninstall Window';
-
-  @override
-  String get uninstallStanding => 'Uninstall Standing';
-
-  @override
-  String get jobStatus => 'Job Status';
-
-  @override
-  String get jobsPerTechnician => 'Jobs per Technician';
-
-  @override
-  String get technicians => 'Technicians';
-
-  @override
-  String get recentPending => 'Recent Pending';
-
-  @override
-  String get invoice => 'Invoice';
-
-  @override
-  String get client => 'Client';
-
-  @override
-  String get units => 'Units';
-
-  @override
-  String get expensesSar => 'Expenses (SAR)';
-
-  @override
-  String get status => 'Status';
-
-  @override
-  String get sort => 'Sort';
-
-  @override
-  String get yourShare => 'Your Share';
-
-  @override
-  String get installations => 'Installations';
-
-  @override
-  String get earningsIn => 'Earnings (IN)';
-
-  @override
-  String get expensesOut => 'Expenses (OUT)';
-
-  @override
-  String get netProfit => 'Net Profit';
-
-  @override
-  String get earningsBreakdown => 'Earnings Breakdown';
-
-  @override
-  String get expensesBreakdown => 'Expenses Breakdown';
-
-  @override
-  String get installationsByType => 'Installations by Type';
-
-  @override
-  String get january => 'January';
-
-  @override
-  String get february => 'February';
-
-  @override
-  String get march => 'March';
+  String get approved => 'Approved';
 
   @override
   String get april => 'April';
 
   @override
-  String get may => 'May';
+  String get arabic => 'العربية';
 
   @override
-  String get june => 'June';
-
-  @override
-  String get july => 'July';
+  String get assigned => 'Assigned';
 
   @override
   String get august => 'August';
 
   @override
-  String get september => 'September';
+  String get authBackToSignIn => 'Back to sign in';
 
   @override
-  String get october => 'October';
+  String get authConfirmPasswordRequired => 'Re-enter your password';
 
   @override
-  String get november => 'November';
+  String get authCreateAccount => 'Create account';
 
   @override
-  String get december => 'December';
+  String get authForgotBody =>
+      'Enter the email you signed up with and we\'ll send you a link to set a new password.';
 
   @override
-  String get history => 'History';
+  String get authForgotPasswordLink => 'Forgot password?';
 
   @override
-  String get searchByClientOrInvoice => 'Search by client or invoice...';
+  String get authForgotTitle => 'Reset your password';
 
   @override
-  String get searchByTechClientInvoice =>
-      'Search by tech, client, or invoice...';
+  String get authHaveAccountPrompt => 'Already have an account?';
 
   @override
-  String get exportAsPdf => 'Export as PDF';
+  String get authHidePassword => 'Hide password';
 
   @override
-  String nUnits(int count) {
-    return '$count units';
+  String get authLoginSubtitle =>
+      'Sign in to manage your jobs, invoices and daily money.';
+
+  @override
+  String get authNoAccountPrompt => 'New to AC Techs?';
+
+  @override
+  String get authNotVerifiedYet =>
+      'Your email isn\'t verified yet. Open the link we sent, then try again.';
+
+  @override
+  String get authRegisterSubtitle =>
+      'One private account for your jobs, technicians and invoices. Only you can see your data.';
+
+  @override
+  String get authRegisterTitle => 'Create your account';
+
+  @override
+  String authResendIn(int seconds) {
+    return 'Resend in ${seconds}s';
   }
 
   @override
-  String activeOfTotal(int active, int total) {
-    return '$active / $total active';
+  String get authResendVerification => 'Resend verification email';
+
+  @override
+  String get authResetSendAgain => 'Didn\'t get it? Send again';
+
+  @override
+  String get authSendResetLink => 'Send reset link';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authTermsNote =>
+      'By creating an account, you agree to our Privacy Policy.';
+
+  @override
+  String get authUseDifferentAccount => 'Sign out and use a different email';
+
+  @override
+  String authVerificationSent(String email) {
+    return 'A new verification email was sent to $email.';
   }
 
   @override
-  String get exportToPdf => 'Export to PDF';
+  String get authVerifiedButton => 'I\'ve verified my email';
 
   @override
-  String get exportToExcel => 'Export to Excel';
+  String get authVerifyAutoCheck =>
+      'We\'ll continue automatically once your email is verified.';
 
   @override
-  String get reportPreset => 'Report Preset';
-
-  @override
-  String get byTechnician => 'By Technician';
-
-  @override
-  String get uninstallRateBreakdown => 'Uninstall Rate Breakdown';
-
-  @override
-  String exportReady(int count) {
-    return 'Export ready! $count jobs exported to Excel.';
+  String authVerifyBody(String email) {
+    return 'We sent a verification link to $email. Open the link to activate your account, then come back here.';
   }
 
   @override
-  String get couldNotExport =>
-      'Couldn\'t create the export file. Please try again.';
+  String get authVerifySpamHint =>
+      'Can\'t find it? Check your Spam or Junk folder.';
 
   @override
-  String get appSubtitle => 'Technician Management System';
+  String get authVerifyTitle => 'Verify your email';
 
   @override
-  String get resetPassword => 'Reset Password';
+  String get billingAddItem => 'Add item';
 
   @override
-  String passwordResetSent(String email) {
-    return 'Password reset email sent to $email';
+  String get billingAmountPaid => 'Paid';
+
+  @override
+  String get billingBalanceDue => 'Balance due';
+
+  @override
+  String get billingCustomerNameLabel => 'Customer name';
+
+  @override
+  String get billingCustomerNameRequired => 'Enter the customer name.';
+
+  @override
+  String get billingCustomerSection => 'Customer';
+
+  @override
+  String get billingDisclaimer =>
+      'AC Techs is not a ZATCA-certified e-invoicing solution. Documents are Phase 1 level output; VAT registration status and rates remain your responsibility.';
+
+  @override
+  String get billingDiscountTotal => 'Discount';
+
+  @override
+  String get billingDraftSaved => 'Draft saved';
+
+  @override
+  String get billingEmptyTitle => 'No documents yet';
+
+  @override
+  String get billingIntakeSearchHint => 'Search name, phone or invoice number';
+
+  @override
+  String get billingIssue => 'Issue';
+
+  @override
+  String get billingIssueDateLabel => 'Issue date';
+
+  @override
+  String get billingIssuedMessage => 'Document issued';
+
+  @override
+  String get billingItemDescription => 'Description';
+
+  @override
+  String get billingItemDiscount => 'Discount';
+
+  @override
+  String get billingItemQuantity => 'Qty';
+
+  @override
+  String get billingItemUnitPrice => 'Unit price';
+
+  @override
+  String get billingItemVatRate => 'VAT %';
+
+  @override
+  String get billingItemsInvalid => 'Check the item quantities and amounts.';
+
+  @override
+  String get billingItemsSection => 'Items';
+
+  @override
+  String get billingKindCashReceipt => 'Cash receipt';
+
+  @override
+  String get billingKindCreditNote => 'Credit note';
+
+  @override
+  String get billingKindDebitNote => 'Debit note';
+
+  @override
+  String get billingKindNonVatInvoice => 'Invoice (non-VAT)';
+
+  @override
+  String get billingKindSimplifiedInvoice => 'Simplified invoice';
+
+  @override
+  String get billingKindTaxInvoice => 'Tax invoice';
+
+  @override
+  String get billingNoMatches => 'No documents match these filters';
+
+  @override
+  String get billingNotFound => 'This document does not exist or was removed.';
+
+  @override
+  String get billingNoteLabel => 'Note (optional)';
+
+  @override
+  String get billingOpenInvoiceProfile => 'Open invoice profile';
+
+  @override
+  String get billingQrTitle => 'ZATCA QR code';
+
+  @override
+  String get billingReasonLabel => 'Reason';
+
+  @override
+  String get billingRemoveItem => 'Remove item';
+
+  @override
+  String get billingSaveDraft => 'Save draft';
+
+  @override
+  String get billingSellerSection => 'Seller';
+
+  @override
+  String get billingSetupAddressSection => 'Address';
+
+  @override
+  String get billingSetupBuildingInvalid => 'Enter 4 digits';
+
+  @override
+  String get billingSetupBuildingLabel => 'Building number';
+
+  @override
+  String get billingSetupBusinessNameArLabel => 'Business name (Arabic)';
+
+  @override
+  String get billingSetupBusinessNameEnLabel => 'Business name (English)';
+
+  @override
+  String get billingSetupBusinessNameRequired => 'Enter the business name';
+
+  @override
+  String get billingSetupBusinessSection => 'Business';
+
+  @override
+  String get billingSetupCityArLabel => 'City (Arabic)';
+
+  @override
+  String get billingSetupCityLabel => 'City';
+
+  @override
+  String get billingSetupContactSection => 'Contact';
+
+  @override
+  String get billingSetupCrNumberLabel => 'CR number';
+
+  @override
+  String billingSetupCrValue(String number) {
+    return 'CR $number';
   }
 
   @override
-  String confirmDeleteUser(String name) {
-    return 'This will deactivate $name and they won\'t be able to sign in. Continue?';
+  String get billingSetupDistrictArLabel => 'District (Arabic)';
+
+  @override
+  String get billingSetupDistrictLabel => 'District';
+
+  @override
+  String get billingSetupFooterArLabel => 'Footer (Arabic)';
+
+  @override
+  String get billingSetupFooterEnLabel => 'Footer (English)';
+
+  @override
+  String get billingSetupFooterSection => 'Invoice footer';
+
+  @override
+  String get billingSetupInvoicePrefixLabel => 'Invoice prefix';
+
+  @override
+  String get billingSetupLogoNote =>
+      'The invoice logo comes from your business branding in Settings. Cloud logo uploads aren\'t available on the current plan.';
+
+  @override
+  String get billingSetupNextNumberInvalid => 'Enter 1 or more';
+
+  @override
+  String get billingSetupNextNumberLabel => 'Next number';
+
+  @override
+  String get billingSetupNumberingHint =>
+      'Numbers are issued in order without gaps. Lowering a next number can create duplicates.';
+
+  @override
+  String get billingSetupNumberingSection => 'Document numbering';
+
+  @override
+  String get billingSetupPostalInvalid => 'Enter 5 digits';
+
+  @override
+  String get billingSetupPostalLabel => 'Postal code';
+
+  @override
+  String get billingSetupPrefixRequired => 'Enter a prefix';
+
+  @override
+  String billingSetupPreviewNextInvoice(String number) {
+    return 'Next invoice: $number';
   }
 
   @override
-  String get addMoreEarning => '+ Add Another Earning';
+  String get billingSetupPreviewSection => 'Header preview';
 
   @override
-  String get addMoreExpense => '+ Add Another Expense';
+  String get billingSetupProfileSaved => 'Invoice profile saved';
 
   @override
-  String get companies => 'Companies';
+  String get billingSetupProfileTitle => 'Invoice profile';
 
   @override
-  String get addCompany => 'Add Company';
+  String get billingSetupStreetArLabel => 'Street (Arabic)';
 
   @override
-  String get editCompany => 'Edit Company';
+  String get billingSetupStreetLabel => 'Street';
 
   @override
-  String get companyName => 'Company Name';
+  String get billingSetupVatInvalid =>
+      'Enter 15 digits that start and end with 3';
 
   @override
-  String get ambiguousCompanyName => 'Aeonis Labs';
+  String get billingSetupVatNumberLabel => 'VAT number';
 
   @override
-  String get companyPhoneNumber => 'Company Phone Number';
+  String get billingSetupVatRateInvalid => 'Enter a rate between 0 and 100';
 
   @override
-  String get invoicePrefix => 'Invoice Prefix';
+  String get billingSetupVatRateLabel => 'Default VAT rate (%)';
 
   @override
-  String get invoiceSuffix => 'Invoice Number';
+  String get billingSetupVatRegistered => 'VAT registered';
 
   @override
-  String get selectCompany => 'Select company';
+  String get billingSetupVatRegisteredHint =>
+      'Issue tax invoices with VAT applied';
 
   @override
-  String get companySelectionRequired =>
-      'Please select a company before submitting.';
+  String get billingSetupVatSection => 'VAT';
 
   @override
-  String get noCompany => 'No company';
-
-  @override
-  String get noCompaniesYet => 'No companies added yet';
-
-  @override
-  String get editProfile => 'Edit Profile';
-
-  @override
-  String get changeYourName => 'Change your display name';
-
-  @override
-  String get profileUpdated => 'Profile updated successfully!';
-
-  @override
-  String get companyCreated => 'Company created successfully!';
-
-  @override
-  String get companyUpdated => 'Company updated successfully!';
-
-  @override
-  String get companyActivated => 'Company activated';
-
-  @override
-  String get companyDeactivated => 'Company deactivated';
-
-  @override
-  String get manageLogoAndBranding => 'Manage Logo and Branding';
-
-  @override
-  String get editOwnCompanyBranding => 'Edit Builder Branding';
-
-  @override
-  String get manageClientCompanyBranding => 'Manage Client Company Branding';
-
-  @override
-  String get ownCompanyBrandingUpdated =>
-      'Builder branding updated successfully!';
-
-  @override
-  String get workExpenses => 'Work Expenses';
-
-  @override
-  String get homeExpenses => 'Home Expenses';
-
-  @override
-  String get importHistoryData => 'Import Historical Data';
-
-  @override
-  String get importHistoryDataSubtitle =>
-      'Upload one or more Excel files to import previous technician installations by technician ID/email/name.';
-
-  @override
-  String get uploadExcel => 'Upload Excel';
-
-  @override
-  String get importDropFilesTitle => 'Drag and drop Excel files here';
-
-  @override
-  String get importDropFilesSubtitle =>
-      'Supports .xlsx and .xls files, or use Upload Excel.';
-
-  @override
-  String get importUnsupportedFileType =>
-      'Only Excel .xlsx or .xls files are supported.';
-
-  @override
-  String get deleteSourceAfterImport =>
-      'Delete source file after import (best effort)';
-
-  @override
-  String get importInProgress => 'Importing...';
-
-  @override
-  String get importNoFileSelected => 'No file selected.';
-
-  @override
-  String get importFailedNoRows => 'No valid rows found for import.';
-
-  @override
-  String importCompletedCount(int count) {
-    return 'Imported $count rows';
+  String billingSetupVatValue(String number) {
+    return 'VAT $number';
   }
 
   @override
-  String importSkippedCount(int count) {
-    return 'Skipped $count rows';
-  }
+  String get billingShareImage => 'Share HD image';
 
   @override
-  String importUnresolvedTechRows(int count) {
-    return '$count rows skipped: technician not found';
-  }
+  String get billingSharePdf => 'Share PDF';
 
   @override
-  String importRowsWithoutTechName(int count) {
-    return '$count rows have no technician name';
-  }
+  String get billingStatusDraft => 'Draft';
 
   @override
-  String importUniqueTechNamesCount(int count) {
-    return '$count unique technician names found';
-  }
+  String get billingStatusIssued => 'Issued';
 
   @override
-  String get importTopTechNamesLabel => 'Top technician names';
+  String get billingSubtotal => 'Subtotal';
 
   @override
-  String importProgressFile(int current, int total, String fileName) {
-    return 'Importing $current/$total: $fileName';
-  }
+  String get billingSupplyDateLabel => 'Supply date';
 
   @override
-  String importInstalledBreakdown(int split, int window, int freestanding) {
-    return 'Installed S/W/F: $split/$window/$freestanding';
-  }
+  String get billingTaxableAmount => 'Taxable amount';
 
   @override
-  String importUninstallBreakdown(
-    int split,
-    int window,
-    int freestanding,
-    int old,
-  ) {
-    return 'Uninstall S/W/F/O: $split/$window/$freestanding/$old';
-  }
+  String get billingTitle => 'Billing';
 
   @override
-  String get importSheetRowLimitExceeded =>
-      'Row limit exceeded; only the first 5000 rows were processed.';
+  String get billingVatAmount => 'VAT';
 
   @override
-  String get importTargetTechnician => 'Target technician';
+  String get billingVatNumber => 'VAT number';
 
   @override
-  String get importTargetTechnicianRequired =>
-      'Select the technician who should receive the imported history.';
+  String get billingVatProfileBody =>
+      'Tax and simplified invoices need a valid VAT number in your invoice profile before they can be issued.';
 
   @override
-  String get importTechnicianKeyword => 'Source technician filter';
+  String get billingWalkInCustomer => 'Walk-in customer';
 
   @override
-  String get importTechnicianKeywordHint => 'Example: name, email, or uid';
+  String get bracketLabel => 'Bracket';
 
   @override
-  String get importTechnicianKeywordHelp =>
-      'Only rows whose technician name, email, or ID matches this text will be imported.';
+  String get brackets => 'Brackets';
 
   @override
-  String get importKeywordRequired =>
-      'Please filter by technician keyword to prevent accidental bulk upload.';
+  String get call => 'Call';
 
   @override
-  String get importBundledTemplates => 'Import bundled history templates';
+  String get cancel => 'Cancel';
 
   @override
-  String get importBundledTemplatesMissing =>
-      'No bundled history templates were found in the app package.';
+  String get cancelled => 'Cancelled';
 
   @override
-  String get dangerZone => 'Danger Zone';
+  String get capsLockWarning =>
+      'Caps Lock is on. Passwords are case-sensitive.';
 
   @override
-  String get flushDatabase => 'Flush Database';
+  String get cassette => 'Cassette';
 
   @override
-  String get flushDatabaseSubtitle => 'Reset all data to a clean state';
-
-  @override
-  String get normalizeStoredInvoices => 'Normalize Legacy Invoices';
-
-  @override
-  String get normalizeStoredInvoicesSubtitle =>
-      'Remove stored company prefixes from invoices and rebuild invoice ledgers without a full flush.';
-
-  @override
-  String get normalizeStoredInvoicesDescription =>
-      'This one-time migration rewrites stored job invoice numbers, refreshes shared group keys, and rebuilds invoice claims without deleting operational data.';
-
-  @override
-  String get normalizeStoredInvoicesAction => 'Run Migration';
-
-  @override
-  String normalizeStoredInvoicesSuccess(int jobs, int conflicts) {
-    return 'Invoice migration finished. Updated $jobs jobs and flagged $conflicts conflicting invoice groups.';
-  }
-
-  @override
-  String get flushScope => 'Flush Scope';
-
-  @override
-  String get flushAllData => 'All Data';
-
-  @override
-  String get flushOnlySelectedTechnician =>
-      'Only selected technician data (jobs and in/out) will be flushed.';
-
-  @override
-  String get flushStep1Title => 'Step 1 of 2 — Confirm Intent';
-
-  @override
-  String get flushStep2Title => 'Step 2 of 2 — Final Confirmation';
-
-  @override
-  String get flushWarningIntro =>
-      'You are about to permanently delete the following data:';
-
-  @override
-  String get flushItemJobs => 'All job records';
-
-  @override
-  String get flushItemExpenses => 'All expense & earning records';
-
-  @override
-  String get flushItemCompanies => 'All company records';
-
-  @override
-  String get flushItemUsers => 'All non-admin user accounts';
-
-  @override
-  String get flushItemUsersOptional => 'Non-admin user accounts (optional)';
-
-  @override
-  String get flushAdminKept => 'Admin accounts will be preserved.';
-
-  @override
-  String flushProceedIn(int seconds) {
-    return 'Proceed in ${seconds}s';
-  }
-
-  @override
-  String get flushProceed => 'Proceed to Step 2';
-
-  @override
-  String get flushEnterPassword => 'Enter your admin password to confirm';
-
-  @override
-  String flushConfirmIn(int seconds) {
-    return 'Confirm in ${seconds}s';
-  }
-
-  @override
-  String get flushConfirm => 'Flush Database';
-
-  @override
-  String get flushInProgress => 'Flushing database…';
-
-  @override
-  String get flushDeleteUsersOption => 'Also delete technician/user accounts';
-
-  @override
-  String get flushDeleteUsersHelp =>
-      'If enabled, all non-admin user documents are permanently deleted.';
-
-  @override
-  String get flushDeleteUsersEnabledWarning =>
-      'User deletion is enabled. All technician and other non-admin user records will be permanently removed during this flush.';
-
-  @override
-  String get flushSuccess => 'Database flushed. Starting fresh.';
-
-  @override
-  String get flushFailed => 'Flush failed. Check connection and try again.';
-
-  @override
-  String get flushRequiresInternetMessage =>
-      'A live internet connection is required to verify your admin password and flush data safely.';
-
-  @override
-  String get flushPhaseVerifyingPassword => 'Verifying admin password...';
-
-  @override
-  String get flushPhaseCheckingConnection => 'Checking live connection...';
-
-  @override
-  String get flushPhaseScanningData => 'Scanning affected records...';
-
-  @override
-  String get flushPhaseDeletingOperationalData =>
-      'Deleting jobs and operational records...';
-
-  @override
-  String get flushPhaseDeletingDerivedData =>
-      'Deleting shared aggregates and invoice ledgers...';
-
-  @override
-  String get flushPhaseDeletingCompanies => 'Deleting companies...';
-
-  @override
-  String get flushPhaseArchivingUsers => 'Archiving non-admin users...';
-
-  @override
-  String get flushPhaseRebuildingDerivedData =>
-      'Rebuilding invoice ledgers and shared totals...';
-
-  @override
-  String get flushPhaseClearingLocalCache => 'Scheduling local cache reset...';
-
-  @override
-  String get flushPhaseRefreshingAppData => 'Refreshing app data...';
-
-  @override
-  String flushProgressStep(int current, int total) {
-    return 'Step $current of $total';
-  }
-
-  @override
-  String get flushWrongPassword => 'Incorrect password. Please try again.';
-
-  @override
-  String get currentBuild => 'Current build';
-
-  @override
-  String get updateRequiredTitle => 'Update Required';
-
-  @override
-  String updateRequiredBody(int build) {
-    return 'Your app build ($build) is no longer supported. Please install the latest APK to continue.';
-  }
-
-  @override
-  String get updateRequiredLoading => 'Checking app version...';
-
-  @override
-  String get iUpdatedRefresh => 'I Updated - Refresh';
-
-  @override
-  String get catSplitAc => 'Split AC';
-
-  @override
-  String get catWindowAc => 'Window AC';
-
-  @override
-  String get catFreestandingAc => 'Freestanding AC';
+  String get catBreadRoti => 'Bread/Roti';
 
   @override
   String get catCassetteAc => 'Cassette AC';
 
   @override
-  String get catUninstallOldAc => 'Uninstallation (Old AC)';
+  String get catChicken => 'Chicken';
+
+  @override
+  String get catCookingOil => 'Cooking Oil';
+
+  @override
+  String get catDuctAc => 'Duct AC';
 
   @override
   String get catFood => 'Food';
 
   @override
-  String get catPetrol => 'Petrol';
-
-  @override
-  String get catPipes => 'Pipes';
-
-  @override
-  String get catTools => 'Tools';
-
-  @override
-  String get catTape => 'Tape';
-
-  @override
-  String get catInsulation => 'Insulation';
+  String get catFreestandingAc => 'Freestanding AC';
 
   @override
   String get catGas => 'Gas';
 
   @override
-  String get catOtherConsumables => 'Other Consumables';
-
-  @override
   String get catHouseRent => 'House Rent';
-
-  @override
-  String get catOther => 'Other';
 
   @override
   String get catInstalledBracket => 'Installed Bracket';
@@ -1547,10 +516,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catInstalledExtraPipe => 'Installed Extra Pipe';
 
   @override
-  String get catOldAcRemoval => 'Old AC Removal';
+  String get catInsulation => 'Insulation';
+
+  @override
+  String get catMeat => 'Meat';
+
+  @override
+  String get catMilk => 'Milk';
 
   @override
   String get catOldAcInstallation => 'Old AC Installation';
+
+  @override
+  String get catOldAcRemoval => 'Old AC Removal';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get catOtherConsumables => 'Other Consumables';
+
+  @override
+  String get catOtherGroceries => 'Other Groceries';
+
+  @override
+  String get catPetrol => 'Petrol';
+
+  @override
+  String get catPipes => 'Pipes';
+
+  @override
+  String get catRice => 'Rice';
 
   @override
   String get catSoldOldAc => 'Sold Old AC';
@@ -1559,103 +555,205 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catSoldScrap => 'Sold Scrap';
 
   @override
-  String get catBreadRoti => 'Bread/Roti';
+  String get catSpices => 'Spices';
 
   @override
-  String get catMeat => 'Meat';
-
-  @override
-  String get catChicken => 'Chicken';
-
-  @override
-  String get catTea => 'Tea';
+  String get catSplitAc => 'Split AC';
 
   @override
   String get catSugar => 'Sugar';
 
   @override
-  String get catRice => 'Rice';
+  String get catTape => 'Tape';
+
+  @override
+  String get catTea => 'Tea';
+
+  @override
+  String get catTools => 'Tools';
+
+  @override
+  String get catUninstallOldAc => 'Uninstallation (Old AC)';
 
   @override
   String get catVegetables => 'Vegetables';
 
   @override
-  String get catCookingOil => 'Cooking Oil';
+  String get catWindowAc => 'Window AC';
 
   @override
-  String get catMilk => 'Milk';
-
-  @override
-  String get catSpices => 'Spices';
-
-  @override
-  String get catOtherGroceries => 'Other Groceries';
-
-  @override
-  String get passwordResetConfirmTitle => 'Reset Password?';
-
-  @override
-  String passwordResetConfirmBody(String email) {
-    return 'A reset link will be sent to $email. Continue?';
-  }
-
-  @override
-  String get passwordResetEmailSentTitle => 'Email Sent';
-
-  @override
-  String passwordResetEmailSentBody(String email) {
-    return 'A reset link has been sent to $email.\n\nPlease check your inbox. If you don\'t see it within a few minutes, check your Spam or Junk folder.\n\nThe link expires in 1 hour.';
-  }
-
-  @override
-  String get passwordResetNetworkError =>
-      'No internet connection. Please connect and try again.';
-
-  @override
-  String get passwordResetRateLimit =>
-      'Too many reset requests. Please wait a few minutes and try again.';
-
-  @override
-  String get capsLockWarning =>
-      'Caps Lock is on. Passwords are case-sensitive.';
-
-  @override
-  String get passwordManagerHint =>
-      'Your browser or device can save this password after sign in.';
-
-  @override
-  String get send => 'Send';
-
-  @override
-  String get changeEmail => 'Change Email';
+  String get category => 'Category';
 
   @override
   String get changePassword => 'Change Password';
 
   @override
-  String get currentPassword => 'Current Password';
+  String get clearFilters => 'Clear Filters';
 
   @override
-  String get newPassword => 'New Password';
+  String get client => 'Client';
 
   @override
-  String get confirmNewPassword => 'Confirm New Password';
+  String get clientContact => 'Client Contact';
 
   @override
-  String get passwordsDoNotMatch => 'Passwords do not match.';
+  String get clientName => 'Client Name';
 
   @override
-  String get emailUpdated => 'Email updated successfully.';
+  String get clientPhone => 'Client Phone Number';
 
   @override
-  String get emailChangeVerificationSent =>
-      'Verification email sent. Open your inbox to confirm new email.';
+  String get closed => 'Closed';
 
   @override
-  String get passwordUpdated => 'Password updated successfully.';
+  String get companies => 'Companies';
+
+  @override
+  String get companiesDayInvalid => 'Enter a day from 1 to 31';
+
+  @override
+  String get companiesEmpty => 'No companies yet';
+
+  @override
+  String get companiesEmptyHint =>
+      'Add the companies whose invoices you install for.';
+
+  @override
+  String get companiesNameRequired => 'Enter a company name';
+
+  @override
+  String get companiesNoMatch => 'No companies match your search';
+
+  @override
+  String get company => 'Company';
+
+  @override
+  String get companyActivated => 'Company activated';
+
+  @override
+  String get companyCreated => 'Company created successfully!';
+
+  @override
+  String get companyDeactivated => 'Company deactivated';
+
+  @override
+  String get companyFieldLoadError => 'Couldn\'t load companies';
+
+  @override
+  String get companyLogo => 'Company Logo';
+
+  @override
+  String get companyName => 'Company Name';
+
+  @override
+  String get companyUpdated => 'Company updated successfully!';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get contactLabel => 'Contact';
+
+  @override
+  String get copyDetails => 'Copy details';
+
+  @override
+  String get couldNotExport =>
+      'Couldn\'t create the export file. Please try again.';
+
+  @override
+  String get currentBuild => 'Current build';
+
+  @override
+  String get dangerZone => 'Danger Zone';
+
+  @override
+  String get dashboard => 'Dashboard';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get deactivate => 'Deactivate';
+
+  @override
+  String get december => 'December';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteInstallRecord => 'Delete installation record?';
+
+  @override
+  String get deleteWarning => 'This action cannot be undone.';
+
+  @override
+  String get deliveryCharge => 'Delivery Charge';
+
+  @override
+  String get deliveryLabel => 'Delivery';
+
+  @override
+  String get detailsCopied => 'Job details copied.';
+
+  @override
+  String get discardChangesMessage =>
+      'You have unsaved changes. Leave this page and lose them?';
+
+  @override
+  String get discardChangesTitle => 'Discard changes?';
+
+  @override
+  String get earned => 'IN';
+
+  @override
+  String get earningsBreakdown => 'Earnings Breakdown';
+
+  @override
+  String get earningsIn => 'Earnings (IN)';
+
+  @override
+  String get editCompany => 'Edit Company';
 
   @override
   String get editEntry => 'Edit Entry';
+
+  @override
+  String get editJob => 'Edit Job';
+
+  @override
+  String get editTechnician => 'Edit Technician';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get enterAmount => 'Enter an amount.';
+
+  @override
+  String get enterEmail => 'Please enter your email';
+
+  @override
+  String get enterPassword => 'Please enter your password';
+
+  @override
+  String get enterValidAmount => 'Enter a valid positive amount.';
+
+  @override
+  String get enterValidEmail => 'Please enter a valid email';
+
+  @override
+  String get enterValidQuantity => 'Enter a valid quantity.';
 
   @override
   String get entriesSaved => 'Entries saved successfully.';
@@ -1667,237 +765,470 @@ class AppLocalizationsEn extends AppLocalizations {
   String get entryUpdated => 'Entry updated successfully.';
 
   @override
-  String get selectPdfDateRange => 'Select PDF date range';
+  String get expenseNote => 'Expense Note';
 
   @override
-  String get pdfDateRangeMonthOnly =>
-      'Please select a date range within the selected month.';
+  String get expenses => 'Expenses';
 
   @override
-  String get exportTodayCompanyInvoices => 'Export today\'s company invoices';
+  String get expensesBreakdown => 'Expenses Breakdown';
 
   @override
-  String get noInvoicesToday => 'No invoices found for today.';
+  String get expensesOut => 'Expenses (OUT)';
 
   @override
-  String get couldNotOpenSummary =>
-      'Could not open summary screen. Please try again.';
+  String get export => 'Export';
 
   @override
-  String get userDataLoading => 'Please wait — loading your profile...';
+  String get exportExcel => 'Export to Excel';
 
   @override
-  String get couldNotSubmitJob =>
-      'Could not submit. Please sign out and sign back in.';
+  String get exportFailed =>
+      'Couldn\'t create the export file. Please try again.';
 
   @override
-  String get loadingFailed => 'Failed to load. Please try again.';
+  String get exportPdf => 'Export PDF';
 
   @override
-  String get invoiceSopTitle => 'Invoice SOP Flow';
+  String get exportToExcel => 'Export to Excel';
 
   @override
-  String get excelStyleEntry => 'Excel Style Entry';
+  String get exportToPdf => 'Export to PDF';
 
   @override
-  String get descriptionLabel => 'Description';
+  String get february => 'February';
 
   @override
-  String get invoiceSopStep1 => '1) Select date and company';
-
-  @override
-  String get invoiceSopStep2 => '2) Add invoice, client and contact';
-
-  @override
-  String get invoiceSopStep3 => '3) Add AC units and optional charges';
-
-  @override
-  String get invoiceSopStep4 => '4) Submit for admin approval';
-
-  @override
-  String get jobsDetailsReport => 'Jobs Details Report';
-
-  @override
-  String get earningsReport => 'Earnings Report';
-
-  @override
-  String get expensesDetailedReport => 'Expenses Report (Work & Home)';
-
-  @override
-  String get exportJobsAsExcel => 'Export Jobs as Excel';
-
-  @override
-  String get exportJobsAsPdf => 'Export Jobs as PDF';
-
-  @override
-  String get exportEarningsAsExcel => 'Export Earnings as Excel';
-
-  @override
-  String get exportEarningsAsPdf => 'Export Earnings as PDF';
-
-  @override
-  String get exportExpensesAsExcel => 'Export Expenses as Excel';
-
-  @override
-  String get exportExpensesAsPdf => 'Export Expenses as PDF';
-
-  @override
-  String get selectReportType => 'Select Report Type';
-
-  @override
-  String get jobsReportTitle => 'Jobs Report';
-
-  @override
-  String get earningsReportTitle => 'Earnings Report';
-
-  @override
-  String get expensesReportTitle => 'Expenses Report';
-
-  @override
-  String get todayEarned => 'Today\'s Earnings';
-
-  @override
-  String get monthEarned => 'Month\'s Earnings';
-
-  @override
-  String get todayWorkExpenses => 'Today\'s Work Expenses';
-
-  @override
-  String get todayHomeExpenses => 'Today\'s Home Expenses';
-
-  @override
-  String get todayTotalExpenses => 'Today\'s Total Expenses';
-
-  @override
-  String get monthWorkExpenses => 'Month\'s Work Expenses';
-
-  @override
-  String get monthHomeExpenses => 'Month\'s Home Expenses';
-
-  @override
-  String get monthTotalExpenses => 'Month\'s Total Expenses';
-
-  @override
-  String get workExpensesLabel => 'Work Expenses';
-
-  @override
-  String get homeExpensesLabel => 'Home Expenses';
-
-  @override
-  String get bracketLabel => 'Bracket';
-
-  @override
-  String get deliveryLabel => 'Delivery';
-
-  @override
-  String get acUnitsLabel => 'AC Units';
-
-  @override
-  String get unitQty => 'Qty';
-
-  @override
-  String get dateLabel => 'Date';
-
-  @override
-  String get invoiceLabel => 'Invoice';
-
-  @override
-  String get technicianLabel => 'Technician';
-
-  @override
-  String get technicianUidLabel => 'Technician UID';
-
-  @override
-  String get approverUidLabel => 'Approver UID';
-
-  @override
-  String get sharedGroup => 'Shared Group';
-
-  @override
-  String get approvedSharedInstalls => 'Approved Shared Installs';
-
-  @override
-  String get contactLabel => 'Contact';
-
-  @override
-  String get statusLabel => 'Status';
-
-  @override
-  String get notesLabel => 'Notes';
-
-  @override
-  String get amountLabel => 'Amount';
-
-  @override
-  String get categoryLabel => 'Category';
-
-  @override
-  String get itemLabel => 'Item';
-
-  @override
-  String get totalLabel => 'Total';
-
-  @override
-  String get noEarnings => 'No earnings';
-
-  @override
-  String get noWorkExpenses => 'No work expenses';
-
-  @override
-  String get noHomeExpenses => 'No home expenses';
-
-  @override
-  String get generateReports => 'Generate Reports';
-
-  @override
-  String get acInstallations => 'AC Installations';
-
-  @override
-  String get logAcInstallations => 'Log AC Installations';
-
-  @override
-  String get noInstallationsToday => 'No installations logged today';
-
-  @override
-  String get noManualInstallLogsToday =>
-      'No manual AC installation logs were added today.';
-
-  @override
-  String get manualInstallLogDescription =>
-      'This screen tracks manual AC-install log entries. Invoice and shared-install jobs are counted separately above.';
-
-  @override
-  String get jobInstallationsToday => 'Install jobs today';
-
-  @override
-  String get manualLogsToday => 'Manual logs today';
-
-  @override
-  String get entryDetails => 'Entry Details';
-
-  @override
-  String get totalOnInvoice => 'Total on Invoice';
-
-  @override
-  String get myShare => 'My Share';
-
-  @override
-  String get splitAcLabel => 'Split AC';
-
-  @override
-  String get windowAcLabel => 'Window AC';
+  String get filter => 'Filter';
 
   @override
   String get freestandingAcLabel => 'Freestanding AC';
 
   @override
+  String get from => 'From';
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get homeExpenses => 'Home Expenses';
+
+  @override
+  String get imageStorageInvalidImage =>
+      'This image format is not supported. Choose a PNG, JPEG, or another supported raster image.';
+
+  @override
+  String get imageStorageProcessing => 'Optimizing and uploading...';
+
+  @override
+  String get importBack => 'Back';
+
+  @override
+  String importBatchLabel(String id) {
+    return 'Batch $id';
+  }
+
+  @override
+  String get importBatchRolledBack => 'Rolled back';
+
+  @override
+  String importBudgetChecked(String checked) {
+    return 'Checked $checked invoice numbers for duplicates.';
+  }
+
+  @override
+  String importBudgetLarge(int count) {
+    return 'This import uses about $count writes. Large imports use a lot of the shared daily limit; consider splitting the file over several days.';
+  }
+
+  @override
+  String get importBudgetLargeTitle => 'Large import';
+
+  @override
+  String importBudgetOk(int count) {
+    return 'This import uses about $count writes.';
+  }
+
+  @override
+  String importBudgetUnchecked(int count) {
+    return '$count invoice numbers were not checked for duplicates; any that already exist are skipped while importing.';
+  }
+
+  @override
+  String get importCommitCancel => 'Stop import';
+
+  @override
+  String importCommitCancelled(int count) {
+    return 'Import stopped. $count jobs were imported and can be rolled back.';
+  }
+
+  @override
+  String importCommitCapReached(int count) {
+    return 'Batch limit reached. $count rows are left; import them as a new batch.';
+  }
+
+  @override
+  String importCommitDone(int count) {
+    return 'Imported $count jobs';
+  }
+
+  @override
+  String importCommitProgress(String done, int total) {
+    return 'Imported $done of $total';
+  }
+
+  @override
+  String get importCommitResume => 'Continue import';
+
+  @override
+  String importCommitSkippedDuplicates(int count) {
+    return '$count skipped because the invoice already exists';
+  }
+
+  @override
+  String get importData => 'Import Data';
+
+  @override
+  String get importFieldAddress => 'Address';
+
+  @override
+  String get importFieldBracketCount => 'Bracket count';
+
+  @override
+  String get importFieldCassetteUnits => 'Cassette units';
+
+  @override
+  String get importFieldClientContact => 'Client phone';
+
+  @override
+  String get importFieldClientName => 'Client name';
+
+  @override
+  String get importFieldCompanyName => 'Company name';
+
+  @override
+  String get importFieldDate => 'Date';
+
+  @override
+  String get importFieldDeliveryAmount => 'Delivery amount';
+
+  @override
+  String get importFieldExpenses => 'Expenses';
+
+  @override
+  String get importFieldFreestandingUnits => 'Freestanding units';
+
+  @override
+  String get importFieldInvoiceNumber => 'Invoice number';
+
+  @override
+  String get importFieldNote => 'Note';
+
+  @override
+  String get importFieldPaidAt => 'Paid on';
+
+  @override
+  String get importFieldPaymentStatus => 'Payment status';
+
+  @override
+  String get importFieldSplitUnits => 'Split units';
+
+  @override
+  String get importFieldStatus => 'Job status';
+
+  @override
+  String get importFieldTechnicianName => 'Technician name';
+
+  @override
+  String get importFieldTechnicianPhone => 'Technician phone';
+
+  @override
+  String get importFieldTotalUnits => 'Total units';
+
+  @override
+  String get importFieldUninstallUnits => 'Uninstall units';
+
+  @override
+  String get importFieldWindowUnits => 'Window units';
+
+  @override
+  String get importFileTooLarge => 'This sheet is too large to import.';
+
+  @override
+  String get importIgnoreColumn => 'Ignore this column';
+
+  @override
+  String get importIssuesTitle => 'Rows that need attention';
+
+  @override
+  String get importMapIssueClientNameUnmapped =>
+      'No client-name column is mapped; rows without a client name cannot be imported';
+
+  @override
+  String importMapIssueDuplicateField(String field) {
+    return '$field is mapped to more than one column';
+  }
+
+  @override
+  String importMapIssueMissingRequired(String field) {
+    return 'No column is mapped to $field';
+  }
+
+  @override
+  String get importMapIssueMissingUnits => 'Map at least one AC units column';
+
+  @override
+  String get importMappingHint =>
+      'Match each spreadsheet column to a job field. Invoice number, date, and at least one units column are required.';
+
+  @override
+  String importMoreIssues(int count) {
+    return '+$count more rows';
+  }
+
+  @override
+  String get importNext => 'Next';
+
+  @override
+  String get importNothingToImport =>
+      'Nothing can be imported from this file. Fix the rows below and try again.';
+
+  @override
+  String importPresetApplied(String name) {
+    return 'Saved layout \"$name\" was applied';
+  }
+
+  @override
+  String get importPresetNameLabel => 'Layout name';
+
+  @override
+  String get importRecentEmpty => 'No imports yet';
+
+  @override
+  String get importRecentTitle => 'Recent imports';
+
+  @override
+  String get importReplaceFile => 'Choose another file';
+
+  @override
+  String get importResolutionConfirmCreate => 'Create this technician';
+
+  @override
+  String importResolutionRows(int count) {
+    return '$count rows';
+  }
+
+  @override
+  String get importResolutionUnassigned => 'Import without a technician';
+
+  @override
+  String get importResolutionUseExisting => 'Use existing technician';
+
+  @override
+  String get importRollbackAction => 'Roll back';
+
+  @override
+  String importRollbackConfirm(int count) {
+    return 'Delete the $count jobs created by this import? This cannot be undone.';
+  }
+
+  @override
+  String get importRollbackDone => 'Import rolled back';
+
+  @override
+  String get importRowIssueHijriDate =>
+      'Hijri dates are not supported; use Gregorian dates';
+
+  @override
+  String get importRowIssueInvalidDate => 'The date could not be read';
+
+  @override
+  String get importRowIssueInvalidNumber => 'A number could not be read';
+
+  @override
+  String get importRowIssueInvalidPhone =>
+      'The phone number is not a valid PK/SA mobile number';
+
+  @override
+  String get importRowIssueMissingDate => 'Date is missing';
+
+  @override
+  String get importRowIssueUnknownPaymentStatus =>
+      'The payment text was not recognized';
+
+  @override
+  String get importRowIssueUnknownStatus =>
+      'The status text was not recognized';
+
+  @override
+  String importRowNumber(int row) {
+    return 'Row $row';
+  }
+
+  @override
+  String importRowsWillImport(int count) {
+    return '$count rows will be imported';
+  }
+
+  @override
+  String get importSavePreset => 'Remember this layout for the company';
+
+  @override
+  String get importScanningFile => 'Checking the file…';
+
+  @override
+  String get importSheetLabel => 'Worksheet';
+
+  @override
+  String importSheetRowCount(int count) {
+    return '$count data rows';
+  }
+
+  @override
+  String get importSourceHint =>
+      'Choose the company this file belongs to, then upload its Excel file.';
+
+  @override
+  String get importStagedDateMissing => 'No date; today\'s date will be used';
+
+  @override
+  String get importStagedDuplicateExisting =>
+      'This invoice already exists for this company';
+
+  @override
+  String importStagedDuplicateInFile(String row) {
+    return 'Repeats the invoice on row $row; the first one is imported';
+  }
+
+  @override
+  String get importStagedMissingClient => 'Client name is missing';
+
+  @override
+  String get importStagedMissingInvoice => 'Invoice number is missing';
+
+  @override
+  String get importStagedNoUnits => 'No AC units found on this row';
+
+  @override
+  String get importStagedStatusDuplicate => 'Duplicate';
+
+  @override
+  String get importStagedStatusInvalid => 'Invalid';
+
+  @override
+  String get importStagedStatusReady => 'Ready';
+
+  @override
+  String get importStagedStatusSkipped => 'Skipped';
+
+  @override
+  String get importStagedStatusWarning => 'Needs a look';
+
+  @override
+  String get importStagedTechnicianAmbiguous =>
+      'Several technicians match this name; choose one';
+
+  @override
+  String get importStagedTechnicianUnmatched =>
+      'Technician is not on your roster';
+
+  @override
+  String importStartCommit(int count) {
+    return 'Import $count jobs';
+  }
+
+  @override
+  String get importStartNew => 'Start a new import';
+
+  @override
+  String get importStepCommit => 'Import';
+
+  @override
+  String get importStepMapping => 'Columns';
+
+  @override
+  String get importStepPreview => 'Review';
+
+  @override
+  String get importStepSource => 'File';
+
+  @override
+  String get importTechniciansTitle => 'Technicians in this file';
+
+  @override
+  String get inEarned => 'IN  (Earned)';
+
+  @override
+  String get inOut => 'In / Out';
+
+  @override
+  String get inProgress => 'In progress';
+
+  @override
+  String get inactive => 'Inactive';
+
+  @override
+  String get installStatsTitle => 'Installation stats';
+
+  @override
+  String get installations => 'Installations';
+
+  @override
+  String get installationsByType => 'Installations by Type';
+
+  @override
   String get installationsLogged => 'Installations logged successfully.';
 
   @override
-  String get deleteInstallRecord => 'Delete installation record?';
+  String get installsFromJobsTitle => 'Installed via completed jobs';
 
   @override
-  String get unitsLabel => 'units';
+  String installsFromJobsTotal(int count) {
+    return '$count units across completed jobs';
+  }
+
+  @override
+  String get intakeCustomerArea => 'Area';
+
+  @override
+  String get intakeCustomerCity => 'City';
+
+  @override
+  String get intakeUploadExcel => 'Upload Excel';
+
+  @override
+  String get invalidEmail => 'Invalid email';
+
+  @override
+  String get invalidPhone => 'Enter a valid phone number';
+
+  @override
+  String get invoice => 'Invoice';
+
+  @override
+  String get invoiceDetails => 'Invoice Details';
+
+  @override
+  String get invoiceLabel => 'Invoice';
+
+  @override
+  String get invoiceNumber => 'Invoice Number';
+
+  @override
+  String get invoicePeriod => 'Invoice Period';
+
+  @override
+  String get invoicePeriodEndDay => 'Invoice Period End Day';
+
+  @override
+  String get invoicePeriodHelp =>
+      'Use a custom billing window for this company. Default is 1–31. After month-end close, the next billing period starts automatically on the next day.';
+
+  @override
+  String get invoicePeriodStartDay => 'Invoice Period Start Day';
 
   @override
   String invoiceUnitsLabel(int total) {
@@ -1905,584 +1236,1338 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String myShareUnitsLabel(int share) {
-    return 'My share: $share units';
+  String get january => 'January';
+
+  @override
+  String get jobDetails => 'Job Details';
+
+  @override
+  String get jobDetailsAssign => 'Assign technician';
+
+  @override
+  String jobDetailsAssignmentFrom(String name) {
+    return 'From $name';
   }
 
   @override
-  String get shareMustNotExceedTotal =>
-      'My share cannot exceed total on invoice.';
+  String get jobDetailsAssignmentHistory => 'Assignment history';
 
   @override
-  String get enterAtLeastOneUnit => 'Enter at least one AC unit quantity.';
+  String get jobDetailsCancelBody =>
+      'The job stays in your records as cancelled. You can change its status again later.';
 
   @override
-  String get acInstallNote => 'Note (optional)';
+  String get jobDetailsCancelConfirm => 'Cancel job';
 
   @override
-  String get companyLogo => 'Company Logo';
+  String get jobDetailsCancelTitle => 'Cancel this job?';
 
   @override
-  String get adminAboutBuiltBy =>
-      'Application brand: AC Techs. Engineered and maintained by Aeonis Labs.';
+  String get jobDetailsCreated => 'Created';
 
   @override
-  String get developedByMuhammadImran => 'Delivery Partner: Aeonis Labs';
+  String get jobDetailsEditShares => 'Edit allotment';
 
   @override
-  String get tapToUploadLogo => 'Tap to upload logo';
+  String get jobDetailsKeepJob => 'Keep job';
 
   @override
-  String get uploadLogo => 'Upload Logo';
+  String get jobDetailsNotFoundBody => 'This job may have been deleted.';
 
   @override
-  String get replaceLogo => 'Replace Logo';
+  String get jobDetailsNotFoundTitle => 'Job not found';
+
+  @override
+  String get jobDetailsPartialTitle => 'Mark as partial';
+
+  @override
+  String get jobDetailsPendingReasonLabel => 'Pending reason';
+
+  @override
+  String get jobDetailsReasonLabel => 'Reason (optional)';
+
+  @override
+  String get jobDetailsReassign => 'Reassign technician';
+
+  @override
+  String get jobDetailsReassigned => 'Technician updated';
+
+  @override
+  String get jobDetailsShareWork => 'Split between technicians';
+
+  @override
+  String get jobDetailsShares => 'Technician shares';
+
+  @override
+  String get jobDetailsSharesDuplicate =>
+      'This technician is already in the allotment.';
+
+  @override
+  String get jobDetailsSharesMismatchHint => 'Allot every unit before saving.';
+
+  @override
+  String get jobDetailsSharesRemaining => 'Remaining';
+
+  @override
+  String get jobDetailsSharesSoloHint =>
+      'Remove all technicians to keep the whole job with the assigned technician.';
+
+  @override
+  String get jobDetailsSharesUpdated => 'Allotment updated';
+
+  @override
+  String get jobDetailsStatusUpdated => 'Status updated';
+
+  @override
+  String get jobDetailsTimeline => 'Timeline';
+
+  @override
+  String jobDetailsUnitsPendingInvalid(int max) {
+    return 'Enter a number between 1 and $max';
+  }
+
+  @override
+  String get jobDetailsUnitsPendingLabel => 'Units pending';
+
+  @override
+  String get jobDetailsUpdated => 'Last updated';
+
+  @override
+  String get jobDetailsVisitFollowup => 'Follow-up visit';
+
+  @override
+  String get jobDetailsVisitInstall => 'Install visit';
+
+  @override
+  String get jobDetailsVisitMaintenance => 'Maintenance visit';
+
+  @override
+  String get jobHistory => 'Job History';
+
+  @override
+  String get jobSaved => 'Entry added successfully.';
+
+  @override
+  String get jobStatus => 'Job Status';
+
+  @override
+  String get jobType => 'Job type';
+
+  @override
+  String get jobTypeInstallation => 'Installation';
+
+  @override
+  String get jobTypeMaintenance => 'Maintenance';
+
+  @override
+  String get ingestTodayJobs => 'Ingest Jobs';
+
+  @override
+  String get shellTabIngest => 'Ingest';
+
+  @override
+  String get jobsLoadMore => 'Load more jobs';
+
+  @override
+  String get importFieldDuctUnits => 'Duct AC units';
+
+  @override
+  String get importAllocationHint =>
+      'Map a technician column or resolve assignments in the preview. Imported installations start solo; open a saved job to allocate multiple technicians with Shared install.';
+
+  @override
+  String get importTodayDateHint =>
+      'All rows will be ingested for today. The file\'s historical dates are not used in this mode.';
+
+  @override
+  String get jobStatusOpen => 'Open';
+
+  @override
+  String get jobStatusPartial => 'Partial';
+
+  @override
+  String get jobs => 'Jobs';
+
+  @override
+  String get jobsReport => 'Jobs Report';
+
+  @override
+  String get jobsReportTitle => 'Jobs Report';
+
+  @override
+  String get july => 'July';
+
+  @override
+  String get june => 'June';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get leavePage => 'Leave';
+
+  @override
+  String get legalAboutContactBody =>
+      'For questions, feedback, or support, email us any time:';
+
+  @override
+  String get legalAboutCopyright => '© 2026 A3onisLabs. All rights reserved.';
+
+  @override
+  String get legalAboutLegalSection => 'Legal';
+
+  @override
+  String get legalAboutProvidedBy => 'Provided by A3onisLabs';
+
+  @override
+  String get legalAboutWhatBody =>
+      'AC Techs is a free all-in-one manager for a solo AC service business: track jobs, keep your technician roster, record company invoices, manage your personal money ledger, and send invoices to your customers.';
+
+  @override
+  String get legalAboutWhatTitle => 'What AC Techs does';
+
+  @override
+  String get legalDeletionButton => 'Open Reset data';
+
+  @override
+  String get legalDeletionIntro =>
+      'You can permanently delete your AC Techs account and every record in it at any time, directly inside the app.';
+
+  @override
+  String get legalDeletionNoAccessBody =>
+      'If you can no longer access your account, send a deletion request from your registered email address to:';
+
+  @override
+  String get legalDeletionNoAccessTitle => 'Can\'t sign in?';
+
+  @override
+  String get legalDeletionPermanentBody =>
+      'Deleted data cannot be recovered by you or by us. Export anything you still need before you start.';
+
+  @override
+  String get legalDeletionPermanentTitle => 'Deletion is permanent';
+
+  @override
+  String get legalDeletionRemovesBody =>
+      'All of your business data — jobs, technicians, companies, invoices, customers, ledger entries, and settings — and then the login account itself.';
+
+  @override
+  String get legalDeletionRemovesTitle => 'What gets deleted';
+
+  @override
+  String get legalDeletionStepsBody =>
+      '1. Open Settings from the More tab.\n2. Choose Reset data.\n3. Type the confirmation word and your password.\nThe app first erases all data, then deletes the account and signs you out.';
+
+  @override
+  String get legalDeletionStepsTitle => 'How to delete in the app';
+
+  @override
+  String get legalDeletionTitle => 'Account deletion';
+
+  @override
+  String get legalPrivacyAccessBody =>
+      'Only you. Each account\'s data lives in its own private area that no other account can read, and we do not browse or edit your records.';
+
+  @override
+  String get legalPrivacyAccessTitle => 'Who can access it';
+
+  @override
+  String get legalPrivacyChangesBody =>
+      'If this policy changes, the updated version will appear here with a new date. For any privacy question, email us:';
+
+  @override
+  String get legalPrivacyChangesTitle => 'Policy changes and contact';
+
+  @override
+  String get legalPrivacyChildrenBody =>
+      'AC Techs is a business tool and is not directed at children under 13.';
+
+  @override
+  String get legalPrivacyChildrenTitle => 'Children';
+
+  @override
+  String get legalPrivacyCollectBody =>
+      'Your account email and name, plus the business records you enter yourself: jobs, technician roster names and phone numbers, companies, customer contact details, invoices, and money ledger entries.';
+
+  @override
+  String get legalPrivacyCollectTitle => 'Data we collect';
+
+  @override
+  String get legalPrivacyCrashBody =>
+      'The app sends crash reports through Firebase Crashlytics so we can find and fix bugs. These reports describe the technical failure, not your business records.';
+
+  @override
+  String get legalPrivacyCrashTitle => 'Crash reports';
+
+  @override
+  String get legalPrivacyIntro =>
+      'AC Techs is a free app with no ads, provided by A3onisLabs. This policy explains what the app stores and how that data is protected.';
+
+  @override
+  String get legalPrivacyLastUpdated => 'Last updated: 2026-12-08';
+
+  @override
+  String get legalPrivacyNeverBody =>
+      'We never sell your data, show ads, or share your records with third parties. The only processor is Google Cloud, which hosts the data to run the service.';
+
+  @override
+  String get legalPrivacyNeverTitle => 'What we never do';
+
+  @override
+  String get legalPrivacyRetentionBody =>
+      'Your data stays only as long as you keep your account. Deleting your account removes all of it from our systems.';
+
+  @override
+  String get legalPrivacyRetentionTitle => 'How long we keep it';
+
+  @override
+  String get legalPrivacyRightsBody =>
+      'You can view, export, and delete your data at any time from inside the app, including deleting the entire account.';
+
+  @override
+  String get legalPrivacyRightsTitle => 'Your rights';
+
+  @override
+  String get legalPrivacyStorageBody =>
+      'All data is stored on Google Firebase (Cloud Firestore) and is encrypted in transit between your device and Google\'s servers.';
+
+  @override
+  String get legalPrivacyStorageTitle => 'Where your data is stored';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get logAcInstallations => 'Log AC Installations';
 
   @override
   String get logoTooLarge =>
       'Logo is too large. Please use a smaller image to keep Firestore storage clean.';
 
   @override
-  String get removeLogo => 'Remove Logo';
+  String get loss => 'Loss';
 
   @override
-  String get enterValidQuantity => 'Enter a valid quantity.';
-
-  @override
-  String get invoiceSettlements => 'Invoice Settlements';
+  String get march => 'March';
 
   @override
   String get markAsPaid => 'Mark as Paid';
 
   @override
-  String get paymentInbox => 'Payment Inbox';
+  String get may => 'May';
 
   @override
-  String get awaitingTechnicianConfirmation =>
-      'Awaiting technician confirmation';
-
-  @override
-  String get correctionRequired => 'Correction required';
-
-  @override
-  String get paymentConfirmed => 'Payment confirmed';
-
-  @override
-  String get paymentMethod => 'Payment method';
-
-  @override
-  String get paymentDisputed => 'Payment disputed';
-
-  @override
-  String get paidOn => 'Paid on';
-
-  @override
-  String get confirmPaymentReceived => 'Confirm payment received';
-
-  @override
-  String get rejectPayment => 'Reject payment';
-
-  @override
-  String get resubmitPayment => 'Resubmit payment';
-
-  @override
-  String get settlementAdminNote => 'Admin note for technician';
-
-  @override
-  String get settlementTechnicianComment => 'Add a payment comment';
-
-  @override
-  String get settlementBatch => 'Settlement batch';
-
-  @override
-  String get paymentMarkedForConfirmation =>
-      'Payment marked for technician confirmation.';
-
-  @override
-  String get paymentConfirmedSuccess => 'Payment confirmed successfully.';
-
-  @override
-  String get paymentRejectedForCorrection =>
-      'Payment sent back for one correction round.';
-
-  @override
-  String get paymentResubmitted => 'Payment resubmitted to technician.';
-
-  @override
-  String get selectJobsFirst => 'Select at least one job first.';
-
-  @override
-  String get selectSameTechnicianJobs =>
-      'Select jobs from the same technician only.';
-
-  @override
-  String get selectSingleBatchToResubmit =>
-      'Select jobs from a single settlement batch to resubmit.';
-
-  @override
-  String get filterByDateRange => 'Filter by date range';
-
-  @override
-  String get unpaid => 'Unpaid';
-
-  @override
-  String get sharedTeamMembers => 'Team Members';
-
-  @override
-  String get addTeamMember => 'Add Team Member';
-
-  @override
-  String get removeTeamMember => 'Remove';
-
-  @override
-  String sharedTeamCount(int count) {
-    return 'Team size: $count';
+  String minChars(int count) {
+    return 'Min $count characters';
   }
 
   @override
-  String get notTeamMember =>
-      'You are not enrolled in this shared invoice team. Ask the first submitter to add you.';
+  String get monthlyInOutReport => 'Monthly In/Out Report';
 
   @override
-  String get yourSharedTeams => 'Your Shared Teams';
-
-  @override
-  String get pendingSharedInstalls => 'Pending Shared Installs';
-
-  @override
-  String get tapToAddYourShare => 'Tap to insert your share';
-
-  @override
-  String get addYourShare => 'Add Your Share';
-
-  @override
-  String get preFilledFromSharedInstall =>
-      'Invoice data pre-filled from your team’s shared install. Enter only your unit share.';
-
-  @override
-  String get teamJobPending => 'Pending your contribution';
-
-  @override
-  String get teamJobSubmitted => 'Your contribution submitted';
-
-  @override
-  String get undo => 'Undo';
-
-  @override
-  String get requestEditJob => 'Request Edit';
-
-  @override
-  String get requestEditConfirmTitle => 'Request Edit?';
-
-  @override
-  String get requestEditConfirmBody =>
-      'This job will return to pending and need admin re-approval before settlement.';
-
-  @override
-  String get jobEditRequested =>
-      'Edit request submitted. Awaiting admin re-approval.';
-
-  @override
-  String get resubmittedBadge => 'Re-submitted';
-
-  @override
-  String get genericError => 'Something went wrong. Please try again.';
+  String get monthlyInOutReportDesc => 'Monthly earnings and expenses overview';
 
   @override
   String get monthlyStatement => 'Monthly Statement';
 
   @override
-  String get viewMonthlyStatement => 'View monthly statement';
+  String get monthlySummary => 'Monthly Summary';
 
   @override
-  String get installStatsTitle => 'Installation stats';
+  String get myShare => 'My Share';
 
   @override
-  String get pendingPaymentReconciliation => 'Pending payment & reconciliation';
+  String nUnits(int count) {
+    return '$count units';
+  }
 
   @override
-  String get paidConfirmed => 'Paid & confirmed';
+  String get name => 'Name';
 
   @override
-  String get notYetApproved => 'Not yet approved';
+  String get nameRequired => 'Enter your name';
 
   @override
-  String get noJobsForMonth => 'No jobs recorded for this month.';
+  String get netProfit => 'Net Profit';
 
   @override
-  String get brackets => 'Brackets';
+  String get newJob => 'New Job';
 
   @override
-  String get settledAmount => 'Settled amount';
-
-  @override
-  String get closeThisMonth => 'Close this month';
-
-  @override
-  String get previousMonth => 'Previous month';
+  String get newPassword => 'New Password';
 
   @override
   String get nextMonth => 'Next month';
 
   @override
-  String get permanentlyDeleteJob => 'Permanently Delete Job';
+  String get noCompany => 'No company';
 
   @override
-  String get permanentlyDeleteJobConfirm =>
-      'Delete this job permanently? This cannot be undone.';
+  String get noDataForPeriod => 'No data found for the selected period.';
 
   @override
-  String get permanentlyDeleteJobSharedWarning =>
-      'This is a shared install. Aggregate counters will NOT be adjusted automatically. Notify admin if totals need correction.';
+  String get noEntriesToday => 'No entries today';
 
   @override
-  String get jobDeletedSuccess => 'Job permanently deleted.';
-
-  @override
-  String get reconcileInvoices => 'Reconcile Invoices';
-
-  @override
-  String get uploadCompanyReport => 'Upload Company Report';
-
-  @override
-  String get matchedInvoices => 'Matched';
-
-  @override
-  String get unmatchedInvoices => 'Not Found';
-
-  @override
-  String get uploadedLabel => 'Uploaded';
-
-  @override
-  String get extraLabel => 'Extra';
-
-  @override
-  String get extraInUpload => 'Extra in upload';
-
-  @override
-  String get openCorrection => 'Open Correction';
-
-  @override
-  String get alreadyPaidInvoices => 'Already Paid';
-
-  @override
-  String get reconcileMarkedSuccess => 'Matched invoices marked as paid.';
-
-  @override
-  String get settlements => 'Settlements';
-
-  @override
-  String get importData => 'Import Data';
-
-  @override
-  String get reconciliation => 'Reconciliation';
-
-  @override
-  String get staleSharedInstalls => 'Stale Shared Installs';
-
-  @override
-  String staleSharedInstallsDescription(int count) {
-    return '$count shared install(s) older than 30 days with incomplete contributions.';
-  }
-
-  @override
-  String get cleanUpStale => 'Clean Up';
-
-  @override
-  String get cleanUpConfirmTitle => 'Archive Stale Installs?';
-
-  @override
-  String cleanUpConfirmMessage(int count) {
-    return 'This will archive $count stale shared install(s) and their associated jobs. This action can be reversed by an admin.';
-  }
-
-  @override
-  String get staleCleanUpSuccess => 'Stale installs archived successfully.';
-
-  @override
-  String get phone => 'Phone Number';
-
-  @override
-  String get whatsappNotAvailable => 'WhatsApp is not available on this device';
-
-  @override
-  String get cassetteAcNotSupportedInSharedInstall =>
-      'Cassette AC units cannot be used in shared installs';
-
-  @override
-  String get notifyTeamViaWhatsapp => 'Notify Team via WhatsApp';
-
-  @override
-  String sharedInstallContributionMessage(String invoiceNumber) {
-    return 'Hi, shared install for invoice $invoiceNumber needs your contribution in AC Techs.';
-  }
-
-  @override
-  String get pendingCollaborations => 'Pending Collaborations';
-
-  @override
-  String pendingCollaborationsDescription(int count) {
-    return '$count shared install(s) awaiting contributions from team members.';
-  }
-
-  @override
-  String get noPendingCollaborations =>
-      'No pending shared install collaborations.';
-
-  @override
-  String get tryAgain => 'Try Again';
-
-  @override
-  String get adminEditJob => 'Edit Job (Admin)';
-
-  @override
-  String get adminEditedBadge => 'Admin Edited';
-
-  @override
-  String adminEditedAt(String date) {
-    return 'Edited by admin on $date';
-  }
-
-  @override
-  String get transferJob => 'Transfer Job';
-
-  @override
-  String get transferToTechnician => 'Transfer to Technician';
-
-  @override
-  String get currentTechnicianLabel => 'Current Technician';
-
-  @override
-  String get transferJobConfirmTitle => 'Transfer Job?';
-
-  @override
-  String transferJobConfirmBody(String from, String to) {
-    return 'Transfer this job from $from to $to?';
-  }
-
-  @override
-  String transferJobSuccess(String name) {
-    return 'Job transferred to $name';
-  }
-
-  @override
-  String get transferJobNotAllowed =>
-      'Cannot transfer a job that is in an active settlement.';
-
-  @override
-  String get transferredBadge => 'Transferred';
-
-  @override
-  String transferredFrom(String name) {
-    return 'Transferred from $name';
-  }
-
-  @override
-  String get exportBeforeFlushTitle => 'Export a Backup First';
-
-  @override
-  String get exportBeforeFlushBody =>
-      'This operation is irreversible. It is strongly recommended to export your data before flushing.';
-
-  @override
-  String get exportBeforeFlushCta => 'Export Jobs to Excel';
-
-  @override
-  String get iHaveExportedConfirm =>
-      'I have exported a backup — proceed anyway';
-
-  @override
-  String importLockedPeriodWarning(int count, String date) {
-    return '$count job(s) fall before the locked period (before $date). These will be rejected. Unlock the period in Settings first.';
-  }
-
-  @override
-  String bulkTransferSuccess(int count) {
-    return 'Transferred $count jobs';
-  }
-
-  @override
-  String get bulkTransferFailed => 'Bulk transfer failed. Try again.';
-
-  @override
-  String bulkCancelTransferSuccess(int count) {
-    return 'Cancelled $count transfer requests';
-  }
-
-  @override
-  String get bulkCancelTransferFailed => 'Bulk cancel failed. Try again.';
-
-  @override
-  String bulkRequestTransferSuccess(int count) {
-    return 'Transfer requested for $count jobs';
-  }
-
-  @override
-  String get allJobsLimitNote =>
-      'Showing most recent 150 jobs. Use filters to narrow results.';
-
-  @override
-  String get longPressToSelect => 'Long press a job to select';
-
-  @override
-  String get whatsNewTitle => 'What’s New';
-
-  @override
-  String get whatsNewLatest => 'Latest';
-
-  @override
-  String get whatsNewUpdateType => 'Update';
-
-  @override
-  String get whatsNewExplore => 'Explore';
-
-  @override
-  String get whatsNewGotIt => 'Got It';
-
-  @override
-  String get allJobs => 'All Jobs';
-
-  @override
-  String get allTechs => 'All Technicians';
-
-  @override
-  String get techTransferAllowedToggle => 'Allow technician job transfers';
-
-  @override
-  String get techTransferAllowedSubtitle =>
-      'Technicians can request to transfer jobs to colleagues';
-
-  @override
-  String get techTransferRequiresApprovalToggle =>
-      'Transfers require admin approval';
-
-  @override
-  String get techTransferRequiresApprovalSubtitle =>
-      'Tech transfers wait for admin review before taking effect';
-
-  @override
-  String get requestTransfer => 'Request Transfer';
-
-  @override
-  String get cancelTransferRequest => 'Cancel Transfer';
-
-  @override
-  String get transferPendingBadge => 'Transfer Pending';
-
-  @override
-  String get transferRequestsTitle => 'Transfer Requests';
-
-  @override
-  String get noTransferRequests => 'No pending transfer requests';
-
-  @override
-  String get approveTransfer => 'Approve';
-
-  @override
-  String get rejectTransfer => 'Reject';
-
-  @override
-  String get transferTargetTech => 'Transfer to';
-
-  @override
-  String get transferRequestSubmitted => 'Transfer request submitted';
-
-  @override
-  String get transferRequestCancelled => 'Transfer request cancelled';
-
-  @override
-  String get transferRequestRejected => 'Transfer request rejected';
-
-  @override
-  String get noActiveTechnicians => 'No active technicians available';
-
-  @override
-  String get from => 'From';
+  String get noJobsForMonth => 'No jobs recorded for this month.';
 
   @override
   String get noJobsFound => 'No jobs found';
 
   @override
-  String get selectCountryCode => 'Select Country Code';
+  String get noJobsToday => 'No jobs submitted today';
 
   @override
-  String get phoneLocalHint => 'Local number';
+  String get notesLabel => 'Notes';
 
   @override
-  String get invalidPhone => 'Enter a valid phone number';
+  String get nothingToShare => 'No job details available to share.';
 
   @override
-  String get whatsappAppLabel => 'WhatsApp';
+  String get november => 'November';
 
   @override
-  String get whatsappBusinessLabel => 'WhatsApp Business';
+  String get october => 'October';
 
   @override
-  String get cancelTransferConfirm => 'Cancel this transfer request?';
+  String get offline => 'Offline';
 
   @override
-  String get transferRequestSent => 'Transfer request sent';
+  String get offlineBannerMessage =>
+      'No internet connection. You are viewing cached data until the connection returns.';
 
   @override
-  String get jobTransferred => 'Job transferred successfully';
+  String get outSpent => 'OUT  (Spent)';
 
   @override
-  String get searchByTechClientInvoicePhone =>
-      'Search by tech, client, invoice, or phone';
+  String get paidOn => 'Paid on';
 
   @override
-  String get cannotBeUndone => 'This action cannot be undone.';
+  String get pakistan => 'Pakistan';
 
   @override
-  String get whatsappBusinessSubtitle => 'WhatsApp Business';
+  String get password => 'Password';
 
   @override
-  String get whatsappPersonalSubtitle => 'Personal WhatsApp';
+  String passwordResetSent(String email) {
+    return 'Password reset email sent to $email';
+  }
 
   @override
-  String get settlementCapWarning =>
-      'Showing 200 most-recent records. Some older unsettled jobs may not be visible — use date filters to narrow results.';
+  String get passwordsDoNotMatch => 'Passwords do not match.';
+
+  @override
+  String get paymentMethod => 'Payment method';
+
+  @override
+  String get paymentStatusPaid => 'Paid';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get phone => 'Phone Number';
+
+  @override
+  String get postponed => 'Postponed';
+
+  @override
+  String get pressBackAgainToExit => 'Press back again to exit the app.';
+
+  @override
+  String get previousMonth => 'Previous month';
 
   @override
   String get privacyPolicy => 'Privacy Policy';
 
   @override
-  String get contactAdminForHelp => 'Contact Admin for Help';
+  String get profile => 'Profile';
 
   @override
-  String get aboutUs => 'About Us';
+  String get profileUpdated => 'Profile updated successfully!';
 
   @override
-  String get closeCompanyMonth => 'Close Company Month';
+  String get profit => 'Profit';
 
   @override
-  String get closeMonthSuccess =>
-      'Month closed successfully. New invoices will be tracked under the next month.';
+  String get quantity => 'Quantity';
 
   @override
-  String get selectCompanyMonthTech => 'Select company, month, and technician';
+  String get region => 'Region';
 
   @override
-  String get noClosedMonths =>
-      'No closed months. Close a company month in Settings → Companies to show pending invoices here.';
+  String get rejected => 'Rejected';
 
   @override
-  String get settlementFilters => 'Settlement Filters';
+  String get remarksOptional => 'Remarks (optional)';
 
   @override
-  String get clearFilters => 'Clear Filters';
+  String get rememberMe => 'Remember Me';
 
   @override
-  String get apply => 'Apply';
+  String get removeLogo => 'Remove Logo';
 
   @override
-  String get selectAll => 'Select All';
+  String get replaceLogo => 'Replace Logo';
 
   @override
-  String get clearSelection => 'Clear Selection';
+  String get reports => 'Reports';
 
   @override
-  String jobsDue(int count, String amount) {
-    return '$count jobs · $amount due';
+  String get reportsAllCompanies => 'All companies';
+
+  @override
+  String get reportsDailyOverview => 'Daily overview';
+
+  @override
+  String reportsJobsCount(int count) {
+    return '$count jobs';
   }
+
+  @override
+  String get reportsMonthlyStatementSubtitle =>
+      'Jobs, totals and payments for one month';
+
+  @override
+  String get reportsPaymentsSubtitle =>
+      'Mark jobs paid and review month totals';
+
+  @override
+  String get reportsPaymentsTitle => 'Payments';
+
+  @override
+  String get reportsScopeHint =>
+      'Pick a month, and optionally one technician or company.';
+
+  @override
+  String get reportsSubtitle => 'Generate and share PDF and Excel reports';
+
+  @override
+  String get required => 'Required';
+
+  @override
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get saudiArabia => 'Saudi Arabia';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saving => 'Saving...';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get selectCompany => 'Select company';
+
+  @override
+  String get selectCountryCode => 'Select Country Code';
+
+  @override
+  String get selectDate => 'Select Date';
+
+  @override
+  String get selectMonth => 'Select Month';
+
+  @override
+  String selectedCount(int count) {
+    return '$count selected';
+  }
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get september => 'September';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get settingsBrandingEdit => 'Edit branding';
+
+  @override
+  String get settingsBrandingLogoTooLarge =>
+      'That logo is too large. Choose a smaller image.';
+
+  @override
+  String get settingsBrandingNameLabel => 'Business name';
+
+  @override
+  String get settingsBrandingNoName => 'Add your business name';
+
+  @override
+  String get settingsBrandingPhoneLabel => 'Business phone';
+
+  @override
+  String get settingsBrandingSaved => 'Branding saved';
+
+  @override
+  String get settingsBrandingSubtitle => 'Printed on your reports and invoices';
+
+  @override
+  String get settingsBrandingTitle => 'Business branding';
+
+  @override
+  String get settingsCheckForUpdates => 'Check for updates';
+
+  @override
+  String get settingsProfileEmailNotVerified => 'Not verified';
+
+  @override
+  String get settingsProfileEmailVerified => 'Verified';
+
+  @override
+  String get settingsProfilePasswordHint =>
+      'We\'ll email you a secure link to choose a new password.';
+
+  @override
+  String get settingsProfileSendReset => 'Send password reset email';
+
+  @override
+  String get settingsResetDataAction => 'Erase all data';
+
+  @override
+  String get settingsResetDataDoneBody => 'Sign in again to start fresh.';
+
+  @override
+  String get settingsResetDataInProgress =>
+      'Erasing your data. Keep the app open and stay online.';
+
+  @override
+  String get settingsResetDataListTitle => 'What will be erased';
+
+  @override
+  String get settingsResetDataResumeAction => 'Finish erasing';
+
+  @override
+  String get settingsResetDataResumeOffer =>
+      'An earlier erase did not finish. Finish it now to keep using the app.';
+
+  @override
+  String get settingsResetDataSubtitle =>
+      'Permanently erase every job, invoice and record in this account';
+
+  @override
+  String get settingsResetDataTitle => 'Reset all data';
+
+  @override
+  String settingsResetDataTypeLabel(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
+  String get settingsResetDataWarningBody =>
+      'Everything listed below is erased from the cloud and cannot be recovered. Your sign-in stays, so you can start again from scratch.';
+
+  @override
+  String get settingsResetDataWarningTitle =>
+      'All data in this account will be permanently deleted';
+
+  @override
+  String get settingsSectionAccount => 'Account';
+
+  @override
+  String get settingsSignOutFailed => 'Couldn\'t sign out. Please try again.';
+
+  @override
+  String get settingsWhatsNewSubtitle => 'See what changed in this version';
+
+  @override
+  String get settingsWipeCollectionAcInstalls => 'AC installs';
+
+  @override
+  String get settingsWipeCollectionCompanies => 'Companies';
+
+  @override
+  String get settingsWipeCollectionDailyInvoices => 'Daily invoices';
+
+  @override
+  String get settingsWipeCollectionEarnings => 'Earnings';
+
+  @override
+  String get settingsWipeCollectionExpenses => 'Expenses';
+
+  @override
+  String get settingsWipeCollectionImportBatches => 'Import history';
+
+  @override
+  String get settingsWipeCollectionImportPresets => 'Import presets';
+
+  @override
+  String get settingsWipeCollectionInvoiceClaims => 'Invoice claims';
+
+  @override
+  String get settingsWipeCollectionInvoices => 'Invoices';
+
+  @override
+  String get settingsWipeCollectionJobs => 'Jobs';
+
+  @override
+  String get settingsWipeCollectionSettings => 'Settings';
+
+  @override
+  String get settingsWipeCollectionTechnicians => 'Technicians';
+
+  @override
+  String get settingsWipeDone => 'All data erased.';
+
+  @override
+  String get settingsWipePasswordLabel => 'Confirm your password';
+
+  @override
+  String settingsWipeProgress(String collection, int count) {
+    return 'Erasing $collection: $count removed';
+  }
+
+  @override
+  String get shareAsImage => 'Share as image';
+
+  @override
+  String get shareViaWhatsApp => 'Share via WhatsApp';
+
+  @override
+  String get sharedInstall => 'Shared Install';
+
+  @override
+  String get sharedInstallDuplicate =>
+      'Each technician can be added only once.';
+
+  @override
+  String get sharedInstallHint =>
+      'Enable when one invoice is split across multiple technicians.';
+
+  @override
+  String get sharedInstallMinTwo =>
+      'Add at least two technicians for a shared install.';
+
+  @override
+  String get sharedInstallMismatchHint =>
+      'Allocate all invoice units: each type\'s shares must add up to the entered units.';
+
+  @override
+  String sharedInstallRemainingForType(String type, int count) {
+    return 'Remaining $type: $count';
+  }
+
+  @override
+  String get sharedInstallRowNoUnits =>
+      'Each technician must take at least one unit.';
+
+  @override
+  String get shellTabMoney => 'Money';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get signOut => 'Sign Out';
+
+  @override
+  String get signOutConfirm => 'Are you sure you want to sign out?';
+
+  @override
+  String get sort => 'Sort';
+
+  @override
+  String get spent => 'OUT';
+
+  @override
+  String get splitAcLabel => 'Split AC';
+
+  @override
+  String get splits => 'Splits';
+
+  @override
+  String get standing => 'Standing';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get statusLabel => 'Status';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get submitJob => 'Submit Job';
+
+  @override
+  String get tapToUploadLogo => 'Tap to upload logo';
+
+  @override
+  String get techContactCopied => 'Number copied';
+
+  @override
+  String get techContactNoPhone => 'No phone number';
+
+  @override
+  String get techPickerEmpty => 'No technicians yet. Add your first one.';
+
+  @override
+  String get techPickerFieldLabel => 'Technician';
+
+  @override
+  String get techPickerLoadError => 'Couldn\'t load technicians';
+
+  @override
+  String get techPickerNameRequired => 'Enter the technician\'s name';
+
+  @override
+  String get techPickerNoMatches => 'No technicians match your search';
+
+  @override
+  String get techPickerNone => 'No technician';
+
+  @override
+  String get techPickerSearchHint => 'Search by name or phone';
+
+  @override
+  String get techPickerTitle => 'Select technician';
+
+  @override
+  String get technician => 'Technician';
+
+  @override
+  String get technicianLabel => 'Technician';
+
+  @override
+  String technicianPhoneCountryLabel(String country) {
+    return '$country phone';
+  }
+
+  @override
+  String get technicianPhoneHintPk => '3XX XXXXXXX';
+
+  @override
+  String get technicianPhoneHintSa => '5X XXX XXXX';
+
+  @override
+  String get technicianPhoneInvalid =>
+      'Enter a valid phone number for the selected country';
+
+  @override
+  String get technicianPhoneInvalidPk =>
+      'Enter a valid Pakistan mobile number (03XX XXXXXXX)';
+
+  @override
+  String get technicianPhoneInvalidSa =>
+      'Enter a valid Saudi mobile number (05X XXX XXXX)';
+
+  @override
+  String get technicianPhoneRequired => 'Enter a phone number';
+
+  @override
+  String get technicians => 'Technicians';
+
+  @override
+  String techniciansActiveTab(int count) {
+    return 'Active ($count)';
+  }
+
+  @override
+  String get techniciansArchive => 'Archive';
+
+  @override
+  String get techniciansArchiveBody =>
+      'Archived technicians stay on their past jobs but no longer appear when you assign new work.';
+
+  @override
+  String techniciansArchiveTitle(String name) {
+    return 'Archive $name?';
+  }
+
+  @override
+  String get techniciansArchivedBadge => 'Archived';
+
+  @override
+  String get techniciansArchivedDone => 'Technician archived';
+
+  @override
+  String get techniciansArchivedEmpty => 'No archived technicians';
+
+  @override
+  String techniciansArchivedTab(int count) {
+    return 'Archived ($count)';
+  }
+
+  @override
+  String get techniciansDuplicatePhoneBody =>
+      'This phone number already belongs to another technician. Save anyway?';
+
+  @override
+  String get techniciansDuplicatePhoneTitle => 'Number already in use';
+
+  @override
+  String get techniciansLast30Days => 'Last 30 days';
+
+  @override
+  String techniciansMorePhones(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get techniciansNoRecentJobs => 'No jobs in the last 30 days';
+
+  @override
+  String get techniciansNotFound => 'Technician not found';
+
+  @override
+  String get techniciansNoteLabel => 'Note (optional)';
+
+  @override
+  String get techniciansPhonesTitle => 'Phone numbers';
+
+  @override
+  String get techniciansPrimaryPhone => 'Primary';
+
+  @override
+  String get techniciansRestore => 'Restore';
+
+  @override
+  String get techniciansRestoreBody =>
+      'This technician will be available again when you assign new work.';
+
+  @override
+  String techniciansRestoreTitle(String name) {
+    return 'Restore $name?';
+  }
+
+  @override
+  String get techniciansRestoredDone => 'Technician restored';
+
+  @override
+  String get techniciansSaveAnyway => 'Save anyway';
+
+  @override
+  String get techniciansSaved => 'Technician saved';
+
+  @override
+  String get techniciansUnpaidJobs => 'Unpaid jobs';
+
+  @override
+  String get techniciansViewJobs => 'View jobs';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeAuto => 'Auto';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeHighContrast => 'High Contrast';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get thisMonth => 'This Month';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get todaysJobs => 'Today\'s Jobs';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get totalJobs => 'Total Jobs';
+
+  @override
+  String get totalOnInvoice => 'Total on Invoice';
+
+  @override
+  String get totalUnits => 'Total Units';
+
+  @override
+  String get tryAgain => 'Try Again';
+
+  @override
+  String get unassigned => 'Unassigned';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get uninstallCassette => 'Uninstallation Cassette';
+
+  @override
+  String get uninstallDuct => 'Uninstallation Duct';
+
+  @override
+  String get uninstallSplit => 'Uninstall Split';
+
+  @override
+  String get uninstallStanding => 'Uninstall Standing';
+
+  @override
+  String get uninstallWindow => 'Uninstall Window';
+
+  @override
+  String get uninstalls => 'Uninstalls';
+
+  @override
+  String get unitType => 'Unit Type';
+
+  @override
+  String get units => 'Units';
+
+  @override
+  String get unitsLabel => 'units';
+
+  @override
+  String get unpaid => 'Unpaid';
+
+  @override
+  String get updateAvailable => 'A new version is available.';
+
+  @override
+  String get updateAvailableBuild => 'Available build';
+
+  @override
+  String get updateAvailableImportant =>
+      'An important update is available. Please update now.';
+
+  @override
+  String get updateBannerAction => 'Update';
+
+  @override
+  String get updateBannerDismiss => 'Dismiss';
+
+  @override
+  String get updateBannerMessage => 'A new version is available';
+
+  @override
+  String get updateCheckAgain => 'Check again';
+
+  @override
+  String get updateCheckFailed =>
+      'Couldn\'t check for updates. Please try again later.';
+
+  @override
+  String get updateChecking => 'Checking for updates…';
+
+  @override
+  String get updateDeclined => 'The update was not started.';
+
+  @override
+  String get updateDownloading => 'Downloading the update…';
+
+  @override
+  String get updateInstalledVersion => 'Installed version';
+
+  @override
+  String get updateInstalling => 'Installing the update…';
+
+  @override
+  String get updateNow => 'Update now';
+
+  @override
+  String get updateReadyToInstall =>
+      'The update is downloaded. Restart to finish.';
+
+  @override
+  String get updateRestartToFinish => 'Restart to finish';
+
+  @override
+  String get updateScreenTitle => 'App updates';
+
+  @override
+  String get updateStatus => 'Update status';
+
+  @override
+  String get updateUnsupported =>
+      'In-app updates are only available in the Google Play version of the Android app.';
+
+  @override
+  String get updateUpToDate => 'You\'re on the latest version.';
+
+  @override
+  String get uploadExcel => 'Upload Excel';
+
+  @override
+  String get uploadLogo => 'Upload Logo';
+
+  @override
+  String get urdu => 'اردو';
+
+  @override
+  String get version => 'Version';
+
+  @override
+  String get viewMonthlyStatement => 'View monthly statement';
+
+  @override
+  String get whatsApp => 'WhatsApp';
+
+  @override
+  String get whatsNewContinue => 'Continue';
+
+  @override
+  String get whatsNewLatest => 'Latest';
+
+  @override
+  String get whatsNewTitle => 'What’s New';
+
+  @override
+  String get windowAc => 'Window';
+
+  @override
+  String get windowAcLabel => 'Window AC';
+
+  @override
+  String get workExpenses => 'Work Expenses';
+
+  @override
+  String get yourShare => 'Your Share';
+
+  @override
+  String get shellCompanyPayments => 'Company Payments';
+
+  @override
+  String get shellCustomerInvoices => 'Customer Invoices';
+
+  @override
+  String get shellCustomerInvoicesTab => 'Invoices';
+
+  @override
+  String get companyPaymentsAmbiguous => 'Multiple matching jobs — rejected';
+
+  @override
+  String get companyPaymentsCompany => 'Company';
+
+  @override
+  String get companyPaymentsConfirmReceipt => 'Confirm company receipts';
+
+  @override
+  String get companyPaymentsDuplicate =>
+      'Duplicate spreadsheet invoice — rejected';
+
+  @override
+  String get companyPaymentsEmpty => 'No jobs on this page.';
+
+  @override
+  String get companyPaymentsFirstPage => 'Back to first page';
+
+  @override
+  String get companyPaymentsHeader => 'Header row';
+
+  @override
+  String get companyPaymentsLegacy =>
+      'Legacy paid status applies to the technicians currently assigned when first migrated. Older individual payouts cannot be reconstructed. This is not proof of a company receipt.';
+
+  @override
+  String get companyPaymentsLoadError => 'Could not load company payments.';
+
+  @override
+  String get companyPaymentsLoading => 'Loading company jobs…';
+
+  @override
+  String get companyPaymentsManualReceipt => 'Preview this receipt';
+
+  @override
+  String get companyPaymentsMatched => 'Matched — ready to confirm';
+
+  @override
+  String get companyPaymentsNextPage => 'Load next 10 jobs';
+
+  @override
+  String get companyPaymentsNoCompanies =>
+      'Add a company before reconciling receipts.';
+
+  @override
+  String get companyPaymentsNoTechnicians => 'No assigned technicians.';
+
+  @override
+  String get companyPaymentsNotReceived => 'Company receipt not confirmed';
+
+  @override
+  String get companyPaymentsPageScope =>
+      'Receipt matching uses this company\'s invoice claims across all months and pages. Browsing below is month-scoped. Missing or inconsistent claims cannot be confirmed.';
+
+  @override
+  String get companyPaymentsPayoutHelp =>
+      'Mark each assigned technician paid separately. The job is paid out only when every assigned technician is paid. This does not change lifecycle or company receipt.';
+
+  @override
+  String get companyPaymentsPayouts => 'Technician payouts';
+
+  @override
+  String get companyPaymentsPreview => 'Preview matches';
+
+  @override
+  String get companyPaymentsPreviewHelp =>
+      'Select up to 5 matched receipts, then confirm. Duplicate, ambiguous and unfinished rows cannot be selected.';
+
+  @override
+  String get companyPaymentsReceiptOnly =>
+      'Company receipts and technician payouts are separate. Confirming a receipt never pays a technician.';
+
+  @override
+  String get companyPaymentsReceived => 'Company receipt confirmed';
+
+  @override
+  String get companyPaymentsReference => 'Company receipt reference (optional)';
+
+  @override
+  String get companyPaymentsRetry => 'Try again';
+
+  @override
+  String get companyPaymentsSaving => 'Saving…';
+
+  @override
+  String get companyPaymentsSheet => 'Sheet';
+
+  @override
+  String get companyPaymentsTechPaid => 'Technician paid';
+
+  @override
+  String get companyPaymentsTechUnpaid => 'Technician unpaid';
+
+  @override
+  String get companyPaymentsTitle => 'Company Payments';
+
+  @override
+  String get companyPaymentsUnfinished =>
+      'Not a completed installation — rejected';
+
+  @override
+  String get companyPaymentsUnmatched =>
+      'No live job found through this company\'s invoice claim';
+
+  @override
+  String get companyPaymentsUpload => 'Upload received-payment Excel (.xlsx)';
+
+  @override
+  String get companyPaymentsWorkbook => 'Received-payment workbook';
+
+  @override
+  String get companyPaymentsWorkbookHelp =>
+      'Choose the sheet, header row and invoice column. Only invoice numbers are imported; amounts and payout columns are ignored. Maximum 2,000 non-empty data rows and 5 MB; larger files are rejected, never truncated. Match and confirm 5 reference rows at a time.';
+
+  @override
+  String get customerInvoiceBankName => 'Bank name';
+
+  @override
+  String get customerInvoiceBuyerVatOptional =>
+      'Customer VAT number (optional)';
+
+  @override
+  String get customerInvoiceCountryCode => 'Country code (2 letters)';
+
+  @override
+  String get customerInvoiceCreate => 'Create invoice';
+
+  @override
+  String get customerInvoiceCustomerArabic => 'Customer name (Arabic)';
+
+  @override
+  String get customerInvoiceDescriptionArabic => 'Description (Arabic)';
+
+  @override
+  String get customerInvoiceEditDraft => 'Edit draft';
+
+  @override
+  String get customerInvoiceExtraServices => 'Extra services';
+
+  @override
+  String get customerInvoiceExtraServicesHint =>
+      'Invoice customer extras such as brackets, extra pipes, tape and labour. Select an existing job first; company installation payments are not included. Every PDF includes English and Arabic together.';
+
+  @override
+  String get customerInvoiceIban => 'IBAN';
+
+  @override
+  String get customerInvoiceJobRequired =>
+      'Select an existing job with a customer before adding extra services.';
+
+  @override
+  String get customerInvoiceLabour => 'Labour';
+
+  @override
+  String get customerInvoiceSelectJob => 'Select existing job / customer';
+
+  @override
+  String get customerInvoiceTermsArabic => 'Terms (Arabic)';
+
+  @override
+  String get customerInvoiceTermsEnglish => 'Terms (English)';
+
+  @override
+  String get customerInvoiceUnit => 'Unit';
+
+  @override
+  String get customerInvoicesTitle => 'Customer Invoices';
+
+  @override
+  String get sharedInstallSplitEvenly => 'Split whole units evenly';
+
+  @override
+  String get sharedInstallWholeUnitsHint =>
+      'Choose each AC type and allocate whole units. An even split leaves any remainder for you to assign by agreement; no fractions or points.';
+
+  @override
+  String get companyPaymentsFirstCompanies => 'Back to first companies';
+
+  @override
+  String get companyPaymentsNextCompanies => 'Next 10 companies';
+
+  @override
+  String get companyPaymentsRecordedPayouts =>
+      'Recorded payouts (latest timestamp per technician; not current paid state)';
+
+  @override
+  String get companyPaymentsArchivedPayouts => 'Archived payout records';
+
+  @override
+  String get companyPaymentsNoArchivedPayouts => 'No archived payout records.';
+
+  @override
+  String get companyPaymentsLoadingPayoutHistory => 'Loading payout history…';
+
+  @override
+  String get companyPaymentsLoadMorePayoutHistory => 'Load more payout history';
+
+  @override
+  String get companyPaymentsBatchRows => 'Workbook reference rows';
+
+  @override
+  String get companyPaymentsNextBatch => 'Match next 5 reference rows';
+
+  @override
+  String get companyPaymentsPreviousBatch => 'Match previous 5 reference rows';
+
+  @override
+  String get importPaymentSeparate =>
+      'Job import does not confirm company receipts or technician payouts. Any source payment columns are kept as reference only. Reconcile receipts and record each technician\'s payout in Company Payments.';
+
+  @override
+  String get ingestHistoricalHint =>
+      'Add past installation or maintenance jobs manually with their original date, or upload Excel using its mapped dates.';
+
+  @override
+  String get ingestHistoricalMode => 'Historical';
+
+  @override
+  String get ingestTodayHint =>
+      'Enter today\'s installation or maintenance job, or upload the company\'s Excel.';
+
+  @override
+  String get ingestTodayMode => 'Today';
+
+  @override
+  String get whatsNewHistory => 'Release history';
+
+  @override
+  String get whatsNewLoadFailed =>
+      'Couldn\'t open release notes. Try again from Settings.';
 }

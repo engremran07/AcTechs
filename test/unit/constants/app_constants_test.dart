@@ -59,20 +59,6 @@ void main() {
     });
   });
 
-  group('AppConstants – role strings', () {
-    test('roleAdmin is "admin"', () {
-      expect(AppConstants.roleAdmin, 'admin');
-    });
-
-    test('roleTechnician is "technician"', () {
-      expect(AppConstants.roleTechnician, 'technician');
-    });
-
-    test('roleAdmin and roleTechnician are different', () {
-      expect(AppConstants.roleAdmin, isNot(AppConstants.roleTechnician));
-    });
-  });
-
   group('AppConstants – language codes', () {
     test('langEnglish is "en"', () {
       expect(AppConstants.langEnglish, 'en');
@@ -97,8 +83,8 @@ void main() {
   });
 
   group('AppConstants – acUnitTypes', () {
-    test('contains 8 AC unit types', () {
-      expect(AppConstants.acUnitTypes.length, 8);
+    test('contains 11 AC unit types', () {
+      expect(AppConstants.acUnitTypes.length, 11);
     });
 
     test('contains "Split AC"', () {
@@ -117,6 +103,10 @@ void main() {
       expect(AppConstants.acUnitTypes, contains('Cassette AC'));
     });
 
+    test('contains "Duct AC"', () {
+      expect(AppConstants.acUnitTypes, contains('Duct AC'));
+    });
+
     test('contains "Uninstallation (Old AC)"', () {
       expect(AppConstants.acUnitTypes, contains('Uninstallation (Old AC)'));
     });
@@ -127,6 +117,18 @@ void main() {
 
     test('contains "Uninstallation Window"', () {
       expect(AppConstants.acUnitTypes, contains('Uninstallation Window'));
+    });
+
+    test('contains "Uninstallation Freestanding"', () {
+      expect(AppConstants.acUnitTypes, contains('Uninstallation Freestanding'));
+    });
+
+    test('contains "Uninstallation Cassette"', () {
+      expect(AppConstants.acUnitTypes, contains('Uninstallation Cassette'));
+    });
+
+    test('contains "Uninstallation Duct"', () {
+      expect(AppConstants.acUnitTypes, contains('Uninstallation Duct'));
     });
 
     test('all AC unit type names are unique', () {

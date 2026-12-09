@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 
@@ -13,19 +13,24 @@ class ArcticShimmer extends StatelessWidget {
     final cardColor =
         Theme.of(context).cardTheme.color ?? ArcticTheme.arcticCard;
     final surfaceColor = Theme.of(context).colorScheme.surface;
-    return Column(
-      children: List.generate(
-        count,
-        (index) => Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Shimmer.fromColors(
-            baseColor: cardColor,
-            highlightColor: surfaceColor,
-            child: Container(
-              height: height,
-              decoration: BoxDecoration(
-                color: cardColor,
-                borderRadius: BorderRadius.circular(16),
+    // Non-interactive scroll view so tall placeholders clip instead of
+    // overflowing constrained slots while real data loads.
+    return SingleChildScrollView(
+      physics: const NeverScrollableScrollPhysics(),
+      child: Column(
+        children: List.generate(
+          count,
+          (index) => Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Shimmer.fromColors(
+              baseColor: cardColor,
+              highlightColor: surfaceColor,
+              child: Container(
+                height: height,
+                decoration: BoxDecoration(
+                  color: cardColor,
+                  borderRadius: BorderRadius.circular(16),
+                ),
               ),
             ),
           ),

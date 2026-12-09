@@ -29,6 +29,23 @@ class ArcticSpacing {
   static const double xxl = 32;
 }
 
+/// Floating bottom navigation bar metrics (see SOLO_MODEL_PLAN 2.3).
+class ArcticNavBar {
+  ArcticNavBar._();
+
+  static const double height = 64;
+  static const double horizontalMargin = 16;
+  static const double bottomMargin = 12;
+  static const double radius = 28;
+  static const double maxWidth = 560;
+  static const double elevation = 6;
+  static const double minTouchTarget = 48;
+  static const double fabGap = 16;
+  static const double hideScrollThreshold = 24;
+  static const Duration motionDuration = Duration(milliseconds: 220);
+  static const Curve motionCurve = Curves.easeOutCubic;
+}
+
 class ArcticMotion {
   ArcticMotion._();
 

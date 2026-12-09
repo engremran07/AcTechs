@@ -1,116 +1,137 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'package:ac_techs/core/models/country_dial_code.dart';
-import 'package:ac_techs/core/utils/numeral_normalizer.dart';
+import 'package:ac_techs/core/models/technician_model.dart';
+import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
-/// Full-featured phone input with country code picker.
-/// [onChanged] is called with the E.164 value (digits only, no '+').
-/// Default country is KSA (Saudi Arabia).
+/// Worldwide phone field (default Pakistan, +92).
 ///
-/// Usage:
-///   PhoneInputField(
-///     initialValue: user.phone,
-///     onChanged: (e164) => _phoneValue = e164,
-///   )
+/// The country selector opens a searchable list of every supported country.
+/// [onChanged] receives the normalized [TechnicianPhone] while the text is a
+/// valid number, and `null` while it is empty or invalid. Digits are always
+/// Western; a pasted `+<dial>…` / `00<dial>…` number switches the selector.
 class PhoneInputField extends StatefulWidget {
   const PhoneInputField({
     super.key,
     this.initialValue,
     this.onChanged,
     this.labelText,
-    this.hintText,
-    this.defaultCountry = CountryDialCode.ksa,
     this.optional = true,
     this.autofocus = false,
+    this.defaultCountry = PhoneNormalizer.pakistan,
   });
 
-  final String? initialValue;
-  final ValueChanged<String>? onChanged;
+  final TechnicianPhone? initialValue;
+  final ValueChanged<TechnicianPhone?>? onChanged;
   final String? labelText;
-  final String? hintText;
-  final CountryDialCode defaultCountry;
   final bool optional;
   final bool autofocus;
+  final String defaultCountry;
 
   @override
   State<PhoneInputField> createState() => _PhoneInputFieldState();
 }
 
 class _PhoneInputFieldState extends State<PhoneInputField> {
-  late CountryDialCode _country;
-  late TextEditingController _ctrl;
+  late String _country;
+  late final TextEditingController _controller;
 
   @override
   void initState() {
     super.initState();
-    _country = widget.defaultCountry;
-    final raw = widget.initialValue ?? '';
-    if (raw.isNotEmpty) {
-      // Try to detect country from stored E.164
-      final cleaned = raw.replaceAll(RegExp(r'[\s\-\(\)\+]+'), '');
-      CountryDialCode? detected;
-      for (final len in [3, 2, 1]) {
-        if (cleaned.length < len) continue;
-        final prefix = cleaned.substring(0, len);
-        final found = CountryDialCode.all.where((c) => c.dialCode == prefix);
-        if (found.isNotEmpty) {
-          detected = found.first;
-          break;
-        }
-      }
-      if (detected != null) {
-        _country = detected;
-        _ctrl = TextEditingController(
-          text: cleaned.substring(detected.dialCode.length),
+    _country = PhoneNormalizer.dialCodes.containsKey(widget.defaultCountry)
+        ? widget.defaultCountry
+        : PhoneNormalizer.pakistan;
+    final initial = widget.initialValue;
+    var text = '';
+    if (initial != null && initial.e164.trim().isNotEmpty) {
+      final parsed = PhoneNormalizer.normalize(initial.e164);
+      if (parsed != null) {
+        _country = parsed.country;
+        text = parsed.e164.substring(
+          PhoneNormalizer.dialCodes[_country]!.length + 1,
         );
       } else {
-        _ctrl = TextEditingController(text: raw);
+        text = initial.e164;
       }
-    } else {
-      _ctrl = TextEditingController();
     }
+    _controller = TextEditingController(text: text);
   }
 
   @override
   void dispose() {
-    _ctrl.dispose();
+    _controller.dispose();
     super.dispose();
   }
 
-  String get _e164 {
-    final local = NumeralNormalizer.normalizeForDisplay(
-      _ctrl.text.trim().replaceAll(RegExp(r'[\s\-\(\)\.]+'), ''),
-    );
-    if (local.isEmpty) return '';
-    // PHN-002: strip ALL leading zeros, not just one
-    final stripped = local.replaceFirst(RegExp(r'^0+'), '');
-    if (stripped.isEmpty) return '';
-    return '${_country.dialCode}$stripped';
+  CountryDialCode get _countryData => CountryDialCode.byIso(_country);
+
+  TechnicianPhone? get _parsed {
+    final text = _controller.text.trim();
+    if (text.isEmpty) return null;
+    final phone = PhoneNormalizer.normalizeForCountry(text, _country);
+    return phone?.copyWith(isPrimary: widget.initialValue?.isPrimary ?? false);
   }
 
-  void _notifyChanged() {
-    widget.onChanged?.call(_e164);
+  void _notify() {
+    final phone = _parsed;
+    if (phone != null && phone.country != _country) {
+      setState(() => _country = phone.country);
+    }
+    widget.onChanged?.call(phone);
+  }
+
+  String? _validate(AppLocalizations l) {
+    final text = _controller.text.trim();
+    if (text.isEmpty) return widget.optional ? null : l.technicianPhoneRequired;
+    if (_parsed != null) return null;
+    return switch (_country) {
+      PhoneNormalizer.pakistan => l.technicianPhoneInvalidPk,
+      PhoneNormalizer.saudiArabia => l.technicianPhoneInvalidSa,
+      _ => l.technicianPhoneInvalid,
+    };
+  }
+
+  String _hint(AppLocalizations l) => switch (_country) {
+    PhoneNormalizer.pakistan => l.technicianPhoneHintPk,
+    PhoneNormalizer.saudiArabia => l.technicianPhoneHintSa,
+    _ => _countryData.localPattern ?? '',
+  };
+
+  Future<void> _pickCountry(AppLocalizations l) async {
+    final selected = await showModalBottomSheet<CountryDialCode>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _CountryPickerSheet(selectedIso: _country),
+    );
+    if (selected == null || !mounted) return;
+    setState(() => _country = selected.isoCode);
+    _notify();
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final country = _countryData;
+    // The label follows the selected country unless the caller fixes one.
+    final label =
+        widget.labelText ?? l.technicianPhoneCountryLabel(country.name);
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // ── Country code button ──────────────────────────────────────────
         Semantics(
-          label:
-              '${l.selectCountryCode}: ${_country.name} ${_country.prefixLabel}',
           button: true,
+          label: l.selectCountryCode,
           child: InkWell(
             borderRadius: BorderRadius.circular(8),
-            onTap: () => _showCountryPicker(context),
+            onTap: () => _pickCountry(l),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
               decoration: BoxDecoration(
                 border: Border.all(color: theme.colorScheme.outline),
                 borderRadius: BorderRadius.circular(8),
@@ -118,10 +139,10 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(_country.flag, style: const TextStyle(fontSize: 20)),
+                  Text(country.flag),
                   const SizedBox(width: 4),
                   Text(
-                    _country.prefixLabel,
+                    country.prefixLabel,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -133,63 +154,34 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
           ),
         ),
         const SizedBox(width: 8),
-        // ── Local number input ───────────────────────────────────────────
         Expanded(
           child: TextFormField(
-            controller: _ctrl,
+            controller: _controller,
             autofocus: widget.autofocus,
             keyboardType: TextInputType.phone,
+            textDirection: TextDirection.ltr,
             autofillHints: const [AutofillHints.telephoneNumber],
             inputFormatters: const [WesternDigitsInputFormatter()],
-            onChanged: (_) => _notifyChanged(),
+            onChanged: (_) => _notify(),
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            validator: (_) => _validate(l),
             decoration: InputDecoration(
-              labelText: widget.labelText ?? l.phone,
-              hintText:
-                  widget.hintText ?? _country.localPattern ?? l.phoneLocalHint,
+              labelText: label,
+              hintText: _hint(l),
               prefixIcon: const Icon(Icons.phone_outlined),
             ),
-            validator: widget.optional
-                ? null
-                : (v) {
-                    final digits = (v ?? '').replaceAll(RegExp(r'\D'), '');
-                    if (digits.length < 6) return l.invalidPhone;
-                    return null;
-                  },
           ),
         ),
       ],
     );
   }
-
-  void _showCountryPicker(BuildContext context) {
-    showModalBottomSheet<CountryDialCode>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (ctx) => _CountryPickerSheet(
-        selected: _country,
-        onSelected: (c) {
-          setState(() => _country = c);
-          _notifyChanged();
-          Navigator.of(ctx).pop();
-        },
-      ),
-    );
-  }
 }
 
-// ---------------------------------------------------------------------------
-// Country picker bottom sheet
-// ---------------------------------------------------------------------------
-
+/// Searchable country list; returns the picked [CountryDialCode].
 class _CountryPickerSheet extends StatefulWidget {
-  const _CountryPickerSheet({required this.selected, required this.onSelected});
+  const _CountryPickerSheet({required this.selectedIso});
 
-  final CountryDialCode selected;
-  final ValueChanged<CountryDialCode> onSelected;
+  final String selectedIso;
 
   @override
   State<_CountryPickerSheet> createState() => _CountryPickerSheetState();
@@ -197,108 +189,60 @@ class _CountryPickerSheet extends StatefulWidget {
 
 class _CountryPickerSheetState extends State<_CountryPickerSheet> {
   String _query = '';
-  late final TextEditingController _searchCtrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _searchCtrl = TextEditingController();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _searchCtrl.selection = TextSelection.fromPosition(
-        TextPosition(offset: _searchCtrl.text.length),
-      );
-    });
-  }
-
-  @override
-  void dispose() {
-    _searchCtrl.dispose();
-    super.dispose();
-  }
 
   List<CountryDialCode> get _filtered {
-    if (_query.isEmpty) return CountryDialCode.all;
-    final q = _query.toLowerCase();
-    return CountryDialCode.all
-        .where(
-          (c) =>
-              c.name.toLowerCase().contains(q) ||
-              c.dialCode.contains(q) ||
-              c.isoCode.toLowerCase().contains(q),
-        )
-        .toList();
+    final query = _query.trim().toLowerCase();
+    if (query.isEmpty) return CountryDialCode.all;
+    final digits = query.replaceAll(RegExp(r'[^0-9]'), '');
+    return [
+      for (final country in CountryDialCode.all)
+        if (country.name.toLowerCase().contains(query) ||
+            country.isoCode.toLowerCase() == query ||
+            (digits.isNotEmpty && country.dialCode.startsWith(digits)))
+          country,
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final filtered = _filtered;
-
-    return DraggableScrollableSheet(
-      initialChildSize: 0.7,
-      minChildSize: 0.4,
-      maxChildSize: 0.95,
-      expand: false,
-      builder: (ctx, scrollController) => Column(
-        children: [
-          const SizedBox(height: 8),
-          Container(
-            width: 40,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.outlineVariant,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: Text(
-              l.selectCountryCode,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: TextField(
-              controller: _searchCtrl,
-              autofocus: true,
-              decoration: InputDecoration(
-                hintText: l.search,
-                prefixIcon: const Icon(Icons.search, size: 18),
-                isDense: true,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+    final countries = _filtered;
+    return SafeArea(
+      child: SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.7,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: TextField(
+                autofocus: true,
+                onChanged: (value) => setState(() => _query = value),
+                decoration: InputDecoration(
+                  labelText: l.selectCountryCode,
+                  prefixIcon: const Icon(Icons.search_rounded),
                 ),
-                contentPadding: const EdgeInsets.symmetric(vertical: 8),
               ),
-              onChanged: (v) => setState(() => _query = v),
             ),
-          ),
-          const SizedBox(height: 8),
-          Expanded(
-            child: ListView.builder(
-              controller: scrollController,
-              itemCount: filtered.length,
-              itemBuilder: (_, i) {
-                final c = filtered[i];
-                final isSelected = c == widget.selected;
-                return ListTile(
-                  dense: true,
-                  selected: isSelected,
-                  leading: Text(c.flag, style: const TextStyle(fontSize: 22)),
-                  title: Text(c.name),
-                  trailing: Text(
-                    c.prefixLabel,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
+            Expanded(
+              child: ListView.builder(
+                itemCount: countries.length,
+                itemBuilder: (context, index) {
+                  final country = countries[index];
+                  return ListTile(
+                    leading: Text(
+                      country.flag,
+                      style: const TextStyle(fontSize: 20),
                     ),
-                  ),
-                  onTap: () => widget.onSelected(c),
-                );
-              },
+                    title: Text(country.name),
+                    trailing: Text(country.prefixLabel),
+                    selected: country.isoCode == widget.selectedIso,
+                    onTap: () => Navigator.of(context).pop(country),
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -40,6 +40,8 @@ lib/**/*.g.dart
 .firebase/
 analyze_output.txt
 analyze_out.txt
+test_one_out.txt
+*_out.txt
 debug.log
 docs/debug.log
 firestore-debug.log
@@ -47,8 +49,14 @@ scripts/firestore-debug.log
 *.hprof
 hs_err_pid*.log
 replay_pid*.log
-android/app/google-services.json
+**/hs_err_pid*.log
+**/replay_pid*.log
+coverage/
+lcov.info
+**/google-services.json
+GoogleService-Info.plist
 lib/firebase_options.dart
+**/firebase_options.dart
 auth-users.json
 auth_users.json
 scripts/.env
@@ -67,9 +75,14 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
-android/key.properties
+key.properties
+**/key.properties
+!android/key.properties.template
+*.keystore
+*.jks
 android/app/release.keystore
 android/.kotlin/
+android/build/
 
 # Reference clones (temp)
 .tmp/

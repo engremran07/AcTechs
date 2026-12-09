@@ -1,649 +1,221 @@
-# ❄️ AC Techs
+# AC Techs
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](#-stack)
-[![Firebase](https://img.shields.io/badge/Firebase-Spark%20Only-FFCA28?logo=firebase&logoColor=black)](#-platform-constraints)
-[![Platform](https://img.shields.io/badge/Platforms-Android%20%7C%20Web-0A84FF)](#-build--release)
-[![State](https://img.shields.io/badge/State-Riverpod%203-00C2B8)](#architecture)
-[![License](https://img.shields.io/badge/Repo-Private-informational)](https://github.com/engremran07/AcTechs)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50%20stable-02569B?logo=flutter&logoColor=white)](#stack)
+[![Firebase](https://img.shields.io/badge/Firebase-Spark%20Only-FFCA28?logo=firebase&logoColor=black)](#platform-constraints)
+[![Platform](https://img.shields.io/badge/Platforms-Android%20%7C%20Web-0A84FF)](#build-and-release)
+[![State](https://img.shields.io/badge/State-Riverpod%203-00C2B8)](#stack)
 
-Production Flutter operations app for AC installation teams in Saudi Arabia. The system supports technicians in the field and admins in the office with invoice-based job capture, shared installs, IN/OUT tracking, approvals, analytics, branded exports, historical imports, and controlled destructive maintenance flows.
+AC Techs is a personal operations app for people who run AC installation work.
+Anyone can register with an email and password and gets a **private account**
+with everything in one interface: record daily installs, ingest the daily
+invoices received from companies, keep a roster of technicians, update each
+job's status at the end of the day, mark payments, and export reports.
 
-The data model is intentionally split into three separate business domains: Jobs, In/Out, and AC installs. They are adjacent in the product, but they do not share collections or provider ownership.
+Technicians are **roster profiles** (a name plus phone numbers for Pakistan or
+Saudi Arabia), not accounts. A job's technician can be reassigned at any time,
+including after completion, with a history of every change. There are no
+workspaces, roles, or approvals. The app is available in English, Urdu (RTL),
+and Arabic (RTL), with Western digits everywhere.
+
+**Status:** the solo model (decision D-008) is the planned 2.9.0+133 release and
+is **not shipped yet**. The last shipped build, 2.8.5+132, is the earlier
+role-based app. See [`MASTER_BLUEPRINT.md`](MASTER_BLUEPRINT.md) and
+[`plan.md`](plan.md) for status.
 
 > [!IMPORTANT]
-> This repository is intentionally Spark-only.
-> Supported backend surface: Firebase Auth, Cloud Firestore, Hosting, and client-side App Check.
-> Do not add Cloud Functions or any Firebase feature that requires Blaze.
+> This repository is intentionally Spark-only. Supported backend surface:
+> Firebase Auth, Cloud Firestore, Hosting, and client-side App Check. Do not
+> add Cloud Functions, Cloud Storage, or anything else that requires Blaze
+> without an owner decision.
 
-## 📚 Table of Contents
+## Contents
 
-- [Overview](#-overview)
-- [Stack](#-stack)
-- [Platform Constraints](#-platform-constraints)
-- [Core Workflows](#-core-workflows)
+- [Stack](#stack)
+- [Platform constraints](#platform-constraints)
+- [What you can do](#what-you-can-do)
 - [Architecture](#architecture)
-- [Domain Boundaries](#-domain-boundaries)
-- [Firestore Model](#firestore-model)
-- [Security and Rules](#-security-and-rules)
-- [Versioning Policy](#-versioning-policy)
-- [Local Cache and Uninstall Behavior](#-local-cache-and-uninstall-behavior)
-- [Database Flush Scope](#-database-flush-scope)
-- [Build and Release](#-build--release)
-- [Developer Commands](#developer-commands)
-- [Testing](#-testing)
-- [Governance Files](#-governance-files)
-- [Play Store Readiness](#-play-store-readiness)
-- [Operational Notes](#-operational-notes)
+- [Data model](#data-model)
+- [Security](#security)
+- [Account deletion and local cache](#account-deletion-and-local-cache)
+- [Versioning](#versioning)
+- [Build and release](#build-and-release)
+- [Developer commands](#developer-commands)
+- [Testing](#testing)
+- [Governance files](#governance-files)
+- [Play Store readiness](#play-store-readiness)
 
-## ✨ Overview
-
-AC Techs is built around two primary roles:
-
-| Role | Capabilities |
-| --- | --- |
-| Technician | Submit jobs, shared installs, AC installation records, earnings, expenses, and export personal history |
-| Admin | Approve or reject records, manage users and companies, import historical data, export analytics, and run controlled maintenance operations |
-
-The product targets Android first and also ships a Flutter web build.
-
-## 🧰 Stack
+## Stack
 
 | Area | Technology |
 | --- | --- |
-| Framework | Flutter 3.x |
+| Framework | Flutter 3.50 (stable) |
 | Language | Dart 3 |
 | Backend | Firebase Auth + Cloud Firestore + Hosting |
-| App Integrity | Firebase App Check |
+| App integrity | Firebase App Check |
 | State | Riverpod 3 |
 | Navigation | GoRouter |
-| Serialization | Freezed + json_serializable |
+| Models | Freezed + json_serializable |
 | Localization | `gen-l10n` with English, Urdu, Arabic |
 | Reports | PDF + Excel |
+| Updates | Play In-App Updates (Android) |
 
-## 🚧 Platform Constraints
+## Platform constraints
 
-The following constraints are intentional and must remain true:
+- Spark-tier safe only; no Cloud Functions or Cloud Storage.
+- Budget per active user per day: at most 40 reads and 15 writes. Every query
+  has a `limit()`, per-day views derive from monthly data, and batches stay at
+  or below 400 operations.
+- Repository-mediated Firestore access; no raw Firebase error text in the UI.
+- The Spark quota is shared by the whole project, so a public launch is a
+  soft-launch tier until the owner decides on Blaze (plan gate G-1).
 
-- Spark-tier safe only
-- No Cloud Functions dependency
-- Repository-mediated Firestore writes for sensitive workflows
-- No raw Firebase error text exposed to users
-- Approval logic must match UI, repository logic, and Firestore rules
+## What you can do
 
-## 🔄 Core Workflows
-
-### Technician
-
-- Submit invoice-based AC jobs
-- Attach multiple unit types to one invoice
-- Record bracket and delivery charges
-- Submit shared installs with per-tech contribution shares
-- Track daily earnings and expenses
-- View history and monthly summaries
-- Export reports
-- Switch theme and language preferences
-
-### Admin
-
-- Approve or reject jobs, earnings, expenses, and AC installs
-- Bulk review pending work
-- Review invoice conflicts and shared-install context
-- Manage users and activation state
-- Manage companies, invoice prefixes, and logos
-- Import historical workbooks
-- Export Excel and PDF reports
-- Run guarded database flush operations
+- **Today, All Jobs, Ingest, Money, Customer Invoices**: five tabs behind a
+  floating, auto-hiding navigation bar (a rail on tablets and desktop), with a
+  standard side drawer for secondary screens (D-009).
+- Record jobs by invoice with multiple AC unit types, charges, and company;
+  duplicate invoices are blocked per company.
+- Keep a technician roster with call and WhatsApp shortcuts; pick a technician
+  per job, pre-assign during invoice ingestion, and reassign later.
+- Track job status (open, completed, partial, postponed, cancelled), remaining
+  units, and follow-up visits; split a job across technicians with a checksum.
+- Ingest today's or historical installation/maintenance jobs manually or from
+  mapped Excel through one entry screen.
+- Issue job-linked VAT/non-VAT extra-service invoices in English and Arabic
+  together, with configurable header/footer.
+- Reconcile company payment sheets or confirm receipts manually, then record
+  each assigned technician's payout separately in Company Payments.
+- Track your own daily In/Out cash ledger and AC installs.
+- Export PDF and Excel reports and per-technician statements.
+- Delete your account and all of its data from inside the app.
 
 ## Architecture
 
 ```text
 lib/
-  core/
-    constants/
-    models/
-    providers/
-    services/
-    theme/
-    utils/
-    widgets/
-  features/
-    admin/
-    auth/
-    expenses/
-    jobs/
-    settings/
-    technician/
-  l10n/
-  routing/
+  core/        constants, models, data (OwnerPaths), services, theme, utils, widgets
+  features/    auth, jobs, technicians, companies, invoices, money, payments,
+               settings, import, reports, shell
+  l10n/        ARB files (en, ur, ar)
+  routing/     single AppShell route tree
 docs/
-scripts/
+scripts/       rules emulator tests, governance and coverage gates
 ```
 
-### Architecture Rules
+- Firestore access belongs in repositories built from `ownerPathsProvider`.
+- Collection and document names come from `AppConstants`; user-visible text from
+  `context.l10n`; colors and spacing from theme tokens.
+- Detail and edit routes use `context.push`; only tab changes and auth
+  redirects use `context.go`.
+- Widgets never expose raw backend exceptions.
 
-- Firestore access belongs in repositories.
-- Shared-install writes must stay transaction-based.
-- Widgets must not expose raw backend exceptions.
-- User-visible strings must come from localization or typed exceptions.
-- Rules, repositories, and UI behavior must stay aligned.
+## Data model
 
-## 🧱 Domain Boundaries
+All data lives under `users/{uid}/…`.
 
-| Domain | Collections | Primary models | Feature ownership |
-| --- | --- | --- | --- |
-| Jobs | `jobs`, `invoice_claims`, `shared_install_aggregates` | `JobModel`, `SharedInstallAggregate` | `lib/features/jobs/` plus technician/admin job screens |
-| In/Out | `expenses`, `earnings` | `ExpenseModel`, `EarningModel` | `lib/features/expenses/` |
-| AC installs | `ac_installs` | `AcInstallModel` | `lib/features/expenses/` |
-
-If a change crosses one of these boundaries, review repositories, providers, screens, and Firestore rules together.
-
-### Feature highlights
-
-#### Jobs
-
-- Invoice normalization via `InvoiceUtils`
-- Split, window, freestanding, cassette, and uninstall support
-- `pending`, `approved`, and `rejected` workflow states
-- Approval history subcollections
-
-#### Shared installs
-
-- Capacity tracked in `shared_install_aggregates`
-- Invoice ownership tracked in `invoice_claims`
-- Cross-company duplicate protection
-- Rejection releases reservations
-- **Team Roster Model:** Each aggregate stores `teamMemberIds` (list of UIDs, element[0] = creator) and `teamMemberNames` (parallel array). Technicians select teammates from a live dropdown — no manual count entry. Any team member can submit their contribution. Max team size: 10.
-- Aggregate `consumed*` counters are append-only. Archiving a shared install job does NOT decrement them. Admin flush + rebuild is the reconciliation path if discrepancy is detected.
-
-#### Historical import
-
-- Multi-sheet Excel parsing
-- Technician mapping
-- Sheet-aware notes and period metadata
-- Admin-safe import rules
-- Company-prefix stripping during import normalization
-
-#### Analytics and exports
-
-- Job summaries and productivity metrics
-- Shared-install invoice-aware totals
-- Branded PDF and Excel exports
-
-## Firestore Model
-
-Primary collections:
-
-| Collection | Purpose |
+| Path | Purpose |
 | --- | --- |
-| `users` | Auth-linked user profiles |
-| `jobs` | Invoice-based job records |
-| `jobs/{jobId}/history` | Approval audit trail |
-| `expenses` | OUT records |
-| `expenses/{expenseId}/history` | Expense audit trail |
-| `earnings` | IN records |
-| `earnings/{earningId}/history` | Earning audit trail |
-| `ac_installs` | AC install unit records |
-| `ac_installs/{installId}/history` | Install audit trail |
-| `companies` | Customer companies and invoice prefixes |
-| `shared_install_aggregates` | Shared invoice capacity ledger |
-| `invoice_claims` | Invoice uniqueness ownership registry |
-| `app_settings/approval_config` | Approval and period-lock settings |
-| `app_settings/company_branding` | App-level company branding |
+| `users/{uid}` | Profile, language, theme, deletion state |
+| `settings/branding`, `settings/preferences` | Report branding, owner preferences |
+| `technicians/{id}` | Roster profiles with phones |
+| `companies/{id}` | Client companies and invoice prefixes |
+| `jobs/{id}` | Job records with technician snapshot, status, payment, visits, assignment log |
+| `invoice_claims/{companyId-normalized}` | Duplicate-invoice guard (normalization is frozen) |
+| `daily_invoices/{id}` | Ingested invoice queue |
+| `ac_installs/{id}` | Daily install log |
+| `expenses/{id}`, `earnings/{id}` | Your cash In/Out ledger |
 
-## 🔐 Security and Rules
+Records are archived with `isDeleted` / `deletedAt`; hard delete exists only in
+the account-wipe path. See [`MASTER_BLUEPRINT.md`](MASTER_BLUEPRINT.md) and
+[`docs/governance/SOLO_MODEL_PLAN.md`](docs/governance/SOLO_MODEL_PLAN.md).
 
-### Current guarantees
+## Security
 
-- Technicians can create only their own jobs and IN/OUT records.
-- Technicians cannot self-approve records.
-- Admins can approve, reject, and import historical records.
-- Shared installs enforce invoice ownership and capacity limits.
-- Historical admin imports are allowed through rules even when imported invoice claims carry technician ownership metadata.
-- Period locks prevent create, edit, approve, reject, and delete operations before the configured date.
+- Every path is guarded by `request.auth.uid == uid`; writes also require a
+  verified email. Rules use no `get()` calls, key allow-lists, type and size
+  validators, and immutable `createdAt`. Everything else is denied.
+- The emulator suite covers owner positives and cross-account, anonymous,
+  unverified, forged-owner, unknown-key, and oversize negatives.
+- App Check is enforced after every client is registered.
 
-### Rules coverage checked in this repo
+## Account deletion and local cache
 
-- Job create and update permissions
-- Expense and earning approval constraints
-- AC install approval constraints
-- Shared-install aggregate update limits
-- Invoice-claim duplicate protection
-- Admin historical import path
+- **Delete account** (in app): re-authenticate, mark the account as wiping,
+  delete every subcollection in batches of at most 400, delete the profile,
+  then delete the Auth user last. An interrupted wipe resumes on next sign-in.
+- **Sign-out** invalidates session-scoped providers and schedules a Firestore
+  persistence wipe for the next cold launch.
+- **Uninstall** removes app-local data but does not delete server-side data.
 
-## 🔢 Versioning Policy
+## Versioning
 
-Versioning is centralized in `scripts/versioning.ps1` and shared by:
+Versioning is centralized in `scripts/versioning.ps1` and shared by
+`scripts/bump_version.ps1` and the pre-commit hook. The build number never
+resets and must always increase (REG-017). Planned release: `2.9.0+133`.
 
-- `scripts/bump_version.ps1`
-- `.git/hooks/pre-commit.ps1`
+## Build and release
 
-### Policy
-
-- Every release action increments the build number automatically.
-- Build number is strictly monotonic and never resets.
-- Patch/minor/major changes are managed separately from build monotonicity.
-
-### Examples
-
-| Current | Next |
-| --- | --- |
-| `1.0.1+1` | `1.0.1+2` |
-| `1.0.9+15` | `1.0.9+16` |
-| `1.0.1+10` | `1.0.1+11` |
-
-Minimum next versionCode in this repo: **16**.
-
-## 🧹 Local Cache and Uninstall Behavior
-
-### What happens on sign-out
-
-- Riverpod session-scoped providers are invalidated.
-- Firebase Auth signs out.
-- Saved login reminder keys are removed.
-- A Firestore persistence wipe is scheduled for the next cold launch.
-
-### What happens on uninstall
-
-- Android removes the app sandbox, including app-private local storage and cached Firestore data.
-- The app cannot execute code during uninstall.
-- Uninstall does **not** delete server-side Firestore data.
-
-### If you want zero traces everywhere
-
-- Uninstall clears device-local app data.
-- Database Flush clears server-side operational data.
-
-## 💥 Database Flush Scope
-
-Full database flush currently removes:
-
-- `jobs`
-- `expenses`
-- `earnings`
-- `ac_installs`
-- `shared_install_aggregates`
-- `invoice_claims`
-- `companies`
-
-Optional behavior:
-
-- Non-admin user documents can also be **archived** (set `isActive: false`) when explicitly selected — not hard-deleted.
-
-### Soft Archive (Expenses, Earnings, AC Installs)
-
-Technician-owned records are never hard-deleted. Instead:
-
-- Swipe-to-dismiss marks the record with `isDeleted: true` + `deletedAt` timestamp
-- A 4-second undo SnackBar lets the tech immediately reverse the action
-- Admins can restore soft-archived records from the admin panel
-- Archived records are filtered out on the client in Dart (no new Firestore index required)
-
-> [!WARNING]
-> Flush is destructive and intentionally guarded by countdown and password confirmation.
-
-## 🚀 Build & Release
-
-Release this repo as one surface. If dashboards, navigation, auth, localization, reports, or Firebase behavior changed, web, APK, and rules must come from the same source tree.
-
-### Required release order
+Release web, APK/AAB, rules, and indexes from the same source tree. Deploy
+rules and indexes before installing any APK. Releases and deploys happen only on
+explicit instruction after every gate passes.
 
 ```powershell
-flutter analyze
-flutter test
+flutter analyze --no-pub
+flutter test --coverage
 Set-Location scripts
 npm run lint:firestore-rules
-npm run test:firestore-rules
+npm test
 Set-Location ..
-flutter build web --release
-firebase deploy --only hosting,firestore:rules,firestore:indexes --project actechs-d415e
-flutter build apk --release --split-per-abi
+flutter build web --release --no-wasm-dry-run
+flutter build apk --release --split-per-abi --no-tree-shake-icons
+flutter build appbundle --release
 ```
 
-Only install the APK after the gates above are green and only claim web/APK/backend are in sync when all three were built or deployed from that same revision.
+Play delivery uses a signed Android App Bundle, a monotonic versionCode, and
+Play In-App Updates (flexible by default, immediate for critical releases).
 
-### Recommended release command
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\bump_version.ps1 -Build -Web -Install
-```
-
-### Commit and push in the same flow
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\bump_version.ps1 -Build -Web -Install -Commit -Push
-```
-
-### What the script does
-
-- Bumps version using the shared policy
-- Builds release APK when `-Build` is used
-- Builds release web when `-Web` is used
-- Installs the built APK when `-Install` is used
-- Commits with the bumped version when `-Commit` is used
-- Pushes the commit when `-Push` is used
-
-## Developer Commands
+## Developer commands
 
 | Command | Purpose |
 | --- | --- |
-| `flutter pub get` | Install Dart and Flutter dependencies |
-| `flutter analyze` | Static analysis |
+| `flutter pub get` | Install dependencies |
+| `flutter analyze --no-pub` | Static analysis (must be clean) |
 | `flutter test` | Flutter tests |
-| `dart run build_runner build --delete-conflicting-outputs` | Code generation |
+| `flutter test --coverage` | Tests with LCOV for the coverage gate |
+| `dart run build_runner build --delete-conflicting-outputs` | Freezed / JSON generation |
 | `flutter gen-l10n` | Localization generation |
-| `flutter build apk --release --split-per-abi` | Release split APKs (arm64-v8a, armeabi-v7a, x86_64) |
-| `flutter build web --release` | Release web bundle |
-| `powershell -ExecutionPolicy Bypass -File .\scripts\install-hooks.ps1` | Install git hooks |
-| `cd scripts; npm run test:firestore-rules` | Emulator-backed rules tests |
+| `flutter run -d chrome` | Run the web app |
+| `flutter build apk --release --split-per-abi --no-tree-shake-icons` | Release split APKs |
+| `flutter build web --release --no-wasm-dry-run` | Release web bundle |
+| `cd scripts; npm run lint:firestore-rules` | Rules lint |
+| `cd scripts; npm test` | Rules emulator suite and governance checks |
 
-## ✅ Testing
+## Testing
 
-Recommended validation before shipping:
+Gates and layers are described in [`docs/testing-strategy.md`](docs/testing-strategy.md):
+strict analysis, the full Flutter suite, the 85% aggregate coverage floor
+(D-007), owner-isolation emulator tests, floating-bar overlap tests, the
+roster to job to reassign flow, and ARB parity across English, Urdu, and
+Arabic. Also see [`docs/firestore-rules-guide.md`](docs/firestore-rules-guide.md).
 
-```powershell
-flutter analyze
-flutter test
-Set-Location scripts
-npm run lint:firestore-rules
-npm run test:firestore-rules
-```
-
-Focused checks commonly used in this repo:
-
-- Router regression tests
-- Shared-install repository tests
-- Firestore rule regression tests
-- PDF export sample validation
-
-Additional references:
-
-- `docs/testing-strategy.md`
-- `docs/firestore-rules-guide.md`
-
-## 🗂 Governance Files
+## Governance files
 
 | File | Purpose |
 | --- | --- |
 | `MASTER_BLUEPRINT.md` | Current architecture and operating constraints |
-| `REGRESSION_REGISTRY.md` | Previously fixed regressions and their guard rails |
+| `plan.md` | Single continuation plan (points to the solo plan) |
+| `REGRESSION_REGISTRY.md` | Regression history, solo classification, solo guards |
 | `SESSION_LOG.md` | Session-by-session implementation ledger |
 | `CHANGELOG.md` | Human-readable release history |
-| `docs/domain-architecture.md` | Human-readable domain and ownership guide |
+| `docs/governance/SOLO_MODEL_PLAN.md` | Binding solo-model plan (D-008) |
+| `docs/governance/DECISION_REGISTER.md` | Stable decision IDs |
+| `docs/governance/MODERNIZATION_GOVERNANCE.md` | Decision stability and audit process |
+| `docs/governance/FEATURE_TEST_MATRIX.json` | Feature-to-test evidence |
 | `docs/audits/README.md` | Index of audit artifacts |
-| `.github/workflows/README.md` | Workflow summary and local equivalents |
 
-## 📱 Play Store Readiness
+## Play Store readiness
 
-- Privacy policy page (hosted): `web/privacy-policy.html`
-- Play listing + data safety checklist: `docs/play-store-metadata.md`
-- Crash reporting: Firebase Crashlytics enabled in release-mode Android builds
-
-Before Play submission, publish the web build and set the listing policy URL to:
-
-- `https://<your-hosting-domain>/privacy-policy.html`
-
-## 🧭 Operational Notes
-
-### Invoice prefix handling
-
-- New job submissions store invoice numbers without forcing `INV-`.
-- Historical import now strips the selected company prefix from imported invoice numbers when present.
-- Legacy invoice normalization is no longer exposed from the admin dashboard.
-- If older prefixed rows still exist, the supported cleanup path is flush plus re-import, not an in-app migration step.
-
-### Approval behavior
-
-- Jobs, earnings, expenses, and AC installs respect approval settings in `approval_config`.
-- Period lock enforcement applies across create, update, approve, reject, and delete flows.
-- Approved records are intentionally harder to mutate or delete.
-
-### Spark-only discipline
-
-- Prefer repository reads that avoid unnecessary always-on listeners.
-- Keep batch operations chunked.
-- Avoid backend architecture that assumes privileged server transforms.
-
----
-
-If you change approval logic, invoice ownership, import behavior, or destructive maintenance flows, review all three layers together:
-
-1. UI behavior
-2. Repository enforcement
-3. Firestore rules
-
-Key Firestore path:
-
-- `app_settings/company_branding`
-
-Important implementation notes:
-
-- shared-install aggregate writes are blocked to normal clients and coordinated through repository transactions
-- active-user checks are enforced in Firestore rules for technician writes
-- approval history documents are immutable once created
-- admin flush operations depend on both rules and repository code staying aligned
-
-## Security Model
-
-Security is layered across the client and Firestore rules.
-
-Current protections:
-
-- Firebase Auth for sign-in
-- Firestore `isActiveUser()` gating for technician writes
-- admin-only review transitions for approvals
-- App Check enabled on Android
-- repository-layer validation before writes
-- localized typed exceptions instead of raw backend messages
-
-Files to review before changing security-sensitive behavior:
-
-- `firestore.rules`
-- `lib/features/auth/data/auth_repository.dart`
-- `lib/features/jobs/data/job_repository.dart`
-
-## Localization and UI
-
-Supported locales:
-
-- English
-- Urdu
-- Arabic
-
-UI characteristics:
-
-- Material 3
-- Arctic-themed styling
-- RTL support for Urdu and Arabic
-- locale-aware fonts
-- shimmer and animated transitions for loading and UI polish
-
-Localization sources live in `lib/l10n/` and generate `lib/l10n/app_localizations.dart`.
-
-## Tech Stack
-
-| Layer | Technology |
-| --- | --- |
-| Framework | Flutter 3.x |
-| Backend | Firebase Auth, Cloud Firestore, Hosting, App Check |
-| State | Riverpod 3.x |
-| Routing | GoRouter |
-| Models | Freezed, json_serializable |
-| Charts | fl_chart |
-| Reporting | excel, pdf, printing, share_plus |
-| File handling | file_picker |
-| Rendering | flutter_svg, shimmer, flutter_animate |
-
-## Setup
-
-### Prerequisites
-
-- Flutter SDK matching the repo Dart/Flutter constraints
-- Android SDK for device builds and installs
-- Firebase CLI for rules, indexes, and hosting deployment
-
-### Install dependencies
-
-```bash
-flutter pub get
-```
-
-### Generate code and localization
-
-```bash
-dart run build_runner build --delete-conflicting-outputs
-flutter gen-l10n
-```
-
-## Run the app
-
-### Android
-
-```bash
-flutter run -d <deviceId>
-```
-
-### Web
-
-```bash
-flutter run -d chrome
-```
-
-### List devices
-
-```bash
-flutter devices
-```
-
-## Validation workflow
-
-Recommended local validation order:
-
-```bash
-flutter pub get
-dart run build_runner build --delete-conflicting-outputs
-flutter gen-l10n
-flutter analyze
-flutter test
-```
-
-For backend and platform-sensitive changes also run:
-
-```bash
-flutter build apk --release --split-per-abi
-```
-
-## Build and install
-
-### Release APK
-
-```bash
-flutter build apk --release --split-per-abi
-```
-
-### Release web
-
-```bash
-flutter build web --release
-```
-
-### Install release APK to a device
-
-```bash
-flutter install -d <deviceId> --release
-```
-
-Or manually:
-
-```bash
-adb install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-```
-
-## Firebase deployment
-
-### Firestore rules and indexes
-
-```bash
-firebase deploy --only firestore --project actechs-d415e
-```
-
-This repository is Spark-only. Do not deploy or add Cloud Functions.
-
-## CI and automation
-
-GitHub workflows currently cover:
-
-- static analysis
-- generated-code step
-- tests
-- debug APK build
-- manual APK build workflow
-
-Relevant files:
-
-- `.github/workflows/ci.yml`
-- `.github/workflows/build-apk.yml`
-- `.github/workflows/release.yml`
-
-The repo also includes release/version helpers under `scripts/` for bumping version numbers, building artifacts, installing builds, and pushing release changes.
-
-## High-risk change areas
-
-These parts of the repo need extra care because a narrow change can cascade across rules, repository logic, exports, and approvals:
-
-- shared installs
-- approval settings and approval history
-- Firestore rules
-- analytics summaries
-- import/export formatting
-- localization keys and RTL rendering
-
-When touching any of those, update code and docs together and rerun the full validation workflow.
-
-## Documentation
-
-- `docs/firebase-setup-guide.md`
-- `docs/error-messages.md`
-- `docs/ultimate_master_audit_report_v6.txt`
-- `docs/ultimate_master_fix_plan_v1.md`
-
-## Current source of truth
-
-`main` is the canonical branch for this repository.
-
-If you change approval behavior, shared-install rules, model fields, or backend payloads, treat the following as a single contract that must stay synchronized:
-
-- Flutter models
-- repository write logic
-- Firestore rules
-- indexes
-- tests
-- operational documentation
-
-## 🛟 Troubleshooting
-
-### PERMISSION_DENIED on shared install submit
-
-- Verify the aggregate `teamMemberIds` field includes the submitting tech's UID
-- Verify `allow list` on `/users/{userId}` is deployed to Firestore (`firebase deploy --only firestore`)
-- Check `shared_install_aggregates` composite index on `teamMemberIds` exists in `firestore.indexes.json`
-
-### Period lock errors on delete
-
-- The record's `date` field falls within the locked period. Admin must unlock the period in app settings before archiving old records.
-
-### Shared group totals mismatch error
-
-- Two techs submitted the same invoice number with different `sharedInvoice*` values.
-- The first submission owns the totals — subsequent submitters must use the same invoice totals.
-- Admin can correct totals via the aggregate admin update payload.
-
-### Archived record still showing in list
-
-- Stream mapper filter may be missing. Verify `isDeleted != true` Dart-layer filter in the repository stream.
-- If using Firestore offline cache, a full sign-out + sign-in cycle clears stale cached data.
-
-### versionCode must increase error in CI
-
-- The `pubspec.yaml` build number (after `+`) must be strictly greater than the previous tag.
-- Run `scripts/bump_version.ps1 -Build` to increment automatically.
-- Minimum next versionCode: **16**.
+- Privacy policy page: `web/privacy-policy.html`; About page: `web/about-us.html`
+- Listing and data-safety checklist: `docs/play-store-metadata.md`
+- Crash reporting: Firebase Crashlytics in release Android builds

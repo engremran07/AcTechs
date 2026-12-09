@@ -100,611 +100,23 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
-  /// No description provided for @appName.
+  /// No description provided for @about.
   ///
   /// In en, this message translates to:
-  /// **'AC Techs'**
-  String get appName;
+  /// **'About'**
+  String get about;
 
-  /// No description provided for @techMgmtSystem.
+  /// No description provided for @aboutUs.
   ///
   /// In en, this message translates to:
-  /// **'Technician Management System'**
-  String get techMgmtSystem;
+  /// **'About Us'**
+  String get aboutUs;
 
-  /// No description provided for @signIn.
+  /// No description provided for @acInstallations.
   ///
   /// In en, this message translates to:
-  /// **'Sign In'**
-  String get signIn;
-
-  /// No description provided for @signOut.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign Out'**
-  String get signOut;
-
-  /// No description provided for @signOutConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to sign out?'**
-  String get signOutConfirm;
-
-  /// No description provided for @email.
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
-  String get email;
-
-  /// No description provided for @password.
-  ///
-  /// In en, this message translates to:
-  /// **'Password'**
-  String get password;
-
-  /// No description provided for @rememberMe.
-  ///
-  /// In en, this message translates to:
-  /// **'Remember Me'**
-  String get rememberMe;
-
-  /// No description provided for @enterEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter your email'**
-  String get enterEmail;
-
-  /// No description provided for @enterValidEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid email'**
-  String get enterValidEmail;
-
-  /// No description provided for @enterValidPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid phone number'**
-  String get enterValidPhone;
-
-  /// No description provided for @enterPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter your password'**
-  String get enterPassword;
-
-  /// No description provided for @required.
-  ///
-  /// In en, this message translates to:
-  /// **'Required'**
-  String get required;
-
-  /// No description provided for @invalidEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Invalid email'**
-  String get invalidEmail;
-
-  /// No description provided for @minChars.
-  ///
-  /// In en, this message translates to:
-  /// **'Min {count} characters'**
-  String minChars(int count);
-
-  /// No description provided for @technician.
-  ///
-  /// In en, this message translates to:
-  /// **'Technician'**
-  String get technician;
-
-  /// No description provided for @admin.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin'**
-  String get admin;
-
-  /// No description provided for @supervisor.
-  ///
-  /// In en, this message translates to:
-  /// **'Supervisor'**
-  String get supervisor;
-
-  /// No description provided for @administrator.
-  ///
-  /// In en, this message translates to:
-  /// **'Administrator'**
-  String get administrator;
-
-  /// No description provided for @home.
-  ///
-  /// In en, this message translates to:
-  /// **'Home'**
-  String get home;
-
-  /// No description provided for @jobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Jobs'**
-  String get jobs;
-
-  /// No description provided for @expenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Expenses'**
-  String get expenses;
-
-  /// No description provided for @profile.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get profile;
-
-  /// No description provided for @approvals.
-  ///
-  /// In en, this message translates to:
-  /// **'Approvals'**
-  String get approvals;
-
-  /// No description provided for @sharedInstallApprovalRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared Install Approvals'**
-  String get sharedInstallApprovalRequired;
-
-  /// No description provided for @enforceMinimumBuild.
-  ///
-  /// In en, this message translates to:
-  /// **'Enforce Minimum Build'**
-  String get enforceMinimumBuild;
-
-  /// No description provided for @minimumSupportedBuild.
-  ///
-  /// In en, this message translates to:
-  /// **'Minimum Supported Build'**
-  String get minimumSupportedBuild;
-
-  /// No description provided for @lockRecordsBefore.
-  ///
-  /// In en, this message translates to:
-  /// **'Lock Records Before'**
-  String get lockRecordsBefore;
-
-  /// No description provided for @noPeriodLock.
-  ///
-  /// In en, this message translates to:
-  /// **'No period lock is active.'**
-  String get noPeriodLock;
-
-  /// No description provided for @clearPeriodLock.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear Lock'**
-  String get clearPeriodLock;
-
-  /// No description provided for @lockedPeriodDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Older records cannot be created, edited, approved, rejected, or deleted.'**
-  String get lockedPeriodDescription;
-
-  /// No description provided for @analytics.
-  ///
-  /// In en, this message translates to:
-  /// **'Analytics'**
-  String get analytics;
-
-  /// No description provided for @team.
-  ///
-  /// In en, this message translates to:
-  /// **'Team'**
-  String get team;
-
-  /// No description provided for @export.
-  ///
-  /// In en, this message translates to:
-  /// **'Export'**
-  String get export;
-
-  /// No description provided for @submit.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit'**
-  String get submit;
-
-  /// No description provided for @submitForApproval.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit for Approval'**
-  String get submitForApproval;
-
-  /// No description provided for @submitting.
-  ///
-  /// In en, this message translates to:
-  /// **'Submitting...'**
-  String get submitting;
-
-  /// No description provided for @approve.
-  ///
-  /// In en, this message translates to:
-  /// **'Approve'**
-  String get approve;
-
-  /// No description provided for @reject.
-  ///
-  /// In en, this message translates to:
-  /// **'Reject'**
-  String get reject;
-
-  /// No description provided for @today.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get today;
-
-  /// No description provided for @thisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'This Month'**
-  String get thisMonth;
-
-  /// No description provided for @pending.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending'**
-  String get pending;
-
-  /// No description provided for @approved.
-  ///
-  /// In en, this message translates to:
-  /// **'Approved'**
-  String get approved;
-
-  /// No description provided for @rejected.
-  ///
-  /// In en, this message translates to:
-  /// **'Rejected'**
-  String get rejected;
-
-  /// No description provided for @invoiceNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice Number'**
-  String get invoiceNumber;
-
-  /// No description provided for @invoicePeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice Period'**
-  String get invoicePeriod;
-
-  /// No description provided for @invoicePeriodStartDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice Period Start Day'**
-  String get invoicePeriodStartDay;
-
-  /// No description provided for @invoicePeriodEndDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice Period End Day'**
-  String get invoicePeriodEndDay;
-
-  /// No description provided for @invoicePeriodHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Use a custom billing window for this company. Default is 1–31. After month-end close, the next billing period starts automatically on the next day.'**
-  String get invoicePeriodHelp;
-
-  /// No description provided for @clientName.
-  ///
-  /// In en, this message translates to:
-  /// **'Client Name'**
-  String get clientName;
-
-  /// No description provided for @clientNameOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Client Name (optional)'**
-  String get clientNameOptional;
-
-  /// No description provided for @clientContact.
-  ///
-  /// In en, this message translates to:
-  /// **'Client Contact'**
-  String get clientContact;
-
-  /// No description provided for @clientPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Client Phone Number'**
-  String get clientPhone;
-
-  /// No description provided for @scanInvoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan Invoice'**
-  String get scanInvoice;
-
-  /// No description provided for @scanWithCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'Take Photo'**
-  String get scanWithCamera;
-
-  /// No description provided for @scanFromGallery.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose from Gallery'**
-  String get scanFromGallery;
-
-  /// No description provided for @scanningInvoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Reading invoice…'**
-  String get scanningInvoice;
-
-  /// No description provided for @scanInvoiceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan Invoice'**
-  String get scanInvoiceTitle;
-
-  /// No description provided for @scanInvoiceSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto-fill invoice number, phone and name from a photo.'**
-  String get scanInvoiceSubtitle;
-
-  /// No description provided for @scanSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice scanned — please verify the details.'**
-  String get scanSuccess;
-
-  /// No description provided for @scanNoText.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t read the invoice. Please enter the details manually.'**
-  String get scanNoText;
-
-  /// No description provided for @scanUnsupported.
-  ///
-  /// In en, this message translates to:
-  /// **'Scanning is only available on the mobile app.'**
-  String get scanUnsupported;
-
-  /// No description provided for @scanFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan failed. Please enter the details manually.'**
-  String get scanFailed;
-
-  /// No description provided for @dailyInvoiceUpload.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload daily invoice sheet'**
-  String get dailyInvoiceUpload;
-
-  /// No description provided for @dailyInvoiceUploaded.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily invoices imported successfully.'**
-  String get dailyInvoiceUploaded;
-
-  /// No description provided for @dailyInvoiceNoRows.
-  ///
-  /// In en, this message translates to:
-  /// **'No valid daily invoice rows found.'**
-  String get dailyInvoiceNoRows;
-
-  /// No description provided for @dailyDispatchTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily Invoice Dispatch'**
-  String get dailyDispatchTitle;
-
-  /// No description provided for @dailyDispatchCreate.
-  ///
-  /// In en, this message translates to:
-  /// **'Add daily invoice'**
-  String get dailyDispatchCreate;
-
-  /// No description provided for @splitInstallUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Split installation units'**
-  String get splitInstallUnits;
-
-  /// No description provided for @splitUninstallUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Split uninstallation units'**
-  String get splitUninstallUnits;
-
-  /// No description provided for @windowInstallUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Window installation units'**
-  String get windowInstallUnits;
-
-  /// No description provided for @windowUninstallUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Window uninstallation units'**
-  String get windowUninstallUnits;
-
-  /// No description provided for @freestandingInstallUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Freestanding installation units'**
-  String get freestandingInstallUnits;
-
-  /// No description provided for @freestandingUninstallUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Freestanding uninstallation units'**
-  String get freestandingUninstallUnits;
-
-  /// No description provided for @dailyRequestType.
-  ///
-  /// In en, this message translates to:
-  /// **'Request type'**
-  String get dailyRequestType;
-
-  /// No description provided for @requestInstallation.
-  ///
-  /// In en, this message translates to:
-  /// **'Installation'**
-  String get requestInstallation;
-
-  /// No description provided for @requestServicing.
-  ///
-  /// In en, this message translates to:
-  /// **'Servicing'**
-  String get requestServicing;
-
-  /// No description provided for @requestMaintenance.
-  ///
-  /// In en, this message translates to:
-  /// **'Maintenance'**
-  String get requestMaintenance;
-
-  /// No description provided for @dailyAssignment.
-  ///
-  /// In en, this message translates to:
-  /// **'Assignment'**
-  String get dailyAssignment;
-
-  /// No description provided for @unassigned.
-  ///
-  /// In en, this message translates to:
-  /// **'Unassigned'**
-  String get unassigned;
-
-  /// No description provided for @registeredTechnician.
-  ///
-  /// In en, this message translates to:
-  /// **'Registered technician'**
-  String get registeredTechnician;
-
-  /// No description provided for @nameOnlyTechnician.
-  ///
-  /// In en, this message translates to:
-  /// **'Name-only technician'**
-  String get nameOnlyTechnician;
-
-  /// No description provided for @assigned.
-  ///
-  /// In en, this message translates to:
-  /// **'Assigned'**
-  String get assigned;
-
-  /// No description provided for @accepted.
-  ///
-  /// In en, this message translates to:
-  /// **'Accepted'**
-  String get accepted;
-
-  /// No description provided for @inProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'In progress'**
-  String get inProgress;
-
-  /// No description provided for @awaitingOutcome.
-  ///
-  /// In en, this message translates to:
-  /// **'Awaiting outcome'**
-  String get awaitingOutcome;
-
-  /// No description provided for @postponed.
-  ///
-  /// In en, this message translates to:
-  /// **'Postponed'**
-  String get postponed;
-
-  /// No description provided for @completed.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get completed;
-
-  /// No description provided for @unableToComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to complete'**
-  String get unableToComplete;
-
-  /// No description provided for @cancelled.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancelled'**
-  String get cancelled;
-
-  /// No description provided for @disputed.
-  ///
-  /// In en, this message translates to:
-  /// **'Disputed'**
-  String get disputed;
-
-  /// No description provided for @closed.
-  ///
-  /// In en, this message translates to:
-  /// **'Closed'**
-  String get closed;
-
-  /// No description provided for @assignedDailyInvoices.
-  ///
-  /// In en, this message translates to:
-  /// **'My Daily Assignments'**
-  String get assignedDailyInvoices;
-
-  /// No description provided for @updateStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Update status'**
-  String get updateStatus;
-
-  /// No description provided for @dailyOutcomeUpdate.
-  ///
-  /// In en, this message translates to:
-  /// **'Record technician outcome'**
-  String get dailyOutcomeUpdate;
-
-  /// No description provided for @statusNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Status note'**
-  String get statusNote;
-
-  /// No description provided for @dailyApprove.
-  ///
-  /// In en, this message translates to:
-  /// **'Approve daily job'**
-  String get dailyApprove;
-
-  /// No description provided for @dailyEdit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit daily job'**
-  String get dailyEdit;
-
-  /// No description provided for @dailyArchive.
-  ///
-  /// In en, this message translates to:
-  /// **'Archive daily job'**
-  String get dailyArchive;
-
-  /// No description provided for @dailyClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close daily job'**
-  String get dailyClose;
-
-  /// No description provided for @dailyHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily job history'**
-  String get dailyHistory;
+  /// **'AC Installations'**
+  String get acInstallations;
 
   /// No description provided for @acUnits.
   ///
@@ -712,641 +124,11 @@ abstract class AppLocalizations {
   /// **'AC Units'**
   String get acUnits;
 
-  /// No description provided for @addUnit.
+  /// No description provided for @accepted.
   ///
   /// In en, this message translates to:
-  /// **'Add Unit'**
-  String get addUnit;
-
-  /// No description provided for @unitType.
-  ///
-  /// In en, this message translates to:
-  /// **'Unit Type'**
-  String get unitType;
-
-  /// No description provided for @quantity.
-  ///
-  /// In en, this message translates to:
-  /// **'Quantity'**
-  String get quantity;
-
-  /// No description provided for @expenseAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense Amount'**
-  String get expenseAmount;
-
-  /// No description provided for @expenseNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense Note'**
-  String get expenseNote;
-
-  /// No description provided for @adminNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin Note'**
-  String get adminNote;
-
-  /// No description provided for @rejectReason.
-  ///
-  /// In en, this message translates to:
-  /// **'Reason for rejection'**
-  String get rejectReason;
-
-  /// No description provided for @noJobsYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No jobs submitted yet'**
-  String get noJobsYet;
-
-  /// No description provided for @noDataYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No data yet'**
-  String get noDataYet;
-
-  /// No description provided for @noJobsToday.
-  ///
-  /// In en, this message translates to:
-  /// **'No jobs submitted today'**
-  String get noJobsToday;
-
-  /// No description provided for @noMatchingJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching jobs'**
-  String get noMatchingJobs;
-
-  /// No description provided for @noApprovals.
-  ///
-  /// In en, this message translates to:
-  /// **'No pending approvals'**
-  String get noApprovals;
-
-  /// No description provided for @noMatchingApprovals.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching approvals'**
-  String get noMatchingApprovals;
-
-  /// No description provided for @allCaughtUp.
-  ///
-  /// In en, this message translates to:
-  /// **'All caught up!'**
-  String get allCaughtUp;
-
-  /// No description provided for @todaysJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s Jobs'**
-  String get todaysJobs;
-
-  /// No description provided for @totalJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Jobs'**
-  String get totalJobs;
-
-  /// No description provided for @pendingApprovals.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending Approvals'**
-  String get pendingApprovals;
-
-  /// No description provided for @approvedJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Approved Jobs'**
-  String get approvedJobs;
-
-  /// No description provided for @rejectedJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Rejected Jobs'**
-  String get rejectedJobs;
-
-  /// No description provided for @totalExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Expenses'**
-  String get totalExpenses;
-
-  /// No description provided for @teamMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Team Members'**
-  String get teamMembers;
-
-  /// No description provided for @activeMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Active Members'**
-  String get activeMembers;
-
-  /// No description provided for @jobSubmitted.
-  ///
-  /// In en, this message translates to:
-  /// **'Job submitted successfully! Waiting for admin approval.'**
-  String get jobSubmitted;
-
-  /// No description provided for @jobSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Entry added successfully.'**
-  String get jobSaved;
-
-  /// No description provided for @jobApproved.
-  ///
-  /// In en, this message translates to:
-  /// **'Job approved!'**
-  String get jobApproved;
-
-  /// No description provided for @jobRejected.
-  ///
-  /// In en, this message translates to:
-  /// **'Job returned with your feedback.'**
-  String get jobRejected;
-
-  /// No description provided for @couldNotApprove.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not approve. Please try again.'**
-  String get couldNotApprove;
-
-  /// No description provided for @couldNotReject.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not reject. Please try again.'**
-  String get couldNotReject;
-
-  /// No description provided for @bulkApproveSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} jobs approved!'**
-  String bulkApproveSuccess(int count);
-
-  /// No description provided for @bulkRejectSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} jobs rejected.'**
-  String bulkRejectSuccess(int count);
-
-  /// No description provided for @bulkApproveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Bulk approve failed. Try again.'**
-  String get bulkApproveFailed;
-
-  /// No description provided for @bulkRejectFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Bulk reject failed. Try again.'**
-  String get bulkRejectFailed;
-
-  /// No description provided for @rejectSelectedJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Reject Selected Jobs'**
-  String get rejectSelectedJobs;
-
-  /// No description provided for @rejectAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Reject All'**
-  String get rejectAll;
-
-  /// No description provided for @rejectJob.
-  ///
-  /// In en, this message translates to:
-  /// **'Reject Job'**
-  String get rejectJob;
-
-  /// No description provided for @exportSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Export ready! {count} jobs exported to Excel.'**
-  String exportSuccess(int count);
-
-  /// No description provided for @exportFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t create the export file. Please try again.'**
-  String get exportFailed;
-
-  /// No description provided for @noJobsForPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'No jobs found for this period. Try a different date range.'**
-  String get noJobsForPeriod;
-
-  /// No description provided for @exportPdf.
-  ///
-  /// In en, this message translates to:
-  /// **'Export PDF'**
-  String get exportPdf;
-
-  /// No description provided for @exportExcel.
-  ///
-  /// In en, this message translates to:
-  /// **'Export to Excel'**
-  String get exportExcel;
-
-  /// No description provided for @language.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get language;
-
-  /// No description provided for @english.
-  ///
-  /// In en, this message translates to:
-  /// **'English'**
-  String get english;
-
-  /// No description provided for @urdu.
-  ///
-  /// In en, this message translates to:
-  /// **'اردو'**
-  String get urdu;
-
-  /// No description provided for @arabic.
-  ///
-  /// In en, this message translates to:
-  /// **'العربية'**
-  String get arabic;
-
-  /// No description provided for @pressBackAgainToExit.
-  ///
-  /// In en, this message translates to:
-  /// **'Press back again to exit the app.'**
-  String get pressBackAgainToExit;
-
-  /// No description provided for @discardChangesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Discard changes?'**
-  String get discardChangesTitle;
-
-  /// No description provided for @discardChangesMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'You have unsaved changes. Leave this page and lose them?'**
-  String get discardChangesMessage;
-
-  /// No description provided for @leavePage.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave'**
-  String get leavePage;
-
-  /// No description provided for @settings.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get settings;
-
-  /// No description provided for @reports.
-  ///
-  /// In en, this message translates to:
-  /// **'Reports'**
-  String get reports;
-
-  /// No description provided for @reportsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Generate and share PDF and Excel reports'**
-  String get reportsSubtitle;
-
-  /// No description provided for @dailyInOutReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily In/Out Report'**
-  String get dailyInOutReport;
-
-  /// No description provided for @dailyInOutReportDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s earnings and expenses summary'**
-  String get dailyInOutReportDesc;
-
-  /// No description provided for @monthlyInOutReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly In/Out Report'**
-  String get monthlyInOutReport;
-
-  /// No description provided for @monthlyInOutReportDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly earnings and expenses overview'**
-  String get monthlyInOutReportDesc;
-
-  /// No description provided for @acInstallsReport.
-  ///
-  /// In en, this message translates to:
-  /// **'AC Installations Report'**
-  String get acInstallsReport;
-
-  /// No description provided for @acInstallsReportDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Installed air conditioners by date range'**
-  String get acInstallsReportDesc;
-
-  /// No description provided for @sharedInstallReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared Install Report'**
-  String get sharedInstallReport;
-
-  /// No description provided for @sharedInstallReportDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Team shared installation details'**
-  String get sharedInstallReportDesc;
-
-  /// No description provided for @paymentSettlementReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment Settlement Report'**
-  String get paymentSettlementReport;
-
-  /// No description provided for @paymentSettlementReportDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Summary of received job payments'**
-  String get paymentSettlementReportDesc;
-
-  /// No description provided for @jobsReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Jobs Report'**
-  String get jobsReport;
-
-  /// No description provided for @jobsReportDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Detailed job history with filters'**
-  String get jobsReportDesc;
-
-  /// No description provided for @selectDateRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Date Range'**
-  String get selectDateRange;
-
-  /// No description provided for @selectMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Month'**
-  String get selectMonth;
-
-  /// No description provided for @generateReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Generate Report'**
-  String get generateReport;
-
-  /// No description provided for @noDataForPeriod.
-  ///
-  /// In en, this message translates to:
-  /// **'No data found for the selected period.'**
-  String get noDataForPeriod;
-
-  /// No description provided for @offline.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline'**
-  String get offline;
-
-  /// No description provided for @offlineBannerMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'No internet connection. You are viewing cached data until the connection returns.'**
-  String get offlineBannerMessage;
-
-  /// No description provided for @syncing.
-  ///
-  /// In en, this message translates to:
-  /// **'Syncing...'**
-  String get syncing;
-
-  /// No description provided for @jobHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Job History'**
-  String get jobHistory;
-
-  /// No description provided for @jobDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Job Details'**
-  String get jobDetails;
-
-  /// No description provided for @shareViaWhatsApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Share via WhatsApp'**
-  String get shareViaWhatsApp;
-
-  /// No description provided for @shareAsImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Share as image'**
-  String get shareAsImage;
-
-  /// No description provided for @copyDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy details'**
-  String get copyDetails;
-
-  /// No description provided for @detailsCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Job details copied.'**
-  String get detailsCopied;
-
-  /// No description provided for @location.
-  ///
-  /// In en, this message translates to:
-  /// **'Location'**
-  String get location;
-
-  /// No description provided for @nothingToShare.
-  ///
-  /// In en, this message translates to:
-  /// **'No job details available to share.'**
-  String get nothingToShare;
-
-  /// No description provided for @submitJob.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit Job'**
-  String get submitJob;
-
-  /// No description provided for @submitInvoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit Invoice'**
-  String get submitInvoice;
-
-  /// No description provided for @dashboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Dashboard'**
-  String get dashboard;
-
-  /// No description provided for @adminPanel.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin Panel'**
-  String get adminPanel;
-
-  /// No description provided for @welcomeBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome back,'**
-  String get welcomeBack;
-
-  /// No description provided for @selectDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Date'**
-  String get selectDate;
-
-  /// No description provided for @tapToChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to change'**
-  String get tapToChange;
-
-  /// No description provided for @invoiceDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice Details'**
-  String get invoiceDetails;
-
-  /// No description provided for @acServices.
-  ///
-  /// In en, this message translates to:
-  /// **'AC Services'**
-  String get acServices;
-
-  /// No description provided for @serviceType.
-  ///
-  /// In en, this message translates to:
-  /// **'Service type'**
-  String get serviceType;
-
-  /// No description provided for @add.
-  ///
-  /// In en, this message translates to:
-  /// **'Add'**
-  String get add;
-
-  /// No description provided for @additionalCharges.
-  ///
-  /// In en, this message translates to:
-  /// **'Additional Charges'**
-  String get additionalCharges;
-
-  /// No description provided for @acOutdoorBracket.
-  ///
-  /// In en, this message translates to:
-  /// **'Outdoor Bracket'**
-  String get acOutdoorBracket;
-
-  /// No description provided for @bracketSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bracket for outdoor unit mounting'**
-  String get bracketSubtitle;
-
-  /// No description provided for @bracketCharge.
-  ///
-  /// In en, this message translates to:
-  /// **'Bracket charge (SAR)'**
-  String get bracketCharge;
-
-  /// No description provided for @deliveryCharge.
-  ///
-  /// In en, this message translates to:
-  /// **'Delivery Charge'**
-  String get deliveryCharge;
-
-  /// No description provided for @deliverySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Customer location >50 km away'**
-  String get deliverySubtitle;
-
-  /// No description provided for @deliveryChargeAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Delivery charge (SAR)'**
-  String get deliveryChargeAmount;
-
-  /// No description provided for @locationNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Location / note (optional)'**
-  String get locationNote;
-
-  /// No description provided for @addServiceFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Add at least one AC service before submitting.'**
-  String get addServiceFirst;
-
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
-
-  /// No description provided for @confirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm'**
-  String get confirm;
-
-  /// No description provided for @confirmImport.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm import'**
-  String get confirmImport;
-
-  /// No description provided for @save.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get save;
-
-  /// No description provided for @delete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get delete;
-
-  /// No description provided for @search.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get search;
-
-  /// No description provided for @filter.
-  ///
-  /// In en, this message translates to:
-  /// **'Filter'**
-  String get filter;
-
-  /// No description provided for @all.
-  ///
-  /// In en, this message translates to:
-  /// **'All'**
-  String get all;
+  /// **'Accepted'**
+  String get accepted;
 
   /// No description provided for @activate.
   ///
@@ -1354,371 +136,23 @@ abstract class AppLocalizations {
   /// **'Activate'**
   String get activate;
 
-  /// No description provided for @deactivate.
-  ///
-  /// In en, this message translates to:
-  /// **'Deactivate'**
-  String get deactivate;
-
-  /// No description provided for @totalUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Units'**
-  String get totalUnits;
-
-  /// No description provided for @date.
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get date;
-
-  /// No description provided for @appearance.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance'**
-  String get appearance;
-
-  /// No description provided for @theme.
-  ///
-  /// In en, this message translates to:
-  /// **'Theme'**
-  String get theme;
-
-  /// No description provided for @themeAuto.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto'**
-  String get themeAuto;
-
-  /// No description provided for @themeAutoDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Follow system dark/light setting'**
-  String get themeAutoDesc;
-
-  /// No description provided for @themeDark.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get themeDark;
-
-  /// No description provided for @themeDarkDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Arctic dark — easy on the eyes'**
-  String get themeDarkDesc;
-
-  /// No description provided for @themeLight.
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get themeLight;
-
-  /// No description provided for @themeLightDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Clean and bright for outdoor use'**
-  String get themeLightDesc;
-
-  /// No description provided for @themeHighContrast.
-  ///
-  /// In en, this message translates to:
-  /// **'High Contrast'**
-  String get themeHighContrast;
-
-  /// No description provided for @themeHighContrastDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum readability, bold borders'**
-  String get themeHighContrastDesc;
-
-  /// No description provided for @about.
-  ///
-  /// In en, this message translates to:
-  /// **'About'**
-  String get about;
-
-  /// No description provided for @version.
-  ///
-  /// In en, this message translates to:
-  /// **'Version'**
-  String get version;
-
-  /// No description provided for @company.
-  ///
-  /// In en, this message translates to:
-  /// **'Company'**
-  String get company;
-
-  /// No description provided for @companyBranding.
-  ///
-  /// In en, this message translates to:
-  /// **'Company Branding'**
-  String get companyBranding;
-
-  /// No description provided for @region.
-  ///
-  /// In en, this message translates to:
-  /// **'Region'**
-  String get region;
-
-  /// No description provided for @pakistan.
-  ///
-  /// In en, this message translates to:
-  /// **'Pakistan'**
-  String get pakistan;
-
-  /// No description provided for @saudiArabia.
-  ///
-  /// In en, this message translates to:
-  /// **'Saudi Arabia'**
-  String get saudiArabia;
-
-  /// No description provided for @call.
-  ///
-  /// In en, this message translates to:
-  /// **'Call'**
-  String get call;
-
-  /// No description provided for @whatsApp.
-  ///
-  /// In en, this message translates to:
-  /// **'WhatsApp'**
-  String get whatsApp;
-
   /// No description provided for @active.
   ///
   /// In en, this message translates to:
   /// **'Active'**
   String get active;
 
-  /// No description provided for @inactive.
+  /// No description provided for @add.
   ///
   /// In en, this message translates to:
-  /// **'Inactive'**
-  String get inactive;
+  /// **'Add'**
+  String get add;
 
-  /// No description provided for @total.
+  /// No description provided for @addCompany.
   ///
   /// In en, this message translates to:
-  /// **'Total'**
-  String get total;
-
-  /// No description provided for @noTeamMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'No team members yet'**
-  String get noTeamMembers;
-
-  /// No description provided for @noMatchingMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching team members'**
-  String get noMatchingMembers;
-
-  /// No description provided for @searchByNameOrEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Search by name or email...'**
-  String get searchByNameOrEmail;
-
-  /// No description provided for @addTechnician.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Technician'**
-  String get addTechnician;
-
-  /// No description provided for @editTechnician.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit Technician'**
-  String get editTechnician;
-
-  /// No description provided for @deleteTechnician.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Technician'**
-  String get deleteTechnician;
-
-  /// No description provided for @deleteConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to delete {name}?'**
-  String deleteConfirm(String name);
-
-  /// No description provided for @deleteWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'This action cannot be undone.'**
-  String get deleteWarning;
-
-  /// No description provided for @name.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get name;
-
-  /// No description provided for @role.
-  ///
-  /// In en, this message translates to:
-  /// **'Role'**
-  String get role;
-
-  /// No description provided for @userCreated.
-  ///
-  /// In en, this message translates to:
-  /// **'User created successfully!'**
-  String get userCreated;
-
-  /// No description provided for @userUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'User updated successfully!'**
-  String get userUpdated;
-
-  /// No description provided for @userDeleted.
-  ///
-  /// In en, this message translates to:
-  /// **'User archived successfully!'**
-  String get userDeleted;
-
-  /// No description provided for @duplicateEmailWarningTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Duplicate Email Detected'**
-  String get duplicateEmailWarningTitle;
-
-  /// No description provided for @duplicateEmailWarningBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one {1 inactive account shares} other {{count} inactive accounts share}} an email with an active user. Remove the duplicate(s) to keep data clean.'**
-  String duplicateEmailWarningBody(int count);
-
-  /// No description provided for @removeDuplicateUser.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove'**
-  String get removeDuplicateUser;
-
-  /// No description provided for @userPermanentlyDeleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Duplicate user permanently removed.'**
-  String get userPermanentlyDeleted;
-
-  /// No description provided for @usersActivated.
-  ///
-  /// In en, this message translates to:
-  /// **'Users activated'**
-  String get usersActivated;
-
-  /// No description provided for @usersDeactivated.
-  ///
-  /// In en, this message translates to:
-  /// **'Users deactivated'**
-  String get usersDeactivated;
-
-  /// No description provided for @bulkActivate.
-  ///
-  /// In en, this message translates to:
-  /// **'Activate Selected'**
-  String get bulkActivate;
-
-  /// No description provided for @bulkDeactivate.
-  ///
-  /// In en, this message translates to:
-  /// **'Deactivate Selected'**
-  String get bulkDeactivate;
-
-  /// No description provided for @bulkDelete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete Selected'**
-  String get bulkDelete;
-
-  /// No description provided for @selectedCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} selected'**
-  String selectedCount(int count);
-
-  /// No description provided for @inOut.
-  ///
-  /// In en, this message translates to:
-  /// **'In / Out'**
-  String get inOut;
-
-  /// No description provided for @monthlySummary.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly Summary'**
-  String get monthlySummary;
-
-  /// No description provided for @todaysInOut.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s In / Out'**
-  String get todaysInOut;
-
-  /// No description provided for @todaysEntries.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s Entries'**
-  String get todaysEntries;
-
-  /// No description provided for @noEntriesToday.
-  ///
-  /// In en, this message translates to:
-  /// **'No entries today'**
-  String get noEntriesToday;
-
-  /// No description provided for @addFirstEntry.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your first IN or OUT above'**
-  String get addFirstEntry;
-
-  /// No description provided for @inEarned.
-  ///
-  /// In en, this message translates to:
-  /// **'IN  (Earned)'**
-  String get inEarned;
-
-  /// No description provided for @outSpent.
-  ///
-  /// In en, this message translates to:
-  /// **'OUT  (Spent)'**
-  String get outSpent;
-
-  /// No description provided for @category.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get category;
-
-  /// No description provided for @amountSar.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount (SAR)'**
-  String get amountSar;
-
-  /// No description provided for @amountMustBePositive.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount must be greater than zero.'**
-  String get amountMustBePositive;
-
-  /// No description provided for @remarksOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Remarks (optional)'**
-  String get remarksOptional;
-
-  /// No description provided for @saving.
-  ///
-  /// In en, this message translates to:
-  /// **'Saving...'**
-  String get saving;
+  /// **'Add Company'**
+  String get addCompany;
 
   /// No description provided for @addEarning.
   ///
@@ -1732,359 +166,83 @@ abstract class AppLocalizations {
   /// **'Add Expense'**
   String get addExpense;
 
-  /// No description provided for @enterAmount.
+  /// No description provided for @addFirstEntry.
   ///
   /// In en, this message translates to:
-  /// **'Enter an amount.'**
-  String get enterAmount;
+  /// **'Add your first IN or OUT above'**
+  String get addFirstEntry;
 
-  /// No description provided for @enterValidAmount.
+  /// No description provided for @addServiceFirst.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid positive amount.'**
-  String get enterValidAmount;
+  /// **'Add at least one AC service before submitting.'**
+  String get addServiceFirst;
 
-  /// No description provided for @earned.
+  /// No description provided for @addTechnician.
   ///
   /// In en, this message translates to:
-  /// **'IN'**
-  String get earned;
+  /// **'Add Technician'**
+  String get addTechnician;
 
-  /// No description provided for @spent.
+  /// No description provided for @addUnit.
   ///
   /// In en, this message translates to:
-  /// **'OUT'**
-  String get spent;
+  /// **'Add Unit'**
+  String get addUnit;
 
-  /// No description provided for @profit.
+  /// No description provided for @additionalCharges.
   ///
   /// In en, this message translates to:
-  /// **'Profit'**
-  String get profit;
+  /// **'Additional Charges'**
+  String get additionalCharges;
 
-  /// No description provided for @loss.
+  /// No description provided for @all.
   ///
   /// In en, this message translates to:
-  /// **'Loss'**
-  String get loss;
+  /// **'All'**
+  String get all;
 
-  /// No description provided for @newestFirst.
+  /// No description provided for @allJobs.
   ///
   /// In en, this message translates to:
-  /// **'Newest first'**
-  String get newestFirst;
+  /// **'All Jobs'**
+  String get allJobs;
 
-  /// No description provided for @oldestFirst.
+  /// No description provided for @allTechs.
   ///
   /// In en, this message translates to:
-  /// **'Oldest first'**
-  String get oldestFirst;
+  /// **'All Technicians'**
+  String get allTechs;
 
-  /// No description provided for @copyInvoice.
+  /// No description provided for @amountSar.
   ///
   /// In en, this message translates to:
-  /// **'Copy Invoice #'**
-  String get copyInvoice;
+  /// **'Amount (SAR)'**
+  String get amountSar;
 
-  /// No description provided for @viewInHistory.
+  /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'View in History'**
-  String get viewInHistory;
+  /// **'AC Techs'**
+  String get appName;
 
-  /// No description provided for @invoiceCopied.
+  /// No description provided for @appearance.
   ///
   /// In en, this message translates to:
-  /// **'Invoice number copied!'**
-  String get invoiceCopied;
+  /// **'Appearance'**
+  String get appearance;
 
-  /// No description provided for @newJob.
+  /// No description provided for @apply.
   ///
   /// In en, this message translates to:
-  /// **'New Job'**
-  String get newJob;
+  /// **'Apply'**
+  String get apply;
 
-  /// No description provided for @submitAJob.
+  /// No description provided for @approved.
   ///
   /// In en, this message translates to:
-  /// **'Submit a Job'**
-  String get submitAJob;
-
-  /// No description provided for @sharedInstall.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared Install'**
-  String get sharedInstall;
-
-  /// No description provided for @sharedInstallHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable when one invoice is split across multiple technicians.'**
-  String get sharedInstallHint;
-
-  /// No description provided for @sharedInstallMixHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter invoice totals by type. Technicians will enter their own unit share manually. Delivery is split equally only.'**
-  String get sharedInstallMixHint;
-
-  /// No description provided for @flushOperationGuidanceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Which operation do you need?'**
-  String get flushOperationGuidanceTitle;
-
-  /// No description provided for @flushOperationMigrationNote.
-  ///
-  /// In en, this message translates to:
-  /// **'One-time migration or historical import keeps existing data and is the safe choice for first-time Excel onboarding.'**
-  String get flushOperationMigrationNote;
-
-  /// No description provided for @flushOperationReimportNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Flush plus re-import deletes operational data first. Use it only for a full reset or when you intentionally need to rebuild from scratch.'**
-  String get flushOperationReimportNote;
-
-  /// No description provided for @sharedInvoiceTotalUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice Total Units'**
-  String get sharedInvoiceTotalUnits;
-
-  /// No description provided for @sharedInstallLimitError.
-  ///
-  /// In en, this message translates to:
-  /// **'Your entered units exceed the invoice total units.'**
-  String get sharedInstallLimitError;
-
-  /// No description provided for @sharedInvoiceSplitUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice Split Units'**
-  String get sharedInvoiceSplitUnits;
-
-  /// No description provided for @sharedInvoiceWindowUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice Window Units'**
-  String get sharedInvoiceWindowUnits;
-
-  /// No description provided for @sharedInvoiceFreestandingUnits.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice Standing Units'**
-  String get sharedInvoiceFreestandingUnits;
-
-  /// No description provided for @sharedTeamSize.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared Team Size'**
-  String get sharedTeamSize;
-
-  /// No description provided for @sharedInvoiceDeliveryAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Delivery Charge (Invoice)'**
-  String get sharedInvoiceDeliveryAmount;
-
-  /// No description provided for @sharedDeliverySplitHint.
-  ///
-  /// In en, this message translates to:
-  /// **'This delivery amount will be split equally across the shared team.'**
-  String get sharedDeliverySplitHint;
-
-  /// No description provided for @sharedDeliverySplitInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the shared team size so delivery charges can be split equally.'**
-  String get sharedDeliverySplitInvalid;
-
-  /// No description provided for @invoiceConflictNeedsReview.
-  ///
-  /// In en, this message translates to:
-  /// **'This invoice also exists in another company. Review before approval.'**
-  String get invoiceConflictNeedsReview;
-
-  /// No description provided for @invoiceConflictCompaniesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Conflicting companies: {companies}'**
-  String invoiceConflictCompaniesLabel(String companies);
-
-  /// No description provided for @splits.
-  ///
-  /// In en, this message translates to:
-  /// **'Splits'**
-  String get splits;
-
-  /// No description provided for @windowAc.
-  ///
-  /// In en, this message translates to:
-  /// **'Window'**
-  String get windowAc;
-
-  /// No description provided for @standing.
-  ///
-  /// In en, this message translates to:
-  /// **'Standing'**
-  String get standing;
-
-  /// No description provided for @cassette.
-  ///
-  /// In en, this message translates to:
-  /// **'Cassette'**
-  String get cassette;
-
-  /// No description provided for @uninstalls.
-  ///
-  /// In en, this message translates to:
-  /// **'Uninstalls'**
-  String get uninstalls;
-
-  /// No description provided for @uninstallSplit.
-  ///
-  /// In en, this message translates to:
-  /// **'Uninstall Split'**
-  String get uninstallSplit;
-
-  /// No description provided for @uninstallWindow.
-  ///
-  /// In en, this message translates to:
-  /// **'Uninstall Window'**
-  String get uninstallWindow;
-
-  /// No description provided for @uninstallStanding.
-  ///
-  /// In en, this message translates to:
-  /// **'Uninstall Standing'**
-  String get uninstallStanding;
-
-  /// No description provided for @jobStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Job Status'**
-  String get jobStatus;
-
-  /// No description provided for @jobsPerTechnician.
-  ///
-  /// In en, this message translates to:
-  /// **'Jobs per Technician'**
-  String get jobsPerTechnician;
-
-  /// No description provided for @technicians.
-  ///
-  /// In en, this message translates to:
-  /// **'Technicians'**
-  String get technicians;
-
-  /// No description provided for @recentPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent Pending'**
-  String get recentPending;
-
-  /// No description provided for @invoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice'**
-  String get invoice;
-
-  /// No description provided for @client.
-  ///
-  /// In en, this message translates to:
-  /// **'Client'**
-  String get client;
-
-  /// No description provided for @units.
-  ///
-  /// In en, this message translates to:
-  /// **'Units'**
-  String get units;
-
-  /// No description provided for @expensesSar.
-  ///
-  /// In en, this message translates to:
-  /// **'Expenses (SAR)'**
-  String get expensesSar;
-
-  /// No description provided for @status.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get status;
-
-  /// No description provided for @sort.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort'**
-  String get sort;
-
-  /// No description provided for @yourShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Your Share'**
-  String get yourShare;
-
-  /// No description provided for @installations.
-  ///
-  /// In en, this message translates to:
-  /// **'Installations'**
-  String get installations;
-
-  /// No description provided for @earningsIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Earnings (IN)'**
-  String get earningsIn;
-
-  /// No description provided for @expensesOut.
-  ///
-  /// In en, this message translates to:
-  /// **'Expenses (OUT)'**
-  String get expensesOut;
-
-  /// No description provided for @netProfit.
-  ///
-  /// In en, this message translates to:
-  /// **'Net Profit'**
-  String get netProfit;
-
-  /// No description provided for @earningsBreakdown.
-  ///
-  /// In en, this message translates to:
-  /// **'Earnings Breakdown'**
-  String get earningsBreakdown;
-
-  /// No description provided for @expensesBreakdown.
-  ///
-  /// In en, this message translates to:
-  /// **'Expenses Breakdown'**
-  String get expensesBreakdown;
-
-  /// No description provided for @installationsByType.
-  ///
-  /// In en, this message translates to:
-  /// **'Installations by Type'**
-  String get installationsByType;
-
-  /// No description provided for @january.
-  ///
-  /// In en, this message translates to:
-  /// **'January'**
-  String get january;
-
-  /// No description provided for @february.
-  ///
-  /// In en, this message translates to:
-  /// **'February'**
-  String get february;
-
-  /// No description provided for @march.
-  ///
-  /// In en, this message translates to:
-  /// **'March'**
-  String get march;
+  /// **'Approved'**
+  String get approved;
 
   /// No description provided for @april.
   ///
@@ -2092,23 +250,17 @@ abstract class AppLocalizations {
   /// **'April'**
   String get april;
 
-  /// No description provided for @may.
+  /// No description provided for @arabic.
   ///
   /// In en, this message translates to:
-  /// **'May'**
-  String get may;
+  /// **'العربية'**
+  String get arabic;
 
-  /// No description provided for @june.
+  /// No description provided for @assigned.
   ///
   /// In en, this message translates to:
-  /// **'June'**
-  String get june;
-
-  /// No description provided for @july.
-  ///
-  /// In en, this message translates to:
-  /// **'July'**
-  String get july;
+  /// **'Assigned'**
+  String get assigned;
 
   /// No description provided for @august.
   ///
@@ -2116,778 +268,737 @@ abstract class AppLocalizations {
   /// **'August'**
   String get august;
 
-  /// No description provided for @september.
+  /// No description provided for @authBackToSignIn.
   ///
   /// In en, this message translates to:
-  /// **'September'**
-  String get september;
+  /// **'Back to sign in'**
+  String get authBackToSignIn;
 
-  /// No description provided for @october.
+  /// No description provided for @authConfirmPasswordRequired.
   ///
   /// In en, this message translates to:
-  /// **'October'**
-  String get october;
+  /// **'Re-enter your password'**
+  String get authConfirmPasswordRequired;
 
-  /// No description provided for @november.
+  /// No description provided for @authCreateAccount.
   ///
   /// In en, this message translates to:
-  /// **'November'**
-  String get november;
+  /// **'Create account'**
+  String get authCreateAccount;
 
-  /// No description provided for @december.
+  /// No description provided for @authForgotBody.
   ///
   /// In en, this message translates to:
-  /// **'December'**
-  String get december;
+  /// **'Enter the email you signed up with and we\'ll send you a link to set a new password.'**
+  String get authForgotBody;
 
-  /// No description provided for @history.
+  /// No description provided for @authForgotPasswordLink.
   ///
   /// In en, this message translates to:
-  /// **'History'**
-  String get history;
+  /// **'Forgot password?'**
+  String get authForgotPasswordLink;
 
-  /// No description provided for @searchByClientOrInvoice.
+  /// No description provided for @authForgotTitle.
   ///
   /// In en, this message translates to:
-  /// **'Search by client or invoice...'**
-  String get searchByClientOrInvoice;
+  /// **'Reset your password'**
+  String get authForgotTitle;
 
-  /// No description provided for @searchByTechClientInvoice.
+  /// No description provided for @authHaveAccountPrompt.
   ///
   /// In en, this message translates to:
-  /// **'Search by tech, client, or invoice...'**
-  String get searchByTechClientInvoice;
+  /// **'Already have an account?'**
+  String get authHaveAccountPrompt;
 
-  /// No description provided for @exportAsPdf.
+  /// No description provided for @authHidePassword.
   ///
   /// In en, this message translates to:
-  /// **'Export as PDF'**
-  String get exportAsPdf;
+  /// **'Hide password'**
+  String get authHidePassword;
 
-  /// No description provided for @nUnits.
+  /// No description provided for @authLoginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'{count} units'**
-  String nUnits(int count);
+  /// **'Sign in to manage your jobs, invoices and daily money.'**
+  String get authLoginSubtitle;
 
-  /// No description provided for @activeOfTotal.
+  /// No description provided for @authNoAccountPrompt.
   ///
   /// In en, this message translates to:
-  /// **'{active} / {total} active'**
-  String activeOfTotal(int active, int total);
+  /// **'New to AC Techs?'**
+  String get authNoAccountPrompt;
 
-  /// No description provided for @exportToPdf.
+  /// No description provided for @authNotVerifiedYet.
   ///
   /// In en, this message translates to:
-  /// **'Export to PDF'**
-  String get exportToPdf;
+  /// **'Your email isn\'t verified yet. Open the link we sent, then try again.'**
+  String get authNotVerifiedYet;
 
-  /// No description provided for @exportToExcel.
+  /// No description provided for @authRegisterSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Export to Excel'**
-  String get exportToExcel;
+  /// **'One private account for your jobs, technicians and invoices. Only you can see your data.'**
+  String get authRegisterSubtitle;
 
-  /// No description provided for @reportPreset.
+  /// No description provided for @authRegisterTitle.
   ///
   /// In en, this message translates to:
-  /// **'Report Preset'**
-  String get reportPreset;
+  /// **'Create your account'**
+  String get authRegisterTitle;
 
-  /// No description provided for @byTechnician.
+  /// No description provided for @authResendIn.
   ///
   /// In en, this message translates to:
-  /// **'By Technician'**
-  String get byTechnician;
+  /// **'Resend in {seconds}s'**
+  String authResendIn(int seconds);
 
-  /// No description provided for @uninstallRateBreakdown.
+  /// No description provided for @authResendVerification.
   ///
   /// In en, this message translates to:
-  /// **'Uninstall Rate Breakdown'**
-  String get uninstallRateBreakdown;
+  /// **'Resend verification email'**
+  String get authResendVerification;
 
-  /// No description provided for @exportReady.
+  /// No description provided for @authResetSendAgain.
   ///
   /// In en, this message translates to:
-  /// **'Export ready! {count} jobs exported to Excel.'**
-  String exportReady(int count);
+  /// **'Didn\'t get it? Send again'**
+  String get authResetSendAgain;
 
-  /// No description provided for @couldNotExport.
+  /// No description provided for @authSendResetLink.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t create the export file. Please try again.'**
-  String get couldNotExport;
+  /// **'Send reset link'**
+  String get authSendResetLink;
 
-  /// No description provided for @appSubtitle.
+  /// No description provided for @authShowPassword.
   ///
   /// In en, this message translates to:
-  /// **'Technician Management System'**
-  String get appSubtitle;
+  /// **'Show password'**
+  String get authShowPassword;
 
-  /// No description provided for @resetPassword.
+  /// No description provided for @authTermsNote.
   ///
   /// In en, this message translates to:
-  /// **'Reset Password'**
-  String get resetPassword;
+  /// **'By creating an account, you agree to our Privacy Policy.'**
+  String get authTermsNote;
 
-  /// No description provided for @passwordResetSent.
+  /// No description provided for @authUseDifferentAccount.
   ///
   /// In en, this message translates to:
-  /// **'Password reset email sent to {email}'**
-  String passwordResetSent(String email);
+  /// **'Sign out and use a different email'**
+  String get authUseDifferentAccount;
 
-  /// No description provided for @confirmDeleteUser.
+  /// No description provided for @authVerificationSent.
   ///
   /// In en, this message translates to:
-  /// **'This will deactivate {name} and they won\'t be able to sign in. Continue?'**
-  String confirmDeleteUser(String name);
+  /// **'A new verification email was sent to {email}.'**
+  String authVerificationSent(String email);
 
-  /// No description provided for @addMoreEarning.
+  /// No description provided for @authVerifiedButton.
   ///
   /// In en, this message translates to:
-  /// **'+ Add Another Earning'**
-  String get addMoreEarning;
+  /// **'I\'ve verified my email'**
+  String get authVerifiedButton;
 
-  /// No description provided for @addMoreExpense.
+  /// No description provided for @authVerifyAutoCheck.
   ///
   /// In en, this message translates to:
-  /// **'+ Add Another Expense'**
-  String get addMoreExpense;
+  /// **'We\'ll continue automatically once your email is verified.'**
+  String get authVerifyAutoCheck;
 
-  /// No description provided for @companies.
+  /// No description provided for @authVerifyBody.
   ///
   /// In en, this message translates to:
-  /// **'Companies'**
-  String get companies;
+  /// **'We sent a verification link to {email}. Open the link to activate your account, then come back here.'**
+  String authVerifyBody(String email);
 
-  /// No description provided for @addCompany.
+  /// No description provided for @authVerifySpamHint.
   ///
   /// In en, this message translates to:
-  /// **'Add Company'**
-  String get addCompany;
+  /// **'Can\'t find it? Check your Spam or Junk folder.'**
+  String get authVerifySpamHint;
 
-  /// No description provided for @editCompany.
+  /// No description provided for @authVerifyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Edit Company'**
-  String get editCompany;
+  /// **'Verify your email'**
+  String get authVerifyTitle;
 
-  /// No description provided for @companyName.
+  /// No description provided for @billingAddItem.
   ///
   /// In en, this message translates to:
-  /// **'Company Name'**
-  String get companyName;
+  /// **'Add item'**
+  String get billingAddItem;
 
-  /// No description provided for @ambiguousCompanyName.
+  /// No description provided for @billingAmountPaid.
   ///
   /// In en, this message translates to:
-  /// **'Aeonis Labs'**
-  String get ambiguousCompanyName;
+  /// **'Paid'**
+  String get billingAmountPaid;
 
-  /// No description provided for @companyPhoneNumber.
+  /// No description provided for @billingBalanceDue.
   ///
   /// In en, this message translates to:
-  /// **'Company Phone Number'**
-  String get companyPhoneNumber;
+  /// **'Balance due'**
+  String get billingBalanceDue;
 
-  /// No description provided for @invoicePrefix.
+  /// No description provided for @billingCustomerNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Invoice Prefix'**
-  String get invoicePrefix;
+  /// **'Customer name'**
+  String get billingCustomerNameLabel;
 
-  /// No description provided for @invoiceSuffix.
+  /// No description provided for @billingCustomerNameRequired.
   ///
   /// In en, this message translates to:
-  /// **'Invoice Number'**
-  String get invoiceSuffix;
+  /// **'Enter the customer name.'**
+  String get billingCustomerNameRequired;
 
-  /// No description provided for @selectCompany.
+  /// No description provided for @billingCustomerSection.
   ///
   /// In en, this message translates to:
-  /// **'Select company'**
-  String get selectCompany;
+  /// **'Customer'**
+  String get billingCustomerSection;
 
-  /// No description provided for @companySelectionRequired.
+  /// No description provided for @billingDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'Please select a company before submitting.'**
-  String get companySelectionRequired;
+  /// **'AC Techs is not a ZATCA-certified e-invoicing solution. Documents are Phase 1 level output; VAT registration status and rates remain your responsibility.'**
+  String get billingDisclaimer;
 
-  /// No description provided for @noCompany.
+  /// No description provided for @billingDiscountTotal.
   ///
   /// In en, this message translates to:
-  /// **'No company'**
-  String get noCompany;
+  /// **'Discount'**
+  String get billingDiscountTotal;
 
-  /// No description provided for @noCompaniesYet.
+  /// No description provided for @billingDraftSaved.
   ///
   /// In en, this message translates to:
-  /// **'No companies added yet'**
-  String get noCompaniesYet;
+  /// **'Draft saved'**
+  String get billingDraftSaved;
 
-  /// No description provided for @editProfile.
+  /// No description provided for @billingEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Edit Profile'**
-  String get editProfile;
+  /// **'No documents yet'**
+  String get billingEmptyTitle;
 
-  /// No description provided for @changeYourName.
+  /// No description provided for @billingIntakeSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Change your display name'**
-  String get changeYourName;
+  /// **'Search name, phone or invoice number'**
+  String get billingIntakeSearchHint;
 
-  /// No description provided for @profileUpdated.
+  /// No description provided for @billingIssue.
   ///
   /// In en, this message translates to:
-  /// **'Profile updated successfully!'**
-  String get profileUpdated;
+  /// **'Issue'**
+  String get billingIssue;
 
-  /// No description provided for @companyCreated.
+  /// No description provided for @billingIssueDateLabel.
   ///
   /// In en, this message translates to:
-  /// **'Company created successfully!'**
-  String get companyCreated;
+  /// **'Issue date'**
+  String get billingIssueDateLabel;
 
-  /// No description provided for @companyUpdated.
+  /// No description provided for @billingIssuedMessage.
   ///
   /// In en, this message translates to:
-  /// **'Company updated successfully!'**
-  String get companyUpdated;
+  /// **'Document issued'**
+  String get billingIssuedMessage;
 
-  /// No description provided for @companyActivated.
+  /// No description provided for @billingItemDescription.
   ///
   /// In en, this message translates to:
-  /// **'Company activated'**
-  String get companyActivated;
+  /// **'Description'**
+  String get billingItemDescription;
 
-  /// No description provided for @companyDeactivated.
+  /// No description provided for @billingItemDiscount.
   ///
   /// In en, this message translates to:
-  /// **'Company deactivated'**
-  String get companyDeactivated;
+  /// **'Discount'**
+  String get billingItemDiscount;
 
-  /// No description provided for @manageLogoAndBranding.
+  /// No description provided for @billingItemQuantity.
   ///
   /// In en, this message translates to:
-  /// **'Manage Logo and Branding'**
-  String get manageLogoAndBranding;
+  /// **'Qty'**
+  String get billingItemQuantity;
 
-  /// No description provided for @editOwnCompanyBranding.
+  /// No description provided for @billingItemUnitPrice.
   ///
   /// In en, this message translates to:
-  /// **'Edit Builder Branding'**
-  String get editOwnCompanyBranding;
+  /// **'Unit price'**
+  String get billingItemUnitPrice;
 
-  /// No description provided for @manageClientCompanyBranding.
+  /// No description provided for @billingItemVatRate.
   ///
   /// In en, this message translates to:
-  /// **'Manage Client Company Branding'**
-  String get manageClientCompanyBranding;
+  /// **'VAT %'**
+  String get billingItemVatRate;
 
-  /// No description provided for @ownCompanyBrandingUpdated.
+  /// No description provided for @billingItemsInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Builder branding updated successfully!'**
-  String get ownCompanyBrandingUpdated;
+  /// **'Check the item quantities and amounts.'**
+  String get billingItemsInvalid;
 
-  /// No description provided for @workExpenses.
+  /// No description provided for @billingItemsSection.
   ///
   /// In en, this message translates to:
-  /// **'Work Expenses'**
-  String get workExpenses;
+  /// **'Items'**
+  String get billingItemsSection;
 
-  /// No description provided for @homeExpenses.
+  /// No description provided for @billingKindCashReceipt.
   ///
   /// In en, this message translates to:
-  /// **'Home Expenses'**
-  String get homeExpenses;
+  /// **'Cash receipt'**
+  String get billingKindCashReceipt;
 
-  /// No description provided for @importHistoryData.
+  /// No description provided for @billingKindCreditNote.
   ///
   /// In en, this message translates to:
-  /// **'Import Historical Data'**
-  String get importHistoryData;
+  /// **'Credit note'**
+  String get billingKindCreditNote;
 
-  /// No description provided for @importHistoryDataSubtitle.
+  /// No description provided for @billingKindDebitNote.
   ///
   /// In en, this message translates to:
-  /// **'Upload one or more Excel files to import previous technician installations by technician ID/email/name.'**
-  String get importHistoryDataSubtitle;
+  /// **'Debit note'**
+  String get billingKindDebitNote;
 
-  /// No description provided for @uploadExcel.
+  /// No description provided for @billingKindNonVatInvoice.
   ///
   /// In en, this message translates to:
-  /// **'Upload Excel'**
-  String get uploadExcel;
+  /// **'Invoice (non-VAT)'**
+  String get billingKindNonVatInvoice;
 
-  /// No description provided for @importDropFilesTitle.
+  /// No description provided for @billingKindSimplifiedInvoice.
   ///
   /// In en, this message translates to:
-  /// **'Drag and drop Excel files here'**
-  String get importDropFilesTitle;
+  /// **'Simplified invoice'**
+  String get billingKindSimplifiedInvoice;
 
-  /// No description provided for @importDropFilesSubtitle.
+  /// No description provided for @billingKindTaxInvoice.
   ///
   /// In en, this message translates to:
-  /// **'Supports .xlsx and .xls files, or use Upload Excel.'**
-  String get importDropFilesSubtitle;
+  /// **'Tax invoice'**
+  String get billingKindTaxInvoice;
 
-  /// No description provided for @importUnsupportedFileType.
+  /// No description provided for @billingNoMatches.
   ///
   /// In en, this message translates to:
-  /// **'Only Excel .xlsx or .xls files are supported.'**
-  String get importUnsupportedFileType;
+  /// **'No documents match these filters'**
+  String get billingNoMatches;
 
-  /// No description provided for @deleteSourceAfterImport.
+  /// No description provided for @billingNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Delete source file after import (best effort)'**
-  String get deleteSourceAfterImport;
+  /// **'This document does not exist or was removed.'**
+  String get billingNotFound;
 
-  /// No description provided for @importInProgress.
+  /// No description provided for @billingNoteLabel.
   ///
   /// In en, this message translates to:
-  /// **'Importing...'**
-  String get importInProgress;
+  /// **'Note (optional)'**
+  String get billingNoteLabel;
 
-  /// No description provided for @importNoFileSelected.
+  /// No description provided for @billingOpenInvoiceProfile.
   ///
   /// In en, this message translates to:
-  /// **'No file selected.'**
-  String get importNoFileSelected;
+  /// **'Open invoice profile'**
+  String get billingOpenInvoiceProfile;
 
-  /// No description provided for @importFailedNoRows.
+  /// No description provided for @billingQrTitle.
   ///
   /// In en, this message translates to:
-  /// **'No valid rows found for import.'**
-  String get importFailedNoRows;
+  /// **'ZATCA QR code'**
+  String get billingQrTitle;
 
-  /// No description provided for @importCompletedCount.
+  /// No description provided for @billingReasonLabel.
   ///
   /// In en, this message translates to:
-  /// **'Imported {count} rows'**
-  String importCompletedCount(int count);
+  /// **'Reason'**
+  String get billingReasonLabel;
 
-  /// No description provided for @importSkippedCount.
+  /// No description provided for @billingRemoveItem.
   ///
   /// In en, this message translates to:
-  /// **'Skipped {count} rows'**
-  String importSkippedCount(int count);
+  /// **'Remove item'**
+  String get billingRemoveItem;
 
-  /// No description provided for @importUnresolvedTechRows.
+  /// No description provided for @billingSaveDraft.
   ///
   /// In en, this message translates to:
-  /// **'{count} rows skipped: technician not found'**
-  String importUnresolvedTechRows(int count);
+  /// **'Save draft'**
+  String get billingSaveDraft;
 
-  /// No description provided for @importRowsWithoutTechName.
+  /// No description provided for @billingSellerSection.
   ///
   /// In en, this message translates to:
-  /// **'{count} rows have no technician name'**
-  String importRowsWithoutTechName(int count);
+  /// **'Seller'**
+  String get billingSellerSection;
 
-  /// No description provided for @importUniqueTechNamesCount.
+  /// No description provided for @billingSetupAddressSection.
   ///
   /// In en, this message translates to:
-  /// **'{count} unique technician names found'**
-  String importUniqueTechNamesCount(int count);
+  /// **'Address'**
+  String get billingSetupAddressSection;
 
-  /// No description provided for @importTopTechNamesLabel.
+  /// No description provided for @billingSetupBuildingInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Top technician names'**
-  String get importTopTechNamesLabel;
+  /// **'Enter 4 digits'**
+  String get billingSetupBuildingInvalid;
 
-  /// No description provided for @importProgressFile.
+  /// No description provided for @billingSetupBuildingLabel.
   ///
   /// In en, this message translates to:
-  /// **'Importing {current}/{total}: {fileName}'**
-  String importProgressFile(int current, int total, String fileName);
+  /// **'Building number'**
+  String get billingSetupBuildingLabel;
 
-  /// No description provided for @importInstalledBreakdown.
+  /// No description provided for @billingSetupBusinessNameArLabel.
   ///
   /// In en, this message translates to:
-  /// **'Installed S/W/F: {split}/{window}/{freestanding}'**
-  String importInstalledBreakdown(int split, int window, int freestanding);
+  /// **'Business name (Arabic)'**
+  String get billingSetupBusinessNameArLabel;
 
-  /// No description provided for @importUninstallBreakdown.
+  /// No description provided for @billingSetupBusinessNameEnLabel.
   ///
   /// In en, this message translates to:
-  /// **'Uninstall S/W/F/O: {split}/{window}/{freestanding}/{old}'**
-  String importUninstallBreakdown(
-    int split,
-    int window,
-    int freestanding,
-    int old,
-  );
+  /// **'Business name (English)'**
+  String get billingSetupBusinessNameEnLabel;
 
-  /// No description provided for @importSheetRowLimitExceeded.
+  /// No description provided for @billingSetupBusinessNameRequired.
   ///
   /// In en, this message translates to:
-  /// **'Row limit exceeded; only the first 5000 rows were processed.'**
-  String get importSheetRowLimitExceeded;
+  /// **'Enter the business name'**
+  String get billingSetupBusinessNameRequired;
 
-  /// No description provided for @importTargetTechnician.
+  /// No description provided for @billingSetupBusinessSection.
   ///
   /// In en, this message translates to:
-  /// **'Target technician'**
-  String get importTargetTechnician;
+  /// **'Business'**
+  String get billingSetupBusinessSection;
 
-  /// No description provided for @importTargetTechnicianRequired.
+  /// No description provided for @billingSetupCityArLabel.
   ///
   /// In en, this message translates to:
-  /// **'Select the technician who should receive the imported history.'**
-  String get importTargetTechnicianRequired;
+  /// **'City (Arabic)'**
+  String get billingSetupCityArLabel;
 
-  /// No description provided for @importTechnicianKeyword.
+  /// No description provided for @billingSetupCityLabel.
   ///
   /// In en, this message translates to:
-  /// **'Source technician filter'**
-  String get importTechnicianKeyword;
+  /// **'City'**
+  String get billingSetupCityLabel;
 
-  /// No description provided for @importTechnicianKeywordHint.
+  /// No description provided for @billingSetupContactSection.
   ///
   /// In en, this message translates to:
-  /// **'Example: name, email, or uid'**
-  String get importTechnicianKeywordHint;
+  /// **'Contact'**
+  String get billingSetupContactSection;
 
-  /// No description provided for @importTechnicianKeywordHelp.
+  /// No description provided for @billingSetupCrNumberLabel.
   ///
   /// In en, this message translates to:
-  /// **'Only rows whose technician name, email, or ID matches this text will be imported.'**
-  String get importTechnicianKeywordHelp;
+  /// **'CR number'**
+  String get billingSetupCrNumberLabel;
 
-  /// No description provided for @importKeywordRequired.
+  /// No description provided for @billingSetupCrValue.
   ///
   /// In en, this message translates to:
-  /// **'Please filter by technician keyword to prevent accidental bulk upload.'**
-  String get importKeywordRequired;
+  /// **'CR {number}'**
+  String billingSetupCrValue(String number);
 
-  /// No description provided for @importBundledTemplates.
+  /// No description provided for @billingSetupDistrictArLabel.
   ///
   /// In en, this message translates to:
-  /// **'Import bundled history templates'**
-  String get importBundledTemplates;
+  /// **'District (Arabic)'**
+  String get billingSetupDistrictArLabel;
 
-  /// No description provided for @importBundledTemplatesMissing.
+  /// No description provided for @billingSetupDistrictLabel.
   ///
   /// In en, this message translates to:
-  /// **'No bundled history templates were found in the app package.'**
-  String get importBundledTemplatesMissing;
+  /// **'District'**
+  String get billingSetupDistrictLabel;
 
-  /// No description provided for @dangerZone.
+  /// No description provided for @billingSetupFooterArLabel.
   ///
   /// In en, this message translates to:
-  /// **'Danger Zone'**
-  String get dangerZone;
+  /// **'Footer (Arabic)'**
+  String get billingSetupFooterArLabel;
 
-  /// No description provided for @flushDatabase.
+  /// No description provided for @billingSetupFooterEnLabel.
   ///
   /// In en, this message translates to:
-  /// **'Flush Database'**
-  String get flushDatabase;
+  /// **'Footer (English)'**
+  String get billingSetupFooterEnLabel;
 
-  /// No description provided for @flushDatabaseSubtitle.
+  /// No description provided for @billingSetupFooterSection.
   ///
   /// In en, this message translates to:
-  /// **'Reset all data to a clean state'**
-  String get flushDatabaseSubtitle;
+  /// **'Invoice footer'**
+  String get billingSetupFooterSection;
 
-  /// No description provided for @normalizeStoredInvoices.
+  /// No description provided for @billingSetupInvoicePrefixLabel.
   ///
   /// In en, this message translates to:
-  /// **'Normalize Legacy Invoices'**
-  String get normalizeStoredInvoices;
+  /// **'Invoice prefix'**
+  String get billingSetupInvoicePrefixLabel;
 
-  /// No description provided for @normalizeStoredInvoicesSubtitle.
+  /// No description provided for @billingSetupLogoNote.
   ///
   /// In en, this message translates to:
-  /// **'Remove stored company prefixes from invoices and rebuild invoice ledgers without a full flush.'**
-  String get normalizeStoredInvoicesSubtitle;
+  /// **'The invoice logo comes from your business branding in Settings. Cloud logo uploads aren\'t available on the current plan.'**
+  String get billingSetupLogoNote;
 
-  /// No description provided for @normalizeStoredInvoicesDescription.
+  /// No description provided for @billingSetupNextNumberInvalid.
   ///
   /// In en, this message translates to:
-  /// **'This one-time migration rewrites stored job invoice numbers, refreshes shared group keys, and rebuilds invoice claims without deleting operational data.'**
-  String get normalizeStoredInvoicesDescription;
+  /// **'Enter 1 or more'**
+  String get billingSetupNextNumberInvalid;
 
-  /// No description provided for @normalizeStoredInvoicesAction.
+  /// No description provided for @billingSetupNextNumberLabel.
   ///
   /// In en, this message translates to:
-  /// **'Run Migration'**
-  String get normalizeStoredInvoicesAction;
+  /// **'Next number'**
+  String get billingSetupNextNumberLabel;
 
-  /// No description provided for @normalizeStoredInvoicesSuccess.
+  /// No description provided for @billingSetupNumberingHint.
   ///
   /// In en, this message translates to:
-  /// **'Invoice migration finished. Updated {jobs} jobs and flagged {conflicts} conflicting invoice groups.'**
-  String normalizeStoredInvoicesSuccess(int jobs, int conflicts);
+  /// **'Numbers are issued in order without gaps. Lowering a next number can create duplicates.'**
+  String get billingSetupNumberingHint;
 
-  /// No description provided for @flushScope.
+  /// No description provided for @billingSetupNumberingSection.
   ///
   /// In en, this message translates to:
-  /// **'Flush Scope'**
-  String get flushScope;
+  /// **'Document numbering'**
+  String get billingSetupNumberingSection;
 
-  /// No description provided for @flushAllData.
+  /// No description provided for @billingSetupPostalInvalid.
   ///
   /// In en, this message translates to:
-  /// **'All Data'**
-  String get flushAllData;
+  /// **'Enter 5 digits'**
+  String get billingSetupPostalInvalid;
 
-  /// No description provided for @flushOnlySelectedTechnician.
+  /// No description provided for @billingSetupPostalLabel.
   ///
   /// In en, this message translates to:
-  /// **'Only selected technician data (jobs and in/out) will be flushed.'**
-  String get flushOnlySelectedTechnician;
+  /// **'Postal code'**
+  String get billingSetupPostalLabel;
 
-  /// No description provided for @flushStep1Title.
+  /// No description provided for @billingSetupPrefixRequired.
   ///
   /// In en, this message translates to:
-  /// **'Step 1 of 2 — Confirm Intent'**
-  String get flushStep1Title;
+  /// **'Enter a prefix'**
+  String get billingSetupPrefixRequired;
 
-  /// No description provided for @flushStep2Title.
+  /// No description provided for @billingSetupPreviewNextInvoice.
   ///
   /// In en, this message translates to:
-  /// **'Step 2 of 2 — Final Confirmation'**
-  String get flushStep2Title;
+  /// **'Next invoice: {number}'**
+  String billingSetupPreviewNextInvoice(String number);
 
-  /// No description provided for @flushWarningIntro.
+  /// No description provided for @billingSetupPreviewSection.
   ///
   /// In en, this message translates to:
-  /// **'You are about to permanently delete the following data:'**
-  String get flushWarningIntro;
+  /// **'Header preview'**
+  String get billingSetupPreviewSection;
 
-  /// No description provided for @flushItemJobs.
+  /// No description provided for @billingSetupProfileSaved.
   ///
   /// In en, this message translates to:
-  /// **'All job records'**
-  String get flushItemJobs;
+  /// **'Invoice profile saved'**
+  String get billingSetupProfileSaved;
 
-  /// No description provided for @flushItemExpenses.
+  /// No description provided for @billingSetupProfileTitle.
   ///
   /// In en, this message translates to:
-  /// **'All expense & earning records'**
-  String get flushItemExpenses;
+  /// **'Invoice profile'**
+  String get billingSetupProfileTitle;
 
-  /// No description provided for @flushItemCompanies.
+  /// No description provided for @billingSetupStreetArLabel.
   ///
   /// In en, this message translates to:
-  /// **'All company records'**
-  String get flushItemCompanies;
+  /// **'Street (Arabic)'**
+  String get billingSetupStreetArLabel;
 
-  /// No description provided for @flushItemUsers.
+  /// No description provided for @billingSetupStreetLabel.
   ///
   /// In en, this message translates to:
-  /// **'All non-admin user accounts'**
-  String get flushItemUsers;
+  /// **'Street'**
+  String get billingSetupStreetLabel;
 
-  /// No description provided for @flushItemUsersOptional.
+  /// No description provided for @billingSetupVatInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Non-admin user accounts (optional)'**
-  String get flushItemUsersOptional;
+  /// **'Enter 15 digits that start and end with 3'**
+  String get billingSetupVatInvalid;
 
-  /// No description provided for @flushAdminKept.
+  /// No description provided for @billingSetupVatNumberLabel.
   ///
   /// In en, this message translates to:
-  /// **'Admin accounts will be preserved.'**
-  String get flushAdminKept;
+  /// **'VAT number'**
+  String get billingSetupVatNumberLabel;
 
-  /// No description provided for @flushProceedIn.
+  /// No description provided for @billingSetupVatRateInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Proceed in {seconds}s'**
-  String flushProceedIn(int seconds);
+  /// **'Enter a rate between 0 and 100'**
+  String get billingSetupVatRateInvalid;
 
-  /// No description provided for @flushProceed.
+  /// No description provided for @billingSetupVatRateLabel.
   ///
   /// In en, this message translates to:
-  /// **'Proceed to Step 2'**
-  String get flushProceed;
+  /// **'Default VAT rate (%)'**
+  String get billingSetupVatRateLabel;
 
-  /// No description provided for @flushEnterPassword.
+  /// No description provided for @billingSetupVatRegistered.
   ///
   /// In en, this message translates to:
-  /// **'Enter your admin password to confirm'**
-  String get flushEnterPassword;
+  /// **'VAT registered'**
+  String get billingSetupVatRegistered;
 
-  /// No description provided for @flushConfirmIn.
+  /// No description provided for @billingSetupVatRegisteredHint.
   ///
   /// In en, this message translates to:
-  /// **'Confirm in {seconds}s'**
-  String flushConfirmIn(int seconds);
+  /// **'Issue tax invoices with VAT applied'**
+  String get billingSetupVatRegisteredHint;
 
-  /// No description provided for @flushConfirm.
+  /// No description provided for @billingSetupVatSection.
   ///
   /// In en, this message translates to:
-  /// **'Flush Database'**
-  String get flushConfirm;
+  /// **'VAT'**
+  String get billingSetupVatSection;
 
-  /// No description provided for @flushInProgress.
+  /// No description provided for @billingSetupVatValue.
   ///
   /// In en, this message translates to:
-  /// **'Flushing database…'**
-  String get flushInProgress;
+  /// **'VAT {number}'**
+  String billingSetupVatValue(String number);
 
-  /// No description provided for @flushDeleteUsersOption.
+  /// No description provided for @billingShareImage.
   ///
   /// In en, this message translates to:
-  /// **'Also delete technician/user accounts'**
-  String get flushDeleteUsersOption;
+  /// **'Share HD image'**
+  String get billingShareImage;
 
-  /// No description provided for @flushDeleteUsersHelp.
+  /// No description provided for @billingSharePdf.
   ///
   /// In en, this message translates to:
-  /// **'If enabled, all non-admin user documents are permanently deleted.'**
-  String get flushDeleteUsersHelp;
+  /// **'Share PDF'**
+  String get billingSharePdf;
 
-  /// No description provided for @flushDeleteUsersEnabledWarning.
+  /// No description provided for @billingStatusDraft.
   ///
   /// In en, this message translates to:
-  /// **'User deletion is enabled. All technician and other non-admin user records will be permanently removed during this flush.'**
-  String get flushDeleteUsersEnabledWarning;
+  /// **'Draft'**
+  String get billingStatusDraft;
 
-  /// No description provided for @flushSuccess.
+  /// No description provided for @billingStatusIssued.
   ///
   /// In en, this message translates to:
-  /// **'Database flushed. Starting fresh.'**
-  String get flushSuccess;
+  /// **'Issued'**
+  String get billingStatusIssued;
 
-  /// No description provided for @flushFailed.
+  /// No description provided for @billingSubtotal.
   ///
   /// In en, this message translates to:
-  /// **'Flush failed. Check connection and try again.'**
-  String get flushFailed;
+  /// **'Subtotal'**
+  String get billingSubtotal;
 
-  /// No description provided for @flushRequiresInternetMessage.
+  /// No description provided for @billingSupplyDateLabel.
   ///
   /// In en, this message translates to:
-  /// **'A live internet connection is required to verify your admin password and flush data safely.'**
-  String get flushRequiresInternetMessage;
+  /// **'Supply date'**
+  String get billingSupplyDateLabel;
 
-  /// No description provided for @flushPhaseVerifyingPassword.
+  /// No description provided for @billingTaxableAmount.
   ///
   /// In en, this message translates to:
-  /// **'Verifying admin password...'**
-  String get flushPhaseVerifyingPassword;
+  /// **'Taxable amount'**
+  String get billingTaxableAmount;
 
-  /// No description provided for @flushPhaseCheckingConnection.
+  /// No description provided for @billingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Checking live connection...'**
-  String get flushPhaseCheckingConnection;
+  /// **'Billing'**
+  String get billingTitle;
 
-  /// No description provided for @flushPhaseScanningData.
+  /// No description provided for @billingVatAmount.
   ///
   /// In en, this message translates to:
-  /// **'Scanning affected records...'**
-  String get flushPhaseScanningData;
+  /// **'VAT'**
+  String get billingVatAmount;
 
-  /// No description provided for @flushPhaseDeletingOperationalData.
+  /// No description provided for @billingVatNumber.
   ///
   /// In en, this message translates to:
-  /// **'Deleting jobs and operational records...'**
-  String get flushPhaseDeletingOperationalData;
+  /// **'VAT number'**
+  String get billingVatNumber;
 
-  /// No description provided for @flushPhaseDeletingDerivedData.
+  /// No description provided for @billingVatProfileBody.
   ///
   /// In en, this message translates to:
-  /// **'Deleting shared aggregates and invoice ledgers...'**
-  String get flushPhaseDeletingDerivedData;
+  /// **'Tax and simplified invoices need a valid VAT number in your invoice profile before they can be issued.'**
+  String get billingVatProfileBody;
 
-  /// No description provided for @flushPhaseDeletingCompanies.
+  /// No description provided for @billingWalkInCustomer.
   ///
   /// In en, this message translates to:
-  /// **'Deleting companies...'**
-  String get flushPhaseDeletingCompanies;
+  /// **'Walk-in customer'**
+  String get billingWalkInCustomer;
 
-  /// No description provided for @flushPhaseArchivingUsers.
+  /// No description provided for @bracketLabel.
   ///
   /// In en, this message translates to:
-  /// **'Archiving non-admin users...'**
-  String get flushPhaseArchivingUsers;
+  /// **'Bracket'**
+  String get bracketLabel;
 
-  /// No description provided for @flushPhaseRebuildingDerivedData.
+  /// No description provided for @brackets.
   ///
   /// In en, this message translates to:
-  /// **'Rebuilding invoice ledgers and shared totals...'**
-  String get flushPhaseRebuildingDerivedData;
+  /// **'Brackets'**
+  String get brackets;
 
-  /// No description provided for @flushPhaseClearingLocalCache.
+  /// No description provided for @call.
   ///
   /// In en, this message translates to:
-  /// **'Scheduling local cache reset...'**
-  String get flushPhaseClearingLocalCache;
+  /// **'Call'**
+  String get call;
 
-  /// No description provided for @flushPhaseRefreshingAppData.
+  /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
-  /// **'Refreshing app data...'**
-  String get flushPhaseRefreshingAppData;
+  /// **'Cancel'**
+  String get cancel;
 
-  /// No description provided for @flushProgressStep.
+  /// No description provided for @cancelled.
   ///
   /// In en, this message translates to:
-  /// **'Step {current} of {total}'**
-  String flushProgressStep(int current, int total);
+  /// **'Cancelled'**
+  String get cancelled;
 
-  /// No description provided for @flushWrongPassword.
+  /// No description provided for @capsLockWarning.
   ///
   /// In en, this message translates to:
-  /// **'Incorrect password. Please try again.'**
-  String get flushWrongPassword;
+  /// **'Caps Lock is on. Passwords are case-sensitive.'**
+  String get capsLockWarning;
 
-  /// No description provided for @currentBuild.
+  /// No description provided for @cassette.
   ///
   /// In en, this message translates to:
-  /// **'Current build'**
-  String get currentBuild;
+  /// **'Cassette'**
+  String get cassette;
 
-  /// No description provided for @updateRequiredTitle.
+  /// No description provided for @catBreadRoti.
   ///
   /// In en, this message translates to:
-  /// **'Update Required'**
-  String get updateRequiredTitle;
-
-  /// No description provided for @updateRequiredBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your app build ({build}) is no longer supported. Please install the latest APK to continue.'**
-  String updateRequiredBody(int build);
-
-  /// No description provided for @updateRequiredLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Checking app version...'**
-  String get updateRequiredLoading;
-
-  /// No description provided for @iUpdatedRefresh.
-  ///
-  /// In en, this message translates to:
-  /// **'I Updated - Refresh'**
-  String get iUpdatedRefresh;
-
-  /// No description provided for @catSplitAc.
-  ///
-  /// In en, this message translates to:
-  /// **'Split AC'**
-  String get catSplitAc;
-
-  /// No description provided for @catWindowAc.
-  ///
-  /// In en, this message translates to:
-  /// **'Window AC'**
-  String get catWindowAc;
-
-  /// No description provided for @catFreestandingAc.
-  ///
-  /// In en, this message translates to:
-  /// **'Freestanding AC'**
-  String get catFreestandingAc;
+  /// **'Bread/Roti'**
+  String get catBreadRoti;
 
   /// No description provided for @catCassetteAc.
   ///
@@ -2895,11 +1006,23 @@ abstract class AppLocalizations {
   /// **'Cassette AC'**
   String get catCassetteAc;
 
-  /// No description provided for @catUninstallOldAc.
+  /// No description provided for @catChicken.
   ///
   /// In en, this message translates to:
-  /// **'Uninstallation (Old AC)'**
-  String get catUninstallOldAc;
+  /// **'Chicken'**
+  String get catChicken;
+
+  /// No description provided for @catCookingOil.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking Oil'**
+  String get catCookingOil;
+
+  /// No description provided for @catDuctAc.
+  ///
+  /// In en, this message translates to:
+  /// **'Duct AC'**
+  String get catDuctAc;
 
   /// No description provided for @catFood.
   ///
@@ -2907,35 +1030,11 @@ abstract class AppLocalizations {
   /// **'Food'**
   String get catFood;
 
-  /// No description provided for @catPetrol.
+  /// No description provided for @catFreestandingAc.
   ///
   /// In en, this message translates to:
-  /// **'Petrol'**
-  String get catPetrol;
-
-  /// No description provided for @catPipes.
-  ///
-  /// In en, this message translates to:
-  /// **'Pipes'**
-  String get catPipes;
-
-  /// No description provided for @catTools.
-  ///
-  /// In en, this message translates to:
-  /// **'Tools'**
-  String get catTools;
-
-  /// No description provided for @catTape.
-  ///
-  /// In en, this message translates to:
-  /// **'Tape'**
-  String get catTape;
-
-  /// No description provided for @catInsulation.
-  ///
-  /// In en, this message translates to:
-  /// **'Insulation'**
-  String get catInsulation;
+  /// **'Freestanding AC'**
+  String get catFreestandingAc;
 
   /// No description provided for @catGas.
   ///
@@ -2943,23 +1042,11 @@ abstract class AppLocalizations {
   /// **'Gas'**
   String get catGas;
 
-  /// No description provided for @catOtherConsumables.
-  ///
-  /// In en, this message translates to:
-  /// **'Other Consumables'**
-  String get catOtherConsumables;
-
   /// No description provided for @catHouseRent.
   ///
   /// In en, this message translates to:
   /// **'House Rent'**
   String get catHouseRent;
-
-  /// No description provided for @catOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get catOther;
 
   /// No description provided for @catInstalledBracket.
   ///
@@ -2973,17 +1060,71 @@ abstract class AppLocalizations {
   /// **'Installed Extra Pipe'**
   String get catInstalledExtraPipe;
 
-  /// No description provided for @catOldAcRemoval.
+  /// No description provided for @catInsulation.
   ///
   /// In en, this message translates to:
-  /// **'Old AC Removal'**
-  String get catOldAcRemoval;
+  /// **'Insulation'**
+  String get catInsulation;
+
+  /// No description provided for @catMeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Meat'**
+  String get catMeat;
+
+  /// No description provided for @catMilk.
+  ///
+  /// In en, this message translates to:
+  /// **'Milk'**
+  String get catMilk;
 
   /// No description provided for @catOldAcInstallation.
   ///
   /// In en, this message translates to:
   /// **'Old AC Installation'**
   String get catOldAcInstallation;
+
+  /// No description provided for @catOldAcRemoval.
+  ///
+  /// In en, this message translates to:
+  /// **'Old AC Removal'**
+  String get catOldAcRemoval;
+
+  /// No description provided for @catOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get catOther;
+
+  /// No description provided for @catOtherConsumables.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Consumables'**
+  String get catOtherConsumables;
+
+  /// No description provided for @catOtherGroceries.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Groceries'**
+  String get catOtherGroceries;
+
+  /// No description provided for @catPetrol.
+  ///
+  /// In en, this message translates to:
+  /// **'Petrol'**
+  String get catPetrol;
+
+  /// No description provided for @catPipes.
+  ///
+  /// In en, this message translates to:
+  /// **'Pipes'**
+  String get catPipes;
+
+  /// No description provided for @catRice.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice'**
+  String get catRice;
 
   /// No description provided for @catSoldOldAc.
   ///
@@ -2997,29 +1138,17 @@ abstract class AppLocalizations {
   /// **'Sold Scrap'**
   String get catSoldScrap;
 
-  /// No description provided for @catBreadRoti.
+  /// No description provided for @catSpices.
   ///
   /// In en, this message translates to:
-  /// **'Bread/Roti'**
-  String get catBreadRoti;
+  /// **'Spices'**
+  String get catSpices;
 
-  /// No description provided for @catMeat.
+  /// No description provided for @catSplitAc.
   ///
   /// In en, this message translates to:
-  /// **'Meat'**
-  String get catMeat;
-
-  /// No description provided for @catChicken.
-  ///
-  /// In en, this message translates to:
-  /// **'Chicken'**
-  String get catChicken;
-
-  /// No description provided for @catTea.
-  ///
-  /// In en, this message translates to:
-  /// **'Tea'**
-  String get catTea;
+  /// **'Split AC'**
+  String get catSplitAc;
 
   /// No description provided for @catSugar.
   ///
@@ -3027,11 +1156,29 @@ abstract class AppLocalizations {
   /// **'Sugar'**
   String get catSugar;
 
-  /// No description provided for @catRice.
+  /// No description provided for @catTape.
   ///
   /// In en, this message translates to:
-  /// **'Rice'**
-  String get catRice;
+  /// **'Tape'**
+  String get catTape;
+
+  /// No description provided for @catTea.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea'**
+  String get catTea;
+
+  /// No description provided for @catTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get catTools;
+
+  /// No description provided for @catUninstallOldAc.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstallation (Old AC)'**
+  String get catUninstallOldAc;
 
   /// No description provided for @catVegetables.
   ///
@@ -3039,89 +1186,17 @@ abstract class AppLocalizations {
   /// **'Vegetables'**
   String get catVegetables;
 
-  /// No description provided for @catCookingOil.
+  /// No description provided for @catWindowAc.
   ///
   /// In en, this message translates to:
-  /// **'Cooking Oil'**
-  String get catCookingOil;
+  /// **'Window AC'**
+  String get catWindowAc;
 
-  /// No description provided for @catMilk.
+  /// No description provided for @category.
   ///
   /// In en, this message translates to:
-  /// **'Milk'**
-  String get catMilk;
-
-  /// No description provided for @catSpices.
-  ///
-  /// In en, this message translates to:
-  /// **'Spices'**
-  String get catSpices;
-
-  /// No description provided for @catOtherGroceries.
-  ///
-  /// In en, this message translates to:
-  /// **'Other Groceries'**
-  String get catOtherGroceries;
-
-  /// No description provided for @passwordResetConfirmTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset Password?'**
-  String get passwordResetConfirmTitle;
-
-  /// No description provided for @passwordResetConfirmBody.
-  ///
-  /// In en, this message translates to:
-  /// **'A reset link will be sent to {email}. Continue?'**
-  String passwordResetConfirmBody(String email);
-
-  /// No description provided for @passwordResetEmailSentTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Email Sent'**
-  String get passwordResetEmailSentTitle;
-
-  /// No description provided for @passwordResetEmailSentBody.
-  ///
-  /// In en, this message translates to:
-  /// **'A reset link has been sent to {email}.\n\nPlease check your inbox. If you don\'t see it within a few minutes, check your Spam or Junk folder.\n\nThe link expires in 1 hour.'**
-  String passwordResetEmailSentBody(String email);
-
-  /// No description provided for @passwordResetNetworkError.
-  ///
-  /// In en, this message translates to:
-  /// **'No internet connection. Please connect and try again.'**
-  String get passwordResetNetworkError;
-
-  /// No description provided for @passwordResetRateLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many reset requests. Please wait a few minutes and try again.'**
-  String get passwordResetRateLimit;
-
-  /// No description provided for @capsLockWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Caps Lock is on. Passwords are case-sensitive.'**
-  String get capsLockWarning;
-
-  /// No description provided for @passwordManagerHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your browser or device can save this password after sign in.'**
-  String get passwordManagerHint;
-
-  /// No description provided for @send.
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get send;
-
-  /// No description provided for @changeEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Change Email'**
-  String get changeEmail;
+  /// **'Category'**
+  String get category;
 
   /// No description provided for @changePassword.
   ///
@@ -3129,53 +1204,335 @@ abstract class AppLocalizations {
   /// **'Change Password'**
   String get changePassword;
 
-  /// No description provided for @currentPassword.
+  /// No description provided for @clearFilters.
   ///
   /// In en, this message translates to:
-  /// **'Current Password'**
-  String get currentPassword;
+  /// **'Clear Filters'**
+  String get clearFilters;
 
-  /// No description provided for @newPassword.
+  /// No description provided for @client.
   ///
   /// In en, this message translates to:
-  /// **'New Password'**
-  String get newPassword;
+  /// **'Client'**
+  String get client;
 
-  /// No description provided for @confirmNewPassword.
+  /// No description provided for @clientContact.
   ///
   /// In en, this message translates to:
-  /// **'Confirm New Password'**
-  String get confirmNewPassword;
+  /// **'Client Contact'**
+  String get clientContact;
 
-  /// No description provided for @passwordsDoNotMatch.
+  /// No description provided for @clientName.
   ///
   /// In en, this message translates to:
-  /// **'Passwords do not match.'**
-  String get passwordsDoNotMatch;
+  /// **'Client Name'**
+  String get clientName;
 
-  /// No description provided for @emailUpdated.
+  /// No description provided for @clientPhone.
   ///
   /// In en, this message translates to:
-  /// **'Email updated successfully.'**
-  String get emailUpdated;
+  /// **'Client Phone Number'**
+  String get clientPhone;
 
-  /// No description provided for @emailChangeVerificationSent.
+  /// No description provided for @closed.
   ///
   /// In en, this message translates to:
-  /// **'Verification email sent. Open your inbox to confirm new email.'**
-  String get emailChangeVerificationSent;
+  /// **'Closed'**
+  String get closed;
 
-  /// No description provided for @passwordUpdated.
+  /// No description provided for @companies.
   ///
   /// In en, this message translates to:
-  /// **'Password updated successfully.'**
-  String get passwordUpdated;
+  /// **'Companies'**
+  String get companies;
+
+  /// No description provided for @companiesDayInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a day from 1 to 31'**
+  String get companiesDayInvalid;
+
+  /// No description provided for @companiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No companies yet'**
+  String get companiesEmpty;
+
+  /// No description provided for @companiesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the companies whose invoices you install for.'**
+  String get companiesEmptyHint;
+
+  /// No description provided for @companiesNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a company name'**
+  String get companiesNameRequired;
+
+  /// No description provided for @companiesNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No companies match your search'**
+  String get companiesNoMatch;
+
+  /// No description provided for @company.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get company;
+
+  /// No description provided for @companyActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Company activated'**
+  String get companyActivated;
+
+  /// No description provided for @companyCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Company created successfully!'**
+  String get companyCreated;
+
+  /// No description provided for @companyDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Company deactivated'**
+  String get companyDeactivated;
+
+  /// No description provided for @companyFieldLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load companies'**
+  String get companyFieldLoadError;
+
+  /// No description provided for @companyLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Company Logo'**
+  String get companyLogo;
+
+  /// No description provided for @companyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Company Name'**
+  String get companyName;
+
+  /// No description provided for @companyUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Company updated successfully!'**
+  String get companyUpdated;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @contactLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get contactLabel;
+
+  /// No description provided for @copyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy details'**
+  String get copyDetails;
+
+  /// No description provided for @couldNotExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the export file. Please try again.'**
+  String get couldNotExport;
+
+  /// No description provided for @currentBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Current build'**
+  String get currentBuild;
+
+  /// No description provided for @dangerZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get dangerZone;
+
+  /// No description provided for @dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboard;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @deactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate'**
+  String get deactivate;
+
+  /// No description provided for @december.
+  ///
+  /// In en, this message translates to:
+  /// **'December'**
+  String get december;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteInstallRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete installation record?'**
+  String get deleteInstallRecord;
+
+  /// No description provided for @deleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be undone.'**
+  String get deleteWarning;
+
+  /// No description provided for @deliveryCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Charge'**
+  String get deliveryCharge;
+
+  /// No description provided for @deliveryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get deliveryLabel;
+
+  /// No description provided for @detailsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Job details copied.'**
+  String get detailsCopied;
+
+  /// No description provided for @discardChangesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have unsaved changes. Leave this page and lose them?'**
+  String get discardChangesMessage;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @earned.
+  ///
+  /// In en, this message translates to:
+  /// **'IN'**
+  String get earned;
+
+  /// No description provided for @earningsBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings Breakdown'**
+  String get earningsBreakdown;
+
+  /// No description provided for @earningsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings (IN)'**
+  String get earningsIn;
+
+  /// No description provided for @editCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Company'**
+  String get editCompany;
 
   /// No description provided for @editEntry.
   ///
   /// In en, this message translates to:
   /// **'Edit Entry'**
   String get editEntry;
+
+  /// No description provided for @editJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Job'**
+  String get editJob;
+
+  /// No description provided for @editTechnician.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Technician'**
+  String get editTechnician;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// No description provided for @enterAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount.'**
+  String get enterAmount;
+
+  /// No description provided for @enterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email'**
+  String get enterEmail;
+
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password'**
+  String get enterPassword;
+
+  /// No description provided for @enterValidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid positive amount.'**
+  String get enterValidAmount;
+
+  /// No description provided for @enterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email'**
+  String get enterValidEmail;
+
+  /// No description provided for @enterValidQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid quantity.'**
+  String get enterValidQuantity;
 
   /// No description provided for @entriesSaved.
   ///
@@ -3195,437 +1552,77 @@ abstract class AppLocalizations {
   /// **'Entry updated successfully.'**
   String get entryUpdated;
 
-  /// No description provided for @selectPdfDateRange.
+  /// No description provided for @expenseNote.
   ///
   /// In en, this message translates to:
-  /// **'Select PDF date range'**
-  String get selectPdfDateRange;
+  /// **'Expense Note'**
+  String get expenseNote;
 
-  /// No description provided for @pdfDateRangeMonthOnly.
+  /// No description provided for @expenses.
   ///
   /// In en, this message translates to:
-  /// **'Please select a date range within the selected month.'**
-  String get pdfDateRangeMonthOnly;
+  /// **'Expenses'**
+  String get expenses;
 
-  /// No description provided for @exportTodayCompanyInvoices.
+  /// No description provided for @expensesBreakdown.
   ///
   /// In en, this message translates to:
-  /// **'Export today\'s company invoices'**
-  String get exportTodayCompanyInvoices;
+  /// **'Expenses Breakdown'**
+  String get expensesBreakdown;
 
-  /// No description provided for @noInvoicesToday.
+  /// No description provided for @expensesOut.
   ///
   /// In en, this message translates to:
-  /// **'No invoices found for today.'**
-  String get noInvoicesToday;
+  /// **'Expenses (OUT)'**
+  String get expensesOut;
 
-  /// No description provided for @couldNotOpenSummary.
+  /// No description provided for @export.
   ///
   /// In en, this message translates to:
-  /// **'Could not open summary screen. Please try again.'**
-  String get couldNotOpenSummary;
+  /// **'Export'**
+  String get export;
 
-  /// No description provided for @userDataLoading.
+  /// No description provided for @exportExcel.
   ///
   /// In en, this message translates to:
-  /// **'Please wait — loading your profile...'**
-  String get userDataLoading;
+  /// **'Export to Excel'**
+  String get exportExcel;
 
-  /// No description provided for @couldNotSubmitJob.
+  /// No description provided for @exportFailed.
   ///
   /// In en, this message translates to:
-  /// **'Could not submit. Please sign out and sign back in.'**
-  String get couldNotSubmitJob;
+  /// **'Couldn\'t create the export file. Please try again.'**
+  String get exportFailed;
 
-  /// No description provided for @loadingFailed.
+  /// No description provided for @exportPdf.
   ///
   /// In en, this message translates to:
-  /// **'Failed to load. Please try again.'**
-  String get loadingFailed;
+  /// **'Export PDF'**
+  String get exportPdf;
 
-  /// No description provided for @invoiceSopTitle.
+  /// No description provided for @exportToExcel.
   ///
   /// In en, this message translates to:
-  /// **'Invoice SOP Flow'**
-  String get invoiceSopTitle;
+  /// **'Export to Excel'**
+  String get exportToExcel;
 
-  /// No description provided for @excelStyleEntry.
+  /// No description provided for @exportToPdf.
   ///
   /// In en, this message translates to:
-  /// **'Excel Style Entry'**
-  String get excelStyleEntry;
+  /// **'Export to PDF'**
+  String get exportToPdf;
 
-  /// No description provided for @descriptionLabel.
+  /// No description provided for @february.
   ///
   /// In en, this message translates to:
-  /// **'Description'**
-  String get descriptionLabel;
+  /// **'February'**
+  String get february;
 
-  /// No description provided for @invoiceSopStep1.
+  /// No description provided for @filter.
   ///
   /// In en, this message translates to:
-  /// **'1) Select date and company'**
-  String get invoiceSopStep1;
-
-  /// No description provided for @invoiceSopStep2.
-  ///
-  /// In en, this message translates to:
-  /// **'2) Add invoice, client and contact'**
-  String get invoiceSopStep2;
-
-  /// No description provided for @invoiceSopStep3.
-  ///
-  /// In en, this message translates to:
-  /// **'3) Add AC units and optional charges'**
-  String get invoiceSopStep3;
-
-  /// No description provided for @invoiceSopStep4.
-  ///
-  /// In en, this message translates to:
-  /// **'4) Submit for admin approval'**
-  String get invoiceSopStep4;
-
-  /// No description provided for @jobsDetailsReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Jobs Details Report'**
-  String get jobsDetailsReport;
-
-  /// No description provided for @earningsReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Earnings Report'**
-  String get earningsReport;
-
-  /// No description provided for @expensesDetailedReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Expenses Report (Work & Home)'**
-  String get expensesDetailedReport;
-
-  /// No description provided for @exportJobsAsExcel.
-  ///
-  /// In en, this message translates to:
-  /// **'Export Jobs as Excel'**
-  String get exportJobsAsExcel;
-
-  /// No description provided for @exportJobsAsPdf.
-  ///
-  /// In en, this message translates to:
-  /// **'Export Jobs as PDF'**
-  String get exportJobsAsPdf;
-
-  /// No description provided for @exportEarningsAsExcel.
-  ///
-  /// In en, this message translates to:
-  /// **'Export Earnings as Excel'**
-  String get exportEarningsAsExcel;
-
-  /// No description provided for @exportEarningsAsPdf.
-  ///
-  /// In en, this message translates to:
-  /// **'Export Earnings as PDF'**
-  String get exportEarningsAsPdf;
-
-  /// No description provided for @exportExpensesAsExcel.
-  ///
-  /// In en, this message translates to:
-  /// **'Export Expenses as Excel'**
-  String get exportExpensesAsExcel;
-
-  /// No description provided for @exportExpensesAsPdf.
-  ///
-  /// In en, this message translates to:
-  /// **'Export Expenses as PDF'**
-  String get exportExpensesAsPdf;
-
-  /// No description provided for @selectReportType.
-  ///
-  /// In en, this message translates to:
-  /// **'Select Report Type'**
-  String get selectReportType;
-
-  /// No description provided for @jobsReportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Jobs Report'**
-  String get jobsReportTitle;
-
-  /// No description provided for @earningsReportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Earnings Report'**
-  String get earningsReportTitle;
-
-  /// No description provided for @expensesReportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Expenses Report'**
-  String get expensesReportTitle;
-
-  /// No description provided for @todayEarned.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s Earnings'**
-  String get todayEarned;
-
-  /// No description provided for @monthEarned.
-  ///
-  /// In en, this message translates to:
-  /// **'Month\'s Earnings'**
-  String get monthEarned;
-
-  /// No description provided for @todayWorkExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s Work Expenses'**
-  String get todayWorkExpenses;
-
-  /// No description provided for @todayHomeExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s Home Expenses'**
-  String get todayHomeExpenses;
-
-  /// No description provided for @todayTotalExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s Total Expenses'**
-  String get todayTotalExpenses;
-
-  /// No description provided for @monthWorkExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Month\'s Work Expenses'**
-  String get monthWorkExpenses;
-
-  /// No description provided for @monthHomeExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Month\'s Home Expenses'**
-  String get monthHomeExpenses;
-
-  /// No description provided for @monthTotalExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Month\'s Total Expenses'**
-  String get monthTotalExpenses;
-
-  /// No description provided for @workExpensesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Work Expenses'**
-  String get workExpensesLabel;
-
-  /// No description provided for @homeExpensesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Home Expenses'**
-  String get homeExpensesLabel;
-
-  /// No description provided for @bracketLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Bracket'**
-  String get bracketLabel;
-
-  /// No description provided for @deliveryLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Delivery'**
-  String get deliveryLabel;
-
-  /// No description provided for @acUnitsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'AC Units'**
-  String get acUnitsLabel;
-
-  /// No description provided for @unitQty.
-  ///
-  /// In en, this message translates to:
-  /// **'Qty'**
-  String get unitQty;
-
-  /// No description provided for @dateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Date'**
-  String get dateLabel;
-
-  /// No description provided for @invoiceLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice'**
-  String get invoiceLabel;
-
-  /// No description provided for @technicianLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Technician'**
-  String get technicianLabel;
-
-  /// No description provided for @technicianUidLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Technician UID'**
-  String get technicianUidLabel;
-
-  /// No description provided for @approverUidLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Approver UID'**
-  String get approverUidLabel;
-
-  /// No description provided for @sharedGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared Group'**
-  String get sharedGroup;
-
-  /// No description provided for @approvedSharedInstalls.
-  ///
-  /// In en, this message translates to:
-  /// **'Approved Shared Installs'**
-  String get approvedSharedInstalls;
-
-  /// No description provided for @contactLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Contact'**
-  String get contactLabel;
-
-  /// No description provided for @statusLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get statusLabel;
-
-  /// No description provided for @notesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Notes'**
-  String get notesLabel;
-
-  /// No description provided for @amountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Amount'**
-  String get amountLabel;
-
-  /// No description provided for @categoryLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Category'**
-  String get categoryLabel;
-
-  /// No description provided for @itemLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Item'**
-  String get itemLabel;
-
-  /// No description provided for @totalLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Total'**
-  String get totalLabel;
-
-  /// No description provided for @noEarnings.
-  ///
-  /// In en, this message translates to:
-  /// **'No earnings'**
-  String get noEarnings;
-
-  /// No description provided for @noWorkExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'No work expenses'**
-  String get noWorkExpenses;
-
-  /// No description provided for @noHomeExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'No home expenses'**
-  String get noHomeExpenses;
-
-  /// No description provided for @generateReports.
-  ///
-  /// In en, this message translates to:
-  /// **'Generate Reports'**
-  String get generateReports;
-
-  /// No description provided for @acInstallations.
-  ///
-  /// In en, this message translates to:
-  /// **'AC Installations'**
-  String get acInstallations;
-
-  /// No description provided for @logAcInstallations.
-  ///
-  /// In en, this message translates to:
-  /// **'Log AC Installations'**
-  String get logAcInstallations;
-
-  /// No description provided for @noInstallationsToday.
-  ///
-  /// In en, this message translates to:
-  /// **'No installations logged today'**
-  String get noInstallationsToday;
-
-  /// No description provided for @noManualInstallLogsToday.
-  ///
-  /// In en, this message translates to:
-  /// **'No manual AC installation logs were added today.'**
-  String get noManualInstallLogsToday;
-
-  /// No description provided for @manualInstallLogDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'This screen tracks manual AC-install log entries. Invoice and shared-install jobs are counted separately above.'**
-  String get manualInstallLogDescription;
-
-  /// No description provided for @jobInstallationsToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Install jobs today'**
-  String get jobInstallationsToday;
-
-  /// No description provided for @manualLogsToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual logs today'**
-  String get manualLogsToday;
-
-  /// No description provided for @entryDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Entry Details'**
-  String get entryDetails;
-
-  /// No description provided for @totalOnInvoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Total on Invoice'**
-  String get totalOnInvoice;
-
-  /// No description provided for @myShare.
-  ///
-  /// In en, this message translates to:
-  /// **'My Share'**
-  String get myShare;
-
-  /// No description provided for @splitAcLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Split AC'**
-  String get splitAcLabel;
-
-  /// No description provided for @windowAcLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Window AC'**
-  String get windowAcLabel;
+  /// **'Filter'**
+  String get filter;
 
   /// No description provided for @freestandingAcLabel.
   ///
@@ -3633,527 +1630,131 @@ abstract class AppLocalizations {
   /// **'Freestanding AC'**
   String get freestandingAcLabel;
 
-  /// No description provided for @installationsLogged.
+  /// No description provided for @from.
   ///
   /// In en, this message translates to:
-  /// **'Installations logged successfully.'**
-  String get installationsLogged;
+  /// **'From'**
+  String get from;
 
-  /// No description provided for @deleteInstallRecord.
+  /// No description provided for @history.
   ///
   /// In en, this message translates to:
-  /// **'Delete installation record?'**
-  String get deleteInstallRecord;
+  /// **'History'**
+  String get history;
 
-  /// No description provided for @unitsLabel.
+  /// No description provided for @home.
   ///
   /// In en, this message translates to:
-  /// **'units'**
-  String get unitsLabel;
+  /// **'Home'**
+  String get home;
 
-  /// No description provided for @invoiceUnitsLabel.
+  /// No description provided for @homeExpenses.
   ///
   /// In en, this message translates to:
-  /// **'Invoice: {total} units'**
-  String invoiceUnitsLabel(int total);
+  /// **'Home Expenses'**
+  String get homeExpenses;
 
-  /// No description provided for @myShareUnitsLabel.
+  /// No description provided for @imageStorageInvalidImage.
   ///
   /// In en, this message translates to:
-  /// **'My share: {share} units'**
-  String myShareUnitsLabel(int share);
+  /// **'This image format is not supported. Choose a PNG, JPEG, or another supported raster image.'**
+  String get imageStorageInvalidImage;
 
-  /// No description provided for @shareMustNotExceedTotal.
+  /// No description provided for @imageStorageProcessing.
   ///
   /// In en, this message translates to:
-  /// **'My share cannot exceed total on invoice.'**
-  String get shareMustNotExceedTotal;
+  /// **'Optimizing and uploading...'**
+  String get imageStorageProcessing;
 
-  /// No description provided for @enterAtLeastOneUnit.
+  /// No description provided for @importBack.
   ///
   /// In en, this message translates to:
-  /// **'Enter at least one AC unit quantity.'**
-  String get enterAtLeastOneUnit;
+  /// **'Back'**
+  String get importBack;
 
-  /// No description provided for @acInstallNote.
+  /// No description provided for @importBatchLabel.
   ///
   /// In en, this message translates to:
-  /// **'Note (optional)'**
-  String get acInstallNote;
+  /// **'Batch {id}'**
+  String importBatchLabel(String id);
 
-  /// No description provided for @companyLogo.
+  /// No description provided for @importBatchRolledBack.
   ///
   /// In en, this message translates to:
-  /// **'Company Logo'**
-  String get companyLogo;
+  /// **'Rolled back'**
+  String get importBatchRolledBack;
 
-  /// No description provided for @adminAboutBuiltBy.
+  /// No description provided for @importBudgetChecked.
   ///
   /// In en, this message translates to:
-  /// **'Application brand: AC Techs. Engineered and maintained by Aeonis Labs.'**
-  String get adminAboutBuiltBy;
+  /// **'Checked {checked} invoice numbers for duplicates.'**
+  String importBudgetChecked(String checked);
 
-  /// No description provided for @developedByMuhammadImran.
+  /// No description provided for @importBudgetLarge.
   ///
   /// In en, this message translates to:
-  /// **'Delivery Partner: Aeonis Labs'**
-  String get developedByMuhammadImran;
+  /// **'This import uses about {count} writes. Large imports use a lot of the shared daily limit; consider splitting the file over several days.'**
+  String importBudgetLarge(int count);
 
-  /// No description provided for @tapToUploadLogo.
+  /// No description provided for @importBudgetLargeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Tap to upload logo'**
-  String get tapToUploadLogo;
+  /// **'Large import'**
+  String get importBudgetLargeTitle;
 
-  /// No description provided for @uploadLogo.
+  /// No description provided for @importBudgetOk.
   ///
   /// In en, this message translates to:
-  /// **'Upload Logo'**
-  String get uploadLogo;
+  /// **'This import uses about {count} writes.'**
+  String importBudgetOk(int count);
 
-  /// No description provided for @replaceLogo.
+  /// No description provided for @importBudgetUnchecked.
   ///
   /// In en, this message translates to:
-  /// **'Replace Logo'**
-  String get replaceLogo;
+  /// **'{count} invoice numbers were not checked for duplicates; any that already exist are skipped while importing.'**
+  String importBudgetUnchecked(int count);
 
-  /// No description provided for @logoTooLarge.
+  /// No description provided for @importCommitCancel.
   ///
   /// In en, this message translates to:
-  /// **'Logo is too large. Please use a smaller image to keep Firestore storage clean.'**
-  String get logoTooLarge;
+  /// **'Stop import'**
+  String get importCommitCancel;
 
-  /// No description provided for @removeLogo.
+  /// No description provided for @importCommitCancelled.
   ///
   /// In en, this message translates to:
-  /// **'Remove Logo'**
-  String get removeLogo;
+  /// **'Import stopped. {count} jobs were imported and can be rolled back.'**
+  String importCommitCancelled(int count);
 
-  /// No description provided for @enterValidQuantity.
+  /// No description provided for @importCommitCapReached.
   ///
   /// In en, this message translates to:
-  /// **'Enter a valid quantity.'**
-  String get enterValidQuantity;
+  /// **'Batch limit reached. {count} rows are left; import them as a new batch.'**
+  String importCommitCapReached(int count);
 
-  /// No description provided for @invoiceSettlements.
+  /// No description provided for @importCommitDone.
   ///
   /// In en, this message translates to:
-  /// **'Invoice Settlements'**
-  String get invoiceSettlements;
+  /// **'Imported {count} jobs'**
+  String importCommitDone(int count);
 
-  /// No description provided for @markAsPaid.
+  /// No description provided for @importCommitProgress.
   ///
   /// In en, this message translates to:
-  /// **'Mark as Paid'**
-  String get markAsPaid;
+  /// **'Imported {done} of {total}'**
+  String importCommitProgress(String done, int total);
 
-  /// No description provided for @paymentInbox.
+  /// No description provided for @importCommitResume.
   ///
   /// In en, this message translates to:
-  /// **'Payment Inbox'**
-  String get paymentInbox;
+  /// **'Continue import'**
+  String get importCommitResume;
 
-  /// No description provided for @awaitingTechnicianConfirmation.
+  /// No description provided for @importCommitSkippedDuplicates.
   ///
   /// In en, this message translates to:
-  /// **'Awaiting technician confirmation'**
-  String get awaitingTechnicianConfirmation;
-
-  /// No description provided for @correctionRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Correction required'**
-  String get correctionRequired;
-
-  /// No description provided for @paymentConfirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment confirmed'**
-  String get paymentConfirmed;
-
-  /// No description provided for @paymentMethod.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment method'**
-  String get paymentMethod;
-
-  /// No description provided for @paymentDisputed.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment disputed'**
-  String get paymentDisputed;
-
-  /// No description provided for @paidOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid on'**
-  String get paidOn;
-
-  /// No description provided for @confirmPaymentReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm payment received'**
-  String get confirmPaymentReceived;
-
-  /// No description provided for @rejectPayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Reject payment'**
-  String get rejectPayment;
-
-  /// No description provided for @resubmitPayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Resubmit payment'**
-  String get resubmitPayment;
-
-  /// No description provided for @settlementAdminNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin note for technician'**
-  String get settlementAdminNote;
-
-  /// No description provided for @settlementTechnicianComment.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a payment comment'**
-  String get settlementTechnicianComment;
-
-  /// No description provided for @settlementBatch.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement batch'**
-  String get settlementBatch;
-
-  /// No description provided for @paymentMarkedForConfirmation.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment marked for technician confirmation.'**
-  String get paymentMarkedForConfirmation;
-
-  /// No description provided for @paymentConfirmedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment confirmed successfully.'**
-  String get paymentConfirmedSuccess;
-
-  /// No description provided for @paymentRejectedForCorrection.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment sent back for one correction round.'**
-  String get paymentRejectedForCorrection;
-
-  /// No description provided for @paymentResubmitted.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment resubmitted to technician.'**
-  String get paymentResubmitted;
-
-  /// No description provided for @selectJobsFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Select at least one job first.'**
-  String get selectJobsFirst;
-
-  /// No description provided for @selectSameTechnicianJobs.
-  ///
-  /// In en, this message translates to:
-  /// **'Select jobs from the same technician only.'**
-  String get selectSameTechnicianJobs;
-
-  /// No description provided for @selectSingleBatchToResubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Select jobs from a single settlement batch to resubmit.'**
-  String get selectSingleBatchToResubmit;
-
-  /// No description provided for @filterByDateRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Filter by date range'**
-  String get filterByDateRange;
-
-  /// No description provided for @unpaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Unpaid'**
-  String get unpaid;
-
-  /// No description provided for @sharedTeamMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Team Members'**
-  String get sharedTeamMembers;
-
-  /// No description provided for @addTeamMember.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Team Member'**
-  String get addTeamMember;
-
-  /// No description provided for @removeTeamMember.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove'**
-  String get removeTeamMember;
-
-  /// No description provided for @sharedTeamCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Team size: {count}'**
-  String sharedTeamCount(int count);
-
-  /// No description provided for @notTeamMember.
-  ///
-  /// In en, this message translates to:
-  /// **'You are not enrolled in this shared invoice team. Ask the first submitter to add you.'**
-  String get notTeamMember;
-
-  /// No description provided for @yourSharedTeams.
-  ///
-  /// In en, this message translates to:
-  /// **'Your Shared Teams'**
-  String get yourSharedTeams;
-
-  /// No description provided for @pendingSharedInstalls.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending Shared Installs'**
-  String get pendingSharedInstalls;
-
-  /// No description provided for @tapToAddYourShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to insert your share'**
-  String get tapToAddYourShare;
-
-  /// No description provided for @addYourShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Your Share'**
-  String get addYourShare;
-
-  /// No description provided for @preFilledFromSharedInstall.
-  ///
-  /// In en, this message translates to:
-  /// **'Invoice data pre-filled from your team’s shared install. Enter only your unit share.'**
-  String get preFilledFromSharedInstall;
-
-  /// No description provided for @teamJobPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending your contribution'**
-  String get teamJobPending;
-
-  /// No description provided for @teamJobSubmitted.
-  ///
-  /// In en, this message translates to:
-  /// **'Your contribution submitted'**
-  String get teamJobSubmitted;
-
-  /// No description provided for @undo.
-  ///
-  /// In en, this message translates to:
-  /// **'Undo'**
-  String get undo;
-
-  /// No description provided for @requestEditJob.
-  ///
-  /// In en, this message translates to:
-  /// **'Request Edit'**
-  String get requestEditJob;
-
-  /// No description provided for @requestEditConfirmTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Request Edit?'**
-  String get requestEditConfirmTitle;
-
-  /// No description provided for @requestEditConfirmBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This job will return to pending and need admin re-approval before settlement.'**
-  String get requestEditConfirmBody;
-
-  /// No description provided for @jobEditRequested.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit request submitted. Awaiting admin re-approval.'**
-  String get jobEditRequested;
-
-  /// No description provided for @resubmittedBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Re-submitted'**
-  String get resubmittedBadge;
-
-  /// No description provided for @genericError.
-  ///
-  /// In en, this message translates to:
-  /// **'Something went wrong. Please try again.'**
-  String get genericError;
-
-  /// No description provided for @monthlyStatement.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly Statement'**
-  String get monthlyStatement;
-
-  /// No description provided for @viewMonthlyStatement.
-  ///
-  /// In en, this message translates to:
-  /// **'View monthly statement'**
-  String get viewMonthlyStatement;
-
-  /// No description provided for @installStatsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Installation stats'**
-  String get installStatsTitle;
-
-  /// No description provided for @pendingPaymentReconciliation.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending payment & reconciliation'**
-  String get pendingPaymentReconciliation;
-
-  /// No description provided for @paidConfirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid & confirmed'**
-  String get paidConfirmed;
-
-  /// No description provided for @notYetApproved.
-  ///
-  /// In en, this message translates to:
-  /// **'Not yet approved'**
-  String get notYetApproved;
-
-  /// No description provided for @noJobsForMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'No jobs recorded for this month.'**
-  String get noJobsForMonth;
-
-  /// No description provided for @brackets.
-  ///
-  /// In en, this message translates to:
-  /// **'Brackets'**
-  String get brackets;
-
-  /// No description provided for @settledAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Settled amount'**
-  String get settledAmount;
-
-  /// No description provided for @closeThisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Close this month'**
-  String get closeThisMonth;
-
-  /// No description provided for @previousMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous month'**
-  String get previousMonth;
-
-  /// No description provided for @nextMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'Next month'**
-  String get nextMonth;
-
-  /// No description provided for @permanentlyDeleteJob.
-  ///
-  /// In en, this message translates to:
-  /// **'Permanently Delete Job'**
-  String get permanentlyDeleteJob;
-
-  /// No description provided for @permanentlyDeleteJobConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this job permanently? This cannot be undone.'**
-  String get permanentlyDeleteJobConfirm;
-
-  /// No description provided for @permanentlyDeleteJobSharedWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'This is a shared install. Aggregate counters will NOT be adjusted automatically. Notify admin if totals need correction.'**
-  String get permanentlyDeleteJobSharedWarning;
-
-  /// No description provided for @jobDeletedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Job permanently deleted.'**
-  String get jobDeletedSuccess;
-
-  /// No description provided for @reconcileInvoices.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconcile Invoices'**
-  String get reconcileInvoices;
-
-  /// No description provided for @uploadCompanyReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload Company Report'**
-  String get uploadCompanyReport;
-
-  /// No description provided for @matchedInvoices.
-  ///
-  /// In en, this message translates to:
-  /// **'Matched'**
-  String get matchedInvoices;
-
-  /// No description provided for @unmatchedInvoices.
-  ///
-  /// In en, this message translates to:
-  /// **'Not Found'**
-  String get unmatchedInvoices;
-
-  /// No description provided for @uploadedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Uploaded'**
-  String get uploadedLabel;
-
-  /// No description provided for @extraLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Extra'**
-  String get extraLabel;
-
-  /// No description provided for @extraInUpload.
-  ///
-  /// In en, this message translates to:
-  /// **'Extra in upload'**
-  String get extraInUpload;
-
-  /// No description provided for @openCorrection.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Correction'**
-  String get openCorrection;
-
-  /// No description provided for @alreadyPaidInvoices.
-  ///
-  /// In en, this message translates to:
-  /// **'Already Paid'**
-  String get alreadyPaidInvoices;
-
-  /// No description provided for @reconcileMarkedSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Matched invoices marked as paid.'**
-  String get reconcileMarkedSuccess;
-
-  /// No description provided for @settlements.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlements'**
-  String get settlements;
+  /// **'{count} skipped because the invoice already exists'**
+  String importCommitSkippedDuplicates(int count);
 
   /// No description provided for @importData.
   ///
@@ -4161,407 +1762,557 @@ abstract class AppLocalizations {
   /// **'Import Data'**
   String get importData;
 
-  /// No description provided for @reconciliation.
+  /// No description provided for @importFieldAddress.
   ///
   /// In en, this message translates to:
-  /// **'Reconciliation'**
-  String get reconciliation;
+  /// **'Address'**
+  String get importFieldAddress;
 
-  /// No description provided for @staleSharedInstalls.
+  /// No description provided for @importFieldBracketCount.
   ///
   /// In en, this message translates to:
-  /// **'Stale Shared Installs'**
-  String get staleSharedInstalls;
+  /// **'Bracket count'**
+  String get importFieldBracketCount;
 
-  /// No description provided for @staleSharedInstallsDescription.
+  /// No description provided for @importFieldCassetteUnits.
   ///
   /// In en, this message translates to:
-  /// **'{count} shared install(s) older than 30 days with incomplete contributions.'**
-  String staleSharedInstallsDescription(int count);
+  /// **'Cassette units'**
+  String get importFieldCassetteUnits;
 
-  /// No description provided for @cleanUpStale.
+  /// No description provided for @importFieldClientContact.
   ///
   /// In en, this message translates to:
-  /// **'Clean Up'**
-  String get cleanUpStale;
+  /// **'Client phone'**
+  String get importFieldClientContact;
 
-  /// No description provided for @cleanUpConfirmTitle.
+  /// No description provided for @importFieldClientName.
   ///
   /// In en, this message translates to:
-  /// **'Archive Stale Installs?'**
-  String get cleanUpConfirmTitle;
+  /// **'Client name'**
+  String get importFieldClientName;
 
-  /// No description provided for @cleanUpConfirmMessage.
+  /// No description provided for @importFieldCompanyName.
   ///
   /// In en, this message translates to:
-  /// **'This will archive {count} stale shared install(s) and their associated jobs. This action can be reversed by an admin.'**
-  String cleanUpConfirmMessage(int count);
+  /// **'Company name'**
+  String get importFieldCompanyName;
 
-  /// No description provided for @staleCleanUpSuccess.
+  /// No description provided for @importFieldDate.
   ///
   /// In en, this message translates to:
-  /// **'Stale installs archived successfully.'**
-  String get staleCleanUpSuccess;
+  /// **'Date'**
+  String get importFieldDate;
 
-  /// No description provided for @phone.
+  /// No description provided for @importFieldDeliveryAmount.
   ///
   /// In en, this message translates to:
-  /// **'Phone Number'**
-  String get phone;
+  /// **'Delivery amount'**
+  String get importFieldDeliveryAmount;
 
-  /// No description provided for @whatsappNotAvailable.
+  /// No description provided for @importFieldExpenses.
   ///
   /// In en, this message translates to:
-  /// **'WhatsApp is not available on this device'**
-  String get whatsappNotAvailable;
+  /// **'Expenses'**
+  String get importFieldExpenses;
 
-  /// No description provided for @cassetteAcNotSupportedInSharedInstall.
+  /// No description provided for @importFieldFreestandingUnits.
   ///
   /// In en, this message translates to:
-  /// **'Cassette AC units cannot be used in shared installs'**
-  String get cassetteAcNotSupportedInSharedInstall;
+  /// **'Freestanding units'**
+  String get importFieldFreestandingUnits;
 
-  /// No description provided for @notifyTeamViaWhatsapp.
+  /// No description provided for @importFieldInvoiceNumber.
   ///
   /// In en, this message translates to:
-  /// **'Notify Team via WhatsApp'**
-  String get notifyTeamViaWhatsapp;
+  /// **'Invoice number'**
+  String get importFieldInvoiceNumber;
 
-  /// No description provided for @sharedInstallContributionMessage.
+  /// No description provided for @importFieldNote.
   ///
   /// In en, this message translates to:
-  /// **'Hi, shared install for invoice {invoiceNumber} needs your contribution in AC Techs.'**
-  String sharedInstallContributionMessage(String invoiceNumber);
+  /// **'Note'**
+  String get importFieldNote;
 
-  /// No description provided for @pendingCollaborations.
+  /// No description provided for @importFieldPaidAt.
   ///
   /// In en, this message translates to:
-  /// **'Pending Collaborations'**
-  String get pendingCollaborations;
+  /// **'Paid on'**
+  String get importFieldPaidAt;
 
-  /// No description provided for @pendingCollaborationsDescription.
+  /// No description provided for @importFieldPaymentStatus.
   ///
   /// In en, this message translates to:
-  /// **'{count} shared install(s) awaiting contributions from team members.'**
-  String pendingCollaborationsDescription(int count);
+  /// **'Payment status'**
+  String get importFieldPaymentStatus;
 
-  /// No description provided for @noPendingCollaborations.
+  /// No description provided for @importFieldSplitUnits.
   ///
   /// In en, this message translates to:
-  /// **'No pending shared install collaborations.'**
-  String get noPendingCollaborations;
+  /// **'Split units'**
+  String get importFieldSplitUnits;
 
-  /// No description provided for @tryAgain.
+  /// No description provided for @importFieldStatus.
   ///
   /// In en, this message translates to:
-  /// **'Try Again'**
-  String get tryAgain;
+  /// **'Job status'**
+  String get importFieldStatus;
 
-  /// No description provided for @adminEditJob.
+  /// No description provided for @importFieldTechnicianName.
   ///
   /// In en, this message translates to:
-  /// **'Edit Job (Admin)'**
-  String get adminEditJob;
+  /// **'Technician name'**
+  String get importFieldTechnicianName;
 
-  /// No description provided for @adminEditedBadge.
+  /// No description provided for @importFieldTechnicianPhone.
   ///
   /// In en, this message translates to:
-  /// **'Admin Edited'**
-  String get adminEditedBadge;
+  /// **'Technician phone'**
+  String get importFieldTechnicianPhone;
 
-  /// No description provided for @adminEditedAt.
+  /// No description provided for @importFieldTotalUnits.
   ///
   /// In en, this message translates to:
-  /// **'Edited by admin on {date}'**
-  String adminEditedAt(String date);
+  /// **'Total units'**
+  String get importFieldTotalUnits;
 
-  /// No description provided for @transferJob.
+  /// No description provided for @importFieldUninstallUnits.
   ///
   /// In en, this message translates to:
-  /// **'Transfer Job'**
-  String get transferJob;
+  /// **'Uninstall units'**
+  String get importFieldUninstallUnits;
 
-  /// No description provided for @transferToTechnician.
+  /// No description provided for @importFieldWindowUnits.
   ///
   /// In en, this message translates to:
-  /// **'Transfer to Technician'**
-  String get transferToTechnician;
+  /// **'Window units'**
+  String get importFieldWindowUnits;
 
-  /// No description provided for @currentTechnicianLabel.
+  /// No description provided for @importFileTooLarge.
   ///
   /// In en, this message translates to:
-  /// **'Current Technician'**
-  String get currentTechnicianLabel;
+  /// **'This sheet is too large to import.'**
+  String get importFileTooLarge;
 
-  /// No description provided for @transferJobConfirmTitle.
+  /// No description provided for @importIgnoreColumn.
   ///
   /// In en, this message translates to:
-  /// **'Transfer Job?'**
-  String get transferJobConfirmTitle;
+  /// **'Ignore this column'**
+  String get importIgnoreColumn;
 
-  /// No description provided for @transferJobConfirmBody.
+  /// No description provided for @importIssuesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Transfer this job from {from} to {to}?'**
-  String transferJobConfirmBody(String from, String to);
+  /// **'Rows that need attention'**
+  String get importIssuesTitle;
 
-  /// No description provided for @transferJobSuccess.
+  /// No description provided for @importMapIssueClientNameUnmapped.
   ///
   /// In en, this message translates to:
-  /// **'Job transferred to {name}'**
-  String transferJobSuccess(String name);
+  /// **'No client-name column is mapped; rows without a client name cannot be imported'**
+  String get importMapIssueClientNameUnmapped;
 
-  /// No description provided for @transferJobNotAllowed.
+  /// No description provided for @importMapIssueDuplicateField.
   ///
   /// In en, this message translates to:
-  /// **'Cannot transfer a job that is in an active settlement.'**
-  String get transferJobNotAllowed;
+  /// **'{field} is mapped to more than one column'**
+  String importMapIssueDuplicateField(String field);
 
-  /// No description provided for @transferredBadge.
+  /// No description provided for @importMapIssueMissingRequired.
   ///
   /// In en, this message translates to:
-  /// **'Transferred'**
-  String get transferredBadge;
+  /// **'No column is mapped to {field}'**
+  String importMapIssueMissingRequired(String field);
 
-  /// No description provided for @transferredFrom.
+  /// No description provided for @importMapIssueMissingUnits.
   ///
   /// In en, this message translates to:
-  /// **'Transferred from {name}'**
-  String transferredFrom(String name);
+  /// **'Map at least one AC units column'**
+  String get importMapIssueMissingUnits;
 
-  /// No description provided for @exportBeforeFlushTitle.
+  /// No description provided for @importMappingHint.
   ///
   /// In en, this message translates to:
-  /// **'Export a Backup First'**
-  String get exportBeforeFlushTitle;
+  /// **'Match each spreadsheet column to a job field. Invoice number, date, and at least one units column are required.'**
+  String get importMappingHint;
 
-  /// No description provided for @exportBeforeFlushBody.
+  /// No description provided for @importMoreIssues.
   ///
   /// In en, this message translates to:
-  /// **'This operation is irreversible. It is strongly recommended to export your data before flushing.'**
-  String get exportBeforeFlushBody;
+  /// **'+{count} more rows'**
+  String importMoreIssues(int count);
 
-  /// No description provided for @exportBeforeFlushCta.
+  /// No description provided for @importNext.
   ///
   /// In en, this message translates to:
-  /// **'Export Jobs to Excel'**
-  String get exportBeforeFlushCta;
+  /// **'Next'**
+  String get importNext;
 
-  /// No description provided for @iHaveExportedConfirm.
+  /// No description provided for @importNothingToImport.
   ///
   /// In en, this message translates to:
-  /// **'I have exported a backup — proceed anyway'**
-  String get iHaveExportedConfirm;
+  /// **'Nothing can be imported from this file. Fix the rows below and try again.'**
+  String get importNothingToImport;
 
-  /// No description provided for @importLockedPeriodWarning.
+  /// No description provided for @importPresetApplied.
   ///
   /// In en, this message translates to:
-  /// **'{count} job(s) fall before the locked period (before {date}). These will be rejected. Unlock the period in Settings first.'**
-  String importLockedPeriodWarning(int count, String date);
+  /// **'Saved layout \"{name}\" was applied'**
+  String importPresetApplied(String name);
 
-  /// No description provided for @bulkTransferSuccess.
+  /// No description provided for @importPresetNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Transferred {count} jobs'**
-  String bulkTransferSuccess(int count);
+  /// **'Layout name'**
+  String get importPresetNameLabel;
 
-  /// No description provided for @bulkTransferFailed.
+  /// No description provided for @importRecentEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Bulk transfer failed. Try again.'**
-  String get bulkTransferFailed;
+  /// **'No imports yet'**
+  String get importRecentEmpty;
 
-  /// No description provided for @bulkCancelTransferSuccess.
+  /// No description provided for @importRecentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Cancelled {count} transfer requests'**
-  String bulkCancelTransferSuccess(int count);
+  /// **'Recent imports'**
+  String get importRecentTitle;
 
-  /// No description provided for @bulkCancelTransferFailed.
+  /// No description provided for @importReplaceFile.
   ///
   /// In en, this message translates to:
-  /// **'Bulk cancel failed. Try again.'**
-  String get bulkCancelTransferFailed;
+  /// **'Choose another file'**
+  String get importReplaceFile;
 
-  /// No description provided for @bulkRequestTransferSuccess.
+  /// No description provided for @importResolutionConfirmCreate.
   ///
   /// In en, this message translates to:
-  /// **'Transfer requested for {count} jobs'**
-  String bulkRequestTransferSuccess(int count);
+  /// **'Create this technician'**
+  String get importResolutionConfirmCreate;
 
-  /// No description provided for @allJobsLimitNote.
+  /// No description provided for @importResolutionRows.
   ///
   /// In en, this message translates to:
-  /// **'Showing most recent 150 jobs. Use filters to narrow results.'**
-  String get allJobsLimitNote;
+  /// **'{count} rows'**
+  String importResolutionRows(int count);
 
-  /// No description provided for @longPressToSelect.
+  /// No description provided for @importResolutionUnassigned.
   ///
   /// In en, this message translates to:
-  /// **'Long press a job to select'**
-  String get longPressToSelect;
+  /// **'Import without a technician'**
+  String get importResolutionUnassigned;
 
-  /// No description provided for @whatsNewTitle.
+  /// No description provided for @importResolutionUseExisting.
   ///
   /// In en, this message translates to:
-  /// **'What’s New'**
-  String get whatsNewTitle;
+  /// **'Use existing technician'**
+  String get importResolutionUseExisting;
 
-  /// No description provided for @whatsNewLatest.
+  /// No description provided for @importRollbackAction.
   ///
   /// In en, this message translates to:
-  /// **'Latest'**
-  String get whatsNewLatest;
+  /// **'Roll back'**
+  String get importRollbackAction;
 
-  /// No description provided for @whatsNewUpdateType.
+  /// No description provided for @importRollbackConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Update'**
-  String get whatsNewUpdateType;
+  /// **'Delete the {count} jobs created by this import? This cannot be undone.'**
+  String importRollbackConfirm(int count);
 
-  /// No description provided for @whatsNewExplore.
+  /// No description provided for @importRollbackDone.
   ///
   /// In en, this message translates to:
-  /// **'Explore'**
-  String get whatsNewExplore;
+  /// **'Import rolled back'**
+  String get importRollbackDone;
 
-  /// No description provided for @whatsNewGotIt.
+  /// No description provided for @importRowIssueHijriDate.
   ///
   /// In en, this message translates to:
-  /// **'Got It'**
-  String get whatsNewGotIt;
+  /// **'Hijri dates are not supported; use Gregorian dates'**
+  String get importRowIssueHijriDate;
 
-  /// No description provided for @allJobs.
+  /// No description provided for @importRowIssueInvalidDate.
   ///
   /// In en, this message translates to:
-  /// **'All Jobs'**
-  String get allJobs;
+  /// **'The date could not be read'**
+  String get importRowIssueInvalidDate;
 
-  /// No description provided for @allTechs.
+  /// No description provided for @importRowIssueInvalidNumber.
   ///
   /// In en, this message translates to:
-  /// **'All Technicians'**
-  String get allTechs;
+  /// **'A number could not be read'**
+  String get importRowIssueInvalidNumber;
 
-  /// No description provided for @techTransferAllowedToggle.
+  /// No description provided for @importRowIssueInvalidPhone.
   ///
   /// In en, this message translates to:
-  /// **'Allow technician job transfers'**
-  String get techTransferAllowedToggle;
+  /// **'The phone number is not a valid PK/SA mobile number'**
+  String get importRowIssueInvalidPhone;
 
-  /// No description provided for @techTransferAllowedSubtitle.
+  /// No description provided for @importRowIssueMissingDate.
   ///
   /// In en, this message translates to:
-  /// **'Technicians can request to transfer jobs to colleagues'**
-  String get techTransferAllowedSubtitle;
+  /// **'Date is missing'**
+  String get importRowIssueMissingDate;
 
-  /// No description provided for @techTransferRequiresApprovalToggle.
+  /// No description provided for @importRowIssueUnknownPaymentStatus.
   ///
   /// In en, this message translates to:
-  /// **'Transfers require admin approval'**
-  String get techTransferRequiresApprovalToggle;
+  /// **'The payment text was not recognized'**
+  String get importRowIssueUnknownPaymentStatus;
 
-  /// No description provided for @techTransferRequiresApprovalSubtitle.
+  /// No description provided for @importRowIssueUnknownStatus.
   ///
   /// In en, this message translates to:
-  /// **'Tech transfers wait for admin review before taking effect'**
-  String get techTransferRequiresApprovalSubtitle;
+  /// **'The status text was not recognized'**
+  String get importRowIssueUnknownStatus;
 
-  /// No description provided for @requestTransfer.
+  /// No description provided for @importRowNumber.
   ///
   /// In en, this message translates to:
-  /// **'Request Transfer'**
-  String get requestTransfer;
+  /// **'Row {row}'**
+  String importRowNumber(int row);
 
-  /// No description provided for @cancelTransferRequest.
+  /// No description provided for @importRowsWillImport.
   ///
   /// In en, this message translates to:
-  /// **'Cancel Transfer'**
-  String get cancelTransferRequest;
+  /// **'{count} rows will be imported'**
+  String importRowsWillImport(int count);
 
-  /// No description provided for @transferPendingBadge.
+  /// No description provided for @importSavePreset.
   ///
   /// In en, this message translates to:
-  /// **'Transfer Pending'**
-  String get transferPendingBadge;
+  /// **'Remember this layout for the company'**
+  String get importSavePreset;
 
-  /// No description provided for @transferRequestsTitle.
+  /// No description provided for @importScanningFile.
   ///
   /// In en, this message translates to:
-  /// **'Transfer Requests'**
-  String get transferRequestsTitle;
+  /// **'Checking the file…'**
+  String get importScanningFile;
 
-  /// No description provided for @noTransferRequests.
+  /// No description provided for @importSheetLabel.
   ///
   /// In en, this message translates to:
-  /// **'No pending transfer requests'**
-  String get noTransferRequests;
+  /// **'Worksheet'**
+  String get importSheetLabel;
 
-  /// No description provided for @approveTransfer.
+  /// No description provided for @importSheetRowCount.
   ///
   /// In en, this message translates to:
-  /// **'Approve'**
-  String get approveTransfer;
+  /// **'{count} data rows'**
+  String importSheetRowCount(int count);
 
-  /// No description provided for @rejectTransfer.
+  /// No description provided for @importSourceHint.
   ///
   /// In en, this message translates to:
-  /// **'Reject'**
-  String get rejectTransfer;
+  /// **'Choose the company this file belongs to, then upload its Excel file.'**
+  String get importSourceHint;
 
-  /// No description provided for @transferTargetTech.
+  /// No description provided for @importStagedDateMissing.
   ///
   /// In en, this message translates to:
-  /// **'Transfer to'**
-  String get transferTargetTech;
+  /// **'No date; today\'s date will be used'**
+  String get importStagedDateMissing;
 
-  /// No description provided for @transferRequestSubmitted.
+  /// No description provided for @importStagedDuplicateExisting.
   ///
   /// In en, this message translates to:
-  /// **'Transfer request submitted'**
-  String get transferRequestSubmitted;
+  /// **'This invoice already exists for this company'**
+  String get importStagedDuplicateExisting;
 
-  /// No description provided for @transferRequestCancelled.
+  /// No description provided for @importStagedDuplicateInFile.
   ///
   /// In en, this message translates to:
-  /// **'Transfer request cancelled'**
-  String get transferRequestCancelled;
+  /// **'Repeats the invoice on row {row}; the first one is imported'**
+  String importStagedDuplicateInFile(String row);
 
-  /// No description provided for @transferRequestRejected.
+  /// No description provided for @importStagedMissingClient.
   ///
   /// In en, this message translates to:
-  /// **'Transfer request rejected'**
-  String get transferRequestRejected;
+  /// **'Client name is missing'**
+  String get importStagedMissingClient;
 
-  /// No description provided for @noActiveTechnicians.
+  /// No description provided for @importStagedMissingInvoice.
   ///
   /// In en, this message translates to:
-  /// **'No active technicians available'**
-  String get noActiveTechnicians;
+  /// **'Invoice number is missing'**
+  String get importStagedMissingInvoice;
 
-  /// No description provided for @from.
+  /// No description provided for @importStagedNoUnits.
   ///
   /// In en, this message translates to:
-  /// **'From'**
-  String get from;
+  /// **'No AC units found on this row'**
+  String get importStagedNoUnits;
 
-  /// No description provided for @noJobsFound.
+  /// No description provided for @importStagedStatusDuplicate.
   ///
   /// In en, this message translates to:
-  /// **'No jobs found'**
-  String get noJobsFound;
+  /// **'Duplicate'**
+  String get importStagedStatusDuplicate;
 
-  /// No description provided for @selectCountryCode.
+  /// No description provided for @importStagedStatusInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Select Country Code'**
-  String get selectCountryCode;
+  /// **'Invalid'**
+  String get importStagedStatusInvalid;
 
-  /// No description provided for @phoneLocalHint.
+  /// No description provided for @importStagedStatusReady.
   ///
   /// In en, this message translates to:
-  /// **'Local number'**
-  String get phoneLocalHint;
+  /// **'Ready'**
+  String get importStagedStatusReady;
+
+  /// No description provided for @importStagedStatusSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get importStagedStatusSkipped;
+
+  /// No description provided for @importStagedStatusWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a look'**
+  String get importStagedStatusWarning;
+
+  /// No description provided for @importStagedTechnicianAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Several technicians match this name; choose one'**
+  String get importStagedTechnicianAmbiguous;
+
+  /// No description provided for @importStagedTechnicianUnmatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician is not on your roster'**
+  String get importStagedTechnicianUnmatched;
+
+  /// No description provided for @importStartCommit.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count} jobs'**
+  String importStartCommit(int count);
+
+  /// No description provided for @importStartNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new import'**
+  String get importStartNew;
+
+  /// No description provided for @importStepCommit.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importStepCommit;
+
+  /// No description provided for @importStepMapping.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get importStepMapping;
+
+  /// No description provided for @importStepPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get importStepPreview;
+
+  /// No description provided for @importStepSource.
+  ///
+  /// In en, this message translates to:
+  /// **'File'**
+  String get importStepSource;
+
+  /// No description provided for @importTechniciansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Technicians in this file'**
+  String get importTechniciansTitle;
+
+  /// No description provided for @inEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'IN  (Earned)'**
+  String get inEarned;
+
+  /// No description provided for @inOut.
+  ///
+  /// In en, this message translates to:
+  /// **'In / Out'**
+  String get inOut;
+
+  /// No description provided for @inProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get inProgress;
+
+  /// No description provided for @inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactive;
+
+  /// No description provided for @installStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Installation stats'**
+  String get installStatsTitle;
+
+  /// No description provided for @installations.
+  ///
+  /// In en, this message translates to:
+  /// **'Installations'**
+  String get installations;
+
+  /// No description provided for @installationsByType.
+  ///
+  /// In en, this message translates to:
+  /// **'Installations by Type'**
+  String get installationsByType;
+
+  /// No description provided for @installationsLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Installations logged successfully.'**
+  String get installationsLogged;
+
+  /// No description provided for @installsFromJobsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed via completed jobs'**
+  String get installsFromJobsTitle;
+
+  /// No description provided for @installsFromJobsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} units across completed jobs'**
+  String installsFromJobsTotal(int count);
+
+  /// No description provided for @intakeCustomerArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get intakeCustomerArea;
+
+  /// No description provided for @intakeCustomerCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get intakeCustomerCity;
+
+  /// No description provided for @intakeUploadExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Excel'**
+  String get intakeUploadExcel;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email'**
+  String get invalidEmail;
 
   /// No description provided for @invalidPhone.
   ///
@@ -4569,65 +2320,875 @@ abstract class AppLocalizations {
   /// **'Enter a valid phone number'**
   String get invalidPhone;
 
-  /// No description provided for @whatsappAppLabel.
+  /// No description provided for @invoice.
   ///
   /// In en, this message translates to:
-  /// **'WhatsApp'**
-  String get whatsappAppLabel;
+  /// **'Invoice'**
+  String get invoice;
 
-  /// No description provided for @whatsappBusinessLabel.
+  /// No description provided for @invoiceDetails.
   ///
   /// In en, this message translates to:
-  /// **'WhatsApp Business'**
-  String get whatsappBusinessLabel;
+  /// **'Invoice Details'**
+  String get invoiceDetails;
 
-  /// No description provided for @cancelTransferConfirm.
+  /// No description provided for @invoiceLabel.
   ///
   /// In en, this message translates to:
-  /// **'Cancel this transfer request?'**
-  String get cancelTransferConfirm;
+  /// **'Invoice'**
+  String get invoiceLabel;
 
-  /// No description provided for @transferRequestSent.
+  /// No description provided for @invoiceNumber.
   ///
   /// In en, this message translates to:
-  /// **'Transfer request sent'**
-  String get transferRequestSent;
+  /// **'Invoice Number'**
+  String get invoiceNumber;
 
-  /// No description provided for @jobTransferred.
+  /// No description provided for @invoicePeriod.
   ///
   /// In en, this message translates to:
-  /// **'Job transferred successfully'**
-  String get jobTransferred;
+  /// **'Invoice Period'**
+  String get invoicePeriod;
 
-  /// No description provided for @searchByTechClientInvoicePhone.
+  /// No description provided for @invoicePeriodEndDay.
   ///
   /// In en, this message translates to:
-  /// **'Search by tech, client, invoice, or phone'**
-  String get searchByTechClientInvoicePhone;
+  /// **'Invoice Period End Day'**
+  String get invoicePeriodEndDay;
 
-  /// No description provided for @cannotBeUndone.
+  /// No description provided for @invoicePeriodHelp.
   ///
   /// In en, this message translates to:
-  /// **'This action cannot be undone.'**
-  String get cannotBeUndone;
+  /// **'Use a custom billing window for this company. Default is 1–31. After month-end close, the next billing period starts automatically on the next day.'**
+  String get invoicePeriodHelp;
 
-  /// No description provided for @whatsappBusinessSubtitle.
+  /// No description provided for @invoicePeriodStartDay.
   ///
   /// In en, this message translates to:
-  /// **'WhatsApp Business'**
-  String get whatsappBusinessSubtitle;
+  /// **'Invoice Period Start Day'**
+  String get invoicePeriodStartDay;
 
-  /// No description provided for @whatsappPersonalSubtitle.
+  /// No description provided for @invoiceUnitsLabel.
   ///
   /// In en, this message translates to:
-  /// **'Personal WhatsApp'**
-  String get whatsappPersonalSubtitle;
+  /// **'Invoice: {total} units'**
+  String invoiceUnitsLabel(int total);
 
-  /// No description provided for @settlementCapWarning.
+  /// No description provided for @january.
   ///
   /// In en, this message translates to:
-  /// **'Showing 200 most-recent records. Some older unsettled jobs may not be visible — use date filters to narrow results.'**
-  String get settlementCapWarning;
+  /// **'January'**
+  String get january;
+
+  /// No description provided for @jobDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Details'**
+  String get jobDetails;
+
+  /// No description provided for @jobDetailsAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign technician'**
+  String get jobDetailsAssign;
+
+  /// No description provided for @jobDetailsAssignmentFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String jobDetailsAssignmentFrom(String name);
+
+  /// No description provided for @jobDetailsAssignmentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignment history'**
+  String get jobDetailsAssignmentHistory;
+
+  /// No description provided for @jobDetailsCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The job stays in your records as cancelled. You can change its status again later.'**
+  String get jobDetailsCancelBody;
+
+  /// No description provided for @jobDetailsCancelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel job'**
+  String get jobDetailsCancelConfirm;
+
+  /// No description provided for @jobDetailsCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this job?'**
+  String get jobDetailsCancelTitle;
+
+  /// No description provided for @jobDetailsCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get jobDetailsCreated;
+
+  /// No description provided for @jobDetailsEditShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit allotment'**
+  String get jobDetailsEditShares;
+
+  /// No description provided for @jobDetailsKeepJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep job'**
+  String get jobDetailsKeepJob;
+
+  /// No description provided for @jobDetailsNotFoundBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This job may have been deleted.'**
+  String get jobDetailsNotFoundBody;
+
+  /// No description provided for @jobDetailsNotFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job not found'**
+  String get jobDetailsNotFoundTitle;
+
+  /// No description provided for @jobDetailsPartialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as partial'**
+  String get jobDetailsPartialTitle;
+
+  /// No description provided for @jobDetailsPendingReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending reason'**
+  String get jobDetailsPendingReasonLabel;
+
+  /// No description provided for @jobDetailsReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get jobDetailsReasonLabel;
+
+  /// No description provided for @jobDetailsReassign.
+  ///
+  /// In en, this message translates to:
+  /// **'Reassign technician'**
+  String get jobDetailsReassign;
+
+  /// No description provided for @jobDetailsReassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician updated'**
+  String get jobDetailsReassigned;
+
+  /// No description provided for @jobDetailsShareWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Split between technicians'**
+  String get jobDetailsShareWork;
+
+  /// No description provided for @jobDetailsShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician shares'**
+  String get jobDetailsShares;
+
+  /// No description provided for @jobDetailsSharesDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This technician is already in the allotment.'**
+  String get jobDetailsSharesDuplicate;
+
+  /// No description provided for @jobDetailsSharesMismatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allot every unit before saving.'**
+  String get jobDetailsSharesMismatchHint;
+
+  /// No description provided for @jobDetailsSharesRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get jobDetailsSharesRemaining;
+
+  /// No description provided for @jobDetailsSharesSoloHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all technicians to keep the whole job with the assigned technician.'**
+  String get jobDetailsSharesSoloHint;
+
+  /// No description provided for @jobDetailsSharesUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Allotment updated'**
+  String get jobDetailsSharesUpdated;
+
+  /// No description provided for @jobDetailsStatusUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Status updated'**
+  String get jobDetailsStatusUpdated;
+
+  /// No description provided for @jobDetailsTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get jobDetailsTimeline;
+
+  /// No description provided for @jobDetailsUnitsPendingInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 1 and {max}'**
+  String jobDetailsUnitsPendingInvalid(int max);
+
+  /// No description provided for @jobDetailsUnitsPendingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Units pending'**
+  String get jobDetailsUnitsPendingLabel;
+
+  /// No description provided for @jobDetailsUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated'**
+  String get jobDetailsUpdated;
+
+  /// No description provided for @jobDetailsVisitFollowup.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-up visit'**
+  String get jobDetailsVisitFollowup;
+
+  /// No description provided for @jobDetailsVisitInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install visit'**
+  String get jobDetailsVisitInstall;
+
+  /// No description provided for @jobDetailsVisitMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance visit'**
+  String get jobDetailsVisitMaintenance;
+
+  /// No description provided for @jobHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Job History'**
+  String get jobHistory;
+
+  /// No description provided for @jobSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry added successfully.'**
+  String get jobSaved;
+
+  /// No description provided for @jobStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Status'**
+  String get jobStatus;
+
+  /// No description provided for @jobType.
+  ///
+  /// In en, this message translates to:
+  /// **'Job type'**
+  String get jobType;
+
+  /// No description provided for @jobTypeInstallation.
+  ///
+  /// In en, this message translates to:
+  /// **'Installation'**
+  String get jobTypeInstallation;
+
+  /// No description provided for @jobTypeMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get jobTypeMaintenance;
+
+  /// No description provided for @ingestTodayJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingest Jobs'**
+  String get ingestTodayJobs;
+
+  /// No description provided for @shellTabIngest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingest'**
+  String get shellTabIngest;
+
+  /// No description provided for @jobsLoadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more jobs'**
+  String get jobsLoadMore;
+
+  /// No description provided for @importFieldDuctUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Duct AC units'**
+  String get importFieldDuctUnits;
+
+  /// No description provided for @importAllocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Map a technician column or resolve assignments in the preview. Imported installations start solo; open a saved job to allocate multiple technicians with Shared install.'**
+  String get importAllocationHint;
+
+  /// No description provided for @importTodayDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All rows will be ingested for today. The file\'s historical dates are not used in this mode.'**
+  String get importTodayDateHint;
+
+  /// No description provided for @jobStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get jobStatusOpen;
+
+  /// No description provided for @jobStatusPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get jobStatusPartial;
+
+  /// No description provided for @jobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs'**
+  String get jobs;
+
+  /// No description provided for @jobsReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs Report'**
+  String get jobsReport;
+
+  /// No description provided for @jobsReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs Report'**
+  String get jobsReportTitle;
+
+  /// No description provided for @july.
+  ///
+  /// In en, this message translates to:
+  /// **'July'**
+  String get july;
+
+  /// No description provided for @june.
+  ///
+  /// In en, this message translates to:
+  /// **'June'**
+  String get june;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @leavePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leavePage;
+
+  /// No description provided for @legalAboutContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For questions, feedback, or support, email us any time:'**
+  String get legalAboutContactBody;
+
+  /// No description provided for @legalAboutCopyright.
+  ///
+  /// In en, this message translates to:
+  /// **'© 2026 A3onisLabs. All rights reserved.'**
+  String get legalAboutCopyright;
+
+  /// No description provided for @legalAboutLegalSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get legalAboutLegalSection;
+
+  /// No description provided for @legalAboutProvidedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Provided by A3onisLabs'**
+  String get legalAboutProvidedBy;
+
+  /// No description provided for @legalAboutWhatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AC Techs is a free all-in-one manager for a solo AC service business: track jobs, keep your technician roster, record company invoices, manage your personal money ledger, and send invoices to your customers.'**
+  String get legalAboutWhatBody;
+
+  /// No description provided for @legalAboutWhatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What AC Techs does'**
+  String get legalAboutWhatTitle;
+
+  /// No description provided for @legalDeletionButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Reset data'**
+  String get legalDeletionButton;
+
+  /// No description provided for @legalDeletionIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You can permanently delete your AC Techs account and every record in it at any time, directly inside the app.'**
+  String get legalDeletionIntro;
+
+  /// No description provided for @legalDeletionNoAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you can no longer access your account, send a deletion request from your registered email address to:'**
+  String get legalDeletionNoAccessBody;
+
+  /// No description provided for @legalDeletionNoAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t sign in?'**
+  String get legalDeletionNoAccessTitle;
+
+  /// No description provided for @legalDeletionPermanentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted data cannot be recovered by you or by us. Export anything you still need before you start.'**
+  String get legalDeletionPermanentBody;
+
+  /// No description provided for @legalDeletionPermanentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion is permanent'**
+  String get legalDeletionPermanentTitle;
+
+  /// No description provided for @legalDeletionRemovesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All of your business data — jobs, technicians, companies, invoices, customers, ledger entries, and settings — and then the login account itself.'**
+  String get legalDeletionRemovesBody;
+
+  /// No description provided for @legalDeletionRemovesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What gets deleted'**
+  String get legalDeletionRemovesTitle;
+
+  /// No description provided for @legalDeletionStepsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Open Settings from the More tab.\n2. Choose Reset data.\n3. Type the confirmation word and your password.\nThe app first erases all data, then deletes the account and signs you out.'**
+  String get legalDeletionStepsBody;
+
+  /// No description provided for @legalDeletionStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to delete in the app'**
+  String get legalDeletionStepsTitle;
+
+  /// No description provided for @legalDeletionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion'**
+  String get legalDeletionTitle;
+
+  /// No description provided for @legalPrivacyAccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you. Each account\'s data lives in its own private area that no other account can read, and we do not browse or edit your records.'**
+  String get legalPrivacyAccessBody;
+
+  /// No description provided for @legalPrivacyAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can access it'**
+  String get legalPrivacyAccessTitle;
+
+  /// No description provided for @legalPrivacyChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If this policy changes, the updated version will appear here with a new date. For any privacy question, email us:'**
+  String get legalPrivacyChangesBody;
+
+  /// No description provided for @legalPrivacyChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy changes and contact'**
+  String get legalPrivacyChangesTitle;
+
+  /// No description provided for @legalPrivacyChildrenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AC Techs is a business tool and is not directed at children under 13.'**
+  String get legalPrivacyChildrenBody;
+
+  /// No description provided for @legalPrivacyChildrenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get legalPrivacyChildrenTitle;
+
+  /// No description provided for @legalPrivacyCollectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account email and name, plus the business records you enter yourself: jobs, technician roster names and phone numbers, companies, customer contact details, invoices, and money ledger entries.'**
+  String get legalPrivacyCollectBody;
+
+  /// No description provided for @legalPrivacyCollectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data we collect'**
+  String get legalPrivacyCollectTitle;
+
+  /// No description provided for @legalPrivacyCrashBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app sends crash reports through Firebase Crashlytics so we can find and fix bugs. These reports describe the technical failure, not your business records.'**
+  String get legalPrivacyCrashBody;
+
+  /// No description provided for @legalPrivacyCrashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports'**
+  String get legalPrivacyCrashTitle;
+
+  /// No description provided for @legalPrivacyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'AC Techs is a free app with no ads, provided by A3onisLabs. This policy explains what the app stores and how that data is protected.'**
+  String get legalPrivacyIntro;
+
+  /// No description provided for @legalPrivacyLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: 2026-12-08'**
+  String get legalPrivacyLastUpdated;
+
+  /// No description provided for @legalPrivacyNeverBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We never sell your data, show ads, or share your records with third parties. The only processor is Google Cloud, which hosts the data to run the service.'**
+  String get legalPrivacyNeverBody;
+
+  /// No description provided for @legalPrivacyNeverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What we never do'**
+  String get legalPrivacyNeverTitle;
+
+  /// No description provided for @legalPrivacyRetentionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays only as long as you keep your account. Deleting your account removes all of it from our systems.'**
+  String get legalPrivacyRetentionBody;
+
+  /// No description provided for @legalPrivacyRetentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How long we keep it'**
+  String get legalPrivacyRetentionTitle;
+
+  /// No description provided for @legalPrivacyRightsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can view, export, and delete your data at any time from inside the app, including deleting the entire account.'**
+  String get legalPrivacyRightsBody;
+
+  /// No description provided for @legalPrivacyRightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rights'**
+  String get legalPrivacyRightsTitle;
+
+  /// No description provided for @legalPrivacyStorageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All data is stored on Google Firebase (Cloud Firestore) and is encrypted in transit between your device and Google\'s servers.'**
+  String get legalPrivacyStorageBody;
+
+  /// No description provided for @legalPrivacyStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your data is stored'**
+  String get legalPrivacyStorageTitle;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @logAcInstallations.
+  ///
+  /// In en, this message translates to:
+  /// **'Log AC Installations'**
+  String get logAcInstallations;
+
+  /// No description provided for @logoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Logo is too large. Please use a smaller image to keep Firestore storage clean.'**
+  String get logoTooLarge;
+
+  /// No description provided for @loss.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss'**
+  String get loss;
+
+  /// No description provided for @march.
+  ///
+  /// In en, this message translates to:
+  /// **'March'**
+  String get march;
+
+  /// No description provided for @markAsPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Paid'**
+  String get markAsPaid;
+
+  /// No description provided for @may.
+  ///
+  /// In en, this message translates to:
+  /// **'May'**
+  String get may;
+
+  /// No description provided for @minChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Min {count} characters'**
+  String minChars(int count);
+
+  /// No description provided for @monthlyInOutReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly In/Out Report'**
+  String get monthlyInOutReport;
+
+  /// No description provided for @monthlyInOutReportDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly earnings and expenses overview'**
+  String get monthlyInOutReportDesc;
+
+  /// No description provided for @monthlyStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Statement'**
+  String get monthlyStatement;
+
+  /// No description provided for @monthlySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Summary'**
+  String get monthlySummary;
+
+  /// No description provided for @myShare.
+  ///
+  /// In en, this message translates to:
+  /// **'My Share'**
+  String get myShare;
+
+  /// No description provided for @nUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} units'**
+  String nUnits(int count);
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get nameRequired;
+
+  /// No description provided for @netProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Profit'**
+  String get netProfit;
+
+  /// No description provided for @newJob.
+  ///
+  /// In en, this message translates to:
+  /// **'New Job'**
+  String get newJob;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get newPassword;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @noCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'No company'**
+  String get noCompany;
+
+  /// No description provided for @noDataForPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No data found for the selected period.'**
+  String get noDataForPeriod;
+
+  /// No description provided for @noEntriesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries today'**
+  String get noEntriesToday;
+
+  /// No description provided for @noJobsForMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs recorded for this month.'**
+  String get noJobsForMonth;
+
+  /// No description provided for @noJobsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs found'**
+  String get noJobsFound;
+
+  /// No description provided for @noJobsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs submitted today'**
+  String get noJobsToday;
+
+  /// No description provided for @notesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notesLabel;
+
+  /// No description provided for @nothingToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'No job details available to share.'**
+  String get nothingToShare;
+
+  /// No description provided for @november.
+  ///
+  /// In en, this message translates to:
+  /// **'November'**
+  String get november;
+
+  /// No description provided for @october.
+  ///
+  /// In en, this message translates to:
+  /// **'October'**
+  String get october;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offline;
+
+  /// No description provided for @offlineBannerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. You are viewing cached data until the connection returns.'**
+  String get offlineBannerMessage;
+
+  /// No description provided for @outSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'OUT  (Spent)'**
+  String get outSpent;
+
+  /// No description provided for @paidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on'**
+  String get paidOn;
+
+  /// No description provided for @pakistan.
+  ///
+  /// In en, this message translates to:
+  /// **'Pakistan'**
+  String get pakistan;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @passwordResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset email sent to {email}'**
+  String passwordResetSent(String email);
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get paymentMethod;
+
+  /// No description provided for @paymentStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paymentStatusPaid;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phone;
+
+  /// No description provided for @postponed.
+  ///
+  /// In en, this message translates to:
+  /// **'Postponed'**
+  String get postponed;
+
+  /// No description provided for @pressBackAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit the app.'**
+  String get pressBackAgainToExit;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
 
   /// No description provided for @privacyPolicy.
   ///
@@ -4635,77 +3196,1655 @@ abstract class AppLocalizations {
   /// **'Privacy Policy'**
   String get privacyPolicy;
 
-  /// No description provided for @contactAdminForHelp.
+  /// No description provided for @profile.
   ///
   /// In en, this message translates to:
-  /// **'Contact Admin for Help'**
-  String get contactAdminForHelp;
+  /// **'Profile'**
+  String get profile;
 
-  /// No description provided for @aboutUs.
+  /// No description provided for @profileUpdated.
   ///
   /// In en, this message translates to:
-  /// **'About Us'**
-  String get aboutUs;
+  /// **'Profile updated successfully!'**
+  String get profileUpdated;
 
-  /// No description provided for @closeCompanyMonth.
+  /// No description provided for @profit.
   ///
   /// In en, this message translates to:
-  /// **'Close Company Month'**
-  String get closeCompanyMonth;
+  /// **'Profit'**
+  String get profit;
 
-  /// No description provided for @closeMonthSuccess.
+  /// No description provided for @quantity.
   ///
   /// In en, this message translates to:
-  /// **'Month closed successfully. New invoices will be tracked under the next month.'**
-  String get closeMonthSuccess;
+  /// **'Quantity'**
+  String get quantity;
 
-  /// No description provided for @selectCompanyMonthTech.
+  /// No description provided for @region.
   ///
   /// In en, this message translates to:
-  /// **'Select company, month, and technician'**
-  String get selectCompanyMonthTech;
+  /// **'Region'**
+  String get region;
 
-  /// No description provided for @noClosedMonths.
+  /// No description provided for @rejected.
   ///
   /// In en, this message translates to:
-  /// **'No closed months. Close a company month in Settings → Companies to show pending invoices here.'**
-  String get noClosedMonths;
+  /// **'Rejected'**
+  String get rejected;
 
-  /// No description provided for @settlementFilters.
+  /// No description provided for @remarksOptional.
   ///
   /// In en, this message translates to:
-  /// **'Settlement Filters'**
-  String get settlementFilters;
+  /// **'Remarks (optional)'**
+  String get remarksOptional;
 
-  /// No description provided for @clearFilters.
+  /// No description provided for @rememberMe.
   ///
   /// In en, this message translates to:
-  /// **'Clear Filters'**
-  String get clearFilters;
+  /// **'Remember Me'**
+  String get rememberMe;
 
-  /// No description provided for @apply.
+  /// No description provided for @removeLogo.
   ///
   /// In en, this message translates to:
-  /// **'Apply'**
-  String get apply;
+  /// **'Remove Logo'**
+  String get removeLogo;
 
-  /// No description provided for @selectAll.
+  /// No description provided for @replaceLogo.
   ///
   /// In en, this message translates to:
-  /// **'Select All'**
-  String get selectAll;
+  /// **'Replace Logo'**
+  String get replaceLogo;
 
-  /// No description provided for @clearSelection.
+  /// No description provided for @reports.
   ///
   /// In en, this message translates to:
-  /// **'Clear Selection'**
-  String get clearSelection;
+  /// **'Reports'**
+  String get reports;
 
-  /// No description provided for @jobsDue.
+  /// No description provided for @reportsAllCompanies.
   ///
   /// In en, this message translates to:
-  /// **'{count} jobs · {amount} due'**
-  String jobsDue(int count, String amount);
+  /// **'All companies'**
+  String get reportsAllCompanies;
+
+  /// No description provided for @reportsDailyOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily overview'**
+  String get reportsDailyOverview;
+
+  /// No description provided for @reportsJobsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} jobs'**
+  String reportsJobsCount(int count);
+
+  /// No description provided for @reportsMonthlyStatementSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs, totals and payments for one month'**
+  String get reportsMonthlyStatementSubtitle;
+
+  /// No description provided for @reportsPaymentsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark jobs paid and review month totals'**
+  String get reportsPaymentsSubtitle;
+
+  /// No description provided for @reportsPaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get reportsPaymentsTitle;
+
+  /// No description provided for @reportsScopeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a month, and optionally one technician or company.'**
+  String get reportsScopeHint;
+
+  /// No description provided for @reportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate and share PDF and Excel reports'**
+  String get reportsSubtitle;
+
+  /// No description provided for @required.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get required;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @saudiArabia.
+  ///
+  /// In en, this message translates to:
+  /// **'Saudi Arabia'**
+  String get saudiArabia;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get saving;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @selectCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Select company'**
+  String get selectCompany;
+
+  /// No description provided for @selectCountryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Country Code'**
+  String get selectCountryCode;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Date'**
+  String get selectDate;
+
+  /// No description provided for @selectMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Month'**
+  String get selectMonth;
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedCount(int count);
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @september.
+  ///
+  /// In en, this message translates to:
+  /// **'September'**
+  String get september;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @settingsBrandingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit branding'**
+  String get settingsBrandingEdit;
+
+  /// No description provided for @settingsBrandingLogoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That logo is too large. Choose a smaller image.'**
+  String get settingsBrandingLogoTooLarge;
+
+  /// No description provided for @settingsBrandingNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Business name'**
+  String get settingsBrandingNameLabel;
+
+  /// No description provided for @settingsBrandingNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your business name'**
+  String get settingsBrandingNoName;
+
+  /// No description provided for @settingsBrandingPhoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Business phone'**
+  String get settingsBrandingPhoneLabel;
+
+  /// No description provided for @settingsBrandingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Branding saved'**
+  String get settingsBrandingSaved;
+
+  /// No description provided for @settingsBrandingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed on your reports and invoices'**
+  String get settingsBrandingSubtitle;
+
+  /// No description provided for @settingsBrandingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Business branding'**
+  String get settingsBrandingTitle;
+
+  /// No description provided for @settingsCheckForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get settingsCheckForUpdates;
+
+  /// No description provided for @settingsProfileEmailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified'**
+  String get settingsProfileEmailNotVerified;
+
+  /// No description provided for @settingsProfileEmailVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get settingsProfileEmailVerified;
+
+  /// No description provided for @settingsProfilePasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email you a secure link to choose a new password.'**
+  String get settingsProfilePasswordHint;
+
+  /// No description provided for @settingsProfileSendReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Send password reset email'**
+  String get settingsProfileSendReset;
+
+  /// No description provided for @settingsResetDataAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase all data'**
+  String get settingsResetDataAction;
+
+  /// No description provided for @settingsResetDataDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again to start fresh.'**
+  String get settingsResetDataDoneBody;
+
+  /// No description provided for @settingsResetDataInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Erasing your data. Keep the app open and stay online.'**
+  String get settingsResetDataInProgress;
+
+  /// No description provided for @settingsResetDataListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What will be erased'**
+  String get settingsResetDataListTitle;
+
+  /// No description provided for @settingsResetDataResumeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish erasing'**
+  String get settingsResetDataResumeAction;
+
+  /// No description provided for @settingsResetDataResumeOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'An earlier erase did not finish. Finish it now to keep using the app.'**
+  String get settingsResetDataResumeOffer;
+
+  /// No description provided for @settingsResetDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently erase every job, invoice and record in this account'**
+  String get settingsResetDataSubtitle;
+
+  /// No description provided for @settingsResetDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all data'**
+  String get settingsResetDataTitle;
+
+  /// No description provided for @settingsResetDataTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {word} to confirm'**
+  String settingsResetDataTypeLabel(String word);
+
+  /// No description provided for @settingsResetDataWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything listed below is erased from the cloud and cannot be recovered. Your sign-in stays, so you can start again from scratch.'**
+  String get settingsResetDataWarningBody;
+
+  /// No description provided for @settingsResetDataWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All data in this account will be permanently deleted'**
+  String get settingsResetDataWarningTitle;
+
+  /// No description provided for @settingsSectionAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsSectionAccount;
+
+  /// No description provided for @settingsSignOutFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sign out. Please try again.'**
+  String get settingsSignOutFailed;
+
+  /// No description provided for @settingsWhatsNewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See what changed in this version'**
+  String get settingsWhatsNewSubtitle;
+
+  /// No description provided for @settingsWipeCollectionAcInstalls.
+  ///
+  /// In en, this message translates to:
+  /// **'AC installs'**
+  String get settingsWipeCollectionAcInstalls;
+
+  /// No description provided for @settingsWipeCollectionCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'Companies'**
+  String get settingsWipeCollectionCompanies;
+
+  /// No description provided for @settingsWipeCollectionDailyInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily invoices'**
+  String get settingsWipeCollectionDailyInvoices;
+
+  /// No description provided for @settingsWipeCollectionEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get settingsWipeCollectionEarnings;
+
+  /// No description provided for @settingsWipeCollectionExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get settingsWipeCollectionExpenses;
+
+  /// No description provided for @settingsWipeCollectionImportBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Import history'**
+  String get settingsWipeCollectionImportBatches;
+
+  /// No description provided for @settingsWipeCollectionImportPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Import presets'**
+  String get settingsWipeCollectionImportPresets;
+
+  /// No description provided for @settingsWipeCollectionInvoiceClaims.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice claims'**
+  String get settingsWipeCollectionInvoiceClaims;
+
+  /// No description provided for @settingsWipeCollectionInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get settingsWipeCollectionInvoices;
+
+  /// No description provided for @settingsWipeCollectionJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs'**
+  String get settingsWipeCollectionJobs;
+
+  /// No description provided for @settingsWipeCollectionSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsWipeCollectionSettings;
+
+  /// No description provided for @settingsWipeCollectionTechnicians.
+  ///
+  /// In en, this message translates to:
+  /// **'Technicians'**
+  String get settingsWipeCollectionTechnicians;
+
+  /// No description provided for @settingsWipeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All data erased.'**
+  String get settingsWipeDone;
+
+  /// No description provided for @settingsWipePasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your password'**
+  String get settingsWipePasswordLabel;
+
+  /// No description provided for @settingsWipeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Erasing {collection}: {count} removed'**
+  String settingsWipeProgress(String collection, int count);
+
+  /// No description provided for @shareAsImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as image'**
+  String get shareAsImage;
+
+  /// No description provided for @shareViaWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Share via WhatsApp'**
+  String get shareViaWhatsApp;
+
+  /// No description provided for @sharedInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared Install'**
+  String get sharedInstall;
+
+  /// No description provided for @sharedInstallDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Each technician can be added only once.'**
+  String get sharedInstallDuplicate;
+
+  /// No description provided for @sharedInstallHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable when one invoice is split across multiple technicians.'**
+  String get sharedInstallHint;
+
+  /// No description provided for @sharedInstallMinTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least two technicians for a shared install.'**
+  String get sharedInstallMinTwo;
+
+  /// No description provided for @sharedInstallMismatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate all invoice units: each type\'s shares must add up to the entered units.'**
+  String get sharedInstallMismatchHint;
+
+  /// Live counter in the shared-install editor: units of one AC type still unallocated (entered minus allocated).
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining {type}: {count}'**
+  String sharedInstallRemainingForType(String type, int count);
+
+  /// No description provided for @sharedInstallRowNoUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Each technician must take at least one unit.'**
+  String get sharedInstallRowNoUnits;
+
+  /// No description provided for @shellTabMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get shellTabMoney;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get signIn;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get signOut;
+
+  /// No description provided for @signOutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to sign out?'**
+  String get signOutConfirm;
+
+  /// No description provided for @sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sort;
+
+  /// No description provided for @spent.
+  ///
+  /// In en, this message translates to:
+  /// **'OUT'**
+  String get spent;
+
+  /// No description provided for @splitAcLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Split AC'**
+  String get splitAcLabel;
+
+  /// No description provided for @splits.
+  ///
+  /// In en, this message translates to:
+  /// **'Splits'**
+  String get splits;
+
+  /// No description provided for @standing.
+  ///
+  /// In en, this message translates to:
+  /// **'Standing'**
+  String get standing;
+
+  /// No description provided for @status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get status;
+
+  /// No description provided for @statusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get statusLabel;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @submitJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Job'**
+  String get submitJob;
+
+  /// No description provided for @tapToUploadLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to upload logo'**
+  String get tapToUploadLogo;
+
+  /// No description provided for @techContactCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get techContactCopied;
+
+  /// No description provided for @techContactNoPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone number'**
+  String get techContactNoPhone;
+
+  /// No description provided for @techPickerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No technicians yet. Add your first one.'**
+  String get techPickerEmpty;
+
+  /// No description provided for @techPickerFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician'**
+  String get techPickerFieldLabel;
+
+  /// No description provided for @techPickerLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load technicians'**
+  String get techPickerLoadError;
+
+  /// No description provided for @techPickerNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the technician\'s name'**
+  String get techPickerNameRequired;
+
+  /// No description provided for @techPickerNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No technicians match your search'**
+  String get techPickerNoMatches;
+
+  /// No description provided for @techPickerNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No technician'**
+  String get techPickerNone;
+
+  /// No description provided for @techPickerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or phone'**
+  String get techPickerSearchHint;
+
+  /// No description provided for @techPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select technician'**
+  String get techPickerTitle;
+
+  /// No description provided for @technician.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician'**
+  String get technician;
+
+  /// No description provided for @technicianLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician'**
+  String get technicianLabel;
+
+  /// No description provided for @technicianPhoneCountryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{country} phone'**
+  String technicianPhoneCountryLabel(String country);
+
+  /// No description provided for @technicianPhoneHintPk.
+  ///
+  /// In en, this message translates to:
+  /// **'3XX XXXXXXX'**
+  String get technicianPhoneHintPk;
+
+  /// No description provided for @technicianPhoneHintSa.
+  ///
+  /// In en, this message translates to:
+  /// **'5X XXX XXXX'**
+  String get technicianPhoneHintSa;
+
+  /// No description provided for @technicianPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number for the selected country'**
+  String get technicianPhoneInvalid;
+
+  /// No description provided for @technicianPhoneInvalidPk.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Pakistan mobile number (03XX XXXXXXX)'**
+  String get technicianPhoneInvalidPk;
+
+  /// No description provided for @technicianPhoneInvalidSa.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Saudi mobile number (05X XXX XXXX)'**
+  String get technicianPhoneInvalidSa;
+
+  /// No description provided for @technicianPhoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a phone number'**
+  String get technicianPhoneRequired;
+
+  /// No description provided for @technicians.
+  ///
+  /// In en, this message translates to:
+  /// **'Technicians'**
+  String get technicians;
+
+  /// No description provided for @techniciansActiveTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Active ({count})'**
+  String techniciansActiveTab(int count);
+
+  /// No description provided for @techniciansArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get techniciansArchive;
+
+  /// No description provided for @techniciansArchiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived technicians stay on their past jobs but no longer appear when you assign new work.'**
+  String get techniciansArchiveBody;
+
+  /// No description provided for @techniciansArchiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive {name}?'**
+  String techniciansArchiveTitle(String name);
+
+  /// No description provided for @techniciansArchivedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get techniciansArchivedBadge;
+
+  /// No description provided for @techniciansArchivedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician archived'**
+  String get techniciansArchivedDone;
+
+  /// No description provided for @techniciansArchivedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived technicians'**
+  String get techniciansArchivedEmpty;
+
+  /// No description provided for @techniciansArchivedTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived ({count})'**
+  String techniciansArchivedTab(int count);
+
+  /// No description provided for @techniciansDuplicatePhoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number already belongs to another technician. Save anyway?'**
+  String get techniciansDuplicatePhoneBody;
+
+  /// No description provided for @techniciansDuplicatePhoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Number already in use'**
+  String get techniciansDuplicatePhoneTitle;
+
+  /// No description provided for @techniciansLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get techniciansLast30Days;
+
+  /// No description provided for @techniciansMorePhones.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String techniciansMorePhones(int count);
+
+  /// No description provided for @techniciansNoRecentJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs in the last 30 days'**
+  String get techniciansNoRecentJobs;
+
+  /// No description provided for @techniciansNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician not found'**
+  String get techniciansNotFound;
+
+  /// No description provided for @techniciansNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get techniciansNoteLabel;
+
+  /// No description provided for @techniciansPhonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers'**
+  String get techniciansPhonesTitle;
+
+  /// No description provided for @techniciansPrimaryPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary'**
+  String get techniciansPrimaryPhone;
+
+  /// No description provided for @techniciansRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get techniciansRestore;
+
+  /// No description provided for @techniciansRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This technician will be available again when you assign new work.'**
+  String get techniciansRestoreBody;
+
+  /// No description provided for @techniciansRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore {name}?'**
+  String techniciansRestoreTitle(String name);
+
+  /// No description provided for @techniciansRestoredDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician restored'**
+  String get techniciansRestoredDone;
+
+  /// No description provided for @techniciansSaveAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get techniciansSaveAnyway;
+
+  /// No description provided for @techniciansSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician saved'**
+  String get techniciansSaved;
+
+  /// No description provided for @techniciansUnpaidJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid jobs'**
+  String get techniciansUnpaidJobs;
+
+  /// No description provided for @techniciansViewJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'View jobs'**
+  String get techniciansViewJobs;
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @themeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get themeAuto;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeHighContrast.
+  ///
+  /// In en, this message translates to:
+  /// **'High Contrast'**
+  String get themeHighContrast;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get thisMonth;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @todaysJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Jobs'**
+  String get todaysJobs;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @totalJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Jobs'**
+  String get totalJobs;
+
+  /// No description provided for @totalOnInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Total on Invoice'**
+  String get totalOnInvoice;
+
+  /// No description provided for @totalUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Units'**
+  String get totalUnits;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get tryAgain;
+
+  /// No description provided for @unassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get unassigned;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @uninstallCassette.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstallation Cassette'**
+  String get uninstallCassette;
+
+  /// No description provided for @uninstallDuct.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstallation Duct'**
+  String get uninstallDuct;
+
+  /// No description provided for @uninstallSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall Split'**
+  String get uninstallSplit;
+
+  /// No description provided for @uninstallStanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall Standing'**
+  String get uninstallStanding;
+
+  /// No description provided for @uninstallWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall Window'**
+  String get uninstallWindow;
+
+  /// No description provided for @uninstalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstalls'**
+  String get uninstalls;
+
+  /// No description provided for @unitType.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit Type'**
+  String get unitType;
+
+  /// No description provided for @units.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get units;
+
+  /// No description provided for @unitsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'units'**
+  String get unitsLabel;
+
+  /// No description provided for @unpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get unpaid;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available.'**
+  String get updateAvailable;
+
+  /// No description provided for @updateAvailableBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Available build'**
+  String get updateAvailableBuild;
+
+  /// No description provided for @updateAvailableImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'An important update is available. Please update now.'**
+  String get updateAvailableImportant;
+
+  /// No description provided for @updateBannerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateBannerAction;
+
+  /// No description provided for @updateBannerDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get updateBannerDismiss;
+
+  /// No description provided for @updateBannerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available'**
+  String get updateBannerMessage;
+
+  /// No description provided for @updateCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get updateCheckAgain;
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t check for updates. Please try again later.'**
+  String get updateCheckFailed;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates…'**
+  String get updateChecking;
+
+  /// No description provided for @updateDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'The update was not started.'**
+  String get updateDeclined;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading the update…'**
+  String get updateDownloading;
+
+  /// No description provided for @updateInstalledVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed version'**
+  String get updateInstalledVersion;
+
+  /// No description provided for @updateInstalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing the update…'**
+  String get updateInstalling;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updateNow;
+
+  /// No description provided for @updateReadyToInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'The update is downloaded. Restart to finish.'**
+  String get updateReadyToInstall;
+
+  /// No description provided for @updateRestartToFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart to finish'**
+  String get updateRestartToFinish;
+
+  /// No description provided for @updateScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App updates'**
+  String get updateScreenTitle;
+
+  /// No description provided for @updateStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Update status'**
+  String get updateStatus;
+
+  /// No description provided for @updateUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'In-app updates are only available in the Google Play version of the Android app.'**
+  String get updateUnsupported;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on the latest version.'**
+  String get updateUpToDate;
+
+  /// No description provided for @uploadExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Excel'**
+  String get uploadExcel;
+
+  /// No description provided for @uploadLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Logo'**
+  String get uploadLogo;
+
+  /// No description provided for @urdu.
+  ///
+  /// In en, this message translates to:
+  /// **'اردو'**
+  String get urdu;
+
+  /// No description provided for @version.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get version;
+
+  /// No description provided for @viewMonthlyStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'View monthly statement'**
+  String get viewMonthlyStatement;
+
+  /// No description provided for @whatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsApp;
+
+  /// No description provided for @whatsNewContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get whatsNewContinue;
+
+  /// No description provided for @whatsNewLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get whatsNewLatest;
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s New'**
+  String get whatsNewTitle;
+
+  /// No description provided for @windowAc.
+  ///
+  /// In en, this message translates to:
+  /// **'Window'**
+  String get windowAc;
+
+  /// No description provided for @windowAcLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Window AC'**
+  String get windowAcLabel;
+
+  /// No description provided for @workExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Work Expenses'**
+  String get workExpenses;
+
+  /// No description provided for @yourShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Share'**
+  String get yourShare;
+
+  /// No description provided for @shellCompanyPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Company Payments'**
+  String get shellCompanyPayments;
+
+  /// No description provided for @shellCustomerInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Invoices'**
+  String get shellCustomerInvoices;
+
+  /// No description provided for @shellCustomerInvoicesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get shellCustomerInvoicesTab;
+
+  /// No description provided for @companyPaymentsAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple matching jobs — rejected'**
+  String get companyPaymentsAmbiguous;
+
+  /// No description provided for @companyPaymentsCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get companyPaymentsCompany;
+
+  /// No description provided for @companyPaymentsConfirmReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm company receipts'**
+  String get companyPaymentsConfirmReceipt;
+
+  /// No description provided for @companyPaymentsDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate spreadsheet invoice — rejected'**
+  String get companyPaymentsDuplicate;
+
+  /// No description provided for @companyPaymentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No jobs on this page.'**
+  String get companyPaymentsEmpty;
+
+  /// No description provided for @companyPaymentsFirstPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to first page'**
+  String get companyPaymentsFirstPage;
+
+  /// No description provided for @companyPaymentsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Header row'**
+  String get companyPaymentsHeader;
+
+  /// No description provided for @companyPaymentsLegacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Legacy paid status applies to the technicians currently assigned when first migrated. Older individual payouts cannot be reconstructed. This is not proof of a company receipt.'**
+  String get companyPaymentsLegacy;
+
+  /// No description provided for @companyPaymentsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load company payments.'**
+  String get companyPaymentsLoadError;
+
+  /// No description provided for @companyPaymentsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading company jobs…'**
+  String get companyPaymentsLoading;
+
+  /// No description provided for @companyPaymentsManualReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview this receipt'**
+  String get companyPaymentsManualReceipt;
+
+  /// No description provided for @companyPaymentsMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched — ready to confirm'**
+  String get companyPaymentsMatched;
+
+  /// No description provided for @companyPaymentsNextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Load next 10 jobs'**
+  String get companyPaymentsNextPage;
+
+  /// No description provided for @companyPaymentsNoCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a company before reconciling receipts.'**
+  String get companyPaymentsNoCompanies;
+
+  /// No description provided for @companyPaymentsNoTechnicians.
+  ///
+  /// In en, this message translates to:
+  /// **'No assigned technicians.'**
+  String get companyPaymentsNoTechnicians;
+
+  /// No description provided for @companyPaymentsNotReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Company receipt not confirmed'**
+  String get companyPaymentsNotReceived;
+
+  /// No description provided for @companyPaymentsPageScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt matching uses this company\'s invoice claims across all months and pages. Browsing below is month-scoped. Missing or inconsistent claims cannot be confirmed.'**
+  String get companyPaymentsPageScope;
+
+  /// No description provided for @companyPaymentsPayoutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark each assigned technician paid separately. The job is paid out only when every assigned technician is paid. This does not change lifecycle or company receipt.'**
+  String get companyPaymentsPayoutHelp;
+
+  /// No description provided for @companyPaymentsPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician payouts'**
+  String get companyPaymentsPayouts;
+
+  /// No description provided for @companyPaymentsPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview matches'**
+  String get companyPaymentsPreview;
+
+  /// No description provided for @companyPaymentsPreviewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Select up to 5 matched receipts, then confirm. Duplicate, ambiguous and unfinished rows cannot be selected.'**
+  String get companyPaymentsPreviewHelp;
+
+  /// No description provided for @companyPaymentsReceiptOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Company receipts and technician payouts are separate. Confirming a receipt never pays a technician.'**
+  String get companyPaymentsReceiptOnly;
+
+  /// No description provided for @companyPaymentsReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Company receipt confirmed'**
+  String get companyPaymentsReceived;
+
+  /// No description provided for @companyPaymentsReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Company receipt reference (optional)'**
+  String get companyPaymentsReference;
+
+  /// No description provided for @companyPaymentsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get companyPaymentsRetry;
+
+  /// No description provided for @companyPaymentsSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get companyPaymentsSaving;
+
+  /// No description provided for @companyPaymentsSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheet'**
+  String get companyPaymentsSheet;
+
+  /// No description provided for @companyPaymentsTechPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician paid'**
+  String get companyPaymentsTechPaid;
+
+  /// No description provided for @companyPaymentsTechUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician unpaid'**
+  String get companyPaymentsTechUnpaid;
+
+  /// No description provided for @companyPaymentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Company Payments'**
+  String get companyPaymentsTitle;
+
+  /// No description provided for @companyPaymentsUnfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a completed installation — rejected'**
+  String get companyPaymentsUnfinished;
+
+  /// No description provided for @companyPaymentsUnmatched.
+  ///
+  /// In en, this message translates to:
+  /// **'No live job found through this company\'s invoice claim'**
+  String get companyPaymentsUnmatched;
+
+  /// No description provided for @companyPaymentsUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload received-payment Excel (.xlsx)'**
+  String get companyPaymentsUpload;
+
+  /// No description provided for @companyPaymentsWorkbook.
+  ///
+  /// In en, this message translates to:
+  /// **'Received-payment workbook'**
+  String get companyPaymentsWorkbook;
+
+  /// No description provided for @companyPaymentsWorkbookHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the sheet, header row and invoice column. Only invoice numbers are imported; amounts and payout columns are ignored. Maximum 2,000 non-empty data rows and 5 MB; larger files are rejected, never truncated. Match and confirm 5 reference rows at a time.'**
+  String get companyPaymentsWorkbookHelp;
+
+  /// No description provided for @customerInvoiceBankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank name'**
+  String get customerInvoiceBankName;
+
+  /// No description provided for @customerInvoiceBuyerVatOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer VAT number (optional)'**
+  String get customerInvoiceBuyerVatOptional;
+
+  /// No description provided for @customerInvoiceCountryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Country code (2 letters)'**
+  String get customerInvoiceCountryCode;
+
+  /// No description provided for @customerInvoiceCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invoice'**
+  String get customerInvoiceCreate;
+
+  /// No description provided for @customerInvoiceCustomerArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer name (Arabic)'**
+  String get customerInvoiceCustomerArabic;
+
+  /// No description provided for @customerInvoiceDescriptionArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (Arabic)'**
+  String get customerInvoiceDescriptionArabic;
+
+  /// No description provided for @customerInvoiceEditDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit draft'**
+  String get customerInvoiceEditDraft;
+
+  /// No description provided for @customerInvoiceExtraServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra services'**
+  String get customerInvoiceExtraServices;
+
+  /// No description provided for @customerInvoiceExtraServicesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice customer extras such as brackets, extra pipes, tape and labour. Select an existing job first; company installation payments are not included. Every PDF includes English and Arabic together.'**
+  String get customerInvoiceExtraServicesHint;
+
+  /// No description provided for @customerInvoiceIban.
+  ///
+  /// In en, this message translates to:
+  /// **'IBAN'**
+  String get customerInvoiceIban;
+
+  /// No description provided for @customerInvoiceJobRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an existing job with a customer before adding extra services.'**
+  String get customerInvoiceJobRequired;
+
+  /// No description provided for @customerInvoiceLabour.
+  ///
+  /// In en, this message translates to:
+  /// **'Labour'**
+  String get customerInvoiceLabour;
+
+  /// No description provided for @customerInvoiceSelectJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Select existing job / customer'**
+  String get customerInvoiceSelectJob;
+
+  /// No description provided for @customerInvoiceTermsArabic.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms (Arabic)'**
+  String get customerInvoiceTermsArabic;
+
+  /// No description provided for @customerInvoiceTermsEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms (English)'**
+  String get customerInvoiceTermsEnglish;
+
+  /// No description provided for @customerInvoiceUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get customerInvoiceUnit;
+
+  /// No description provided for @customerInvoicesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Invoices'**
+  String get customerInvoicesTitle;
+
+  /// No description provided for @sharedInstallSplitEvenly.
+  ///
+  /// In en, this message translates to:
+  /// **'Split whole units evenly'**
+  String get sharedInstallSplitEvenly;
+
+  /// No description provided for @sharedInstallWholeUnitsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose each AC type and allocate whole units. An even split leaves any remainder for you to assign by agreement; no fractions or points.'**
+  String get sharedInstallWholeUnitsHint;
+
+  /// No description provided for @companyPaymentsFirstCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to first companies'**
+  String get companyPaymentsFirstCompanies;
+
+  /// No description provided for @companyPaymentsNextCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 10 companies'**
+  String get companyPaymentsNextCompanies;
+
+  /// No description provided for @companyPaymentsRecordedPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded payouts (latest timestamp per technician; not current paid state)'**
+  String get companyPaymentsRecordedPayouts;
+
+  /// No description provided for @companyPaymentsArchivedPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived payout records'**
+  String get companyPaymentsArchivedPayouts;
+
+  /// No description provided for @companyPaymentsNoArchivedPayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'No archived payout records.'**
+  String get companyPaymentsNoArchivedPayouts;
+
+  /// No description provided for @companyPaymentsLoadingPayoutHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading payout history…'**
+  String get companyPaymentsLoadingPayoutHistory;
+
+  /// No description provided for @companyPaymentsLoadMorePayoutHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more payout history'**
+  String get companyPaymentsLoadMorePayoutHistory;
+
+  /// No description provided for @companyPaymentsBatchRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Workbook reference rows'**
+  String get companyPaymentsBatchRows;
+
+  /// No description provided for @companyPaymentsNextBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Match next 5 reference rows'**
+  String get companyPaymentsNextBatch;
+
+  /// No description provided for @companyPaymentsPreviousBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Match previous 5 reference rows'**
+  String get companyPaymentsPreviousBatch;
+
+  /// No description provided for @importPaymentSeparate.
+  ///
+  /// In en, this message translates to:
+  /// **'Job import does not confirm company receipts or technician payouts. Any source payment columns are kept as reference only. Reconcile receipts and record each technician\'s payout in Company Payments.'**
+  String get importPaymentSeparate;
+
+  /// No description provided for @ingestHistoricalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add past installation or maintenance jobs manually with their original date, or upload Excel using its mapped dates.'**
+  String get ingestHistoricalHint;
+
+  /// No description provided for @ingestHistoricalMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical'**
+  String get ingestHistoricalMode;
+
+  /// No description provided for @ingestTodayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter today\'s installation or maintenance job, or upload the company\'s Excel.'**
+  String get ingestTodayHint;
+
+  /// No description provided for @ingestTodayMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get ingestTodayMode;
+
+  /// No description provided for @whatsNewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Release history'**
+  String get whatsNewHistory;
+
+  /// No description provided for @whatsNewLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open release notes. Try again from Settings.'**
+  String get whatsNewLoadFailed;
 }
 
 class _AppLocalizationsDelegate

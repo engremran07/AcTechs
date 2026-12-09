@@ -25,6 +25,12 @@ analyzer:
     - scripts/**
     - '**/*.g.dart'
     - '**/*.freezed.dart'
+    # gen-l10n output; Flutter 3.50 still emits the deprecated
+    # flutter_localizations delegates and the file cannot be hand-edited.
+    - lib/l10n/app_localizations*.dart
+    - build/**
+    - android/**
+    - web/**
 
 linter:
   # The lint rules applied to this project can be customized in the

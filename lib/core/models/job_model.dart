@@ -1,48 +1,17 @@
 // ignore_for_file: invalid_annotation_target
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import 'model_json.dart';
 
 part 'job_model.freezed.dart';
 part 'job_model.g.dart';
 
-enum JobStatus {
-  @JsonValue('pending')
-  pending,
-  @JsonValue('approved')
-  approved,
-  @JsonValue('rejected')
-  rejected,
-}
+enum JobStatus { open, completed, partial, postponed, cancelled }
 
-enum JobSettlementStatus {
-  @JsonValue('unpaid')
-  unpaid,
-  @JsonValue('awaiting_technician')
-  awaitingTechnician,
-  @JsonValue('correction_required')
-  correctionRequired,
-  @JsonValue('confirmed')
-  confirmed,
-  @JsonValue('disputed_final')
-  disputedFinal,
-}
+enum JobPaymentStatus { unpaid, paid }
 
-extension JobSettlementStatusX on JobSettlementStatus {
-  String get firestoreValue {
-    switch (this) {
-      case JobSettlementStatus.unpaid:
-        return 'unpaid';
-      case JobSettlementStatus.awaitingTechnician:
-        return 'awaiting_technician';
-      case JobSettlementStatus.correctionRequired:
-        return 'correction_required';
-      case JobSettlementStatus.confirmed:
-        return 'confirmed';
-      case JobSettlementStatus.disputedFinal:
-        return 'disputed_final';
-    }
-  }
-}
+enum JobType { installation, maintenance }
 
 /// Represents one AC service line item on an invoice.
 @freezed
@@ -69,90 +38,115 @@ abstract class InvoiceCharges with _$InvoiceCharges {
       _$InvoiceChargesFromJson(json);
 }
 
+/// One site visit on a job (install, maintenance, or follow-up).
+@freezed
+abstract class JobVisit with _$JobVisit {
+  const factory JobVisit({
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson) DateTime? at,
+    @Default('') String technicianId,
+    @Default('') String technicianName,
+
+    /// 'install' | 'maintenance' | 'followup'.
+    @Default('install') String kind,
+    @Default(0) int unitsDone,
+    @Default('') String note,
+  }) = _JobVisit;
+
+  factory JobVisit.fromJson(Map<String, dynamic> json) =>
+      _$JobVisitFromJson(json);
+}
+
+/// Audit entry written whenever a job is reassigned to another technician.
+@freezed
+abstract class TechnicianAssignmentEntry with _$TechnicianAssignmentEntry {
+  const factory TechnicianAssignmentEntry({
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson) DateTime? at,
+    @Default('') String fromTechnicianId,
+    @Default('') String fromTechnicianName,
+    @Default('') String toTechnicianId,
+    @Default('') String toTechnicianName,
+  }) = _TechnicianAssignmentEntry;
+
+  factory TechnicianAssignmentEntry.fromJson(Map<String, dynamic> json) =>
+      _$TechnicianAssignmentEntryFromJson(json);
+}
+
+/// A technician's portion of a job when several technicians split the work.
+@freezed
+abstract class TechnicianShare with _$TechnicianShare {
+  @JsonSerializable(explicitToJson: true)
+  const factory TechnicianShare({
+    @Default('') String technicianId,
+    @Default('') String technicianName,
+    @Default('') String technicianPhone,
+    @Default(<AcUnit>[]) List<AcUnit> units,
+    @Default(0) int bracketCount,
+  }) = _TechnicianShare;
+
+  factory TechnicianShare.fromJson(Map<String, dynamic> json) =>
+      _$TechnicianShareFromJson(json);
+}
+
+/// An invoice job owned by the signed-in owner. Technician name/phone are
+/// snapshots taken at assignment time.
 @freezed
 abstract class JobModel with _$JobModel {
   @JsonSerializable(explicitToJson: true)
   const factory JobModel({
     @Default('') String id,
-    required String techId,
-    required String techName,
     @Default('') String companyId,
     @Default('') String companyName,
     required String invoiceNumber,
     required String clientName,
     @Default('') String clientContact,
+    @Default('') String customerCity,
+    @Default('') String customerArea,
+    @JsonKey(unknownEnumValue: JobType.installation)
+    @Default(JobType.installation)
+    JobType jobType,
     @Default(<AcUnit>[]) List<AcUnit> acUnits,
-    @Default(JobStatus.pending) JobStatus status,
+    InvoiceCharges? charges,
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)
+    DateTime? date,
+    @Default('') String technicianId,
+    @Default('') String technicianName,
+    @Default('') String technicianPhone,
+    @JsonKey(unknownEnumValue: JobStatus.open)
+    @Default(JobStatus.open)
+    JobStatus status,
+    @JsonKey(unknownEnumValue: JobPaymentStatus.unpaid)
+    @Default(JobPaymentStatus.unpaid)
+    JobPaymentStatus paymentStatus,
+
+    /// Absent on legacy documents: the old aggregate applies to the then
+    /// assigned technicians. Materialized before any assignment change.
+    @Default(<String, dynamic>{}) Map<String, dynamic> technicianPayouts,
+    @Default(<String, dynamic>{}) Map<String, dynamic> activeTechnicianPayouts,
+    @Default(false) bool payoutsVersioned,
+    @Default(<String>[]) List<String> paidTechnicianIds,
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)
+    DateTime? companyReceivedAt,
+    @Default('') String companyReceiptReference,
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)
+    DateTime? paidAt,
+    @Default(0) int unitsPending,
+    @Default('') String pendingReason,
+    @Default(<JobVisit>[]) List<JobVisit> visits,
+    @Default(<TechnicianAssignmentEntry>[])
+    List<TechnicianAssignmentEntry> assignmentLog,
+    @Default(<TechnicianShare>[]) List<TechnicianShare> technicianShares,
     @Default(0.0) double expenses,
     @Default('') String expenseNote,
-    @Default('') String adminNote,
-    @Default(JobSettlementStatus.unpaid) JobSettlementStatus settlementStatus,
-    @Default('') String settlementBatchId,
-    @Default(0) int settlementRound,
-    @Default(0.0) double settlementAmount,
-    @Default('') String settlementPaymentMethod,
-    @Default('') String settlementAdminNote,
-    @Default('') String settlementTechnicianComment,
-    @Default('') String settlementRequestedBy,
+    @Default('') String note,
+    @Default('') String sourceDailyInvoiceId,
     @Default(<String, dynamic>{}) Map<String, dynamic> importMeta,
-    String? approvedBy,
-    @Default(false) bool isSharedInstall,
-    @Default('') String sharedInstallGroupKey,
-    @Default(0) int sharedInvoiceTotalUnits,
-    @Default(0) int sharedContributionUnits,
-    @Default(0) int sharedInvoiceSplitUnits,
-    @Default(0) int sharedInvoiceWindowUnits,
-    @Default(0) int sharedInvoiceFreestandingUnits,
-    @Default(0) int sharedInvoiceUninstallSplitUnits,
-    @Default(0) int sharedInvoiceUninstallWindowUnits,
-    @Default(0) int sharedInvoiceUninstallFreestandingUnits,
-    @Default(0) int sharedInvoiceBracketCount,
-    @Default(0) int sharedDeliveryTeamCount,
-    @Default(0.0) double sharedInvoiceDeliveryAmount,
-
-    // Tech's personal installation share (how many of the invoice ACs they personally installed).
-    @Default(0) int techSplitShare,
-    @Default(0) int techWindowShare,
-    @Default(0) int techFreestandingShare,
-    @Default(0) int techUninstallSplitShare,
-    @Default(0) int techUninstallWindowShare,
-    @Default(0) int techUninstallFreestandingShare,
-    @Default(0) int techBracketShare,
-
-    /// Additional invoice charges (bracket, delivery).
-    InvoiceCharges? charges,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? date,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? submittedAt,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? reviewedAt,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? settlementRequestedAt,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? settlementRespondedAt,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? settlementPaidAt,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? settlementCorrectedAt,
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)
+    DateTime? createdAt,
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)
+    DateTime? updatedAt,
     @JsonKey(defaultValue: false) @Default(false) bool isDeleted,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)
     DateTime? deletedAt,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? editRequestedAt,
-    String? adminEditedBy,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? adminEditedAt,
-    // Job transfer audit trail (admin-only operation)
-    @Default('') String transferredFromTechId,
-    @Default('') String transferredFromTechName,
-    @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)
-    DateTime? transferredAt,
-    @Default('') String transferredByAdminId,
-    // Tech-initiated transfer request fields
-    @Default('') String transferStatus,
-    @Default('') String transferTargetTechId,
-    @Default('') String transferTargetTechName,
   }) = _JobModel;
 
   factory JobModel.fromJson(Map<String, dynamic> json) =>
@@ -160,40 +154,91 @@ abstract class JobModel with _$JobModel {
 
   factory JobModel.fromFirestore(DocumentSnapshot doc) {
     final data = doc.data() as Map<String, dynamic>? ?? {};
-    return JobModel.fromJson({'id': doc.id, ...data});
+    return JobModel.fromJson({
+      ...withStringDefaults(data, const ['invoiceNumber', 'clientName']),
+      'id': doc.id,
+    });
   }
 }
 
-DateTime? _timestampFromJson(dynamic value) {
-  if (value is Timestamp) return value.toDate();
-  if (value is String) return DateTime.tryParse(value);
-  return null;
-}
-
-dynamic _timestampToJson(DateTime? date) {
-  if (date == null) return null;
-  return Timestamp.fromDate(date);
-}
-
 extension JobModelX on JobModel {
-  bool get isPending => status == JobStatus.pending;
-  bool get isApproved => status == JobStatus.approved;
-  bool get isRejected => status == JobStatus.rejected;
+  bool get isOpen => status == JobStatus.open;
+  bool get isCompleted => status == JobStatus.completed;
+  bool get isPartial => status == JobStatus.partial;
+  bool get isPostponed => status == JobStatus.postponed;
+  bool get isCancelled => status == JobStatus.cancelled;
 
-  bool get isUnpaid => settlementStatus == JobSettlementStatus.unpaid;
-  bool get isSettlementAwaitingTechnician =>
-      settlementStatus == JobSettlementStatus.awaitingTechnician;
-  bool get isSettlementCorrectionRequired =>
-      settlementStatus == JobSettlementStatus.correctionRequired;
-  bool get isSettlementConfirmed =>
-      settlementStatus == JobSettlementStatus.confirmed;
-  bool get isSettlementDisputedFinal =>
-      settlementStatus == JobSettlementStatus.disputedFinal;
-  bool get isSettlementLocked =>
-      isSettlementConfirmed || isSettlementDisputedFinal;
+  bool get isPaid => paymentStatus == JobPaymentStatus.paid;
 
-  /// True when a tech-initiated transfer request is pending admin review.
-  bool get isTransferPending => transferStatus == 'transfer_pending';
+  /// Shares define the assignment when present; the lead is not an extra share.
+  Set<String> get assignedTechnicianIds => technicianShares.isNotEmpty
+      ? technicianShares
+            .map((s) => s.technicianId)
+            .where((id) => id.isNotEmpty)
+            .toSet()
+      : {if (technicianId.isNotEmpty) technicianId};
+
+  bool technicianIsPaid(String id) => payoutsVersioned
+      ? paidTechnicianIds.contains(id)
+      : isPaid && assignedTechnicianIds.contains(id);
+
+  DateTime? technicianPaidAt(String id) => payoutsVersioned
+      ? timestampFromJson(activeTechnicianPayouts[id] ?? technicianPayouts[id])
+      : technicianIsPaid(id)
+      ? paidAt
+      : null;
+
+  /// Current-assignee timestamps stay bounded; legacy history remains intact.
+  Map<String, dynamic> materializedActivePayouts(DateTime now) {
+    final active = <String, dynamic>{};
+    final legacy = technicianPayouts;
+    for (final id in assignedTechnicianIds) {
+      final timestamp =
+          activeTechnicianPayouts[id] ??
+          legacy[id] ??
+          (isPaid ? paidAt ?? updatedAt ?? createdAt : null);
+      if (timestamp != null) active[id] = timestamp;
+    }
+    return active;
+  }
+
+  bool get hasTechnician =>
+      technicianId.isNotEmpty || technicianName.trim().isNotEmpty;
+
+  int get totalUnits => acUnits.fold(0, (total, unit) => total + unit.quantity);
+
+  /// Units per AC type (types repeated across lines are summed).
+  Map<String, int> get unitsByType => _sumUnits(acUnits);
+
+  int unitsForType(String type) => unitsByType[type] ?? 0;
+
+  /// True when the per-technician shares add up, per AC type, to the units on
+  /// the invoice. Jobs without shares always match.
+  bool get sharesMatchUnits {
+    if (technicianShares.isEmpty) return true;
+    final shared = _sumUnits(technicianShares.expand((share) => share.units));
+    final expected = unitsByType;
+    final types = {...shared.keys, ...expected.keys};
+    return types.every((type) => (shared[type] ?? 0) == (expected[type] ?? 0));
+  }
+
+  /// Total of all additional charges on this invoice.
+  double get totalCharges {
+    final c = charges;
+    if (c == null) return 0;
+    return (c.acBracket ? c.bracketAmount : 0) +
+        (c.deliveryCharge ? c.deliveryAmount : 0);
+  }
+
+  int get effectiveBracketCount {
+    final currentCharges = charges;
+    if (currentCharges == null) return 0;
+    if (currentCharges.bracketCount > 0) return currentCharges.bracketCount;
+    if (currentCharges.acBracket || currentCharges.bracketAmount > 0) {
+      return 1;
+    }
+    return 0;
+  }
 
   bool get hasInvoiceConflict => importMeta['invoiceConflict'] == true;
 
@@ -207,77 +252,17 @@ extension JobModelX on JobModel {
         .toList(growable: false);
   }
 
-  int get effectiveBracketCount {
-    if (isSharedInstall && sharedInvoiceBracketCount > 0) {
-      return techBracketShare > 0
-          ? techBracketShare
-          : sharedInvoiceBracketCount;
-    }
-
-    final currentCharges = charges;
-    if (currentCharges == null) return 0;
-    if (currentCharges.bracketCount > 0) return currentCharges.bracketCount;
-    if (currentCharges.acBracket || currentCharges.bracketAmount > 0) {
-      return 1;
-    }
-    return 0;
-  }
-
-  bool canTechnicianEdit({
-    required bool approvalRequired,
-    required bool sharedApprovalRequired,
-  }) {
-    if (isSettlementLocked || isSettlementAwaitingTechnician) {
-      return false;
-    }
-    if (isPending || isRejected) {
-      return true;
-    }
-    if (!isApproved) {
-      return false;
-    }
-    final requiresApproval = isSharedInstall
-        ? sharedApprovalRequired
-        : approvalRequired;
-    // Approved + approval OFF → editable for both solo and shared install jobs.
-    // For shared installs the repository applies aggregate delta logic;
-    // Firestore rules allow it via technicianCanEditApprovedJob() when
-    // !sharedJobApprovalRequired(). Team-size changes (sharedDeliveryTeamCount)
-    // remain immutable in the aggregate \u2014 only admin can fix a wrong team size
-    // by deleting the job and letting the tech re-submit.
-    return !requiresApproval && isUnpaid;
-  }
-
-  int get totalUnits => acUnits.fold(0, (s, unit) => s + unit.quantity);
-
-  int unitsForType(String type) {
-    return acUnits
-        .where((unit) => unit.type == type)
-        .fold(0, (total, unit) => total + unit.quantity);
-  }
-
-  int get sharedInstallUnitsTotal => sharedInvoiceTotalUnits > 0
-      ? sharedInvoiceTotalUnits
-      : unitsForType('Split AC') +
-            unitsForType('Window AC') +
-            unitsForType('Freestanding AC') +
-            unitsForType('Uninstallation Split') +
-            unitsForType('Uninstallation Window') +
-            unitsForType('Uninstallation Freestanding');
-
-  /// Total of all additional charges on this invoice.
-  double get totalCharges {
-    final c = charges;
-    if (c == null) return 0;
-    return (c.acBracket ? c.bracketAmount : 0) +
-        (c.deliveryCharge ? c.deliveryAmount : 0);
-  }
-
   Map<String, dynamic> toFirestore() {
     final json = toJson();
     json.remove('id');
-    json.remove('isDeleted');
-    json.remove('deletedAt');
     return json;
   }
+}
+
+Map<String, int> _sumUnits(Iterable<AcUnit> units) {
+  final totals = <String, int>{};
+  for (final unit in units) {
+    totals[unit.type] = (totals[unit.type] ?? 0) + unit.quantity;
+  }
+  return totals;
 }

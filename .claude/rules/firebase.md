@@ -1,86 +1,43 @@
 ---
-description: Firebase and data-layer rules for AC Techs.
+description: Firebase data-layer, Firestore rules, and Spark budget rules for AC Techs (solo model).
 paths:
-	- lib/features/*/data/**
+  - lib/features/*/data/**
+  - lib/core/data/**
+  - firestore.rules
+  - firestore.indexes.json
 ---
 
 # Firebase & Data Layer Rules — AC Techs
 
-- All Firestore operations go through repository classes
-- Use Firestore snapshots (streams) for real-time data, not one-time get()
-- Wrap all Firebase calls in try/catch, convert to AppException
-- Never expose FirebaseException messages to users
-- Denormalize frequently-queried fields (e.g., techName in job docs)
-- Use compound indexes for multi-field queries
-- Collection paths are constants in `AppConstants`
-- All write operations validate data before sending to Firestore
-- Offline: Firestore persistence handles caching automatically
-- Free tier awareness: minimize reads, use pagination for large lists
-- Destructive operations (delete/flush) must be admin-only and triggered from repository methods
-- Firestore rules changes must pass `npm run lint:firestore-rules` and `npm test` in `scripts/` before deploy
-- Treat Firestore rules compile warnings as release blockers; remove unused functions and reserved-name patterns immediately
-- Expression-limit evaluator messages in emulator logs are considered failures and require a rules micro-pass before release
+Canonical contract: [SOLO_CONTRACT.md](../../docs/governance/SOLO_CONTRACT.md) sections 1 and 3. Quotas: [FIREBASE_SPARK_SAAS_LIMITS.md](../../docs/governance/FIREBASE_SPARK_SAAS_LIMITS.md). Pattern examples: the `firestore-patterns` skill.
 
-## Domain Collection Boundaries
+## Data layout
 
-Three completely separate Firestore collection groups — NEVER query across domains:
+- Everything lives under `users/{uid}/…`: `settings`, `technicians`, `companies`, `jobs`, `technician_payout_history`, `invoice_claims`, `daily_invoices`, `ac_installs`, `expenses`, `earnings`.
+- Reach collections only through `OwnerPaths` (from `ownerPathsProvider`) and `AppConstants.*` names. No top-level business collections, no cross-user queries.
+- Repositories wrap Firestore calls and rethrow as `AppException` subclasses. Validate data before writing.
+- Archive with `isDeleted` + `deletedAt` and filter in Dart (no composite index for the flag). Hard delete exists only in the resumable account-wipe path.
+- New model field: update the collection's key allow-list and validators in `firestore.rules`, add `@Default` so older docs still parse, and cover it in emulator tests.
 
-| Collection | Owned By | Repository |
-| --- | --- | --- |
-| `jobs/` | JobModel | JobRepository |
-| `expenses/` | ExpenseModel | ExpenseRepository |
-| `earnings/` | EarningModel | EarningRepository |
-| `ac_installs/` | AcInstallModel | AcInstallRepository |
-| `shared_install_aggregates/` | SharedInstallAggregate | (inside JobRepository) |
+## Spark budget
 
-- When adding a new field to `ExpenseModel`/`EarningModel`, update `validExpenseCreatePayload()` / `validEarningCreatePayload()` in `firestore.rules` — NOT `validJobCreatePayload()`
-- For single-day expense/earning queries, ALWAYS derive from the existing monthly stream in Dart — do NOT open a day-scoped Firestore listener (would count as an extra free-tier listener)
+Target per active user per day: **≤ 40 reads and ≤ 15 writes**. The project-wide quota is 50k reads / 20k writes / 20k deletes, so one runaway client hurts everyone.
 
-## AC Installs — Auto-Approved Edit & Soft-Archive Exception
+- Every query has `limit()` (`AppConstants.maxListQueryLimit` max); no whole-collection reads; paginate with `startAfterDocument`.
+- Roster and companies: one-shot `get()` served cache-first. At most one bounded listener for today's jobs; monthly figures come from bounded queries.
+- **No per-day listeners.** Day views derive in Dart from the monthly stream.
+- Batches ≤ `AppConstants.maxBatchOperations` (400). Reports and reconciliations are `FutureProvider`s, not streams.
+- Review any new stream for read cost before merging.
 
-When `inOutApprovalRequired == false` in `ApprovalConfigModel`, AC install entries are auto-approved on creation (`EarningApprovalStatus.approved`). Two special tech-side paths exist only in this mode:
+## Rules (owner subtree)
 
-- **Auto-Approved Edit Path**: Techs can edit their own auto-approved AC install entries when approval is disabled. If approval is later re-enabled, previously auto-approved entries become locked (same as any approved record).
-- **Soft-Archive Exception**: Techs can archive their own auto-approved AC install entries when approval is disabled. Archiving sets `isDeleted: true` + `deletedAt: timestamp` — never calls `doc.delete()`.
+- Access only when `request.auth.uid == uid`; writes additionally require `request.auth.token.email_verified == true`.
+- Every collection has a key allow-list (unknown keys denied), type/size validators, finite bounded numbers, and immutable `createdAt`.
+- **No `get()` or `exists()`.** Ownership is structural. Never write `let d = cond ? get(...) : null` (see the ternary-get guard in [regression-prevention](regression-prevention.md)).
+- One `allow` rule per verb per `match`. Default deny elsewhere.
+- Rules changes must pass `npm run lint:firestore-rules` and `npm test` in `scripts/` with positive and negative cases (anonymous, wrong UID, unverified email, forged owner, oversize, wrong type). Compile warnings and expression-limit messages are release blockers.
+- Never deploy rules or indexes without explicit instruction (D-004). When authorized, deploy them before any build that depends on them.
 
-```dart
-// ❌ FORBIDDEN — editing or archiving approved entries when approval is enabled
-if (entry.status == EarningApprovalStatus.approved && approvalConfig.inOutApprovalRequired) {
-  // blocked — cannot edit approved entries under approval mode
-}
+## Indexes
 
-// ✓ CORRECT — auto-approved entries are editable/archivable when approval is disabled
-final isAutoApproved = !approvalConfig.inOutApprovalRequired &&
-    entry.status == EarningApprovalStatus.approved;
-```
-
-These paths are NOT available for job records (`JobModel`) — job approval is a separate system.
-
-## Free-Tier Budget Rules (50K reads / 20K writes / 20K deletes per day)
-
-### Query Quotas — mandatory on all collection queries
-- NEVER open a `StreamProvider` on a collection without a `techId` or date filter — unbounded streams exhaust the read quota
-- Settlement candidates: `FutureProvider` only (not stream) — one-time fetch on demand
-- Admin analytics screens: `FutureProvider` only (not stream)
-- For single-day sub-views: ALWAYS derive from the monthly stream in Dart (see state-management.md) — do NOT open a day-scoped listener
-
-### Budget projection (5 techs + 1 admin, normal usage)
-- Each `StreamProvider` on a 200-doc collection = ~200 reads per document change
-- 10 changes/day × 200 docs = 2 000 reads from one stream alone
-- Normal usage ≈ 300–500 reads/day — well within limits
-- v1.4.0 removed 6 dead single-day repository methods (`todaysJobs()`, `todaysExpenses()`, `todaysWorkExpenses()`, `todaysHomeExpenses()`, `todaysEarnings()`, `watchTodaysInstalls()`); derived providers now reuse monthly listeners, saving up to 6 concurrent listeners per tech session
-- Alert threshold: investigate any new stream that could push daily reads above 10 000
-
-### Prohibited Patterns
-```dart
-// ❌ Unbounded stream on full jobs collection
-FirebaseFirestore.instance.collection('jobs').snapshots();
-
-// ❌ isDeleted Firestore filter — creates composite index per collection
-_ref.where('isDeleted', isEqualTo: false).snapshots();
-// ✓ Filter in Dart instead (see firestore-patterns/SKILL.md Archive Pattern)
-
-// ❌ New listener for single-day view
-Stream earningsForDay(DateTime day) => _ref.where('date', ...).snapshots(); // extra listener!
-// ✓ Derive from monthlyEarningsProvider in Dart (no new listener)
-```
+Keep `firestore.indexes.json` minimal: `date`, `technicianId + date`, `companyId + date`, `invoiceNumber`, month ranges. Add an index only for a query that ships, and prune unused composites.

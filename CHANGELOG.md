@@ -1,10 +1,145 @@
 # CHANGELOG
 
+## 2.11.3+138
+
+- Kept the Profile release-history entry and display-name-only drawer header
+  while carrying the candidate forward.
+- Made phone-width floating navigation more compact without reducing
+  destination touch targets, and restored its visibility after returning from a
+  pushed screen.
+- Redirected statement routes with missing or invalid arguments to the
+  summary instead of silently inventing the current month.
+- This is a new release candidate. It has not been built or installed.
+
+## 2.11.2+137 — superseded, not built
+
+- Added direct access to the expanded release history from Profile.
+- Simplified the side-menu account header to show the display name only; email
+  remains available on the Profile screen.
+- This candidate was superseded before a build or installation.
+
+## 2.11.1+136
+
+- Reorganized navigation around Today, Jobs, Ingest, Money and Customer
+  Invoices, with secondary destinations in the standard side menu.
+- Added job-linked customer invoicing with English and Arabic together, VAT or
+  non-VAT extra services, and configurable invoice headers and footers.
+- Consolidated company receipt reconciliation and individual technician
+  payouts in Company Payments, supporting Excel and manual matching.
+- Preserved payout history across technician reassignment using owner-scoped,
+  paginated history records.
+- Connected once-per-build What's New to the shell, with localized
+  English/Urdu/Arabic highlights and expandable release history.
+- Integrated launch-time Play update checks, including sideload eligibility,
+  retry/restart actions and interrupted immediate-update recovery.
+- Centralized today's and historical installation/maintenance ingestion,
+  improved whole-unit shared allocation across supported AC types, and added
+  technician call and WhatsApp actions.
+- Verification on 2026-12-09: the pre-release baseline passed 1,136 Flutter
+  tests, analyzer, formatting, 85.25% coverage, Firestore lint and 1,040
+  emulator cases, offline runtime, and the strict 40/40 feature matrix. The
+  version/What's New edit then passed 12 focused tests, strict analyzer,
+  formatting (383 files, 0 changed), and edited-file Problems checks.
+  Firestore rules/indexes were deployed before the release build; split-ABI
+  APKs were built and the arm64 APK was copied to and installed on the test
+  phone as version 2.11.1 (versionCode 2136). The signed AAB, Play Console
+  upload, and Hosting release remain outstanding.
+
+## 2.11.0+135
+
+- Unified manual and Excel job ingestion; installation supports solo/shared
+  allocation, while maintenance calls need no installation units.
+- Separated Today's Jobs with direct lifecycle actions from paginated,
+  status-filtered All Jobs history.
+- Removed company invoice prefixes and duplicate manual-intake forms. The
+  company sheet has no Save/Cancel buttons: keyboard Done or dismissing the
+  sheet saves valid input, and an untouched new form is discarded.
+- Intake, claim and job now save atomically; customer geography and
+  Duct/Cassette Excel columns are preserved, with complete import write estimates.
+
+## 2.10.0+134
+
+Global wave: worldwide phones, interconnected intake, Play-compliance pages.
+
+- New: Global phone support — a searchable world dial-code picker on every
+  phone field (defaults to Pakistan); Pakistan and Saudi numbers keep strict
+  validation, all other countries use E.164 length rules.
+- New: Manual daily-intake entry with the customer block (name, phone, city,
+  area) and a per-type AC-unit breakdown; saving the entry creates the job in
+  the same flow with solo or shared technician allotment chosen at intake.
+- New: Shared-install toggle in Submit Job and an edit-shares sheet on job
+  details; shares stay editable any time (up to 10 technicians).
+- New: Duct and Cassette AC types (installs and uninstalls) across jobs,
+  intake, install logs, Excel export and category translations.
+- New: WhatsApp opens the system chooser so WhatsApp Business users can pick
+  their app; phone-field labels follow the selected country.
+- New: Business branding logo upload (intelligent resize to base64 ≤ 200k
+  chars) shown on invoices.
+- New: Legal and compliance pages — About (A3onisLabs), privacy policy and
+  account-deletion info — reachable from Settings, for Play listing.
+- New: AC installations screen shows a derived per-type summary from the
+  period's completed jobs next to the manual share log.
+- Change: What's New shows once per installed build (not just once per
+  version) with an icon-led, localized changelog.
+- Change: Settings shows the account name and email from the signed-in user
+  when the profile document has none; company registration no longer requires
+  invoice prefixes or period days.
+- Removed: The Customers feature (screen, model, repository, collection,
+  routes, rules and indexes) — sales documents carry inline customer fields,
+  prefilled from daily intake. Removed 537 orphaned legacy localization keys.
+
+## 2.9.0+133
+
+Solo-model pivot (decision D-008). All production code rewritten for the solo
+model; built as a release candidate pending owner sign-off for Play delivery.
+
+- Change: Every user registers with email and password and owns a private
+  account. Workspaces, roles (admin, supervisor, technician accounts,
+  superadmin), approvals, transfer requests, and the settlement handshake are
+  removed.
+- New: Technician roster profiles (name plus Pakistan or Saudi Arabia phones)
+  with a central searchable picker, call and WhatsApp shortcuts, and
+  duplicate-phone warnings.
+- New: Reassign a job's technician at any time, including after completion,
+  with an append-only assignment history.
+- New: Job lifecycle (open, completed, partial, postponed, cancelled), remaining
+  units, follow-up visits, owner-entered multi-technician shares with a
+  checksum, and manual payment marking per job or per month.
+- New: Single five-tab shell (Today, Jobs, Invoices, Money, More) with a
+  floating auto-hiding navigation bar and a shared bottom-clearance contract
+  for lists, forms, and FABs. The zoom drawer and role shells are removed.
+- Security: All data moves under `users/{uid}/…` with owner-only Firestore
+  rules, verified-email write gate, key allow-lists, and emulator isolation
+  tests. Legacy shared collections are deleted.
+- New: Email verification, password reset, first-run onboarding, and in-app
+  account deletion as a resumable batched wipe.
+- Change: Spark budget of at most 40 reads and 15 writes per active user per
+  day; bounded and paginated queries replace the 150/500 record caps.
+- New: Play In-App Updates and a signed App Bundle for Play delivery.
+- Change: The admin image library (Google Drive) is removed (D-005 superseded).
+- Docs: README, MASTER_BLUEPRINT, plan, regression registry (keep / retire /
+  replaced-by plus solo guards), testing strategy, feature matrix, Play
+  metadata, privacy policy, and About page rewritten for the solo model.
+- Cutover: The production database and all legacy Auth users are flushed at the
+  scheduled cutover only, with no data migration; this has not run.
+
+## 2.8.5+132
+
+- Fix: Centralized the three-line drawer trigger and removed shell drawer/back-arrow overlap.
+- Fix: Role badges now distinguish technicians, supervisors, and admins from live profile data.
+- Fix: Duplicate invoice checks no longer perform unauthorized company-wide reads.
+- New: Supervisors can submit jobs for registered technicians or name-only outsider technicians within their company scope.
+
+## 2.8.4+131
+
+- Fix: Job invoice edits now retire the previous invoice claim with a zero active count instead of deleting it, allowing technician edits under Firestore rules.
+- Fix: Prevented `PERMISSION_DENIED` and generic save failures when changing an invoice number and saving the job.
+
 ## 2.8.3+130
 
 - Unified company daily Excel intake into Daily Invoice Dispatch with six AC unit quantity columns.
 - Added registered, external name-only, and mixed shared-install technician support with live job reconciliation.
-- Removed the legacy Device Intake importer, collection rules, index, screens, and operational navigation.
+- Removed the former Device Intake importer, collection rules, index, screens, and operational navigation.
 - Added `docs/daily_invoice_upload_sample.xlsx` for daily invoice uploads.
 
 ## 2.8.1+128

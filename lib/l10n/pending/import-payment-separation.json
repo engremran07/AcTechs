@@ -1,0 +1,11 @@
+{
+  "en": {
+    "importPaymentSeparate": "Job import does not confirm company receipts or technician payouts. Any source payment columns are kept as reference only. Reconcile receipts and record each technician's payout in Company Payments."
+  },
+  "ur": {
+    "importPaymentSeparate": "جاب درآمد کرنے سے کمپنی کی وصولی یا ٹیکنیشن کی ادائیگی کی تصدیق نہیں ہوتی۔ فائل کے ادائیگی والے کالم صرف حوالے کے لیے محفوظ رہتے ہیں۔ کمپنی کی ادائیگیوں میں وصولیاں ملائیں اور ہر ٹیکنیشن کی ادائیگی درج کریں۔"
+  },
+  "ar": {
+    "importPaymentSeparate": "استيراد الأعمال لا يؤكد التحصيل من الشركة أو دفع مستحقات الفنيين. تُحفظ أعمدة الدفع في المصدر كمرجع فقط. طابق التحصيلات وسجّل دفع مستحقات كل فني في مدفوعات الشركة."
+  }
+}

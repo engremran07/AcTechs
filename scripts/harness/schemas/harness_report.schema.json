@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AC Techs harness report",
+  "description": "Output of node scripts/harness/run.js. generatedAt and every durationMs are volatile and excluded from comparisons.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "scope", "status", "summary", "gates", "facts", "heal", "registry", "volatileKeys"],
+  "properties": {
+    "schemaVersion": {"type": "integer"},
+    "generatedAt": {"type": "string"},
+    "scope": {"type": "string"},
+    "status": {"enum": ["pass", "fail"]},
+    "summary": {
+      "type": "object",
+      "required": ["pass", "fail", "skipped", "failingFindings"],
+      "properties": {
+        "pass": {"type": "integer"},
+        "fail": {"type": "integer"},
+        "skipped": {"type": "integer"},
+        "failingFindings": {"type": "integer"}
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "durationMs", "findings"],
+        "properties": {
+          "id": {"type": "string"},
+          "status": {"enum": ["pass", "fail", "skipped"]},
+          "durationMs": {"type": "integer"},
+          "reason": {"type": "string"},
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "severity", "file", "message", "expected", "actual"],
+              "properties": {
+                "id": {"type": "string"},
+                "severity": {"enum": ["fail", "warn"]},
+                "file": {"type": "string"},
+                "message": {"type": "string"},
+                "expected": {"type": "string"},
+                "actual": {"type": "string"},
+                "healable": {"type": "boolean"},
+                "registry": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "facts": {"type": "object"},
+    "heal": {
+      "type": "object",
+      "required": ["applied", "changes"],
+      "properties": {
+        "applied": {"type": "boolean"},
+        "changes": {"type": "array"}
+      }
+    },
+    "registry": {
+      "type": "object",
+      "required": ["linked", "newFindings"],
+      "properties": {
+        "linked": {"type": "integer"},
+        "newFindings": {"type": "array"}
+      }
+    },
+    "volatileKeys": {"type": "array"}
+  }
+}

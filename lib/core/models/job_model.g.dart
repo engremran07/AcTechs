@@ -36,179 +36,210 @@ Map<String, dynamic> _$InvoiceChargesToJson(_InvoiceCharges instance) =>
       'deliveryNote': instance.deliveryNote,
     };
 
+_JobVisit _$JobVisitFromJson(Map<String, dynamic> json) => _JobVisit(
+  at: timestampFromJson(json['at']),
+  technicianId: json['technicianId'] as String? ?? '',
+  technicianName: json['technicianName'] as String? ?? '',
+  kind: json['kind'] as String? ?? 'install',
+  unitsDone: (json['unitsDone'] as num?)?.toInt() ?? 0,
+  note: json['note'] as String? ?? '',
+);
+
+Map<String, dynamic> _$JobVisitToJson(_JobVisit instance) => <String, dynamic>{
+  'at': timestampToJson(instance.at),
+  'technicianId': instance.technicianId,
+  'technicianName': instance.technicianName,
+  'kind': instance.kind,
+  'unitsDone': instance.unitsDone,
+  'note': instance.note,
+};
+
+_TechnicianAssignmentEntry _$TechnicianAssignmentEntryFromJson(
+  Map<String, dynamic> json,
+) => _TechnicianAssignmentEntry(
+  at: timestampFromJson(json['at']),
+  fromTechnicianId: json['fromTechnicianId'] as String? ?? '',
+  fromTechnicianName: json['fromTechnicianName'] as String? ?? '',
+  toTechnicianId: json['toTechnicianId'] as String? ?? '',
+  toTechnicianName: json['toTechnicianName'] as String? ?? '',
+);
+
+Map<String, dynamic> _$TechnicianAssignmentEntryToJson(
+  _TechnicianAssignmentEntry instance,
+) => <String, dynamic>{
+  'at': timestampToJson(instance.at),
+  'fromTechnicianId': instance.fromTechnicianId,
+  'fromTechnicianName': instance.fromTechnicianName,
+  'toTechnicianId': instance.toTechnicianId,
+  'toTechnicianName': instance.toTechnicianName,
+};
+
+_TechnicianShare _$TechnicianShareFromJson(Map<String, dynamic> json) =>
+    _TechnicianShare(
+      technicianId: json['technicianId'] as String? ?? '',
+      technicianName: json['technicianName'] as String? ?? '',
+      technicianPhone: json['technicianPhone'] as String? ?? '',
+      units:
+          (json['units'] as List<dynamic>?)
+              ?.map((e) => AcUnit.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <AcUnit>[],
+      bracketCount: (json['bracketCount'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$TechnicianShareToJson(_TechnicianShare instance) =>
+    <String, dynamic>{
+      'technicianId': instance.technicianId,
+      'technicianName': instance.technicianName,
+      'technicianPhone': instance.technicianPhone,
+      'units': instance.units.map((e) => e.toJson()).toList(),
+      'bracketCount': instance.bracketCount,
+    };
+
 _JobModel _$JobModelFromJson(Map<String, dynamic> json) => _JobModel(
   id: json['id'] as String? ?? '',
-  techId: json['techId'] as String,
-  techName: json['techName'] as String,
   companyId: json['companyId'] as String? ?? '',
   companyName: json['companyName'] as String? ?? '',
   invoiceNumber: json['invoiceNumber'] as String,
   clientName: json['clientName'] as String,
   clientContact: json['clientContact'] as String? ?? '',
+  customerCity: json['customerCity'] as String? ?? '',
+  customerArea: json['customerArea'] as String? ?? '',
+  jobType:
+      $enumDecodeNullable(
+        _$JobTypeEnumMap,
+        json['jobType'],
+        unknownValue: JobType.installation,
+      ) ??
+      JobType.installation,
   acUnits:
       (json['acUnits'] as List<dynamic>?)
           ?.map((e) => AcUnit.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <AcUnit>[],
-  status:
-      $enumDecodeNullable(_$JobStatusEnumMap, json['status']) ??
-      JobStatus.pending,
-  expenses: (json['expenses'] as num?)?.toDouble() ?? 0.0,
-  expenseNote: json['expenseNote'] as String? ?? '',
-  adminNote: json['adminNote'] as String? ?? '',
-  settlementStatus:
-      $enumDecodeNullable(
-        _$JobSettlementStatusEnumMap,
-        json['settlementStatus'],
-      ) ??
-      JobSettlementStatus.unpaid,
-  settlementBatchId: json['settlementBatchId'] as String? ?? '',
-  settlementRound: (json['settlementRound'] as num?)?.toInt() ?? 0,
-  settlementAmount: (json['settlementAmount'] as num?)?.toDouble() ?? 0.0,
-  settlementPaymentMethod: json['settlementPaymentMethod'] as String? ?? '',
-  settlementAdminNote: json['settlementAdminNote'] as String? ?? '',
-  settlementTechnicianComment:
-      json['settlementTechnicianComment'] as String? ?? '',
-  settlementRequestedBy: json['settlementRequestedBy'] as String? ?? '',
-  importMeta:
-      json['importMeta'] as Map<String, dynamic>? ?? const <String, dynamic>{},
-  approvedBy: json['approvedBy'] as String?,
-  isSharedInstall: json['isSharedInstall'] as bool? ?? false,
-  sharedInstallGroupKey: json['sharedInstallGroupKey'] as String? ?? '',
-  sharedInvoiceTotalUnits:
-      (json['sharedInvoiceTotalUnits'] as num?)?.toInt() ?? 0,
-  sharedContributionUnits:
-      (json['sharedContributionUnits'] as num?)?.toInt() ?? 0,
-  sharedInvoiceSplitUnits:
-      (json['sharedInvoiceSplitUnits'] as num?)?.toInt() ?? 0,
-  sharedInvoiceWindowUnits:
-      (json['sharedInvoiceWindowUnits'] as num?)?.toInt() ?? 0,
-  sharedInvoiceFreestandingUnits:
-      (json['sharedInvoiceFreestandingUnits'] as num?)?.toInt() ?? 0,
-  sharedInvoiceUninstallSplitUnits:
-      (json['sharedInvoiceUninstallSplitUnits'] as num?)?.toInt() ?? 0,
-  sharedInvoiceUninstallWindowUnits:
-      (json['sharedInvoiceUninstallWindowUnits'] as num?)?.toInt() ?? 0,
-  sharedInvoiceUninstallFreestandingUnits:
-      (json['sharedInvoiceUninstallFreestandingUnits'] as num?)?.toInt() ?? 0,
-  sharedInvoiceBracketCount:
-      (json['sharedInvoiceBracketCount'] as num?)?.toInt() ?? 0,
-  sharedDeliveryTeamCount:
-      (json['sharedDeliveryTeamCount'] as num?)?.toInt() ?? 0,
-  sharedInvoiceDeliveryAmount:
-      (json['sharedInvoiceDeliveryAmount'] as num?)?.toDouble() ?? 0.0,
-  techSplitShare: (json['techSplitShare'] as num?)?.toInt() ?? 0,
-  techWindowShare: (json['techWindowShare'] as num?)?.toInt() ?? 0,
-  techFreestandingShare: (json['techFreestandingShare'] as num?)?.toInt() ?? 0,
-  techUninstallSplitShare:
-      (json['techUninstallSplitShare'] as num?)?.toInt() ?? 0,
-  techUninstallWindowShare:
-      (json['techUninstallWindowShare'] as num?)?.toInt() ?? 0,
-  techUninstallFreestandingShare:
-      (json['techUninstallFreestandingShare'] as num?)?.toInt() ?? 0,
-  techBracketShare: (json['techBracketShare'] as num?)?.toInt() ?? 0,
   charges: json['charges'] == null
       ? null
       : InvoiceCharges.fromJson(json['charges'] as Map<String, dynamic>),
-  date: _timestampFromJson(json['date']),
-  submittedAt: _timestampFromJson(json['submittedAt']),
-  reviewedAt: _timestampFromJson(json['reviewedAt']),
-  settlementRequestedAt: _timestampFromJson(json['settlementRequestedAt']),
-  settlementRespondedAt: _timestampFromJson(json['settlementRespondedAt']),
-  settlementPaidAt: _timestampFromJson(json['settlementPaidAt']),
-  settlementCorrectedAt: _timestampFromJson(json['settlementCorrectedAt']),
+  date: timestampFromJson(json['date']),
+  technicianId: json['technicianId'] as String? ?? '',
+  technicianName: json['technicianName'] as String? ?? '',
+  technicianPhone: json['technicianPhone'] as String? ?? '',
+  status:
+      $enumDecodeNullable(
+        _$JobStatusEnumMap,
+        json['status'],
+        unknownValue: JobStatus.open,
+      ) ??
+      JobStatus.open,
+  paymentStatus:
+      $enumDecodeNullable(
+        _$JobPaymentStatusEnumMap,
+        json['paymentStatus'],
+        unknownValue: JobPaymentStatus.unpaid,
+      ) ??
+      JobPaymentStatus.unpaid,
+  technicianPayouts:
+      json['technicianPayouts'] as Map<String, dynamic>? ??
+      const <String, dynamic>{},
+  activeTechnicianPayouts:
+      json['activeTechnicianPayouts'] as Map<String, dynamic>? ??
+      const <String, dynamic>{},
+  payoutsVersioned: json['payoutsVersioned'] as bool? ?? false,
+  paidTechnicianIds:
+      (json['paidTechnicianIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+  companyReceivedAt: timestampFromJson(json['companyReceivedAt']),
+  companyReceiptReference: json['companyReceiptReference'] as String? ?? '',
+  paidAt: timestampFromJson(json['paidAt']),
+  unitsPending: (json['unitsPending'] as num?)?.toInt() ?? 0,
+  pendingReason: json['pendingReason'] as String? ?? '',
+  visits:
+      (json['visits'] as List<dynamic>?)
+          ?.map((e) => JobVisit.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <JobVisit>[],
+  assignmentLog:
+      (json['assignmentLog'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                TechnicianAssignmentEntry.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      const <TechnicianAssignmentEntry>[],
+  technicianShares:
+      (json['technicianShares'] as List<dynamic>?)
+          ?.map((e) => TechnicianShare.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <TechnicianShare>[],
+  expenses: (json['expenses'] as num?)?.toDouble() ?? 0.0,
+  expenseNote: json['expenseNote'] as String? ?? '',
+  note: json['note'] as String? ?? '',
+  sourceDailyInvoiceId: json['sourceDailyInvoiceId'] as String? ?? '',
+  importMeta:
+      json['importMeta'] as Map<String, dynamic>? ?? const <String, dynamic>{},
+  createdAt: timestampFromJson(json['createdAt']),
+  updatedAt: timestampFromJson(json['updatedAt']),
   isDeleted: json['isDeleted'] as bool? ?? false,
-  deletedAt: _timestampFromJson(json['deletedAt']),
-  editRequestedAt: _timestampFromJson(json['editRequestedAt']),
-  adminEditedBy: json['adminEditedBy'] as String?,
-  adminEditedAt: _timestampFromJson(json['adminEditedAt']),
-  transferredFromTechId: json['transferredFromTechId'] as String? ?? '',
-  transferredFromTechName: json['transferredFromTechName'] as String? ?? '',
-  transferredAt: _timestampFromJson(json['transferredAt']),
-  transferredByAdminId: json['transferredByAdminId'] as String? ?? '',
-  transferStatus: json['transferStatus'] as String? ?? '',
-  transferTargetTechId: json['transferTargetTechId'] as String? ?? '',
-  transferTargetTechName: json['transferTargetTechName'] as String? ?? '',
+  deletedAt: timestampFromJson(json['deletedAt']),
 );
 
 Map<String, dynamic> _$JobModelToJson(_JobModel instance) => <String, dynamic>{
   'id': instance.id,
-  'techId': instance.techId,
-  'techName': instance.techName,
   'companyId': instance.companyId,
   'companyName': instance.companyName,
   'invoiceNumber': instance.invoiceNumber,
   'clientName': instance.clientName,
   'clientContact': instance.clientContact,
+  'customerCity': instance.customerCity,
+  'customerArea': instance.customerArea,
+  'jobType': _$JobTypeEnumMap[instance.jobType]!,
   'acUnits': instance.acUnits.map((e) => e.toJson()).toList(),
+  'charges': instance.charges?.toJson(),
+  'date': timestampToJson(instance.date),
+  'technicianId': instance.technicianId,
+  'technicianName': instance.technicianName,
+  'technicianPhone': instance.technicianPhone,
   'status': _$JobStatusEnumMap[instance.status]!,
+  'paymentStatus': _$JobPaymentStatusEnumMap[instance.paymentStatus]!,
+  'technicianPayouts': instance.technicianPayouts,
+  'activeTechnicianPayouts': instance.activeTechnicianPayouts,
+  'payoutsVersioned': instance.payoutsVersioned,
+  'paidTechnicianIds': instance.paidTechnicianIds,
+  'companyReceivedAt': timestampToJson(instance.companyReceivedAt),
+  'companyReceiptReference': instance.companyReceiptReference,
+  'paidAt': timestampToJson(instance.paidAt),
+  'unitsPending': instance.unitsPending,
+  'pendingReason': instance.pendingReason,
+  'visits': instance.visits.map((e) => e.toJson()).toList(),
+  'assignmentLog': instance.assignmentLog.map((e) => e.toJson()).toList(),
+  'technicianShares': instance.technicianShares.map((e) => e.toJson()).toList(),
   'expenses': instance.expenses,
   'expenseNote': instance.expenseNote,
-  'adminNote': instance.adminNote,
-  'settlementStatus': _$JobSettlementStatusEnumMap[instance.settlementStatus]!,
-  'settlementBatchId': instance.settlementBatchId,
-  'settlementRound': instance.settlementRound,
-  'settlementAmount': instance.settlementAmount,
-  'settlementPaymentMethod': instance.settlementPaymentMethod,
-  'settlementAdminNote': instance.settlementAdminNote,
-  'settlementTechnicianComment': instance.settlementTechnicianComment,
-  'settlementRequestedBy': instance.settlementRequestedBy,
+  'note': instance.note,
+  'sourceDailyInvoiceId': instance.sourceDailyInvoiceId,
   'importMeta': instance.importMeta,
-  'approvedBy': instance.approvedBy,
-  'isSharedInstall': instance.isSharedInstall,
-  'sharedInstallGroupKey': instance.sharedInstallGroupKey,
-  'sharedInvoiceTotalUnits': instance.sharedInvoiceTotalUnits,
-  'sharedContributionUnits': instance.sharedContributionUnits,
-  'sharedInvoiceSplitUnits': instance.sharedInvoiceSplitUnits,
-  'sharedInvoiceWindowUnits': instance.sharedInvoiceWindowUnits,
-  'sharedInvoiceFreestandingUnits': instance.sharedInvoiceFreestandingUnits,
-  'sharedInvoiceUninstallSplitUnits': instance.sharedInvoiceUninstallSplitUnits,
-  'sharedInvoiceUninstallWindowUnits':
-      instance.sharedInvoiceUninstallWindowUnits,
-  'sharedInvoiceUninstallFreestandingUnits':
-      instance.sharedInvoiceUninstallFreestandingUnits,
-  'sharedInvoiceBracketCount': instance.sharedInvoiceBracketCount,
-  'sharedDeliveryTeamCount': instance.sharedDeliveryTeamCount,
-  'sharedInvoiceDeliveryAmount': instance.sharedInvoiceDeliveryAmount,
-  'techSplitShare': instance.techSplitShare,
-  'techWindowShare': instance.techWindowShare,
-  'techFreestandingShare': instance.techFreestandingShare,
-  'techUninstallSplitShare': instance.techUninstallSplitShare,
-  'techUninstallWindowShare': instance.techUninstallWindowShare,
-  'techUninstallFreestandingShare': instance.techUninstallFreestandingShare,
-  'techBracketShare': instance.techBracketShare,
-  'charges': instance.charges?.toJson(),
-  'date': _timestampToJson(instance.date),
-  'submittedAt': _timestampToJson(instance.submittedAt),
-  'reviewedAt': _timestampToJson(instance.reviewedAt),
-  'settlementRequestedAt': _timestampToJson(instance.settlementRequestedAt),
-  'settlementRespondedAt': _timestampToJson(instance.settlementRespondedAt),
-  'settlementPaidAt': _timestampToJson(instance.settlementPaidAt),
-  'settlementCorrectedAt': _timestampToJson(instance.settlementCorrectedAt),
+  'createdAt': timestampToJson(instance.createdAt),
+  'updatedAt': timestampToJson(instance.updatedAt),
   'isDeleted': instance.isDeleted,
-  'deletedAt': _timestampToJson(instance.deletedAt),
-  'editRequestedAt': _timestampToJson(instance.editRequestedAt),
-  'adminEditedBy': instance.adminEditedBy,
-  'adminEditedAt': _timestampToJson(instance.adminEditedAt),
-  'transferredFromTechId': instance.transferredFromTechId,
-  'transferredFromTechName': instance.transferredFromTechName,
-  'transferredAt': _timestampToJson(instance.transferredAt),
-  'transferredByAdminId': instance.transferredByAdminId,
-  'transferStatus': instance.transferStatus,
-  'transferTargetTechId': instance.transferTargetTechId,
-  'transferTargetTechName': instance.transferTargetTechName,
+  'deletedAt': timestampToJson(instance.deletedAt),
+};
+
+const _$JobTypeEnumMap = {
+  JobType.installation: 'installation',
+  JobType.maintenance: 'maintenance',
 };
 
 const _$JobStatusEnumMap = {
-  JobStatus.pending: 'pending',
-  JobStatus.approved: 'approved',
-  JobStatus.rejected: 'rejected',
+  JobStatus.open: 'open',
+  JobStatus.completed: 'completed',
+  JobStatus.partial: 'partial',
+  JobStatus.postponed: 'postponed',
+  JobStatus.cancelled: 'cancelled',
 };
 
-const _$JobSettlementStatusEnumMap = {
-  JobSettlementStatus.unpaid: 'unpaid',
-  JobSettlementStatus.awaitingTechnician: 'awaiting_technician',
-  JobSettlementStatus.correctionRequired: 'correction_required',
-  JobSettlementStatus.confirmed: 'confirmed',
-  JobSettlementStatus.disputedFinal: 'disputed_final',
+const _$JobPaymentStatusEnumMap = {
+  JobPaymentStatus.unpaid: 'unpaid',
+  JobPaymentStatus.paid: 'paid',
 };

@@ -3,444 +3,292 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/constants/app_constants.dart';
+import 'package:ac_techs/core/models/models.dart';
 
-const _kProfileSyncAtPrefix = 'profile_sync_at_';
-const _kLastSyncedEmailPrefix = 'profile_sync_email_';
-const _kProfileSyncCooldown = Duration(hours: 24);
+/// SharedPreferences keys shared with the locale/theme providers so a freshly
+/// created profile starts with the choices made before sign-in.
+const kLocalePrefsKey = 'app_locale';
+const kThemePrefsKey = 'app_theme_mode';
 
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return AuthRepository(
-    auth: FirebaseAuth.instance,
-    firestore: FirebaseFirestore.instance,
-  );
-});
+const _supportedLanguages = {'en', 'ur', 'ar'};
+const _supportedThemeModes = {'auto', 'dark', 'light', 'highContrast'};
 
+/// Firebase Auth + `users/{uid}` profile operations for the signed-in owner.
+///
+/// Firebase failures are translated to [AppException]s with the original
+/// stack trace preserved; any other error propagates untouched.
 class AuthRepository {
   AuthRepository({required this.auth, required this.firestore});
-
-  static const Set<String> _supportedLanguages = {'en', 'ur', 'ar'};
-  static const Set<String> _supportedThemeModes = {
-    'auto',
-    'dark',
-    'light',
-    'highContrast',
-  };
 
   final FirebaseAuth auth;
   final FirebaseFirestore firestore;
 
-  Stream<User?> get authStateChanges => auth.userChanges().map((user) {
-    if (user != null) {
-      // Do not block the auth stream on a profile sync. On web, a stalled
-      // Firestore request must not keep the router on the splash screen.
-      unawaited(_syncProfileIfDue(user));
-    }
-    return user;
-  });
+  /// Emits on sign-in/out, token refresh, and profile reloads (so
+  /// `emailVerified` changes are observed).
+  Stream<User?> get authStateChanges => auth.userChanges();
 
   User? get currentUser => auth.currentUser;
 
-  DocumentReference<Map<String, dynamic>> _userDocRef(String uid) {
-    return firestore.collection(AppConstants.usersCollection).doc(uid);
+  DocumentReference<Map<String, dynamic>> _userDoc(String uid) =>
+      firestore.collection(AppConstants.usersCollection).doc(uid);
+
+  User _requireUser() {
+    final user = auth.currentUser;
+    if (user == null) throw AuthException.sessionExpired();
+    return user;
   }
 
-  String _profileSyncKey(String uid) => '$_kProfileSyncAtPrefix$uid';
-
-  String _normalizedEmail(String email) => email.trim().toLowerCase();
-
-  Future<bool> _shouldSyncProfile(String uid) async {
-    final prefs = await SharedPreferences.getInstance();
-    final lastSyncedAt = prefs.getInt(_profileSyncKey(uid));
-    if (lastSyncedAt == null) return true;
-
-    final elapsed = DateTime.now().millisecondsSinceEpoch - lastSyncedAt;
-    return elapsed >= _kProfileSyncCooldown.inMilliseconds;
-  }
-
-  Future<void> _markProfileSynced(String uid) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(
-      _profileSyncKey(uid),
-      DateTime.now().millisecondsSinceEpoch,
+  /// Profile stream. Emits `null` while the profile document does not exist
+  /// (verified email not yet onboarded); stream errors propagate.
+  Stream<UserModel?> userStream(String uid) {
+    return _userDoc(uid).snapshots().map(
+      (doc) => doc.exists ? UserModel.fromFirestore(doc) : null,
     );
   }
 
-  Future<void> _prepareForSignOut() async {
+  /// Creates the Auth user, sets the display name and sends the verification
+  /// email. Writes nothing to Firestore: `users/{uid}` requires a verified
+  /// email, so the profile is created later by [ensureProfile].
+  Future<void> registerOwner({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    final trimmedName = name.trim();
+    final trimmedEmail = email.trim();
+    if (trimmedName.isEmpty || password.isEmpty) {
+      throw AuthException.registrationFailed();
+    }
+    if (!trimmedEmail.contains('@')) throw AuthException.invalidEmail();
+    if (password.length < 6) throw AuthException.weakPassword();
+
+    final UserCredential credential;
+    try {
+      credential = await auth.createUserWithEmailAndPassword(
+        email: trimmedEmail,
+        password: password,
+      );
+    } on FirebaseAuthException catch (e, st) {
+      Error.throwWithStackTrace(AuthException.fromFirebase(e.code), st);
+    }
+
+    final user = credential.user;
+    if (user == null) throw AuthException.registrationFailed();
+
+    // The account exists from here on; a failure below leaves the user signed
+    // in so the verify-email screen can resend and continue.
+    try {
+      await user.updateDisplayName(trimmedName);
+    } on FirebaseAuthException catch (e, st) {
+      debugPrint('registerOwner updateDisplayName failed: ${e.code}');
+      Error.throwWithStackTrace(AuthException.registrationFailed(), st);
+    }
+    await _sendVerification(user);
+  }
+
+  /// Signs in. Unverified accounts are allowed: they get a transient (not
+  /// persisted) model and the router sends them to `/verify-email`. Verified
+  /// accounts get their profile created if missing via [ensureProfile].
+  Future<UserModel> signIn(String email, String password) async {
+    final User user;
+    try {
+      final credential = await auth.signInWithEmailAndPassword(
+        email: email.trim(),
+        password: password,
+      );
+      final signedIn = credential.user;
+      if (signedIn == null) throw AuthException.sessionExpired();
+      user = signedIn;
+    } on FirebaseAuthException catch (e, st) {
+      Error.throwWithStackTrace(AuthException.fromFirebase(e.code), st);
+    }
+
+    if (!user.emailVerified) {
+      return UserModel(
+        uid: user.uid,
+        name: _displayNameOf(user),
+        email: (user.email ?? '').trim(),
+      );
+    }
+    return ensureProfile();
+  }
+
+  Future<void> signOut() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(AppConstants.rememberMeKey);
     await prefs.remove(AppConstants.rememberEmailKey);
+    // Wiping the cache here would terminate the shared Firestore instance, so
+    // the cache of the previous session is cleared on the next cold start.
     await prefs.setBool(AppConstants.clearFirestoreCacheOnLaunchKey, true);
-  }
-
-  Future<void> _forceSessionSignOut() async {
-    await _prepareForSignOut();
     await auth.signOut();
   }
 
-  Map<String, dynamic> _authProfileMirrorUpdates({
-    required Map<String, dynamic> currentData,
-    required User user,
-  }) {
-    final authEmail = (user.email ?? '').trim();
-    if (authEmail.isEmpty) {
-      return const <String, dynamic>{};
-    }
+  Future<void> sendVerificationEmail() => _sendVerification(_requireUser());
 
-    final normalizedEmail = _normalizedEmail(authEmail);
-    final updates = <String, dynamic>{};
-    if (currentData['email'] != authEmail) {
-      updates['email'] = authEmail;
-    }
-    if (currentData['emailLower'] != normalizedEmail) {
-      updates['emailLower'] = normalizedEmail;
-    }
-    return updates;
-  }
-
-  Future<void> _syncProfileFromAuth(User user) async {
+  Future<void> _sendVerification(User user) async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final authEmail = (user.email ?? '').trim();
-      final cachedEmail =
-          prefs.getString('$_kLastSyncedEmailPrefix${user.uid}') ?? '';
-      final userDocRef = _userDocRef(user.uid);
-      final userDoc = await userDocRef.get();
-      if (!userDoc.exists) return;
-
-      final data = userDoc.data() ?? {};
-      final updates = _authProfileMirrorUpdates(currentData: data, user: user);
-
-      if (cachedEmail == authEmail && updates.isEmpty) {
-        await _markProfileSynced(user.uid);
-        return;
-      }
-
-      if (updates.isNotEmpty) {
-        await userDocRef.update(updates);
-      }
-
-      await prefs.setString('$_kLastSyncedEmailPrefix${user.uid}', authEmail);
-
-      await _markProfileSynced(user.uid);
-    } on FirebaseException catch (e) {
-      debugPrint('profile sync Firestore error: ${e.code} — ${e.message}');
-    } catch (e) {
-      debugPrint('profile sync unknown error: $e');
-    }
-  }
-
-  Future<void> _syncProfileIfDue(User user) async {
-    try {
-      if (await _shouldSyncProfile(user.uid)) {
-        await _syncProfileFromAuth(user);
-      }
-    } catch (error) {
-      debugPrint('profile sync scheduling error: $error');
-    }
-  }
-
-  Future<UserModel> signIn(String email, String password) async {
-    try {
-      final credential = await auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-      final uid = credential.user!.uid;
-      final userDocRef = _userDocRef(uid);
-      var userDoc = await userDocRef.get();
-
-      if (!userDoc.exists) {
-        await _forceSessionSignOut();
-        throw AuthException.accountNotProvisioned();
-      } else {
-        final data = userDoc.data() ?? {};
-        final updates = _authProfileMirrorUpdates(
-          currentData: data,
-          user: credential.user!,
-        );
-        if (updates.isNotEmpty) {
-          try {
-            await userDocRef.update(updates);
-            userDoc = await userDocRef.get();
-          } on FirebaseException catch (e) {
-            debugPrint('signIn profile sync error: ${e.code} — ${e.message}');
-          }
-        }
-      }
-
-      final user = UserModel.fromFirestore(userDoc);
-
-      if (!user.isActive) {
-        await _forceSessionSignOut();
-        throw AuthException.accountDisabled();
-      }
-
-      return user;
-    } on FirebaseAuthException catch (e) {
-      throw AuthException.fromFirebase(e.code);
-    } on FirebaseException catch (e) {
-      // If user profile document cannot be read (for example permission denied
-      // or doc path mismatch), force sign-out to avoid auth/profile drift.
-      await _forceSessionSignOut();
-      debugPrint('signIn Firestore error: ${e.code} — ${e.message}');
-      if (e.code == 'permission-denied') {
-        throw AuthException.accountNotProvisioned();
-      }
-      if (e.code == 'unavailable') {
-        throw NetworkException.offline();
-      }
-      throw AuthException.wrongCredentials();
-    } on AuthException {
-      rethrow;
-    } catch (_) {
-      throw AuthException.wrongCredentials();
-    }
-  }
-
-  /// Update the current user's display name in both Firebase Auth and Firestore.
-  Future<void> updateDisplayName(String name) async {
-    try {
-      final user = auth.currentUser;
-      if (user == null) throw AuthException.sessionExpired();
-      final trimmedName = name.trim();
-      if (trimmedName.isEmpty) throw AuthException.updateFailed();
-      // Update Firebase Auth displayName
-      await user.updateDisplayName(trimmedName);
-      // Update Firestore
-      await _userDocRef(user.uid).update({'name': trimmedName});
-    } on AuthException {
-      rethrow;
-    } on FirebaseException catch (e) {
-      debugPrint('updateDisplayName error: ${e.code} — ${e.message}');
-      throw AuthException.updateFailed();
-    }
-  }
-
-  Future<void> updateOwnProfile({
-    required String name,
-    required String phone,
-  }) async {
-    try {
-      final user = auth.currentUser;
-      if (user == null) throw AuthException.sessionExpired();
-
-      final trimmedName = name.trim();
-      if (trimmedName.isEmpty) throw AuthException.updateFailed();
-
-      final normalizedPhone = phone.trim();
-      final updates = <String, dynamic>{
-        'name': trimmedName,
-        'phone': normalizedPhone,
+      await user.sendEmailVerification();
+    } on FirebaseAuthException catch (e, st) {
+      final error = switch (e.code) {
+        'too-many-requests' ||
+        'network-request-failed' => AuthException.fromFirebase(e.code),
+        _ => AuthException.verificationSendFailed(),
       };
-
-      if ((user.displayName ?? '').trim() != trimmedName) {
-        await user.updateDisplayName(trimmedName);
-      }
-
-      await _userDocRef(user.uid).update(updates);
-    } on AuthException {
-      rethrow;
-    } on FirebaseException catch (e) {
-      debugPrint('updateOwnProfile error: ${e.code} — ${e.message}');
-      throw AuthException.updateFailed();
+      Error.throwWithStackTrace(error, st);
     }
   }
 
-  Future<void> updateLanguage(String language) async {
+  /// Reloads the user and forces a fresh ID token so security rules see the
+  /// new `email_verified` claim. Returns the verified state.
+  Future<bool> refreshEmailVerified() async {
+    final user = _requireUser();
     try {
-      final user = auth.currentUser;
-      if (user == null) throw AuthException.sessionExpired();
-      final normalizedLanguage = language.trim().toLowerCase();
-      if (!_supportedLanguages.contains(normalizedLanguage)) {
-        throw AuthException.updateFailed();
-      }
-      await _userDocRef(user.uid).update({'language': normalizedLanguage});
-    } on AuthException {
-      rethrow;
-    } on FirebaseException catch (e) {
-      debugPrint('updateLanguage error: ${e.code} — ${e.message}');
-      throw AuthException.updateFailed();
+      await user.reload();
+      await auth.currentUser?.getIdToken(true);
+    } on FirebaseAuthException catch (e, st) {
+      Error.throwWithStackTrace(AuthException.fromFirebase(e.code), st);
     }
+    return auth.currentUser?.emailVerified ?? false;
   }
 
-  Future<void> updateThemeMode(String themeMode) async {
-    try {
-      final user = auth.currentUser;
-      if (user == null) throw AuthException.sessionExpired();
-      final normalizedThemeMode = themeMode.trim();
-      if (!_supportedThemeModes.contains(normalizedThemeMode)) {
-        throw AuthException.updateFailed();
-      }
-      await _userDocRef(user.uid).update({'themeMode': normalizedThemeMode});
-    } on AuthException {
-      rethrow;
-    } on FirebaseException catch (e) {
-      debugPrint('updateThemeMode error: ${e.code} — ${e.message}');
-      throw AuthException.updateFailed();
-    }
-  }
+  /// Idempotently creates `users/{uid}` for a verified email. An existing
+  /// profile is returned untouched, never overwritten.
+  Future<UserModel> ensureProfile() async {
+    final user = _requireUser();
+    if (!user.emailVerified) throw AuthException.emailNotVerified();
 
-  Future<void> _reauthenticateWithPassword(String currentPassword) async {
-    final user = auth.currentUser;
-    if (user == null || user.email == null) {
-      throw AuthException.sessionExpired();
-    }
+    final prefs = await SharedPreferences.getInstance();
+    final savedLanguage = prefs.getString(kLocalePrefsKey);
+    final savedTheme = prefs.getString(kThemePrefsKey);
+    final language = _supportedLanguages.contains(savedLanguage)
+        ? savedLanguage!
+        : 'en';
+    final themeMode = _supportedThemeModes.contains(savedTheme)
+        ? savedTheme!
+        : 'dark';
+    final name = _displayNameOf(user);
+    final email = (user.email ?? '').trim();
+    final ref = _userDoc(user.uid);
+
     try {
-      final credential = EmailAuthProvider.credential(
-        email: user.email!,
-        password: currentPassword,
+      return await firestore.runTransaction<UserModel>((tx) async {
+        final snapshot = await tx.get(ref);
+        if (snapshot.exists) return UserModel.fromFirestore(snapshot);
+        tx.set(ref, <String, dynamic>{
+          'name': name,
+          'email': email,
+          'language': language,
+          'themeMode': themeMode,
+          'phone': '',
+          'deletionState': '',
+          'createdAt': FieldValue.serverTimestamp(),
+        });
+        return UserModel(
+          uid: user.uid,
+          name: name,
+          email: email,
+          language: language,
+          themeMode: themeMode,
+          createdAt: DateTime.now(),
+        );
+      });
+    } on FirebaseException catch (e, st) {
+      debugPrint('ensureProfile failed: ${e.code}');
+      Error.throwWithStackTrace(
+        _firestoreFailure(e, AuthException.accountNotProvisioned()),
+        st,
       );
-      await user.reauthenticateWithCredential(credential);
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'wrong-password' || e.code == 'invalid-credential') {
-        throw AuthException.wrongCredentials();
-      }
-      if (e.code == 'too-many-requests') {
-        throw AuthException.tooManyAttempts();
-      }
-      throw AuthException.updateFailed();
-    }
-  }
-
-  Future<void> updateEmail({
-    required String newEmail,
-    required String currentPassword,
-  }) async {
-    try {
-      await _reauthenticateWithPassword(currentPassword);
-      final user = auth.currentUser;
-      if (user == null) throw AuthException.sessionExpired();
-
-      await user.verifyBeforeUpdateEmail(newEmail);
-    } on AuthException {
-      rethrow;
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'invalid-email') throw AuthException.invalidEmail();
-      if (e.code == 'email-already-in-use') {
-        throw AuthException.emailAlreadyInUse();
-      }
-      if (e.code == 'requires-recent-login') {
-        throw AuthException.recentLoginRequired();
-      }
-      if (e.code == 'network-request-failed') {
-        throw NetworkException.offline();
-      }
-      throw AuthException.updateFailed();
-    } on FirebaseException {
-      throw AuthException.updateFailed();
-    }
-  }
-
-  Future<void> updatePassword({
-    required String currentPassword,
-    required String newPassword,
-  }) async {
-    try {
-      await _reauthenticateWithPassword(currentPassword);
-      final user = auth.currentUser;
-      if (user == null) throw AuthException.sessionExpired();
-
-      await user.updatePassword(newPassword);
-    } on AuthException {
-      rethrow;
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'weak-password') throw AuthException.weakPassword();
-      if (e.code == 'requires-recent-login') {
-        throw AuthException.recentLoginRequired();
-      }
-      if (e.code == 'network-request-failed') {
-        throw NetworkException.offline();
-      }
-      throw AuthException.updateFailed();
     }
   }
 
   Future<void> sendPasswordReset(String email) async {
     try {
-      final settings = ActionCodeSettings(
-        url: AppConstants.webAppUrl,
-        handleCodeInApp: false,
-        androidPackageName: AppConstants.androidPackageName,
-        androidInstallApp: false,
-        androidMinimumVersion: AppConstants.androidMinimumVersion,
-      );
       await auth.sendPasswordResetEmail(
-        email: email,
-        actionCodeSettings: settings,
+        email: email.trim(),
+        actionCodeSettings: ActionCodeSettings(
+          url: AppConstants.webAppUrl,
+          handleCodeInApp: false,
+          androidPackageName: AppConstants.androidPackageName,
+          androidInstallApp: false,
+          androidMinimumVersion: AppConstants.androidMinimumVersion,
+        ),
       );
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'network-request-failed') {
-        throw AuthException.resetNetworkError();
-      }
-      if (e.code == 'too-many-requests') {
-        throw AuthException.resetRateLimit();
-      }
-      throw AuthException.resetFailed();
+    } on FirebaseAuthException catch (e, st) {
+      final error = switch (e.code) {
+        'network-request-failed' => AuthException.resetNetworkError(),
+        'too-many-requests' => AuthException.resetRateLimit(),
+        'invalid-email' => AuthException.invalidEmail(),
+        _ => AuthException.resetFailed(),
+      };
+      Error.throwWithStackTrace(error, st);
     }
   }
 
-  Future<void> signOut() async {
-    await _prepareForSignOut();
-    await auth.signOut();
-    // NOTE: We do NOT call firestore.terminate() / clearPersistence() here.
-    // Doing so kills the singleton Firestore instance, breaking all
-    // subsequent Firestore operations after re-login. Instead, provider
-    // invalidation in SignInNotifier ensures data isolation between sessions.
-    // A safe cache wipe is scheduled for the next cold start.
+  Future<void> updateLanguage(String language) async {
+    final normalized = language.trim().toLowerCase();
+    if (!_supportedLanguages.contains(normalized)) {
+      throw AuthException.updateFailed();
+    }
+    await _updateProfile(_requireUser().uid, {'language': normalized});
   }
 
-  Future<UserModel?> getCurrentUserModel() async {
-    final user = auth.currentUser;
-    if (user == null) return null;
-
-    final doc = await _userDocRef(user.uid).get();
-
-    if (!doc.exists) return null;
-    return UserModel.fromFirestore(doc);
+  Future<void> updateThemeMode(String themeMode) async {
+    final normalized = themeMode.trim();
+    if (!_supportedThemeModes.contains(normalized)) {
+      throw AuthException.updateFailed();
+    }
+    await _updateProfile(_requireUser().uid, {'themeMode': normalized});
   }
 
-  Stream<UserModel?> userStream(String uid) {
-    final controller = StreamController<UserModel?>();
-    final sub = firestore
-        .collection(AppConstants.usersCollection)
-        .doc(uid)
-        .snapshots()
-        .listen(
-          (doc) {
-            if (!doc.exists) {
-              unawaited(_forceSessionSignOut());
-              controller.add(null);
-              return;
-            }
+  Future<void> updateName(String name) async {
+    final user = _requireUser();
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) throw AuthException.updateFailed();
+    try {
+      await user.updateDisplayName(trimmed);
+    } on FirebaseAuthException catch (e, st) {
+      Error.throwWithStackTrace(AuthException.fromFirebase(e.code), st);
+    }
+    await _updateProfile(user.uid, {'name': trimmed});
+  }
 
-            final userModel = UserModel.fromFirestore(doc);
-            controller.add(userModel);
+  /// Re-authenticates with the current password before sensitive operations.
+  Future<void> reauthenticate(String password) async {
+    final user = _requireUser();
+    final email = user.email;
+    if (email == null || email.isEmpty) throw AuthException.sessionExpired();
+    try {
+      await user.reauthenticateWithCredential(
+        EmailAuthProvider.credential(email: email, password: password),
+      );
+    } on FirebaseAuthException catch (e, st) {
+      Error.throwWithStackTrace(AuthException.fromFirebase(e.code), st);
+    }
+  }
 
-            if (!userModel.isActive) {
-              unawaited(_forceSessionSignOut());
-            }
-          },
-          onError: (Object error, StackTrace stackTrace) {
-            if (error is FirebaseException &&
-                error.code == 'permission-denied') {
-              debugPrint('userStream permission denied for uid=$uid');
-              unawaited(_forceSessionSignOut());
-              controller.add(null);
-              return;
-            }
-            controller.addError(error, stackTrace);
-          },
-        );
+  Future<void> _updateProfile(String uid, Map<String, Object?> fields) async {
+    try {
+      await _userDoc(uid).update(fields);
+    } on FirebaseException catch (e, st) {
+      debugPrint('profile update failed: ${e.code}');
+      Error.throwWithStackTrace(
+        _firestoreFailure(e, AuthException.updateFailed()),
+        st,
+      );
+    }
+  }
 
-    controller.onCancel = () async {
-      await sub.cancel();
-      await controller.close();
-    };
+  AppException _firestoreFailure(FirebaseException e, AppException fallback) {
+    return e.code == 'unavailable' ? NetworkException.offline() : fallback;
+  }
 
-    return controller.stream;
+  String _displayNameOf(User user) {
+    final displayName = (user.displayName ?? '').trim();
+    if (displayName.isNotEmpty) return displayName;
+    final email = (user.email ?? '').trim();
+    final at = email.indexOf('@');
+    return at > 0 ? email.substring(0, at) : email;
   }
 }

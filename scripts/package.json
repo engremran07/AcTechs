@@ -4,24 +4,32 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npm run check:governance && npm run check:test-environment && npm run test:firestore-rules",
-    "check:governance": "node tests/governance_sync_check.js",
+    "test": "npm run check:governance && npm run test:work-queue && npm run test:feature-test-matrix && npm run test:coverage-contract && npm run test:cutover-safety && npm run check:test-environment && npm run test:firestore-rules",
+    "check:governance": "node tests/governance_sync_check.js && node tests/feature_test_matrix_check.js",
+    "check:feature-test-matrix-release": "node tests/feature_test_matrix_check.js --strict",
+    "test:work-queue": "node --test tests/work_queue_validator.test.js",
+    "test:feature-test-matrix": "node --test tests/feature_test_matrix_validator.test.js",
+    "test:coverage-contract": "node --test tests/coverage_scope_contract.test.js",
+    "test:cutover-safety": "node --test tests/cutover_safety_tools.test.js",
     "check:coverage": "node tests/coverage_gate.js",
     "check:test-environment": "node tests/test_environment_guard.js",
     "lint:firestore-rules": "node tests/firestore_rules_strict_lint.js",
-    "test:firestore-rules": "node --no-deprecation tests/firestore_rules_strict_runner.js"
+    "test:firestore-rules": "node --no-deprecation tests/firestore_rules_strict_runner.js",
+    "test:offline": "node tests/offline_runtime_runner.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
-    "dotenv": "^16.6.1",
-    "firebase": "^12.11.0",
-    "firebase-admin": "^13.7.0"
+    "firebase": "^13.3.0"
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^5.0.0",
-    "firebase-tools": "^14.16.0"
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase-admin": "^13.7.0",
+    "firebase-tools": "^15.36.0"
   }
 }

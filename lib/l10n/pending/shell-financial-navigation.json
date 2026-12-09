@@ -1,0 +1,17 @@
+{
+  "en": {
+    "shellCustomerInvoices": "Customer Invoices",
+    "shellCustomerInvoicesTab": "Invoices",
+    "shellCompanyPayments": "Company Payments"
+  },
+  "ur": {
+    "shellCustomerInvoices": "گاہک کی انوائسز",
+    "shellCustomerInvoicesTab": "انوائسز",
+    "shellCompanyPayments": "کمپنی کی ادائیگیاں"
+  },
+  "ar": {
+    "shellCustomerInvoices": "فواتير العملاء",
+    "shellCustomerInvoicesTab": "الفواتير",
+    "shellCompanyPayments": "دفعات الشركات"
+  }
+}

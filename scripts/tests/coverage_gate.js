@@ -51,6 +51,12 @@ const scopes = (scopeConfig.scopes ?? []).map((scope) => ({
 }));
 
 if (scopes.length === 0) fail('coverage scope manifest defines no scopes');
+if (scopes.some((scope) => scope.minimumLinePercent < 85)) {
+  fail('every application coverage scope must enforce at least 85% line coverage');
+}
+if (scopes.length !== 1 || scopes[0].name !== 'application') {
+  fail('coverage must be aggregated across the complete application Dart source scope');
+}
 
 function listDartFiles(directory) {
   return fs.readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {

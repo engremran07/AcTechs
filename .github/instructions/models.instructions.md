@@ -2,72 +2,49 @@
 applyTo: lib/core/models/**/*.dart
 ---
 
-# Model Conventions — AC Techs
+# Model Conventions — AC Techs (solo model)
 
-## Required Structure
-Every data model MUST:
-1. Use `@freezed` annotation — no plain Dart classes for models
-2. Implement `fromFirestore(DocumentSnapshot doc)` factory
-3. Implement `toFirestore()` method (via Freezed extension or manual)
-4. Use `@JsonKey(fromJson: ..., toJson: ...)` for Timestamp ↔ DateTime fields
-5. Use `@Default(...)` or `@JsonKey(defaultValue: ...)` for optional fields so legacy Firestore docs without the field deserialise without error
+Canonical shapes: [solo contract section 2](../../docs/governance/SOLO_CONTRACT.md).
+Models are created or changed only in a dedicated model task, because Freezed
+generation (`dart run build_runner build`) must follow.
 
-## New Field Checklist
-When adding a new field to any model, evaluate ALL of the following:
+## Required structure
 
-### 1 — Firestore Rules Impact
-- Does the field need to be in `validJobCreatePayload()` keys list?
-- Does the field need to be added to `technicianMutableJobUpdate()` affected keys?
-- Is the field mutable by techs? If yes: add to the tech update allow-list in rules.
-- Is the field mutable by admins only? If yes: verify admin-only rule branch covers it.
-- Is the field optional? If yes: use `.get('field', null)` in any rule comparison involving it.
+1. `@freezed` (no plain Dart models), with `fromFirestore(DocumentSnapshot)`
+   and `toFirestore()` (omit `id`).
+2. Timestamps use the `_timestampFromJson` / `_timestampToJson` helpers.
+3. Every optional field has `@Default(...)` or a `JsonKey` default so partial
+   documents deserialize.
+4. Enums are stored by `name` (`JobStatus`, `JobPaymentStatus`,
+   `DailyInvoiceStatus`); never hardcode status strings in Dart.
+5. Soft-deletable models carry `isDeleted` (default false) and `deletedAt`.
 
-### 2 — Settlement System Impact
-- Does the field change between settlement states? If yes:
-  - Add it to `settlementFieldsOnlyChanged()` if it's settlement-only
-  - Add it to `settlementFieldsUnchanged()` if it must stay immutable during settlement
+## Domains and vocabulary
 
-### 3 — Serialisation
-- Firestore stores `null` differently from a missing key — always use `@Default` so old docs parse cleanly
-- Timestamps must use `_timestampFromJson` / `_timestampToJson` helpers (not `DateTime.toIso8601String`)
-- Enums must use `@JsonValue('snake_case')` annotations
+- Owner subtree only. No role, workspace, approval, review, settlement, or
+  shared-install fields. Technician fields are a roster `technicianId` plus
+  name/phone **snapshots**.
+- Separate domains, never cross-wired: **Jobs** (`JobModel`), **Money ledger**
+  (`ExpenseModel`, `EarningModel`; optional `technicianId` attribution only),
+  **AC installs** (`AcInstallModel`), **Roster** (`TechnicianProfile`), plus
+  `CompanyModel`, `InvoiceClaimModel`, `DailyInvoiceModel`.
+- Phones are `TechnicianPhone {e164, country PK|SA, isPrimary}`; lists have
+  caps from `AppConstants` (`maxTechnicianPhones`, `maxVisitsPerJob`,
+  `maxAssignmentLogPerJob`).
 
-### 4 — Tests
-- Unit test for default value on missing key (simulates old Firestore doc)
-- Unit test for round-trip serialisation
+## New-field checklist
 
-## Archive Fields Pattern
-For soft-deletable models, always add:
-```dart
-@JsonKey(defaultValue: false) @Default(false) bool isDeleted,
-@JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson) DateTime? deletedAt,
-```
+For any new field evaluate every affected surface in the same change:
 
-## Shared Install Team Fields Pattern
-For models that participate in a shared install roster, the aggregate model must include:
-```dart
-List<String> teamMemberIds,  // element[0] is always createdBy uid
-List<String> teamMemberNames, // parallel array, same index order
-```
-Maximum team size is 10. Guard this in both rules (`teamMemberIds.size() <= 10`) and UI.
+1. `firestore.rules`: the collection's key allow-list, type/size validator, and
+   immutability (`createdAt`), with no `get()`/`exists()`.
+2. `firestore.indexes.json` if the field is queried or ordered.
+3. Repository write paths, import service, reports, and Excel/PDF export.
+4. Document size: arrays stay capped (the 1 MiB document limit).
+5. Localization keys for any user-visible label (en, ur, ar).
 
-## Domain Separation — CRITICAL
+## Tests
 
-There are THREE completely separate model domains. NEVER add fields from one domain to another:
-
-| Domain | Models | Firestore Collection |
-| --- | --- | --- |
-| **Jobs** | `JobModel` | `jobs/` |
-| **In/Out** | `ExpenseModel`, `EarningModel` | `expenses/`, `earnings/` |
-| **AC Installs** | `AcInstallModel` | `ac_installs/` |
-
-- `JobModel` does NOT have expense/earning sub-documents
-- `ExpenseModel` and `EarningModel` are NOT related to job submissions
-- When adding a field to `ExpenseModel`/`EarningModel`, do NOT add corresponding job fields
-- `ExpenseModel`/`EarningModel` have their own approval flow (`EarningApprovalStatus`) — separate from `JobStatus`
-
-### ExpenseModel / EarningModel Specific Rules
-- Both have `isDeleted: bool` and `deletedAt: DateTime?` for soft delete (archive pattern)
-- Both have `status` field using approval enum — auto-approved when `inOutApprovalRequired == false`
-- `expenseType` on `ExpenseModel` distinguishes `work` vs `home` expenses
-- **New field checklist**: add to `validExpenseCreatePayload()` / `validEarningCreatePayload()` in `firestore.rules` — NOT `validJobCreatePayload()`
+- Missing-key default (simulates an old document) and round-trip serialization.
+- A rules emulator case that accepts the new field and one that rejects an
+  unknown or oversized value.

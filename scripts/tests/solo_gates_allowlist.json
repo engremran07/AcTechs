@@ -1,0 +1,5 @@
+{
+  "$comment": "Allow-list for scripts/tests/solo_gates.js. ignorePathPrefixes are never scanned; exceptions need a reason and match a regex against the offending text in one file.",
+  "ignorePathPrefixes": ["test/", "docs/", "scripts/"],
+  "exceptions": []
+}

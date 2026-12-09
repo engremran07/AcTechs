@@ -1,11 +1,12 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ac_techs/features/auth/data/auth_repository.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 
-const _kLocaleKey = 'app_locale';
+const _kLocaleKey = kLocalePrefsKey;
 
 /// App locale as a Notifier — works pre-login (SharedPreferences)
 /// and syncs with Firestore user doc after login.
@@ -57,8 +58,9 @@ class LocaleNotifier extends Notifier<String> {
     if (user != null) {
       try {
         await ref.read(authRepositoryProvider).updateLanguage(normalizedLocale);
-      } catch (_) {
-        // Keep local selection even if cloud sync fails.
+      } catch (error) {
+        // The local selection stays active; the profile syncs on next change.
+        debugPrint('Locale profile sync failed: $error');
       }
     }
   }

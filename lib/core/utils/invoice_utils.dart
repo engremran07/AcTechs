@@ -4,7 +4,7 @@ class InvoiceUtils {
   InvoiceUtils._();
 
   /// Normalizes invoice values for storage and duplicate checks.
-  /// Strips legacy "INV-"/"INV " prefixes and trims whitespace.
+  /// Strips previously used "INV-"/"INV " prefixes and trims whitespace.
   static String normalize(String invoice) {
     final trimmed = invoice.trim();
     if (trimmed.isEmpty) return '';

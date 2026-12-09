@@ -1,47 +1,32 @@
 ---
-description: State management rules for provider-layer files.
+description: State management rules for provider-layer files (Riverpod 3.x, owner-scoped).
 paths:
-	- lib/features/*/providers/**
+  - lib/features/*/providers/**
+  - lib/core/providers/**
 ---
 
 # State Management Rules — AC Techs (Riverpod 3.x)
 
-- Use StreamProvider for real-time Firestore data
-- Use FutureProvider for one-time computed data (analytics, exports)
-- Use StateNotifierProvider for local mutable state (form state, filters)
-- Use AsyncNotifierProvider for complex async state with methods
-- Always handle AsyncValue states: loading, error, data in widgets
-- Provider naming: <noun>Provider (e.g., techJobsProvider, pendingApprovalsProvider)
-- Keep providers thin: business logic lives in repositories
-- Dispose: StreamProviders auto-dispose on last listener removal
-- AutoDispose: use ref.keepAlive() only when caching is intentional
-- Never use ref.read() in build methods — use ref.watch()
-- Use family providers for parameterized filtered views (e.g., AC-type scoped job lists)
+## Owner-scoped providers
 
-## ⛔ Zero-Consumer Provider Rule — STRICT
+- Session chain: `authStateProvider` → `currentUserProvider` → `ownerUidProvider` → `ownerPathsProvider` (throws `NoOwnerSession` when signed out).
+- Every repository is a `Provider<XRepository>` built from `ownerPathsProvider`. Providers built on it are invalidated on sign-out so no data leaks between accounts.
+- Stream providers read `ownerUidProvider` first and return an empty stream or list when it is null.
+- Auth errors propagate: `currentUserProvider` uses `Stream.error(e, st)`, never `Stream.value(null)`. A missing profile is a distinct typed state.
 
-Any provider that has NO `ref.watch()`, `ref.read()`, or `ref.listen()` call sites in presentation or other provider files is FORBIDDEN. Providers that only appear in `ref.invalidate()` calls during sign-out are NOT consumers and must be removed.
+## Choosing a provider
 
-**Before declaring a new provider, prove it has a consumer by writing the consumer first.**
+- `StreamProvider`: one bounded real-time listener (today's jobs, a month of ledger entries).
+- `FutureProvider`: one-shot reads (roster, companies, reports, reconciliation, statements); use `ref.invalidate` for refresh.
+- `AsyncNotifierProvider`: async state with methods; `NotifierProvider`: local form and filter state.
+- Prefer `@riverpod` code generation where the project already uses it. Naming: `<noun>Provider`.
+- Keep providers thin; business logic lives in repositories. `ref.watch` in `build`, never `ref.read`. Use `autoDispose` and `keepAlive()` only when caching is intentional.
+- Widgets handle all three `AsyncValue` states.
 
-## Domain Provider Boundaries — CRITICAL
+## Rules
 
-The three data domains each have their own provider file. NEVER cross them:
-- `job_providers.dart` — for `JobModel` only (`technicianJobsProvider`, `todaysJobsProvider`, etc.)
-- `expense_providers.dart` — for `ExpenseModel` + `EarningModel` only
-- `DailyInOutScreen` and expense screens ONLY watch providers from `expense_providers.dart`
-
-## In/Out Provider Hierarchy (no extra Firestore listeners for sub-day views)
-
-```
-monthlyEarningsProvider(DateTime)   → StreamProvider.family  ← REAL Firestore listener
-monthlyExpensesProvider(DateTime)   → StreamProvider.family  ← REAL Firestore listener
-
-todaysEarningsProvider              → derived from monthly  ← no extra listener
-todaysExpensesProvider              → derived from monthly  ← no extra listener
-
-dailyEarningsProvider(DateTime)     → derived from monthly  ← no extra listener
-dailyExpensesProvider(DateTime)     → derived from monthly  ← no extra listener
-```
-
-When adding a new In/Out sub-view (e.g., single-day history), always derive from the monthly provider using a `Provider.autoDispose.family`. Never create a new `StreamProvider` scoped to a single day — it would open an extra Firestore listener.
+- **No zero-consumer providers.** Write the consumer first. A provider only referenced by `ref.invalidate()` must be removed.
+- **No per-day listeners.** Day views derive from the monthly stream with `Provider.autoDispose.family`; today's providers must roll over at midnight. Budget: [firebase](firebase.md).
+- Two providers must not read the same Firestore path; consolidate and derive.
+- One shared combiner for multiple `AsyncValue`s; do not copy `_combineAsyncValues` helpers.
+- Domain boundaries: jobs, ledger ([owner-ledger](owner-ledger.md)), and AC installs each have their own provider files; never cross them.

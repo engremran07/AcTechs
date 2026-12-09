@@ -1,139 +1,150 @@
 # AC Techs — Product Requirements Document (PRD)
 
-**Version:** 2.2.8+97  
-**Last Updated:** 2026-06-09  
-**Status:** Production · Internal Deployment · Single-tenant (Saudi Arabia)
+**Version:** 2.11.3+138
+**Last Updated:** 2026-12-09
+**Status:** Solo model (D-008) implemented · unbuilt release candidate · cutover gates per plan §10
+
+> The solo model described below replaces the multi-role, single-workspace
+> product of 2.8.5. Production reset and cutover stay behind the
+> [safety gates](governance/SOLO_MODEL_PLAN.md#10-safety-gates-not-executed-by-this-plan).
+> Binding sources: [D-008](governance/DECISION_REGISTER.md),
+> [solo model plan](governance/SOLO_MODEL_PLAN.md), and the
+> [solo implementation contract](governance/SOLO_CONTRACT.md).
 
 ---
 
 ## 1. Vision
 
-AC Techs is a **multi-role field operations management app** for an HVAC installation and maintenance company.
-It digitises the entire job lifecycle — from technician submission through admin approval to settlement — replacing WhatsApp
-screenshots and manual Excel tracking.
+AC Techs is a single-owner app for running an AC installation business in
+Saudi Arabia and Pakistan. The owner records daily installs, ingests the
+invoices received from companies, assigns each job to a technician from a
+roster, tracks end-of-day job status, and tallies payments manually.
 
-**Core value proposition:**
-
-- Technicians submit jobs from the field via Android APK; no data-entry lag.
-- Admins approve, reject, transfer, and settle jobs from the same app.
-- All financial records (jobs, expenses, earnings) are tied to a locked-period audit trail.
-- Settlement workflow produces a monthly pay batch that is disputeable by technicians.
+- Anyone can install the APK or open the web app, register with email and
+  password, and own a private account.
+- The owner has every feature in one interface. There are no workspaces,
+  roles, approvals, supervisors, or platform superadmin.
+- Technicians are roster profiles (name and phone numbers), not accounts.
+- Languages: English, Urdu (RTL), Arabic (RTL). Western digits everywhere.
 
 ---
 
-## 2. User Types
+## 2. Users
 
-| Role | App Access | Key Workflows |
+| User | Access | Key workflows |
 | --- | --- | --- |
-| **Admin** | Android + Web | Approve jobs, view analytics, manage team, settle invoices, flush/export data |
-| **Technician** | Android only | Submit jobs, record in/out expenses, respond to settlements, view history |
+| **Owner** | Android and web, one private account | Record jobs, ingest daily invoices, manage the technician roster, update job status, reassign, mark payments, export reports |
+| **Technician** | No app access | A roster profile only; contacted by call or WhatsApp |
 
 ---
 
 ## 3. Feature Inventory
 
-### 3.1 Job Management
+### 3.1 Jobs and Lifecycle
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| Job submission (tech) | ✅ Shipped | Multi-AC-type, client contact, company, shared install |
-| Job approval (admin) | ✅ Shipped | Approve, reject, edit-approve, bulk approve |
-| Job edit request (tech) | ✅ Shipped | Tech can flag approved job for correction |
-| Admin job edit | ✅ Shipped | Admin can correct approved+unpaid jobs |
-| Job transfer (admin) | ✅ Shipped | Reassign unpaid job to different tech |
-| Job transfer (tech-initiated) | ✅ Shipped | Request or direct transfer depending on config |
-| Pending transfer requests (admin) | ✅ Shipped | Approvals screen section |
-| Bulk job transfer | ✅ Shipped | Multi-select + parallel Future.wait |
-| Shared installs | ✅ Shipped | Multi-tech contribution, team split, aggregate tracking |
+| Job record | 🟡 Specified | Installation or maintenance; company, invoice number, customer name/phone/city/area, AC units for installations, charges, date, technician snapshot; all-date paginated history with lifecycle/company/technician/payment/search filters |
+| Job status lifecycle | 🟡 Specified | `open` → `completed`, `partial`, `postponed`, `cancelled`; set per job at end of day |
+| Partial installs and follow-up visits | 🟡 Specified | Units ordered, done, and remaining with a reason; bounded `visits` list (cap 50) |
+| Independent payment status | 🟡 Specified | Company receipt and technician payout are separate; aggregate payout becomes paid only after every assigned technician is paid; lifecycle is independent (D-009) |
+| Manual payment tally | 🟡 Specified | Confirm an individual company receipt, then record each technician's payout; no month-wide payout shortcut |
+| Technician reassignment | 🟡 Specified | Any time, including after completion; append-only `assignmentLog` written in the same transaction |
+| Multi-technician shares | 🟡 Specified | All AC/uninstallation types via dropdown; whole-unit equal-split proposal with remainders assigned manually by agreement; exact per-type checksum before saving |
+| Duplicate-invoice guard | 🟡 Specified | `invoice_claims` with the frozen `InvoiceUtils` normalization |
+| Soft archive and restore | 🟡 Specified | `isDeleted`/`deletedAt`; hard delete only in account wipe |
 
-### 3.2 Settlement
-
-| Feature | Status | Notes |
-| --- | --- | --- |
-| Settlement batch initiation | ✅ Shipped | Admin marks approved+unpaid jobs as awaiting_technician |
-| Settlement response (tech) | ✅ Shipped | Confirm, dispute, request correction |
-| Settlement correction | ✅ Shipped | Admin adjusts disputed amount |
-| Settlement history | ✅ Shipped | Full audit trail |
-| Settlement cap warning | ✅ Shipped | Banner when >200 records (PER-001) |
-
-### 3.3 In/Out (Expense & Earning Tracking)
+### 3.2 Technician Roster
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| Daily expense/earning entry | ✅ Shipped | Work + Home categories |
-| Monthly summary | ✅ Shipped | Per-tech, per-category |
-| Admin In/Out approval | ✅ Shipped | Optional (configurable) |
-| AC install tracking | ✅ Shipped | Per-type breakdown |
-| Period lock | ✅ Shipped | Admin can lock historical periods |
+| Roster profiles | 🟡 Specified | Name, note, archive/restore; names may repeat, the id is unique; at most 200 per owner |
+| Phone numbers | 🟡 Specified | One primary plus up to 4 numbers; any country via a searchable global dial-code picker (defaults to Pakistan); PK (+92) and SA (+966) validated strictly; stored as E.164 |
+| Duplicate-phone warning | 🟡 Specified | Warn, never silently merge |
+| Technician picker | 🟡 Specified | One searchable picker reused by job entry, ingestion, and reassignment |
+| Contact shortcuts | 🟡 Specified | Call, and a free WhatsApp button that opens `wa.me` with the normalized number; WhatsApp icon, never an SMS icon; no live number validation |
+| Technician card contact | 🟡 Specified | A saved job always shows the technician's name and contact number |
 
-### 3.4 Team Management
-
-| Feature | Status | Notes |
-| --- | --- | --- |
-| Add/edit technician | ✅ Shipped | PhoneInputField with country code (KSA default) |
-| Phone number picker | ✅ Shipped | E.164 normalisation on save |
-| Team search | ✅ Shipped | UserSearchFilter (name, email, phone digits) |
-| Deactivate user | ✅ Shipped | Soft-deactivate (rules check isActive) |
-| Resend invitation | ❌ Not shipped | Currently no resend button |
-
-### 3.5 Analytics & Reports
+### 3.3 Daily Invoice Ingestion
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| Admin analytics dashboard | ✅ Shipped | Job counts, settlement summaries, fl_chart |
-| Excel export (jobs, expenses, earnings) | ✅ Shipped | XLSX via excel package |
-| PDF export (jobs, settlement) | ✅ Shipped | RTL-aware, compute() isolated |
-| Historical import | ✅ Shipped | Excel → Firestore with locked-period warning |
+| Atomic intake and source-invoice links | 🟡 Specified | Jobs, claims and linked `daily_invoices` records are created together; Ingest is entry-only, not a second job list |
+| Manual intake entry | 🟡 Specified | One Ingest Jobs form for Today or Historical; installation solo/shared or maintenance; manual entry or Excel; historical manual dates persist for repeated entries |
+| Convert to job | 🟡 Specified | Manual ingestion atomically writes converted intake, job and exclusive claim; existing pending records may still be converted; no orphan intake after duplicate rejection |
+| Historical import | 🟡 Specified | Excel wizard inside Ingest, no separate Import menu; carries Today/Historical and installation/maintenance choice; historical mode preserves mapped dates, daily mode dates rows today; dry run, duplicates, rollback and shared allocation editing retained; source payment columns are reference metadata, never payout confirmation |
+| Company payment reconciliation | 🟡 Specified | Company payment Excel or manual references matched against the company's installed jobs across dates; review duplicate, unmatched and ambiguous references before confirming receipt |
+| Per-technician payouts | 🟡 Specified | Company Payments records each assigned technician paid separately; a shared job is paid out only when everyone is paid; reassignment preserves payout evidence |
 
-### 3.6 Settings & Configuration
-
-| Feature | Status | Notes |
-| --- | --- | --- |
-| Job approval toggle | ✅ Shipped | Per approval config |
-| Shared install approval toggle | ✅ Shipped | |
-| In/Out approval toggle | ✅ Shipped | |
-| Minimum build enforcement | ✅ Shipped | Forces outdated techs to update APK |
-| Period lock management | ✅ Shipped | Lock historical months from editing |
-| Tech transfer toggles | ✅ Shipped | Allow + requires-approval flags |
-
-### 3.7 Infrastructure
+### 3.4 Money (In/Out and AC Installs)
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| Multilingual (EN/UR/AR) | ✅ Shipped | RTL support, locale-aware fonts |
-| What's New dialog | ✅ Shipped | Once per version, locale-aware |
-| Offline persistence | ✅ Shipped | 50MB Firestore cache |
-| Screen content protection | ✅ Shipped | FLAG_SECURE on settlement screen |
-| WhatsApp contact chooser | ✅ Shipped | Business vs Personal, MethodChannel detection |
-| Zoom drawer navigation | ✅ Shipped | Both shells |
+| Daily expense and earning entry | 🟡 Specified | Owner's own cash in/out; optional technician attribution |
+| Monthly summary | 🟡 Specified | Derived from monthly queries; no per-day listeners |
+| AC install log | 🟡 Specified | Per-type daily install records |
+
+### 3.5 Reports and Documents
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Excel export | 🟡 Specified | Blank cells for null or zero numbers; Western digits |
+| PDF export | 🟡 Specified | RTL-aware; technician, company, and day statements; states whether the current or at-work-time technician is used |
+| Customer extra-service invoices | 🟡 Specified | Select an ingested customer job, add brackets/pipe/tape/labour/custom services and issue VAT/non-VAT; always English and Arabic together, with header/footer builder inside Customer Invoices; historical issued documents remain readable |
+
+### 3.6 Navigation and Shell
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Single shell with five destinations | 🟡 Specified | Today, All Jobs, Ingest, Money, Customer Invoices; standard side drawer replaces More (D-009), with roster, companies, Company Payments and reports; Profile and Settings are grouped under the account identity; no competing Import, Received Invoices or Reconciliation entries |
+| Floating auto-hide bottom bar | 🟡 Specified | Rounded, inset, hides on scroll down and returns on scroll up; always visible at scroll top; honors reduced motion and RTL |
+| Bottom clearance | 🟡 Specified | One shared inset publishes the bar extent; no list, form, FAB, or action overlaps the bar |
+| Tablet and desktop rail | 🟡 Specified | `NavigationRail` at the existing breakpoints |
+
+### 3.7 Account and Platform
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Registration and email verification | 🟡 Specified | Register, verification gate, idempotent first-run onboarding, password reset |
+| Account deletion | 🟡 Specified | Re-authenticate, mark wiping, resumable batched delete of every subcollection, delete profile, delete Auth user last |
+| Owner data isolation | 🟡 Specified | All data under `users/{uid}/…`; rules need no `get()` calls |
+| Multilingual (EN/UR/AR) | ✅ Shipped | RTL support, locale-aware fonts, ARB parity gate |
+| What's New dialog | ✅ Shipped | Source integration now invokes once per installed build from the real shell, records only after dismissal, and adds localized emoji/icon highlights and expandable release history; current changes are not yet released |
+| Offline persistence | ✅ Shipped | Firestore local cache |
+| Legal and compliance pages | 🟡 Specified | About (A3onisLabs), privacy policy, and account-deletion info pages reachable from Settings; required for Play listing |
+| Business branding logo | 🟡 Specified | Base64 logo upload with intelligent resize/compression (≤ 200k chars) stored on `settings/branding` |
+| Play In-App Updates | 🟡 Specified | Automatic launch check without blocking sign-in; actionable download/restart/error states and interrupted immediate resumption; flexible by default, immediate for critical releases; Android Play-installer eligibility and user consent; final testing needs an older Play-delivered installation |
 
 ---
 
 ## 4. User Stories (Selected)
 
-**As a technician**, I want to submit a job from the field with the client's phone number so the admin can contact them directly.
+**As an owner**, I want to enter the day's invoices with the technician already chosen so each job starts assigned.
 
-**As an admin**, I want to bulk-transfer all jobs from a leaving technician to another in one action.
+**As an owner**, I want to set each job to completed, partial, postponed, or cancelled at the end of the day.
 
-**As a technician**, I want to see a clear indicator when my job has a pending transfer request so I know what's happening to it.
+**As an owner**, I want to reassign a job to another technician at any time and see who had it before.
 
-**As an admin**, I want to export a settlement PDF for a specific technician and month so I can share it via WhatsApp.
+**As an owner**, I want to confirm company receipts, then mark each assigned technician paid separately, without changing job lifecycle status.
 
-**As a technician**, I want to choose between WhatsApp Business and regular WhatsApp when opening a client contact.
+**As an owner**, I want a WhatsApp button next to a technician's number that opens the chat without an extra app or fee.
+
+**As an owner**, I want to export a statement for a technician or company for a month.
 
 ---
 
 ## 5. Non-functional Requirements
 
-| Requirement | Target | Current Status |
+| Requirement | Target | Status |
 | --- | --- | --- |
 | Android support | API 29+ (Android 10+) | ✅ minSdk = 29 |
-| Offline capability | Core workflows offline | ✅ Firestore 50MB cache |
-| Response time | <2s for job submit | ✅ Firestore write < 500ms |
-| Read budget (Spark) | <50k reads/day | ⚠️ allJobs capped at 150 |
-| RTL support | Arabic + Urdu | ✅ supportsRtl + RTL-aware fonts |
-| Security | App Check (Android + Web) | ✅ Play Integrity + reCAPTCHA v3 |
+| Offline capability | Core workflows offline | ✅ Firestore cache |
+| Read/write budget (Spark) | At most 40 reads and 15 writes per active user per day; every query has `limit()`; batches at most 400 | 🟡 Design target; see [Spark limits](governance/FIREBASE_SPARK_SAAS_LIMITS.md) |
+| Backend | Firebase Spark: Auth and Firestore; no Cloud Functions, no Cloud Storage | ✅ D-001, D-008 |
+| RTL support | Arabic and Urdu | ✅ supportsRtl, RTL-aware fonts |
+| Security | Owner-only rules, `email_verified` write gate, key allow-lists; App Check on Firestore and Auth | 🟡 Rules rewrite in progress |
 | Privacy | No cloud backup | ✅ allowBackup=false |
+| Application source coverage | At least 85% aggregate line coverage across handwritten `lib/` Dart (D-007) | 🟡 Enforced by the coverage gate; baseline below the floor |
 
 ---
 
@@ -141,8 +152,27 @@ screenshots and manual Excel tracking.
 
 | Item | Priority | Notes |
 | --- | --- | --- |
-| Phone numbers retroactive normalisation | P2 | One-time migration of stored `UserModel.phone` values |
-| Firebase Crashlytics | P2 | Free, add to pubspec + main.dart |
-| Privacy policy URL | P3 | Required for Play Store public listing |
-| Push notifications | P4 | Requires Blaze tier (FCM) |
-| Global search screen | P4 | Cross-domain search at /admin/search |
+| Solo model implementation (waves W2–W5) | P0 | Models, owner-subtree rules, shell, roster, jobs, payments, reports; see the plan's waves |
+| Cutover | P0 | Every Auth user removed and the database flushed once the new build, rules, and indexes are ready; backup and emulator rehearsal first; no data migration |
+| Release 2.9.0+133 | P0 | Rules and indexes deployed before the APK; Play In-App Update wired; signed AAB to Play Console |
+| Blaze upgrade decision (G-1) | P1 | Only if Spark quotas prove insufficient; needs an explicit owner decision |
+| Firebase Crashlytics consent and redaction | P2 | Tracked in the work queue |
+| Push notifications | P4 | Requires Blaze (FCM); out of scope |
+
+---
+
+## 7. Removed and Superseded Scope
+
+Removed by [D-008](governance/DECISION_REGISTER.md); history is kept in the
+[ADRs](ADR.md) and the [SaaS tenant model](governance/SAAS_TENANT_MODEL.md).
+
+- Admin, technician, supervisor, and superadmin roles, and role-prefixed routes
+- Job approval queues, edit requests, and In/Out approval
+- Technician-initiated transfer and transfer requests (replaced by owner reassignment)
+- Settlement batches, technician confirmation and dispute (replaced by manual payment status)
+- Month-closure notices to technicians and the owner period lock (dropped by owner decision, 2026-12-08)
+- Shared-install multi-account aggregates (replaced by owner-entered shares)
+- Workspaces and workspace bootstrap
+- Google Drive admin image library (D-005, superseded; Cloud Storage also needs Blaze)
+- Zoom drawer navigation (replaced by the More destination and the floating bar)
+- Minimum-build enforcement tied to approval config (replaced by Play In-App Updates)

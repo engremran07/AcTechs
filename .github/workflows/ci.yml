@@ -1,14 +1,20 @@
-# AC Techs — Continuous Integration
+# AC Techs — Continuous Integration (solo model, D-008)
 #
 # Runs on every push to main and on all pull requests.
 # Can also be triggered manually via workflow_dispatch.
-# Steps: static analysis → unit tests → debug APK build.
+# Gates: solo structural gates + ARB parity → static analysis (fatal infos) →
+# Firestore rules lint + emulator tests → unit tests with the 85% coverage
+# gate → debug APK / web build → hygiene and release-safety gates.
+# CI never deploys rules, hosting, or publishes to Play.
 #
 # Optional repository secrets for debug CI builds:
 #   GOOGLE_SERVICES_JSON  — base64-encoded android/app/google-services.json
 #   FIREBASE_OPTIONS_DART — base64-encoded lib/firebase_options.dart
 # If omitted, CI generates debug-only stubs so analysis, tests, and APK builds
 # can still run on GitHub without production Firebase config.
+#
+# FIREBASE_APP_CHECK_WEB_KEY is required for pushes to main (not for pull
+# requests, where GitHub withholds secrets).
 
 name: CI
 
@@ -35,6 +41,28 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
+  # ── Solo-model structural gates ────────────────────────────────────────────
+  solo-gates:
+    name: Solo Model Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Governance synchronization check
+        run: node scripts/tests/governance_sync_check.js
+
+      - name: Gate — ARB key parity (en/ur/ar)
+        run: node scripts/tests/arb_parity_check.js
+
+      - name: Gate — owner paths, no role words, no deleted collections, floating-bar test
+        run: node scripts/tests/solo_gates.js
+
+      - name: Gate — keystore steps, compileSdk == targetSdk, untracked secrets, gated Play upload
+        run: node scripts/tests/release_safety_check.js
+
   # ── Lint & Analyse ─────────────────────────────────────────────────────────
   analyse:
     name: Flutter Analyse
@@ -44,9 +72,6 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-
-      - name: Governance synchronization check
-        run: node scripts/tests/governance_sync_check.js
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -75,7 +100,7 @@ jobs:
     name: Unit Tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    needs: [analyse, firestore-rules]
+    needs: [analyse, firestore-rules, solo-gates]
     permissions:
       contents: read
     steps:
@@ -117,7 +142,7 @@ jobs:
           path: coverage/lcov.info
           retention-days: 7
 
-      - name: Enforce scoped coverage contract
+      - name: Enforce repository-wide application coverage (85%)
         run: node scripts/tests/coverage_gate.js
 
   firestore-rules:
@@ -191,7 +216,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
+          flutter-version-file: .flutter-version
           channel: 'stable'
           cache: true
 
@@ -292,7 +317,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.0'
+          flutter-version-file: .flutter-version
           channel: 'stable'
           cache: true
 
@@ -301,6 +326,9 @@ jobs:
 
       - name: Create firebase_options stub (for web build)
         run: echo "Ly8gaWdub3JlX2Zvcl9maWxlOiBsaW5lc19sb25nZXJfdGhhbl84MF9jaGFycywgYXZvaWRfY2xhc3Nlc193aXRoX29ubHlfc3RhdGljX21lbWJlcnMKLy8gQ0kgc3R1YiAtIG5vdCB1c2VkIGF0IHJ1bnRpbWUuCmltcG9ydCAncGFja2FnZTpmaXJlYmFzZV9jb3JlL2ZpcmViYXNlX2NvcmUuZGFydCcgc2hvdyBGaXJlYmFzZU9wdGlvbnM7CgpjbGFzcyBEZWZhdWx0RmlyZWJhc2VPcHRpb25zIHsKICBzdGF0aWMgRmlyZWJhc2VPcHRpb25zIGdldCBjdXJyZW50UGxhdGZvcm0gPT4KICAgICAgdGhyb3cgVW5zdXBwb3J0ZWRFcnJvcignQ0kgc3R1YiBvbmx5LicpOwp9Cg==" | base64 --decode > lib/firebase_options.dart
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
 
       - name: Build web
         run: flutter build web --release --no-wasm-dry-run --dart-define=FIREBASE_APP_CHECK_WEB_KEY=${{ secrets.FIREBASE_APP_CHECK_WEB_KEY }}
@@ -371,30 +399,14 @@ jobs:
           fi
           echo "✅ Collection names consistent"
 
-      - name: Gate — ARB key parity
-        run: |
-          EN=$(python3 -c "import json; d=json.load(open('lib/l10n/app_en.arb')); print('\n'.join(sorted([k for k in d if not k.startswith('@')])))")
-          UR=$(python3 -c "import json; d=json.load(open('lib/l10n/app_ur.arb')); print('\n'.join(sorted([k for k in d if not k.startswith('@')])))")
-          AR=$(python3 -c "import json; d=json.load(open('lib/l10n/app_ar.arb')); print('\n'.join(sorted([k for k in d if not k.startswith('@')])))")
-          FAIL=0
-          if [ "$EN" != "$UR" ]; then
-            echo "❌ FAIL: ARB key mismatch between en and ur:"
-            diff <(echo "$EN") <(echo "$UR") || true
-            FAIL=1
-          fi
-          if [ "$EN" != "$AR" ]; then
-            echo "❌ FAIL: ARB key mismatch between en and ar:"
-            diff <(echo "$EN") <(echo "$AR") || true
-            FAIL=1
-          fi
-          [ $FAIL -eq 0 ] && echo "✅ ARB keys consistent across en/ur/ar"
-          exit $FAIL
+      - name: Gate — ARB key parity (en/ur/ar)
+        run: node scripts/tests/arb_parity_check.js
 
-      - name: Gate — No hard deletes in tech repositories
+      - name: Gate — No hard deletes in owner ledger repositories
         run: |
           if grep -rn "\.delete()" lib/features/expenses/data/ 2>/dev/null; then
-            echo "❌ FAIL: Hard .delete() call found in tech-owned repository"
-            echo "Use archiveExpense() / archiveEarning() / archiveInstall() instead"
+            echo "❌ FAIL: Hard .delete() call found in an owner ledger repository"
+            echo "Use archiveExpense() / archiveEarning() / archiveInstall() instead (account wipe lives in the account feature)"
             exit 1
           fi
           echo "✅ No hard deletes in expense repositories"
@@ -410,21 +422,11 @@ jobs:
 
       - name: Gate — PDF not on main thread
         run: |
-          if grep -n "await PdfGenerator\." \
-               lib/features/admin/presentation/analytics_screen.dart \
-               lib/features/expenses/presentation/daily_in_out_screen.dart 2>/dev/null; then
+          if grep -rn "await PdfGenerator\." lib/features/*/presentation/ 2>/dev/null; then
             echo "❌ FAIL: Direct await PdfGenerator call on main thread — wrap in compute()"
             exit 1
           fi
           echo "✅ No direct PdfGenerator calls on main thread"
-
-      - name: Gate — Bottom nav documentation correct
-        run: |
-          if grep -q "4 tabs per role\|tech.*4 tabs\|4 tabs.*tech" .claude/rules/ui-conventions.md 2>/dev/null; then
-            echo "❌ FAIL: ui-conventions.md says tech has 4 tabs — tech has 5 tabs"
-            exit 1
-          fi
-          echo "✅ Bottom nav documentation correct"
 
       - name: Gate — WhatsNewDialog has changelog entry for current version
         run: |
@@ -449,6 +451,7 @@ jobs:
           echo "✅ No hardcoded Colors.white in Dart source"
 
       - name: Gate — FIREBASE_APP_CHECK_WEB_KEY secret non-empty
+        if: github.event_name != 'pull_request'
         env:
           WEB_APP_CHECK_KEY: ${{ secrets.FIREBASE_APP_CHECK_WEB_KEY }}
         run: |

@@ -1,7 +1,7 @@
 const { spawn } = require('child_process');
 
 const command =
-  'firebase emulators:exec --config ../firebase.json --only firestore --project demo-actechs-rules-test "node tests/firestore_rules_test.js && node tests/firestore_rules_settlement_shared_test.js && node tests/daily_operations_rules_test.js"';
+  'firebase emulators:exec --config ../firebase.json --only firestore --project demo-actechs-rules-test "node tests/firestore_rules_test.js"';
 
 // `firebase emulators:exec` prints this exact line when the inner script exits 0.
 // We use it as the authoritative success signal instead of the outer process exit code

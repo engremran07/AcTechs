@@ -1,9 +1,21 @@
-# AC Techs — Release Build & Publish
+# AC Techs — Release Build (solo model, D-008)
 #
 # Triggered when a version tag of the form `v*.*.*` is pushed (e.g. v1.2.0),
 # or manually via workflow_dispatch (for pre-release testing).
-# Builds both debug and release APKs, then creates a GitHub Release and
-# attaches both APKs as downloadable assets.
+# Runs every gate (solo gates, fatal-infos analyse, rules lint + emulator tests,
+# tests + 85% coverage), then builds the split-per-ABI release APKs, the release
+# App Bundle (AAB), debug APKs and the web bundle, and creates a GitHub Release.
+#
+# This workflow NEVER deploys Firestore rules/indexes or Firebase Hosting.
+# Deploy rules and indexes manually BEFORE installing the APK on any device;
+# if they changed since the previous release tag the build stops until you
+# re-run it via workflow_dispatch with rules_deployed_confirmed = true.
+#
+# Play Console upload is MANUAL and gated: it only runs for a workflow_dispatch
+# run with publish_to_play = true, inside the `play-production` GitHub
+# environment (configure required reviewers on that environment). It uploads
+# the AAB built by the same run as a DRAFT on the chosen track
+# (internal | alpha | beta); promote to production by hand in Play Console.
 #
 # Required repository secrets:
 #   GOOGLE_SERVICES_JSON    — base64-encoded android/app/google-services.json
@@ -12,6 +24,9 @@
 #   KEYSTORE_PASSWORD       — store password
 #   KEY_ALIAS               — key alias
 #   KEY_PASSWORD            — key password
+#   FIREBASE_APP_CHECK_WEB_KEY — reCAPTCHA key for the web build
+# Required only for the Play upload (environment `play-production`):
+#   PLAY_SERVICE_ACCOUNT_JSON — Google Play service-account JSON (plain text)
 #
 # To create a release:
 #   git tag v1.0.0
@@ -37,6 +52,31 @@ on:
         options:
           - 'false'
           - 'true'
+      rules_deployed_confirmed:
+        description: 'Confirm firestore.rules / firestore.indexes.json were already deployed manually (needed when they changed since the last tag)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      publish_to_play:
+        description: 'Upload the AAB to Play Console as a draft (manual, requires play-production environment approval)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      play_track:
+        description: 'Play Console track for the draft upload'
+        required: false
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
 
 permissions:
   contents: write   # needed to create GitHub Releases
@@ -44,8 +84,10 @@ permissions:
 jobs:
   # ── Release Build ──────────────────────────────────────────────────────────
   release:
-    name: Build & Publish Release
+    name: Build Release
     runs-on: ubuntu-latest
+    outputs:
+      app_version: ${{ steps.app_version.outputs.full }}
 
     steps:
       - uses: actions/checkout@v4
@@ -220,24 +262,44 @@ jobs:
           echo "✅ Release keystore present (${FILE_SIZE} bytes) — APK will be release-signed"
 
       - name: Write key.properties
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           if [ ! -f android/app/release.keystore ]; then
-            echo "⚠️  Keystore not available — skipping key.properties generation."
-            exit 0
+            echo "release.keystore is required to write key.properties"
+            exit 1
           fi
+          for name in KEYSTORE_PASSWORD KEY_PASSWORD KEY_ALIAS; do
+            if [ -z "${!name}" ]; then
+              echo "$name secret is required for production release signing."
+              exit 1
+            fi
+          done
           cat > android/key.properties <<EOF
-          storePassword=${{ secrets.KEYSTORE_PASSWORD }}
-          keyPassword=${{ secrets.KEY_PASSWORD }}
-          keyAlias=${{ secrets.KEY_ALIAS }}
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
           storeFile=release.keystore
           EOF
 
-      # ── Dependencies & tests ───────────────────────────────────────────────
+      # ── Dependencies, gates & tests ────────────────────────────────────────
+      - name: Gate — solo structural gates
+        run: |
+          node scripts/tests/governance_sync_check.js
+          node scripts/tests/arb_parity_check.js
+          node scripts/tests/solo_gates.js
+          node scripts/tests/release_safety_check.js
+
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Flutter analyse
-        run: flutter analyze --no-pub
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Flutter analyse (fatal infos)
+        run: flutter analyze --no-pub --fatal-infos
 
       - name: Set up Java 21 for Firestore emulator
         uses: actions/setup-java@v4
@@ -287,7 +349,7 @@ jobs:
       - name: Run tests with coverage
         run: flutter test --coverage
 
-      - name: Enforce scoped coverage contract
+      - name: Enforce repository-wide application coverage (85%)
         run: node scripts/tests/coverage_gate.js
 
       - name: Verify App Check web key (required for production)
@@ -310,30 +372,29 @@ jobs:
           path: build/web
           retention-days: 30
 
-      # ── CI-011: Gate — Firestore rules deployed before APK build ───────────
+      # ── Gate — Firestore rules deployed before APK build ───────────────────
       # An APK shipped against undeployed rules causes silent PERMISSION_DENIED.
-      # If rules changed vs the previous release tag, deploy before building.
-      - name: Gate — Firestore rules deployed before APK build
+      # This workflow never deploys; if rules/indexes changed since the previous
+      # release tag the owner must deploy them manually and confirm on re-run.
+      - name: Gate — Firestore rules/indexes deployed before APK build
         env:
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ACTECHS_D415E }}
+          CURRENT_TAG: ${{ steps.release_version.outputs.value }}
+          RULES_DEPLOYED_CONFIRMED: ${{ inputs.rules_deployed_confirmed }}
         run: |
-          PREV_TAG=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -n 1)
+          PREV_TAG=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -v "^${CURRENT_TAG}$" | head -n 1)
           if [ -z "$PREV_TAG" ] || git diff --quiet "${PREV_TAG}" HEAD -- firestore.rules firestore.indexes.json 2>/dev/null; then
-            echo "\u2705 firestore.rules/indexes unchanged since ${PREV_TAG:-initial} \u2014 no deploy needed"
+            echo "firestore.rules/indexes unchanged since ${PREV_TAG:-initial} - no deploy needed"
             exit 0
           fi
-          echo "\u26a0\ufe0f  firestore.rules or indexes changed since ${PREV_TAG}"
-          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
-            echo "\u274c FAIL: Firestore rules changed but FIREBASE_SERVICE_ACCOUNT_ACTECHS_D415E secret not set."
-            echo "   Deploy manually: firebase deploy --only \"firestore:rules,firestore:indexes\" --project actechs-d415e"
-            echo "   Then re-run this workflow."
-            exit 1
+          echo "firestore.rules or firestore.indexes.json changed since ${PREV_TAG}"
+          if [ "$RULES_DEPLOYED_CONFIRMED" = "true" ]; then
+            echo "Owner confirmed rules and indexes were deployed manually - continuing"
+            exit 0
           fi
-          echo "Service account available \u2014 deploying Firestore rules and indexes..."
-          echo "$FIREBASE_SERVICE_ACCOUNT" | base64 --decode > /tmp/sa.json
-          cd scripts && GOOGLE_APPLICATION_CREDENTIALS=/tmp/sa.json npx firebase deploy --only "firestore:rules,firestore:indexes" --project actechs-d415e --non-interactive
-          rm -f /tmp/sa.json
-          echo "\u2705 Firestore rules and indexes deployed before APK build"
+          echo "FAIL: rules/indexes changed and deployment is not confirmed."
+          echo "Deploy them manually (rules + indexes, project actechs-d415e), then re-run this workflow"
+          echo "via workflow_dispatch with rules_deployed_confirmed = true."
+          exit 1
 
       # ── Build APKs ─────────────────────────────────────────────────────────
       - name: Build release APK
@@ -375,6 +436,7 @@ jobs:
         with:
           name: ac-techs-${{ steps.app_version.outputs.full }}-aab
           path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
           retention-days: 30
 
       # ── Upload ProGuard mapping (PLAY-005) ──────────────────────────────────
@@ -443,3 +505,45 @@ jobs:
           files: |
             build/app/outputs/flutter-apk/ac-techs-${{ steps.app_version.outputs.full }}-*-release.apk
             build/app/outputs/flutter-apk/ac-techs-${{ steps.app_version.outputs.full }}-*-debug.apk
+
+      - name: Remove signing material from the runner
+        if: always()
+        run: rm -f android/key.properties android/app/release.keystore
+
+  # ── Play Console upload — MANUAL and gated ─────────────────────────────────
+  # Runs only for workflow_dispatch with publish_to_play = true, after the
+  # `play-production` environment's required reviewers approve. Uploads the AAB
+  # from this same run as a DRAFT; promotion to production is done by hand in
+  # Play Console.
+  publish-play:
+    name: Upload AAB to Play Console (draft)
+    needs: release
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_to_play == 'true'
+    runs-on: ubuntu-latest
+    environment: play-production
+    permissions:
+      contents: read
+    steps:
+      - name: Verify Play service account secret
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "PLAY_SERVICE_ACCOUNT_JSON secret is required for the Play Console upload."
+            exit 1
+          fi
+
+      - name: Download AAB
+        uses: actions/download-artifact@v4
+        with:
+          name: ac-techs-${{ needs.release.outputs.app_version }}-aab
+          path: aab
+
+      - name: Upload to Play Console as draft
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.actechs.pk
+          releaseFiles: aab/app-release.aab
+          track: ${{ inputs.play_track }}
+          status: draft

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ac_techs/core/providers/connectivity_status_provider.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
@@ -42,13 +42,15 @@ class NetworkStatusBanner extends ConsumerWidget {
                       color: ArcticTheme.arcticWarning.withValues(alpha: 0.95),
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
-                        color: Theme.of(context).colorScheme.onSurface
-                            .withValues(alpha: 0.18),
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.onSurface.withValues(alpha: 0.18),
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Theme.of(context).colorScheme.shadow
-                              .withValues(alpha: 0.2),
+                          color: Theme.of(
+                            context,
+                          ).colorScheme.shadow.withValues(alpha: 0.2),
                           blurRadius: 16,
                           offset: const Offset(0, 8),
                         ),
@@ -66,9 +68,9 @@ class NetworkStatusBanner extends ConsumerWidget {
                             AppLocalizations.of(context)!.offlineBannerMessage,
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onTertiary,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onTertiary,
                                   fontWeight: FontWeight.w700,
                                 ),
                           ),

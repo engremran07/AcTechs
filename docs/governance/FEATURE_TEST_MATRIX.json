@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {
+      "id": "job-record",
+      "feature": "Job record",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/jobs/job_repository_test.dart",
+        "test/widget/jobs/submit_job_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "job-status-lifecycle",
+      "feature": "Job status lifecycle",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/jobs/job_repository_test.dart",
+        "test/widget/jobs/job_details_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "partial-installs-visits",
+      "feature": "Partial installs and follow-up visits",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/jobs/job_repository_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "independent-payment-status",
+      "feature": "Independent payment status",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/payments/payment_repository_test.dart",
+        "test/unit/payments/receipt_matcher_test.dart",
+        "test/unit/payments/receipt_reference_lookup_test.dart",
+        "test/widget/jobs/job_details_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "manual-payment-tally",
+      "feature": "Manual payment tally",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/payments/payment_repository_test.dart",
+        "test/widget/payments/payments_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "technician-reassignment",
+      "feature": "Technician reassignment",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/jobs/job_repository_test.dart",
+        "test/widget/jobs/job_details_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "multi-technician-shares",
+      "feature": "Multi-technician shares",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/unit/models/solo_models_test.dart",
+        "test/unit/jobs/job_repository_test.dart",
+        "test/widget/jobs/shared_whole_allocation_test.dart",
+        "test/widget/jobs/job_details_screen_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "duplicate-invoice-guard",
+      "feature": "Duplicate-invoice guard",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/jobs/invoice_claim_service_test.dart",
+        "test/unit/utils/invoice_utils_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "soft-archive-restore",
+      "feature": "Soft archive and restore",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/jobs/job_repository_test.dart",
+        "test/unit/money/ledger_repositories_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "roster-profiles",
+      "feature": "Roster profiles",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/technicians/technician_repository_test.dart",
+        "test/widget/technicians/technicians_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "phone-numbers",
+      "feature": "Phone numbers",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/unit/utils/phone_normalizer_test.dart",
+        "test/widget/phone_input_field_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "duplicate-phone-warning",
+      "feature": "Duplicate-phone warning",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/technicians/technician_repository_test.dart",
+        "test/widget/technicians/technicians_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "technician-picker",
+      "feature": "Technician picker",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/jobs/submit_job_screen_test.dart",
+        "test/widget/jobs/job_details_screen_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "contact-shortcuts",
+      "feature": "Contact shortcuts",
+      "boundary": "runtime",
+      "status": "covered",
+      "tests": [
+        "test/unit/utils/whatsapp_launcher_test.dart",
+        "test/widget/technicians/technicians_screen_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "technician-card-contact",
+      "feature": "Technician card contact",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/jobs/jobs_screen_test.dart",
+        "test/widget/technicians/technician_detail_screen_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "central-ingestion-links",
+      "feature": "Atomic intake and source-invoice links",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/jobs/job_repository_test.dart",
+        "test/widget/invoices/invoices_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "manual-intake-entry",
+      "feature": "Manual intake entry",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/widget/invoices/invoices_screen_test.dart",
+        "test/unit/jobs/job_repository_test.dart",
+        "test/unit/models/solo_models_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "convert-to-job",
+      "feature": "Convert to job",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/widget/invoices/invoices_screen_test.dart",
+        "test/unit/jobs/job_repository_test.dart",
+        "test/widget/jobs/submit_job_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "historical-import",
+      "feature": "Historical import",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/import/staging/import_commit_service_test.dart",
+        "test/unit/import/staging/import_staging_service_test.dart",
+        "test/unit/import/mapping/column_matcher_test.dart",
+        "test/widget/import/historical_import_screen_test.dart",
+        "test/widget/invoices/invoices_screen_test.dart",
+        "test/widget/shell/shell_app_router_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "invoice-reconciliation",
+      "feature": "Company payment reconciliation",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/payments/payment_repository_test.dart",
+        "test/widget/payments/payments_screen_test.dart"
+      ],
+      "emulatorTests": ["scripts/tests/firestore_rules_test.js"]
+    },
+    {
+      "id": "per-technician-payouts",
+      "feature": "Per-technician payouts",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/payments/payment_repository_test.dart",
+        "test/widget/payments/payments_screen_test.dart",
+        "test/unit/jobs/job_repository_test.dart",
+        "test/widget/jobs/job_details_screen_test.dart"
+      ],
+      "emulatorTests": ["scripts/tests/firestore_rules_test.js"]
+    },
+    {
+      "id": "daily-expense-earning-entry",
+      "feature": "Daily expense and earning entry",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/money/ledger_repositories_test.dart",
+        "test/widget/money/daily_in_out_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "monthly-summary",
+      "feature": "Monthly summary",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/unit/money/ledger_summary_test.dart",
+        "test/widget/money/monthly_summary_screen_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "ac-install-log",
+      "feature": "AC install log",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/money/ledger_repositories_test.dart",
+        "test/widget/money/ac_installations_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "excel-export",
+      "feature": "Excel export",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/unit/services/excel_export_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "pdf-export",
+      "feature": "PDF export",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/unit/invoices/render/invoice_pdf_builder_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "customer-invoice-cash-receipt",
+      "feature": "Customer extra-service invoices",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/invoices/invoice_repository_test.dart",
+        "test/unit/invoices/customer_invoice_draft_test.dart",
+        "test/unit/invoices/customer_invoice_repository_test.dart",
+        "test/unit/invoices/render/customer_invoice_bilingual_test.dart",
+        "test/unit/invoices/zatca/invoice_math_test.dart",
+        "test/widget/billing/billing_invoice_editor_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "single-shell-five-destinations",
+      "feature": "Single shell with five destinations",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/shell/shell_app_shell_test.dart",
+        "test/widget/shell/shell_app_router_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "floating-auto-hide-bar",
+      "feature": "Floating auto-hide bottom bar",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/floating_nav_bar_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "bottom-clearance",
+      "feature": "Bottom clearance",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/shell_insets_test.dart",
+        "test/widget/shell/shell_navigation_drawer_test.dart",
+        "test/widget/floating_nav_bar_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "tablet-desktop-rail",
+      "feature": "Tablet and desktop rail",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/shell/shell_app_shell_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "registration-email-verification",
+      "feature": "Registration and email verification",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/auth/auth_repository_test.dart",
+        "test/widget/auth/auth_register_screen_test.dart",
+        "test/widget/auth/auth_verify_email_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "account-deletion",
+      "feature": "Account deletion",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/settings/account_wipe_service_test.dart",
+        "test/widget/settings/reset_data_screen_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "owner-data-isolation",
+      "feature": "Owner data isolation",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/providers/sign_out_isolation_test.dart",
+        "test/unit/money/ledger_repositories_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    },
+    {
+      "id": "multilingual",
+      "feature": "Multilingual (EN/UR/AR)",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/home/today_screen_test.dart",
+        "test/widget/settings/settings_screen_test.dart",
+        "test/unit/utils/numeral_normalizer_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "whats-new-dialog",
+      "feature": "What's New dialog",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/whats_new_dialog_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "offline-persistence",
+      "feature": "Offline persistence",
+      "boundary": "runtime",
+      "status": "covered",
+      "tests": [
+        "test/runtime/offline_persistence_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/offline_runtime_runner.js"
+      ]
+    },
+    {
+      "id": "play-in-app-updates",
+      "feature": "Play In-App Updates",
+      "boundary": "external-provider",
+      "status": "covered",
+      "tests": [
+        "test/unit/update/play_update_service_test.dart",
+        "test/widget/update_screen_test.dart",
+        "test/widget/launch_update_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "legal-compliance-pages",
+      "feature": "Legal and compliance pages",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/settings/legal_about_screen_test.dart",
+        "test/widget/settings/legal_privacy_policy_screen_test.dart",
+        "test/widget/settings/legal_account_deletion_info_screen_test.dart"
+      ],
+      "emulatorTests": []
+    },
+    {
+      "id": "business-branding-logo",
+      "feature": "Business branding logo",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/settings/branding_repository_test.dart",
+        "test/widget/settings/branding_logo_processor_test.dart",
+        "test/widget/settings/branding_section_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
+    }
+  ],
+  "selectedUserStories": [
+    {
+      "story": "Owner registers, verifies the email, and starts with an empty private account.",
+      "featureId": "registration-email-verification"
+    },
+    {
+      "story": "A second account cannot read or write the first owner's jobs.",
+      "featureId": "owner-data-isolation"
+    },
+    {
+      "story": "Owner adds a technician with a Pakistan and a Saudi phone number.",
+      "featureId": "roster-profiles"
+    },
+    {
+      "story": "Owner reassigns a completed job to another technician and the history shows both.",
+      "featureId": "technician-reassignment"
+    },
+    {
+      "story": "Owner confirms a company receipt, then marks each assigned technician paid separately.",
+      "featureId": "manual-payment-tally"
+    },
+    {
+      "story": "The floating bar never covers the last list item or a primary action.",
+      "featureId": "bottom-clearance"
+    },
+    {
+      "story": "Owner deletes the account and no data remains.",
+      "featureId": "account-deletion"
+    }
+  ]
+}

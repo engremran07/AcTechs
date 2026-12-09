@@ -1,0 +1,14 @@
+{
+  "en": {
+    "sharedInstallSplitEvenly": "Split whole units evenly",
+    "sharedInstallWholeUnitsHint": "Choose each AC type and allocate whole units. An even split leaves any remainder for you to assign by agreement; no fractions or points."
+  },
+  "ur": {
+    "sharedInstallSplitEvenly": "مکمل یونٹس برابر بانٹیں",
+    "sharedInstallWholeUnitsHint": "ہر AC کی قسم منتخب کریں اور مکمل یونٹس بانٹیں۔ برابر تقسیم کے بعد باقی یونٹس باہمی اتفاق سے خود تفویض کریں؛ کسر یا پوائنٹس نہیں ہیں۔"
+  },
+  "ar": {
+    "sharedInstallSplitEvenly": "توزيع الوحدات الكاملة بالتساوي",
+    "sharedInstallWholeUnitsHint": "اختر كل نوع تكييف ووزّع وحدات كاملة. يترك التوزيع المتساوي أي وحدات متبقية لتعيينها حسب الاتفاق؛ دون كسور أو نقاط."
+  }
+}

@@ -17,13 +17,14 @@ void main() {
       expect(CompanyModel.fromJson(json).id, 'comp-1');
     });
 
-    test('defaults invoicePrefix to empty string when absent', () {
-      expect(CompanyModel.fromJson({'name': 'C'}).invoicePrefix, '');
-    });
-
-    test('parses invoicePrefix', () {
-      final json = {'name': 'AcmeCo', 'invoicePrefix': 'ACM'};
-      expect(CompanyModel.fromJson(json).invoicePrefix, 'ACM');
+    test('ignores a retired company prefix in existing documents', () {
+      final model = CompanyModel.fromJson({
+        'name': 'AcmeCo',
+        'invoicePrefix': 'ACM',
+      });
+      expect(model.name, 'AcmeCo');
+      expect(model.toJson(), isNot(contains('invoicePrefix')));
+      expect(model.toFirestore(), isNot(contains('invoicePrefix')));
     });
 
     test('defaults isActive to true when absent', () {
@@ -53,14 +54,13 @@ void main() {
       const model = CompanyModel(
         id: 'comp-2',
         name: 'FrostBreeze',
-        invoicePrefix: 'FB',
         isActive: true,
       );
       final json = model.toJson();
 
       expect(json['id'], 'comp-2');
       expect(json['name'], 'FrostBreeze');
-      expect(json['invoicePrefix'], 'FB');
+      expect(json, isNot(contains('invoicePrefix')));
       expect(json['isActive'], isTrue);
       expect(json['createdAt'], isNull);
     });
@@ -68,8 +68,8 @@ void main() {
 
   group('CompanyModel – equality', () {
     test('two models with same data are equal', () {
-      const a = CompanyModel(id: 'c1', name: 'Same Co', invoicePrefix: 'SC');
-      const b = CompanyModel(id: 'c1', name: 'Same Co', invoicePrefix: 'SC');
+      const a = CompanyModel(id: 'c1', name: 'Same Co');
+      const b = CompanyModel(id: 'c1', name: 'Same Co');
       expect(a, b);
     });
 
@@ -88,48 +88,36 @@ void main() {
 
   group('CompanyModel – copyWith()', () {
     test('copyWith changes only specified field', () {
-      const original = CompanyModel(
-        id: 'c1',
-        name: 'Original',
-        invoicePrefix: 'OR',
-        isActive: true,
-      );
+      const original = CompanyModel(id: 'c1', name: 'Original', isActive: true);
       final updated = original.copyWith(isActive: false);
 
       expect(updated.id, 'c1');
       expect(updated.name, 'Original');
-      expect(updated.invoicePrefix, 'OR');
       expect(updated.isActive, isFalse);
     });
 
     test('copyWith can update name', () {
-      const original = CompanyModel(name: 'OldName', invoicePrefix: 'ON');
+      const original = CompanyModel(name: 'OldName');
       final updated = original.copyWith(name: 'NewName');
       expect(updated.name, 'NewName');
-      expect(updated.invoicePrefix, 'ON');
     });
   });
 
   group('CompanyModelX – toFirestore()', () {
     test('excludes id key', () {
-      const model = CompanyModel(
-        id: 'should-not-appear',
-        name: 'TestCo',
-        invoicePrefix: 'TC',
-      );
+      const model = CompanyModel(id: 'should-not-appear', name: 'TestCo');
       expect(model.toFirestore().containsKey('id'), isFalse);
     });
 
-    test('includes name and invoicePrefix', () {
+    test('includes company details without a company prefix', () {
       const model = CompanyModel(
         id: 'comp-x',
         name: 'StoredCo',
-        invoicePrefix: 'STC',
         isActive: false,
       );
       final fs = model.toFirestore();
       expect(fs['name'], 'StoredCo');
-      expect(fs['invoicePrefix'], 'STC');
+      expect(fs, isNot(contains('invoicePrefix')));
       expect(fs['isActive'], isFalse);
     });
   });

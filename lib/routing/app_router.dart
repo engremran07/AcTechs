@@ -1,504 +1,358 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'package:ac_techs/core/models/models.dart';
-import 'package:ac_techs/features/auth/providers/auth_providers.dart';
+import 'package:ac_techs/features/auth/presentation/forgot_password_screen.dart';
 import 'package:ac_techs/features/auth/presentation/login_screen.dart';
+import 'package:ac_techs/features/auth/presentation/register_screen.dart';
 import 'package:ac_techs/features/auth/presentation/splash_screen.dart';
-import 'package:ac_techs/features/auth/presentation/update_required_screen.dart';
-import 'package:ac_techs/features/technician/presentation/tech_shell.dart';
-import 'package:ac_techs/features/technician/presentation/tech_dashboard_screen.dart';
-import 'package:ac_techs/features/technician/presentation/submit_job_screen.dart';
-import 'package:ac_techs/features/technician/presentation/job_history_screen.dart';
-import 'package:ac_techs/features/technician/presentation/job_details_screen.dart';
-import 'package:ac_techs/features/jobs/presentation/job_type_filter_screen.dart';
-import 'package:ac_techs/features/jobs/presentation/monthly_statement_screen.dart';
-import 'package:ac_techs/features/technician/presentation/tech_profile_screen.dart';
-import 'package:ac_techs/features/technician/presentation/reports_hub_screen.dart';
-import 'package:ac_techs/features/technician/presentation/assigned_daily_invoices_screen.dart';
-import 'package:ac_techs/features/technician/presentation/settlement_inbox_screen.dart';
-import 'package:ac_techs/features/admin/presentation/admin_shell.dart';
-import 'package:ac_techs/features/admin/presentation/admin_dashboard_screen.dart';
-import 'package:ac_techs/features/admin/presentation/approvals_screen.dart';
-import 'package:ac_techs/features/admin/presentation/analytics_screen.dart';
-import 'package:ac_techs/features/admin/presentation/invoice_settlements_screen.dart';
-import 'package:ac_techs/features/admin/presentation/invoice_reconciliation_screen.dart';
-import 'package:ac_techs/features/admin/presentation/daily_invoice_assignments_screen.dart';
-import 'package:ac_techs/features/admin/presentation/monthly_received_invoices_screen.dart';
-import 'package:ac_techs/features/admin/presentation/companies_screen.dart';
-import 'package:ac_techs/features/admin/presentation/team_screen.dart';
-import 'package:ac_techs/features/admin/presentation/admin_shared_installs_screen.dart';
-import 'package:ac_techs/features/admin/presentation/flush_database_screen.dart';
-import 'package:ac_techs/features/admin/presentation/historical_import_screen.dart';
-import 'package:ac_techs/features/admin/presentation/admin_all_jobs_screen.dart';
+import 'package:ac_techs/features/auth/presentation/verify_email_screen.dart';
+import 'package:ac_techs/features/auth/providers/auth_providers.dart';
+import 'package:ac_techs/features/companies/presentation/companies_screen.dart';
+import 'package:ac_techs/features/home/presentation/today_screen.dart';
+import 'package:ac_techs/features/import/presentation/historical_import_screen.dart';
+import 'package:ac_techs/features/invoices/presentation/billing/billing_screen.dart';
+import 'package:ac_techs/features/invoices/presentation/billing/invoice_editor_screen.dart';
+import 'package:ac_techs/features/invoices/presentation/billing/invoice_profile_screen.dart';
+import 'package:ac_techs/features/invoices/presentation/billing/invoice_view_screen.dart';
+import 'package:ac_techs/features/invoices/presentation/invoices_screen.dart';
+import 'package:ac_techs/features/jobs/presentation/job_details_screen.dart';
+import 'package:ac_techs/features/jobs/presentation/jobs_screen.dart';
+import 'package:ac_techs/features/jobs/presentation/submit_job_screen.dart';
+import 'package:ac_techs/features/money/presentation/ac_installations_screen.dart';
+import 'package:ac_techs/features/money/presentation/daily_in_out_screen.dart';
+import 'package:ac_techs/features/money/presentation/monthly_summary_screen.dart';
+import 'package:ac_techs/features/payments/presentation/payments_screen.dart';
+import 'package:ac_techs/features/reports/presentation/monthly_statement_screen.dart';
+import 'package:ac_techs/features/reports/presentation/reports_hub_screen.dart';
+import 'package:ac_techs/features/settings/presentation/legal/about_screen.dart';
+import 'package:ac_techs/features/settings/presentation/legal/account_deletion_info_screen.dart';
+import 'package:ac_techs/features/settings/presentation/legal/privacy_policy_screen.dart';
+import 'package:ac_techs/features/settings/presentation/profile_screen.dart';
+import 'package:ac_techs/features/settings/presentation/reset_data_screen.dart';
 import 'package:ac_techs/features/settings/presentation/settings_screen.dart';
-import 'package:ac_techs/features/settings/providers/approval_config_provider.dart';
-import 'package:ac_techs/features/expenses/presentation/daily_in_out_screen.dart';
-import 'package:ac_techs/features/expenses/presentation/ac_installations_screen.dart';
-import 'package:ac_techs/features/expenses/presentation/monthly_summary_screen.dart';
-import 'package:ac_techs/features/jobs/providers/job_providers.dart';
-import 'package:ac_techs/core/providers/app_build_provider.dart';
+import 'package:ac_techs/features/shell/presentation/app_shell.dart';
+import 'package:ac_techs/features/technicians/presentation/technician_detail_screen.dart';
+import 'package:ac_techs/features/technicians/presentation/technicians_screen.dart';
+import 'package:ac_techs/features/update/presentation/update_screen.dart';
 
-final _routerKey = GlobalKey<NavigatorState>();
+/// Root navigator key. Detail/edit routes are pushed on this navigator, above
+/// the tab shell.
+final rootNavigatorKey = GlobalKey<NavigatorState>();
 
-String? resolveAppRedirect({
+const _signedOutLocations = {'/login', '/register', '/forgot-password'};
+
+const _authLocations = {
+  '/splash',
+  '/login',
+  '/register',
+  '/forgot-password',
+  '/verify-email',
+};
+
+/// Pure auth-redirect rules, exposed for tests.
+///
+/// Signed out goes to `/login`, signed in but unverified to `/verify-email`,
+/// a profile mid-wipe to `/reset-data`, and a fully signed-in session away
+/// from the auth screens to `/today`.
+String? resolveAuthRedirect({
   required String matchedLocation,
   required bool isAuthLoading,
-  required bool isLoggedIn,
-  required AsyncValue<UserModel?> currentUser,
-  required ApprovalConfig? approvalConfig,
-  int? appBuildNumber,
+  required bool signedIn,
+  required bool emailVerified,
+  required bool isWiping,
 }) {
-  final isSplashRoute = matchedLocation == '/splash';
-  final isLoginRoute = matchedLocation == '/login';
-  final user = currentUser.asData?.value;
-
+  // Play updates must remain reachable even before sign-in or during recovery.
+  if (matchedLocation == '/update') return null;
   if (isAuthLoading) {
-    return isSplashRoute ? null : '/splash';
+    return matchedLocation == '/splash' ? null : '/splash';
   }
-
-  if (!isLoggedIn) {
-    return isLoginRoute ? null : '/login';
+  if (!signedIn) {
+    return _signedOutLocations.contains(matchedLocation) ? null : '/login';
   }
-
-  // Reauthentication and profile refreshes can briefly put the user profile
-  // stream into a loading state even though the auth session is still valid.
-  // Preserve the current protected route during that transient reload instead
-  // of bouncing the user through splash and back to the dashboard.
-  if (currentUser.isLoading) {
-    return null;
+  if (!emailVerified) {
+    return matchedLocation == '/verify-email' ? null : '/verify-email';
   }
-
-  if (currentUser.hasError || user == null) {
-    return isLoginRoute ? null : '/login';
+  if (isWiping) {
+    return matchedLocation == '/reset-data' ? null : '/reset-data';
   }
-
-  if (!user.isActive) {
-    return '/login';
+  if (_authLocations.contains(matchedLocation)) {
+    return '/today';
   }
-
-  // Build gate: if admin has enabled enforceMinimumBuild and the current
-  // build is below the minimum, redirect to the update-required screen.
-  // Admins are exempt so they can always access settings to change the policy.
-  if (!user.isAdmin &&
-      approvalConfig != null &&
-      approvalConfig.enforceMinimumBuild &&
-      appBuildNumber != null &&
-      appBuildNumber < approvalConfig.minSupportedBuildNumber &&
-      matchedLocation != '/update-required') {
-    return '/update-required';
-  }
-
-  if (isSplashRoute || isLoginRoute) {
-    return user.isAdmin
-        ? '/admin'
-        : user.isSupervisor
-        ? '/admin/daily-assignments'
-        : '/tech';
-  }
-
-  final isAdminRoute = matchedLocation.startsWith('/admin');
-  final isTechRoute = matchedLocation.startsWith('/tech');
-  if (user.isSupervisor && isTechRoute) return '/admin/daily-assignments';
-  if (user.isSupervisor &&
-      isAdminRoute &&
-      matchedLocation != '/admin/daily-assignments') {
-    return '/admin/daily-assignments';
-  }
-  if (user.isAdmin && isTechRoute) return '/admin';
-  if (!user.isAdminOrSupervisor && isAdminRoute) return '/tech';
-
   return null;
 }
 
-/// A `CustomTransitionPage` that fades and slides up slightly — used for all
-/// full-screen route pushes so the app feels snappy and polished.
-CustomTransitionPage<T> _slideFadePage<T>({
-  required LocalKey pageKey,
-  required Widget child,
-}) {
-  return CustomTransitionPage<T>(
-    key: pageKey,
-    child: child,
-    transitionDuration: const Duration(milliseconds: 260),
-    reverseTransitionDuration: const Duration(milliseconds: 200),
-    transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      final fadeTween = CurveTween(curve: Curves.easeOut);
-      final slideTween = Tween<Offset>(
-        begin: const Offset(0, 0.04),
-        end: Offset.zero,
-      ).chain(CurveTween(curve: Curves.easeOutCubic));
-      return FadeTransition(
-        opacity: animation.drive(fadeTween),
-        child: SlideTransition(
-          position: animation.drive(slideTween),
-          child: child,
-        ),
-      );
-    },
-  );
-}
+final appRouterProvider = Provider<GoRouter>((ref) {
+  final refresh = _AuthRefreshNotifier(ref);
+  ref.onDispose(refresh.dispose);
 
-final routerProvider = Provider<GoRouter>((ref) {
-  // Use a refreshListenable to trigger redirect without recreating GoRouter
-  final notifier = ValueNotifier<int>(0);
-  Timer? refreshDebounce;
-
-  void triggerRefresh() {
-    notifier.value++;
-  }
-
-  void queueRefresh() {
-    refreshDebounce?.cancel();
-    refreshDebounce = Timer(const Duration(milliseconds: 80), triggerRefresh);
-  }
-
-  ref.listen(authStateProvider, (_, _) => queueRefresh());
-  ref.listen(currentUserProvider, (_, _) => queueRefresh());
-  ref.listen(approvalConfigProvider, (_, _) => queueRefresh());
-  ref.listen(appBuildNumberProvider, (_, _) => queueRefresh());
-
-  ref.onDispose(() {
-    refreshDebounce?.cancel();
-    notifier.dispose();
-  });
-
-  return GoRouter(
-    navigatorKey: _routerKey,
+  final router = GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: '/splash',
-    refreshListenable: notifier,
-    errorBuilder: (context, state) => Scaffold(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(
-            state.error?.toString() ?? 'Navigation error',
-            textAlign: TextAlign.center,
-          ),
-        ),
-      ),
-    ),
+    refreshListenable: refresh,
     redirect: (context, state) {
-      final authState = ref.read(authStateProvider);
-      final currentUser = ref.read(currentUserProvider);
-      final approvalConfig = ref.read(approvalConfigProvider).asData?.value;
-      final appBuildNumber = ref.read(appBuildNumberProvider).asData?.value;
-
-      return resolveAppRedirect(
+      final auth = ref.read(authStateProvider);
+      final signedIn = ref.read(ownerUidProvider) != null;
+      final emailVerified =
+          ref.read(emailVerifiedProvider).value ??
+          auth.value?.emailVerified ??
+          false;
+      final isWiping = ref.read(currentUserProvider).value?.isWiping ?? false;
+      return resolveAuthRedirect(
         matchedLocation: state.matchedLocation,
-        isAuthLoading: authState.isLoading,
-        isLoggedIn: authState.value != null,
-        currentUser: currentUser,
-        approvalConfig: approvalConfig,
-        appBuildNumber: appBuildNumber,
+        isAuthLoading: auth.isLoading && !auth.hasValue,
+        signedIn: signedIn,
+        emailVerified: emailVerified,
+        isWiping: isWiping,
       );
     },
     routes: [
-      // ✅ Splash Screen (shown on every app launch)
       GoRoute(
         path: '/splash',
-        pageBuilder: (context, state) {
-          return MaterialPage(child: SplashScreen(onComplete: () {}));
+        builder: (context, state) => SplashScreen(onComplete: refresh.ping),
+      ),
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: '/register',
+        builder: (context, state) => const RegisterScreen(),
+      ),
+      GoRoute(
+        path: '/verify-email',
+        builder: (context, state) => const VerifyEmailScreen(),
+      ),
+      GoRoute(
+        path: '/forgot-password',
+        builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            AppShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/today',
+                builder: (context, state) => const TodayScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/jobs',
+                builder: (context, state) {
+                  final query = state.uri.queryParameters;
+                  return JobsScreen(
+                    initialTechnicianId: query['tech'],
+                    initialCompanyId: query['company'],
+                    initialPayment: query['payment'],
+                  );
+                },
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: rootNavigatorKey,
+                    redirect: (context, state) => Uri(
+                      path: '/invoices',
+                      queryParameters: state.uri.queryParameters,
+                    ).toString(),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) =>
+                        JobDetailsScreen(jobId: state.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (context, state) =>
+                            SubmitJobScreen(jobId: state.pathParameters['id']),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/invoices',
+                builder: (context, state) => InvoicesScreen(
+                  fromDailyInvoiceId: state.uri.queryParameters['fromInvoice'],
+                ),
+                routes: [
+                  GoRoute(
+                    path: 'import',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => HistoricalImportScreen(
+                      todayOnly: state.uri.queryParameters['today'] == '1',
+                      initialJobType:
+                          state.uri.queryParameters['type'] == 'maintenance'
+                          ? JobType.maintenance
+                          : JobType.installation,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/money',
+                builder: (context, state) => DailyInOutScreen(
+                  selectedDate: _dateFrom(state.uri.queryParameters['date']),
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/billing',
+                builder: (context, state) => const BillingScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'setup',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => const InvoiceProfileScreen(),
+                  ),
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) {
+                      final query = state.uri.queryParameters;
+                      return InvoiceEditorScreen(
+                        kind: _invoiceKindFrom(query['kind']),
+                        jobId: query['job'] ?? query['jobId'],
+                        draftId: query['draft'],
+                        referenceInvoiceId: query['ref'],
+                      );
+                    },
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    parentNavigatorKey: rootNavigatorKey,
+                    builder: (context, state) => InvoiceViewScreen(
+                      invoiceId: state.pathParameters['id']!,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/technicians',
+        builder: (context, state) => const TechniciansScreen(),
+        routes: [
+          GoRoute(
+            path: ':id',
+            builder: (context, state) => TechnicianDetailScreen(
+              technicianId: state.pathParameters['id']!,
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/companies',
+        builder: (context, state) => const CompaniesScreen(),
+      ),
+      GoRoute(path: '/about', builder: (context, state) => const AboutScreen()),
+      GoRoute(
+        path: '/privacy-policy',
+        builder: (context, state) => const PrivacyPolicyScreen(),
+      ),
+      GoRoute(
+        path: '/account-deletion',
+        builder: (context, state) => const AccountDeletionInfoScreen(),
+      ),
+      GoRoute(
+        path: '/invoice-profile',
+        builder: (context, state) => const InvoiceProfileScreen(),
+      ),
+      GoRoute(
+        path: '/payments',
+        builder: (context, state) => const PaymentsScreen(),
+      ),
+      GoRoute(
+        path: '/reports',
+        builder: (context, state) => const ReportsHubScreen(),
+      ),
+      GoRoute(
+        path: '/statement',
+        redirect: (context, state) =>
+            state.extra is MonthlyStatementArgs ? null : '/summary',
+        builder: (context, state) {
+          return MonthlyStatementScreen(
+            args: state.extra as MonthlyStatementArgs,
+          );
         },
       ),
       GoRoute(
-        path: '/login',
-        pageBuilder: (context, state) =>
-            _slideFadePage(pageKey: state.pageKey, child: const LoginScreen()),
+        path: '/import',
+        redirect: (context, state) => Uri(
+          path: '/invoices/import',
+          queryParameters: state.uri.queryParameters,
+        ).toString(),
       ),
       GoRoute(
-        path: '/update-required',
-        pageBuilder: (context, state) => _slideFadePage(
-          pageKey: state.pageKey,
-          child: const UpdateRequiredScreen(),
-        ),
+        path: '/installs',
+        builder: (context, state) => const AcInstallationsScreen(),
       ),
-      ShellRoute(
-        builder: (context, state, child) => TechShell(child: child),
-        routes: [
-          GoRoute(
-            path: '/tech',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const TechDashboardScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/submit',
-            pageBuilder: (context, state) {
-              final initialJob = state.extra is JobModel
-                  ? state.extra as JobModel
-                  : null;
-              final initialAggregate = state.extra is SharedInstallAggregate
-                  ? state.extra as SharedInstallAggregate
-                  : null;
-              return _slideFadePage(
-                pageKey: state.pageKey,
-                child: SubmitJobScreen(
-                  initialJob: initialJob,
-                  initialAggregate: initialAggregate,
-                ),
-              );
-            },
-          ),
-          GoRoute(
-            path: '/tech/inout',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: DailyInOutScreen(
-                selectedDate: state.extra is DateTime
-                    ? state.extra as DateTime
-                    : null,
-              ),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/ac-installs',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const AcInstallationsScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/summary',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: MonthlySummaryScreen(
-                initialMonth: state.extra is DateTime
-                    ? state.extra as DateTime
-                    : null,
-              ),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/history',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const JobHistoryScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/settlements',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const SettlementInboxScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/statement',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: MonthlyStatementScreen(
-                args: state.extra as MonthlyStatementArgs,
-              ),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/job/:jobId',
-            pageBuilder: (context, state) {
-              final initialJob = state.extra is JobModel
-                  ? state.extra as JobModel
-                  : null;
-              final jobId = state.pathParameters['jobId'] ?? '';
-              return _slideFadePage(
-                pageKey: state.pageKey,
-                child: JobDetailsScreen(jobId: jobId, initialJob: initialJob),
-              );
-            },
-          ),
-          GoRoute(
-            path: '/tech/jobs/filter/:type',
-            pageBuilder: (context, state) {
-              final typeRaw = state.pathParameters['type'] ?? '';
-              final filter =
-                  jobAcTypeFilterFromPath(typeRaw) ?? JobAcTypeFilter.split;
-              return _slideFadePage(
-                pageKey: state.pageKey,
-                child: JobTypeFilterScreen(filter: filter, isAdminScope: false),
-              );
-            },
-          ),
-          GoRoute(
-            path: '/tech/profile',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const TechProfileScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/reports',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const ReportsHubScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/daily-assignments',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const AssignedDailyInvoicesScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/tech/settings',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const SettingsScreen(),
-            ),
-          ),
-        ],
+      GoRoute(
+        path: '/summary',
+        builder: (context, state) => const MonthlySummaryScreen(),
       ),
-      ShellRoute(
-        builder: (context, state, child) => AdminShell(child: child),
-        routes: [
-          GoRoute(
-            path: '/admin',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const AdminDashboardScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/approvals',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const ApprovalsScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/settlements',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const InvoiceSettlementsScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/reconcile',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const InvoiceReconciliationScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/received-invoices',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const MonthlyReceivedInvoicesScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/daily-assignments',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const DailyInvoiceAssignmentsScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/analytics',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const AnalyticsScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/team',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const TeamScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/companies',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const CompaniesScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/statement',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: MonthlyStatementScreen(
-                args: state.extra as MonthlyStatementArgs,
-              ),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/import',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const HistoricalImportScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/settings',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const SettingsScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/flush',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const FlushDatabaseScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/all-jobs',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const AdminAllJobsScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/jobs/filter/:type',
-            pageBuilder: (context, state) {
-              final typeRaw = state.pathParameters['type'] ?? '';
-              final filter =
-                  jobAcTypeFilterFromPath(typeRaw) ?? JobAcTypeFilter.split;
-              return _slideFadePage(
-                pageKey: state.pageKey,
-                child: JobTypeFilterScreen(filter: filter, isAdminScope: true),
-              );
-            },
-          ),
-          GoRoute(
-            path: '/admin/jobs/shared',
-            pageBuilder: (context, state) => _slideFadePage(
-              pageKey: state.pageKey,
-              child: const AdminSharedInstallsScreen(),
-            ),
-          ),
-          GoRoute(
-            path: '/admin/job/:jobId',
-            pageBuilder: (context, state) {
-              final initialJob = state.extra is JobModel
-                  ? state.extra as JobModel
-                  : null;
-              final jobId = state.pathParameters['jobId'] ?? '';
-              return _slideFadePage(
-                pageKey: state.pageKey,
-                child: JobDetailsScreen(jobId: jobId, initialJob: initialJob),
-              );
-            },
-          ),
-          GoRoute(
-            path: '/admin/submit',
-            pageBuilder: (context, state) {
-              final initialJob = state.extra is JobModel
-                  ? state.extra as JobModel
-                  : null;
-              return _slideFadePage(
-                pageKey: state.pageKey,
-                child: SubmitJobScreen(initialJob: initialJob),
-              );
-            },
-          ),
-        ],
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/reset-data',
+        builder: (context, state) => const ResetDataScreen(),
+      ),
+      GoRoute(
+        path: '/profile',
+        builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: '/update',
+        builder: (context, state) => const UpdateScreen(),
       ),
     ],
   );
+  ref.onDispose(router.dispose);
+  return router;
 });
+
+/// Re-runs the router redirect when the auth/session providers change.
+class _AuthRefreshNotifier extends ChangeNotifier {
+  _AuthRefreshNotifier(Ref ref) {
+    ref
+      ..listen(authStateProvider, (_, _) => ping())
+      ..listen(emailVerifiedProvider, (_, _) => ping())
+      ..listen(currentUserProvider, (_, _) => ping());
+  }
+
+  /// Also called by the splash screen once it mounts, so a synchronously
+  /// restored session leaves `/splash` without waiting for a stream event.
+  void ping() => notifyListeners();
+}
+
+InvoiceKind? _invoiceKindFrom(String? name) {
+  if (name == null || name.isEmpty) return null;
+  for (final kind in InvoiceKind.values) {
+    if (kind.name == name) return kind;
+  }
+  return null;
+}
+
+DateTime? _dateFrom(String? raw) {
+  if (raw == null || raw.isEmpty) return null;
+  return DateTime.tryParse(raw);
+}

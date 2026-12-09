@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_model.dart';
@@ -9,13 +9,15 @@ part of 'user_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$UserModel {
 
- String get uid; String get name; String get email; String get role; bool get isActive; String get language; String get themeMode; String get phone; List<String> get supervisorCompanyIds;@JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson) DateTime? get createdAt;
+ String get uid; String get name; String get email; String get language; String get themeMode; String get phone;/// '' normally; 'wiping' while an account-data wipe is in progress.
+ String get deletionState;@JsonKey(fromJson: timestampFromJson, toJson: timestampToJson) DateTime? get createdAt;
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +30,21 @@ $UserModelCopyWith<UserModel> get copyWith => _$UserModelCopyWithImpl<UserModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.role, role) || other.role == role)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.language, language) || other.language == language)&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode)&&(identical(other.phone, phone) || other.phone == phone)&&const DeepCollectionEquality().equals(other.supervisorCompanyIds, supervisorCompanyIds)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  final _this = this as UserModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserModel&&(identical(other.uid, _this.uid) || other.uid == _this.uid)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.themeMode, _this.themeMode) || other.themeMode == _this.themeMode)&&(identical(other.phone, _this.phone) || other.phone == _this.phone)&&(identical(other.deletionState, _this.deletionState) || other.deletionState == _this.deletionState)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,uid,name,email,role,isActive,language,themeMode,phone,const DeepCollectionEquality().hash(supervisorCompanyIds),createdAt);
+int get hashCode {
+  final _this = this as UserModel;
+  return Object.hash(runtimeType,_this.uid,_this.name,_this.email,_this.language,_this.themeMode,_this.phone,_this.deletionState,_this.createdAt);
+}
 
 @override
 String toString() {
-  return 'UserModel(uid: $uid, name: $name, email: $email, role: $role, isActive: $isActive, language: $language, themeMode: $themeMode, phone: $phone, supervisorCompanyIds: $supervisorCompanyIds, createdAt: $createdAt)';
+  final _this = this as UserModel;
+  return 'UserModel(uid: ${_this.uid}, name: ${_this.name}, email: ${_this.email}, language: ${_this.language}, themeMode: ${_this.themeMode}, phone: ${_this.phone}, deletionState: ${_this.deletionState}, createdAt: ${_this.createdAt})';
 }
 
 
@@ -48,7 +55,7 @@ abstract mixin class $UserModelCopyWith<$Res>  {
   factory $UserModelCopyWith(UserModel value, $Res Function(UserModel) _then) = _$UserModelCopyWithImpl;
 @useResult
 $Res call({
- String uid, String name, String email, String role, bool isActive, String language, String themeMode, String phone, List<String> supervisorCompanyIds,@JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson) DateTime? createdAt
+ String uid, String name, String email, String language, String themeMode, String phone, String deletionState,@JsonKey(fromJson: timestampFromJson, toJson: timestampToJson) DateTime? createdAt
 });
 
 
@@ -65,18 +72,16 @@ class _$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? uid = null,Object? name = null,Object? email = null,Object? role = null,Object? isActive = null,Object? language = null,Object? themeMode = null,Object? phone = null,Object? supervisorCompanyIds = null,Object? createdAt = freezed,}) {
-  return _then(_self.copyWith(
+@pragma('vm:prefer-inline') @override $Res call({Object? uid = null,Object? name = null,Object? email = null,Object? language = null,Object? themeMode = null,Object? phone = null,Object? deletionState = null,Object? createdAt = freezed,}) {
+  return _then(UserModel(
 uid: null == uid ? _self.uid : uid // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
-as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
 as String,themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
 as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,supervisorCompanyIds: null == supervisorCompanyIds ? _self.supervisorCompanyIds : supervisorCompanyIds // ignore: cast_nullable_to_non_nullable
-as List<String>,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as String,deletionState: null == deletionState ? _self.deletionState : deletionState // ignore: cast_nullable_to_non_nullable
+as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
 }
@@ -162,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String uid,  String name,  String email,  String role,  bool isActive,  String language,  String themeMode,  String phone,  List<String> supervisorCompanyIds, @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String uid,  String name,  String email,  String language,  String themeMode,  String phone,  String deletionState, @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)  DateTime? createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.uid,_that.name,_that.email,_that.role,_that.isActive,_that.language,_that.themeMode,_that.phone,_that.supervisorCompanyIds,_that.createdAt);case _:
+return $default(_that.uid,_that.name,_that.email,_that.language,_that.themeMode,_that.phone,_that.deletionState,_that.createdAt);case _:
   return orElse();
 
 }
@@ -183,10 +188,10 @@ return $default(_that.uid,_that.name,_that.email,_that.role,_that.isActive,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String uid,  String name,  String email,  String role,  bool isActive,  String language,  String themeMode,  String phone,  List<String> supervisorCompanyIds, @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)  DateTime? createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String uid,  String name,  String email,  String language,  String themeMode,  String phone,  String deletionState, @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)  DateTime? createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _UserModel():
-return $default(_that.uid,_that.name,_that.email,_that.role,_that.isActive,_that.language,_that.themeMode,_that.phone,_that.supervisorCompanyIds,_that.createdAt);case _:
+return $default(_that.uid,_that.name,_that.email,_that.language,_that.themeMode,_that.phone,_that.deletionState,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +208,10 @@ return $default(_that.uid,_that.name,_that.email,_that.role,_that.isActive,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String uid,  String name,  String email,  String role,  bool isActive,  String language,  String themeMode,  String phone,  List<String> supervisorCompanyIds, @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson)  DateTime? createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String uid,  String name,  String email,  String language,  String themeMode,  String phone,  String deletionState, @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)  DateTime? createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _UserModel() when $default != null:
-return $default(_that.uid,_that.name,_that.email,_that.role,_that.isActive,_that.language,_that.themeMode,_that.phone,_that.supervisorCompanyIds,_that.createdAt);case _:
+return $default(_that.uid,_that.name,_that.email,_that.language,_that.themeMode,_that.phone,_that.deletionState,_that.createdAt);case _:
   return null;
 
 }
@@ -218,25 +223,18 @@ return $default(_that.uid,_that.name,_that.email,_that.role,_that.isActive,_that
 @JsonSerializable()
 
 class _UserModel implements UserModel {
-  const _UserModel({required this.uid, required this.name, required this.email, this.role = 'technician', this.isActive = true, this.language = 'en', this.themeMode = 'dark', this.phone = '', final  List<String> supervisorCompanyIds = const <String>[], @JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson) this.createdAt}): _supervisorCompanyIds = supervisorCompanyIds;
+  const _UserModel({required this.uid, this.name = '', this.email = '', this.language = 'en', this.themeMode = 'dark', this.phone = '', this.deletionState = '', @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson) this.createdAt});
   factory _UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
 
 @override final  String uid;
-@override final  String name;
-@override final  String email;
-@override@JsonKey() final  String role;
-@override@JsonKey() final  bool isActive;
+@override@JsonKey() final  String name;
+@override@JsonKey() final  String email;
 @override@JsonKey() final  String language;
 @override@JsonKey() final  String themeMode;
 @override@JsonKey() final  String phone;
- final  List<String> _supervisorCompanyIds;
-@override@JsonKey() List<String> get supervisorCompanyIds {
-  if (_supervisorCompanyIds is EqualUnmodifiableListView) return _supervisorCompanyIds;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_supervisorCompanyIds);
-}
-
-@override@JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson) final  DateTime? createdAt;
+/// '' normally; 'wiping' while an account-data wipe is in progress.
+@override@JsonKey() final  String deletionState;
+@override@JsonKey(fromJson: timestampFromJson, toJson: timestampToJson) final  DateTime? createdAt;
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
@@ -251,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.role, role) || other.role == role)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.language, language) || other.language == language)&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode)&&(identical(other.phone, phone) || other.phone == phone)&&const DeepCollectionEquality().equals(other._supervisorCompanyIds, _supervisorCompanyIds)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserModel&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.language, language) || other.language == language)&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.deletionState, deletionState) || other.deletionState == deletionState)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,uid,name,email,role,isActive,language,themeMode,phone,const DeepCollectionEquality().hash(_supervisorCompanyIds),createdAt);
+int get hashCode {
+    return Object.hash(runtimeType,uid,name,email,language,themeMode,phone,deletionState,createdAt);
+}
 
 @override
 String toString() {
-  return 'UserModel(uid: $uid, name: $name, email: $email, role: $role, isActive: $isActive, language: $language, themeMode: $themeMode, phone: $phone, supervisorCompanyIds: $supervisorCompanyIds, createdAt: $createdAt)';
+    return 'UserModel(uid: $uid, name: $name, email: $email, language: $language, themeMode: $themeMode, phone: $phone, deletionState: $deletionState, createdAt: $createdAt)';
 }
 
 
@@ -271,7 +271,7 @@ abstract mixin class _$UserModelCopyWith<$Res> implements $UserModelCopyWith<$Re
   factory _$UserModelCopyWith(_UserModel value, $Res Function(_UserModel) _then) = __$UserModelCopyWithImpl;
 @override @useResult
 $Res call({
- String uid, String name, String email, String role, bool isActive, String language, String themeMode, String phone, List<String> supervisorCompanyIds,@JsonKey(fromJson: _timestampFromJson, toJson: _timestampToJson) DateTime? createdAt
+ String uid, String name, String email, String language, String themeMode, String phone, String deletionState,@JsonKey(fromJson: timestampFromJson, toJson: timestampToJson) DateTime? createdAt
 });
 
 
@@ -288,18 +288,16 @@ class __$UserModelCopyWithImpl<$Res>
 
 /// Create a copy of UserModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? uid = null,Object? name = null,Object? email = null,Object? role = null,Object? isActive = null,Object? language = null,Object? themeMode = null,Object? phone = null,Object? supervisorCompanyIds = null,Object? createdAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? uid = null,Object? name = null,Object? email = null,Object? language = null,Object? themeMode = null,Object? phone = null,Object? deletionState = null,Object? createdAt = freezed,}) {
   return _then(_UserModel(
 uid: null == uid ? _self.uid : uid // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
-as String,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
-as bool,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
 as String,themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
 as String,phone: null == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
-as String,supervisorCompanyIds: null == supervisorCompanyIds ? _self._supervisorCompanyIds : supervisorCompanyIds // ignore: cast_nullable_to_non_nullable
-as List<String>,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as String,deletionState: null == deletionState ? _self.deletionState : deletionState // ignore: cast_nullable_to_non_nullable
+as String,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
 }

@@ -1,57 +1,52 @@
 ---
-applyTo: lib/features/expenses/**,lib/features/technician/presentation/job_history_screen.dart,lib/features/technician/presentation/daily_in_out_screen.dart
+applyTo: lib/features/money/**,lib/features/payments/**
 ---
 
-# In/Out Model Boundaries — AC Techs
+# Money Ledger and Payments — AC Techs (solo model)
 
-## ⚠️ Three Separate Domains — NEVER Cross-Wire
+Filename kept for link stability; it now covers the owner's cash **In/Out**
+ledger and manual job **payments**. Contract:
+[solo contract](../../docs/governance/SOLO_CONTRACT.md).
 
-| Domain | Collection | Model | providers file |
-| --- | --- | --- | --- |
-| Jobs | `jobs/` | `JobModel` | `job_providers.dart` |
-| **In/Out** | `expenses/` + `earnings/` | `ExpenseModel` + `EarningModel` | **`expense_providers.dart`** |
-| AC Installs | `ac_installs/` | `AcInstallModel` | own providers |
+## Separate domains — never cross-wire
 
-A `JobModel` doc contains NO expense/earning sub-documents.
-Expense/earnings screens ONLY watch providers from `expense_providers.dart` — NEVER `job_providers.dart`.
+| Domain | Path under `users/{uid}/` | Model |
+| --- | --- | --- |
+| Jobs | `jobs/` | `JobModel` |
+| In/Out ledger | `expenses/`, `earnings/` | `ExpenseModel`, `EarningModel` |
+| AC installs | `ac_installs/` | `AcInstallModel` |
 
-## Provider Hierarchy (no extra Firestore listeners for sub-day views)
+A job has no expense/earning sub-documents (job `expenses` is a plain amount
+field). Ledger screens never watch job providers. `technicianId` on a ledger
+entry is optional attribution only; empty means the owner.
 
-```
-monthlyEarningsProvider(DateTime)   → StreamProvider.family  ← real listener
-monthlyExpensesProvider(DateTime)   → StreamProvider.family  ← real listener
-todaysEarningsProvider              → derived from monthly   ← no extra listener
-todaysExpensesProvider              → derived from monthly   ← no extra listener
-dailyEarningsProvider(DateTime)     → derived from monthly   ← no extra listener  
-dailyExpensesProvider(DateTime)     → derived from monthly   ← no extra listener
-```
+## Ledger rules
 
-NEVER create a new Firestore listener scoped to a single day. Always derive from monthly.
+- No approval flow, status enum, or reviewer fields. Entries are saved
+  directly.
+- Archive, never `delete()`: `archiveExpense/Earning/Install`, with a short
+  in-session undo. Streams filter `isDeleted == true` in Dart.
+- One listener per month (`monthlyEarningsProvider`,
+  `monthlyExpensesProvider`); today and single-day views derive from it. The
+  derived "today" provider must roll over at midnight. No per-day listener.
+- Navigation: shell tab `/money`; pushed `/inout` (optional date `extra`),
+  `/summary`, `/installs`. Day cards in history push `/inout` with the date;
+  never push the read-only `/summary` for a day.
 
-## DailyInOutScreen — selectedDate Pattern
+## Payments (manual, per job)
 
-```dart
-// Constructor — selectedDate: null = today (form visible); selected = historical (form hidden)
-const DailyInOutScreen({super.key, this.selectedDate});
-final DateTime? selectedDate;
+- `paymentStatus` is `JobPaymentStatus.unpaid|paid` with `paidAt`; use the
+  enum, never string literals. There is no handshake, correction, or dispute
+  state.
+- The owner ticks jobs to tally, or marks every job of a month paid in bulk:
+  batched writes of at most 400, resumable, with an explicit partial-failure
+  message. Marking paid never changes the job lifecycle `status`.
+- Job cards always show the technician's name and contact number; call and
+  WhatsApp shortcuts use `tel:` and `wa.me` with the normalized number
+  (WhatsApp icon, never an SMS icon).
 
-// In build():
-final earningsAsync = selectedDate != null
-    ? ref.watch(dailyEarningsProvider(selectedDate!))
-    : ref.watch(todaysEarningsProvider);
-```
+## Tests
 
-## Navigation Rules
-
-```
-History In/Out card tap → context.push('/tech/inout', extra: theDate)  ✓
-History In/Out card tap → context.push('/tech/summary', extra: theDate) ✗ WRONG (summary is read-only)
-Bottom nav In/Out tab   → context.go('/tech/inout')  (no extra, shows today)
-Monthly overview        → context.push('/tech/summary')
-```
-
-## In/Out Approval (separate from JobStatus)
-
-- Uses `inOutApprovalRequired` from `ApprovalConfigModel` — NOT the same as job approval
-- `EarningApprovalStatus` enum drives expense/earning approval states
-- NEVER use `JobStatus` inside expense/earning code
+Monthly derivation and midnight rollover, archive/restore round trip, bulk
+mark-paid batching and partial failure, and rules emulator cases (owner
+allowed, cross-owner denied, unknown key denied).

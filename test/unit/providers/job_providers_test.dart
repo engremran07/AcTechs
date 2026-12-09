@@ -1,173 +1,115 @@
+// Owner-scoped job providers: clock seam, day selection, and signed-out
+// isolation (owner guards must short-circuit to empty/null streams).
+import 'package:ac_techs/core/data/owner_paths.dart';
+import 'package:ac_techs/core/models/models.dart';
+import 'package:ac_techs/features/auth/data/auth_repository.dart';
+import 'package:ac_techs/features/auth/providers/auth_providers.dart';
+import 'package:ac_techs/features/jobs/providers/job_providers.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ac_techs/core/constants/app_constants.dart';
-import 'package:ac_techs/core/models/models.dart';
-import 'package:ac_techs/features/auth/providers/auth_providers.dart';
-import 'package:ac_techs/features/jobs/data/job_repository.dart';
-import 'package:ac_techs/features/jobs/providers/job_providers.dart';
+import 'package:mocktail/mocktail.dart';
+
+class _MockAuthRepository extends Mock implements AuthRepository {}
+
+class _MockUser extends Mock implements User {}
 
 void main() {
+  final day = DateTime(2026, 4, 2);
   late FakeFirebaseFirestore firestore;
-  late JobRepository repository;
+  late _MockAuthRepository authRepository;
+  User? signedIn;
 
   setUp(() {
     firestore = FakeFirebaseFirestore();
-    repository = JobRepository(firestore: firestore);
+    authRepository = _MockAuthRepository();
+    signedIn = null;
+    when(() => authRepository.firestore).thenReturn(firestore);
+    when(() => authRepository.currentUser).thenAnswer((_) => signedIn);
+    when(
+      () => authRepository.authStateChanges,
+    ).thenAnswer((_) => Stream.value(signedIn));
   });
 
-  Future<void> seedJob({
-    required String techId,
-    required String techName,
-    required String invoiceNumber,
-    required String unitType,
-  }) {
-    final date = Timestamp.fromDate(DateTime(2026, 4, 2, 9));
-    return firestore.collection(AppConstants.jobsCollection).add({
-      'techId': techId,
-      'techName': techName,
-      'invoiceNumber': invoiceNumber,
-      'clientName': 'Client $invoiceNumber',
-      'clientContact': '',
-      'acUnits': [
-        {'type': unitType, 'quantity': 1},
-      ],
-      'status': 'pending',
-      'expenses': 0,
-      'expenseNote': '',
-      'adminNote': '',
-      'approvedBy': '',
-      'isSharedInstall': false,
-      'sharedInstallGroupKey': '',
-      'sharedInvoiceTotalUnits': 0,
-      'sharedContributionUnits': 0,
-      'sharedInvoiceSplitUnits': 0,
-      'sharedInvoiceWindowUnits': 0,
-      'sharedInvoiceFreestandingUnits': 0,
-      'sharedInvoiceBracketCount': 0,
-      'sharedDeliveryTeamCount': 0,
-      'sharedInvoiceDeliveryAmount': 0,
-      'techSplitShare': 0,
-      'techWindowShare': 0,
-      'techFreestandingShare': 0,
-      'techBracketShare': 0,
-      'charges': {
-        'acBracket': false,
-        'bracketCount': 0,
-        'bracketAmount': 0,
-        'deliveryCharge': false,
-        'deliveryAmount': 0,
-        'deliveryNote': '',
-      },
-      'date': date,
-      'submittedAt': date,
-      'reviewedAt': null,
-    });
-  }
-
-  ProviderContainer buildContainer(UserModel user) {
+  ProviderContainer buildContainer({DateTime? now}) {
     final container = ProviderContainer(
       overrides: [
-        currentUserProvider.overrideWith((ref) => Stream.value(user)),
-        jobRepositoryProvider.overrideWithValue(repository),
+        authRepositoryProvider.overrideWithValue(authRepository),
+        if (now != null) jobClockProvider.overrideWithValue(() => now),
       ],
     );
     addTearDown(container.dispose);
+    final sub = container.listen(ownerUidProvider, (_, _) {});
+    addTearDown(sub.close);
     return container;
   }
 
-  test('adminJobSummaryProvider returns computed summary for admins', () async {
-    await seedJob(
-      techId: 'tech-1',
-      techName: 'Ali',
-      invoiceNumber: 'INV-001',
-      unitType: AppConstants.unitTypeSplitAc,
-    );
-    await seedJob(
-      techId: 'tech-2',
-      techName: 'Bilal',
-      invoiceNumber: 'INV-002',
-      unitType: AppConstants.unitTypeWindowAc,
-    );
+  void signIn(String uid) {
+    final user = _MockUser();
+    when(() => user.uid).thenReturn(uid);
+    signedIn = user;
+  }
 
-    final container = buildContainer(
-      const UserModel(
-        uid: 'admin-1',
-        name: 'Admin',
-        email: 'admin@example.com',
-        role: AppConstants.roleAdmin,
-      ),
+  Future<void> seedJob(String uid, String invoice) async {
+    await OwnerPaths(firestore, uid).jobs.add(
+      JobModel(
+          invoiceNumber: invoice,
+          clientName: 'Client',
+          technicianId: 't1',
+          technicianName: 'Tech',
+          date: day.add(const Duration(hours: 9)),
+        ).toFirestore()
+        ..['date'] = Timestamp.fromDate(day.add(const Duration(hours: 9))),
     );
+  }
 
-    final currentUserSub = container.listen(currentUserProvider, (_, _) {});
-    addTearDown(currentUserSub.close);
-    await container.read(currentUserProvider.future);
+  test('todayProvider strips the time and selectedDay starts there', () {
+    final container = buildContainer(now: DateTime(2026, 4, 2, 15, 42, 7));
 
-    final summary = await container.read(adminJobSummaryProvider.future);
-    expect(summary.totalJobs, 2);
-    expect(summary.splitUnits, 1);
-    expect(summary.windowUnits, 1);
+    expect(container.read(todayProvider), day);
+    expect(container.read(selectedDayProvider), day);
   });
 
-  test(
-    'adminJobSummaryProvider returns empty summary for technicians',
-    () async {
-      final container = buildContainer(
-        const UserModel(uid: 'tech-1', name: 'Tech', email: 'tech@example.com'),
-      );
+  test('day and detail providers are empty or null while signed out', () async {
+    final container = buildContainer();
 
-      final currentUserSub = container.listen(currentUserProvider, (_, _) {});
-      addTearDown(currentUserSub.close);
-      await container.read(currentUserProvider.future);
+    final daySub = container.listen(dayJobsProvider(day), (_, _) {});
+    addTearDown(daySub.close);
+    final detailSub = container.listen(jobDetailProvider('j1'), (_, _) {});
+    addTearDown(detailSub.close);
 
-      final summary = await container.read(adminJobSummaryProvider.future);
-      expect(summary, AdminJobSummary.empty());
-    },
-  );
+    expect(await container.read(dayJobsProvider(day).future), isEmpty);
+    expect(await container.read(jobDetailProvider('j1').future), isNull);
+    expect(
+      await container.read(jobRangeProvider(JobQuery(from: day)).future),
+      isEmpty,
+    );
+  });
 
-  test(
-    'techJobsByAcTypeProvider filters the technician stream by AC type',
-    () async {
-      await seedJob(
-        techId: 'tech-1',
-        techName: 'Ali',
-        invoiceNumber: 'INV-001',
-        unitType: AppConstants.unitTypeSplitAc,
-      );
-      await seedJob(
-        techId: 'tech-1',
-        techName: 'Ali',
-        invoiceNumber: 'INV-002',
-        unitType: AppConstants.unitTypeWindowAc,
-      );
-      await seedJob(
-        techId: 'tech-2',
-        techName: 'Bilal',
-        invoiceNumber: 'INV-003',
-        unitType: AppConstants.unitTypeSplitAc,
-      );
+  test('dayJobsProvider streams only the signed-in owner subtree', () async {
+    await seedJob('owner-a', 'INV-A');
+    await seedJob('owner-b', 'INV-B');
+    signIn('owner-a');
 
-      final container = buildContainer(
-        const UserModel(uid: 'tech-1', name: 'Ali', email: 'ali@example.com'),
-      );
+    final container = buildContainer();
+    final sub = container.listen(dayJobsProvider(day), (_, _) {});
+    addTearDown(sub.close);
 
-      final currentUserSub = container.listen(currentUserProvider, (_, _) {});
-      addTearDown(currentUserSub.close);
-      await container.read(currentUserProvider.future);
+    final jobs = await container.read(dayJobsProvider(day).future);
+    expect(jobs.map((j) => j.invoiceNumber), ['INV-A']);
+  });
 
-      final jobsSub = container.listen(technicianJobsProvider, (_, _) {});
-      addTearDown(jobsSub.close);
+  test('todayJobsProvider follows the clock-derived day', () async {
+    await seedJob('owner-a', 'INV-TODAY');
+    signIn('owner-a');
 
-      final jobs = await container.read(technicianJobsProvider.future);
-      expect(jobs, hasLength(2));
+    final container = buildContainer(now: DateTime(2026, 4, 2, 8));
+    final sub = container.listen(todayJobsProvider, (_, _) {});
+    addTearDown(sub.close);
 
-      final splitJobs = container.read(
-        techJobsByAcTypeProvider(JobAcTypeFilter.split),
-      );
-
-      expect(splitJobs, hasLength(1));
-      expect(splitJobs.single.invoiceNumber, 'INV-001');
-    },
-  );
+    final jobs = await container.read(todayJobsProvider.future);
+    expect(jobs.single.invoiceNumber, 'INV-TODAY');
+  });
 }

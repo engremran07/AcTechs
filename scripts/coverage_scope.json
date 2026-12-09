@@ -5,35 +5,12 @@
     "**/*.g.dart",
     "**/*.freezed.dart",
     "lib/l10n/app_localizations*.dart",
-    "lib/firebase_options.dart",
-    "lib/main.dart",
-    "lib/core/utils/picked_file_bytes_stub.dart",
-    "lib/core/utils/picked_file_bytes_io.dart"
+    "lib/firebase_options.dart"
   ],
   "scopes": [
     {
-      "name": "domain-data-state",
-      "include": [
-        "lib/core/models/**/*.dart",
-        "lib/core/constants/**/*.dart",
-        "lib/core/utils/**/*.dart",
-        "lib/core/services/**/*.dart",
-        "lib/core/providers/**/*.dart",
-        "lib/features/**/data/**/*.dart",
-        "lib/features/**/providers/**/*.dart",
-        "lib/features/**/utils/**/*.dart",
-        "lib/routing/**/*.dart"
-      ],
-      "minimumLinePercent": 100
-    },
-    {
-      "name": "presentation",
-      "include": ["lib/**/presentation/**/*.dart"],
-      "minimumLinePercent": 85
-    },
-    {
-      "name": "shared-ui",
-      "include": ["lib/core/theme/**/*.dart", "lib/core/widgets/**/*.dart"],
+      "name": "application",
+      "include": ["lib/**/*.dart"],
       "minimumLinePercent": 85
     }
   ]

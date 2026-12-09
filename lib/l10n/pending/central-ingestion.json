@@ -1,0 +1,23 @@
+{
+  "en": {
+    "ingestTodayJobs": "Ingest Jobs",
+    "ingestTodayMode": "Today",
+    "ingestHistoricalMode": "Historical",
+    "ingestTodayHint": "Enter today's installation or maintenance job, or upload the company's Excel.",
+    "ingestHistoricalHint": "Add past installation or maintenance jobs manually with their original date, or upload Excel using its mapped dates."
+  },
+  "ur": {
+    "ingestTodayJobs": "جابز درج کریں",
+    "ingestTodayMode": "آج",
+    "ingestHistoricalMode": "پرانا ریکارڈ",
+    "ingestTodayHint": "آج کی تنصیب یا مرمت کی جاب درج کریں، یا کمپنی کی ایکسل اپ لوڈ کریں۔",
+    "ingestHistoricalHint": "پرانے تنصیب یا مرمت کے کام اصل تاریخ کے ساتھ خود درج کریں، یا ایکسل کی تاریخوں کے ساتھ اپ لوڈ کریں۔"
+  },
+  "ar": {
+    "ingestTodayJobs": "إدخال الأعمال",
+    "ingestTodayMode": "اليوم",
+    "ingestHistoricalMode": "سجل سابق",
+    "ingestTodayHint": "أدخل عمل تركيب أو صيانة لليوم، أو ارفع ملف إكسل الشركة.",
+    "ingestHistoricalHint": "أضف أعمال التركيب أو الصيانة السابقة يدويًا بتاريخها الأصلي، أو ارفع إكسل باستخدام تواريخه المعيّنة."
+  }
+}
