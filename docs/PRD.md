@@ -1,8 +1,8 @@
 # AC Techs — Product Requirements Document (PRD)
 
-**Version:** 2.11.6+2139 candidate
+**Version:** 3.0.7+2140 candidate (unbuilt)
 **Last Updated:** 2026-12-10
-**Status:** Solo model (D-008) implemented · Android 2.11.6+2139 arm64 build installed and running on the test phone · updated imported-contact rules deployed · cutover gates per plan §10
+**Status:** Solo model (D-008) implemented · Android 2.11.6+2139 arm64 build installed and running on the test phone · source version 3.0.7+2140 is an unbuilt pre-commit candidate · updated imported-contact rules deployed · cutover gates per plan §10
 
 > The solo model described below replaces the multi-role, single-workspace
 > product of 2.8.5. Production reset and cutover stay behind the

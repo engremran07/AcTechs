@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 3.0.7+2140
+
+Unbuilt source candidate; no APK has been released at this version.
+
+- The pre-commit version hook advanced the source candidate from 2.11.6+2139.
+  No 3.0.7 APK was built or installed; 2.11.6+2139 remains the latest verified
+  device release.
+- Candidate notes: historical imports require a nonblank client contact while
+  allowing the client name to be unavailable.
+
 ## 2.11.6+2139
 
 - Historical Excel imports require a mapped, nonblank client contact instead

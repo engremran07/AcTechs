@@ -4,11 +4,11 @@
 
 - Project: AC Techs (solo model, decision [D-008](docs/governance/DECISION_REGISTER.md))
 - Date: 2026-12-10
-- Current app version: 2.11.6+2139
-- Version status: Split-ABI APKs for 2.11.6+2139 are built; imported-contact
-  rules are deployed to `actechs-d415e`. The arm64 APK was installed in place
-  on `R5GL22RGT9V`, copied to Downloads with a matching SHA-256, and launched
-  as version 2.11.6/versionCode 4139. See [session evidence](SESSION_LOG.md).
+- Current app version: 3.0.7+2140 (unbuilt candidate)
+- Version status: The pre-commit hook advanced the source version after the
+  verified 2.11.6+2139 release. The 2.11.6 arm64 APK remains installed and
+  running on `R5GL22RGT9V`; no 3.0.7 APK has been built or installed. See
+  [session evidence](SESSION_LOG.md).
 - Release surfaces: Android (signed AAB via Google Play, split-ABI APK for
   side-load) and Flutter web on Firebase Hosting
 - Backend: Firebase Auth, Cloud Firestore, Hosting, App Check (Spark plan; no

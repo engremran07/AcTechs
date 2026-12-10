@@ -1,5 +1,16 @@
 # SESSION_LOG
 
+## 2026-12-10 - Recording the post-commit version candidate
+
+- The pre-commit hook automatically advanced `pubspec.yaml` from the built and
+  installed 2.11.6+2139 to 3.0.7+2140 while committing the feature changes.
+  The rollover follows the hook's minor-version ceiling. No APK was built or
+  installed for 3.0.7+2140; the verified device build remains 2.11.6+2139.
+- Synchronized the PRD, blueprint, changelog, and localized What's New
+  coverage with the unbuilt source candidate. The follow-up commit will skip
+  the version hook because it only repairs metadata for the candidate already
+  created by the previous commit.
+
 ## 2026-12-10 - Preparing Android 2.11.6+2139
 
 - Bumped the release candidate beyond the connected test phone's installed

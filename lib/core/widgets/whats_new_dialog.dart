@@ -37,6 +37,14 @@ class WhatsNewEntry {
 // Changelog data: add a new version block here whenever you ship a release.
 // Key: versionName (e.g. '2.9.0').
 const Map<String, List<WhatsNewEntry>> _changelog = {
+  '3.0.7': [
+    WhatsNewEntry(
+      icon: Icons.fact_check_rounded,
+      en: '🧾 Historical imports require a customer contact, while client names can remain unavailable',
+      ur: '🧾 تاریخی ڈیٹا میں گاہک کا رابطہ ضروری ہے، جبکہ نام دستیاب نہ ہو تو خالی رہ سکتا ہے',
+      ar: '🧾 تتطلب الاستيرادات التاريخية جهة اتصال للعميل، ويمكن ترك الاسم فارغًا عند عدم توفره',
+    ),
+  ],
   '2.11.6': [
     WhatsNewEntry(
       icon: Icons.file_upload_rounded,
