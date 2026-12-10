@@ -35,12 +35,16 @@ void main() {
     required List<AppBrandingConfig> saved,
     Uint8List? pickedBytes,
     BrandingLogoProcess? processor,
+    String defaultPhoneCountry = 'PK',
   }) {
     return [
       appBrandingProvider.overrideWith((ref) async => config),
       saveBrandingProvider.overrideWithValue((updated) async {
         saved.add(updated);
       }),
+      defaultPhoneCountryProvider.overrideWith(
+        (ref) async => defaultPhoneCountry,
+      ),
       brandingLogoBytesPickerProvider.overrideWithValue(
         () async => pickedBytes,
       ),
@@ -149,6 +153,29 @@ void main() {
 
     expect(saved, hasLength(1));
     expect(saved.single.logoBase64, isEmpty);
+    await flushSnackbars(tester);
+  });
+
+  testWidgets('branding phone uses the owner default country', (tester) async {
+    final saved = <AppBrandingConfig>[];
+    final l = await pumpSection(
+      tester,
+      overrides(
+        config: _branding().copyWith(phoneNumber: ''),
+        saved: saved,
+        defaultPhoneCountry: 'SA',
+      ),
+    );
+
+    await openEditDialog(tester);
+    await tester.enterText(
+      find.widgetWithText(TextFormField, l.settingsBrandingPhoneLabel),
+      '0551234567',
+    );
+    await tester.tap(find.text(l.save));
+    await tester.pumpAndSettle();
+
+    expect(saved.single.phoneNumber, '+966551234567');
     await flushSnackbars(tester);
   });
 

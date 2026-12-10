@@ -10,7 +10,7 @@ class CustomerInvoiceDraft {
   static bool canSelect(JobModel job) =>
       job.id.trim().isNotEmpty &&
       !job.isDeleted &&
-      job.clientName.trim().isNotEmpty;
+      (job.clientName.trim().isNotEmpty || job.clientContact.trim().isNotEmpty);
 
   static InvoiceModel fromJob(JobModel job, {InvoiceModel? draft}) {
     if (!canSelect(job)) throw InvoiceRules.jobRequired;

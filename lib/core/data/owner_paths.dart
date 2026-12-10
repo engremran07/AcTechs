@@ -71,4 +71,9 @@ class OwnerPaths {
   DocumentReference<Map<String, dynamic>> get invoiceSequenceDoc => _sub(
     AppConstants.settingsCollection,
   ).doc(AppConstants.invoiceSequenceDocId);
+
+  /// `users/{uid}/settings/phone_country_preference`.
+  DocumentReference<Map<String, dynamic>> get phoneCountryPreferenceDoc => _sub(
+    AppConstants.settingsCollection,
+  ).doc(AppConstants.phoneCountryPreferenceDocId);
 }

@@ -1,4 +1,5 @@
 import 'package:ac_techs/core/models/job_model.dart';
+import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:ac_techs/core/models/technician_model.dart';
 import 'package:ac_techs/core/utils/invoice_utils.dart';
 import 'package:ac_techs/features/import/mapping/row_parser.dart';
@@ -15,7 +16,7 @@ class StagedMessages {
   StagedMessages._();
 
   static const String missingInvoice = 'missingInvoice';
-  static const String missingClient = 'missingClient';
+  static const String missingClientContact = 'missingClientContact';
   static const String noUnits = 'noUnits';
   static const String duplicateExisting = 'duplicateExisting';
   static const String duplicateInFile = 'duplicateInFile';
@@ -197,8 +198,9 @@ class ImportStagingService {
     required Set<String> existingInvoiceKeys,
     required String fileName,
     JobType jobType = JobType.installation,
+    String defaultCountry = PhoneNormalizer.pakistan,
   }) {
-    final matcher = TechnicianMatcher(roster);
+    final matcher = TechnicianMatcher(roster, defaultCountry: defaultCountry);
     final matchCache = <String, TechnicianMatch>{};
     final seenInFile = <String, int>{};
     final staged = <StagedRow>[];
@@ -210,6 +212,7 @@ class ImportStagingService {
         _text(values[ImportField.invoiceNumber]),
       );
       final client = _text(values[ImportField.clientName]);
+      final clientContact = _text(values[ImportField.clientContact]);
       final messages = <String>[];
       var blocked = false;
 
@@ -223,8 +226,8 @@ class ImportStagingService {
         messages.add(StagedMessages.missingInvoice);
         blocked = true;
       }
-      if (client.isEmpty) {
-        messages.add(StagedMessages.missingClient);
+      if (clientContact.isEmpty) {
+        messages.add(StagedMessages.missingClientContact);
         blocked = true;
       }
 

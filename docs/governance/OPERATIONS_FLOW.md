@@ -74,8 +74,10 @@ Companies ──► Ingest Jobs ──► Today's Jobs ──► All Jobs histor
    the period's completed jobs (day view reuses the Today listener; month view
    is one bounded query), alongside the manual share entries.
 8. **Historical import**, reached only through Ingest, bulk-ingests past
-   company Excels through the column-mapping wizard; imported rows create jobs exactly like manual
-   intake, inside the write budget.
+   company Excels through the column-mapping wizard. Client contact must be
+   mapped and present on each imported row; client name is optional and is
+   never synthesized. Rows without contact stay invalid for owner review.
+   Imported rows create jobs exactly like manual intake, inside the write budget.
    Estimates include all three per-row writes (job, claim, converted intake)
    and import checkpoints; rollback removes all three records for that import.
    Imported paid/date columns remain source-reference metadata; the owner

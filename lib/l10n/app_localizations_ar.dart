@@ -960,10 +960,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get importIssuesTitle => 'صفوف تحتاج إلى مراجعة';
 
   @override
-  String get importMapIssueClientNameUnmapped =>
-      'لا يوجد عمود لاسم العميل؛ الصفوف بدون اسم عميل لا يمكن استيرادها';
-
-  @override
   String importMapIssueDuplicateField(String field) {
     return '$field مرتبط بأكثر من عمود';
   }
@@ -979,7 +975,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get importMappingHint =>
-      'طابق كل عمود في الجدول مع حقل العمل. رقم الفاتورة والتاريخ وعمود واحد على الأقل للوحدات مطلوبة.';
+      'طابق كل عمود في الجدول مع حقل العمل. رقم الفاتورة وبيانات اتصال العميل والتاريخ وعمود واحد على الأقل للوحدات مطلوبة. اسم العميل اختياري.';
 
   @override
   String importMoreIssues(int count) {
@@ -1012,6 +1008,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get importResolutionConfirmCreate => 'إنشاء هذا الفني';
+
+  @override
+  String get importResolutionContactLaterHint =>
+      'يمكنك إنشاء ملف الفني دون رقم هاتف وإضافة بيانات الاتصال لاحقًا.';
 
   @override
   String importResolutionRows(int count) {
@@ -1098,9 +1098,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String importStagedDuplicateInFile(String row) {
     return 'تكرر رقم الفاتورة في الصف $row؛ سيتم استيراد الأول فقط';
   }
-
-  @override
-  String get importStagedMissingClient => 'اسم العميل مفقود';
 
   @override
   String get importStagedMissingInvoice => 'رقم الفاتورة مفقود';
@@ -1864,6 +1861,19 @@ class AppLocalizationsAr extends AppLocalizations {
       'سيتم حذف جميع البيانات في هذا الحساب نهائياً';
 
   @override
+  String get settingsPhoneCountrySection => 'أرقام الهاتف';
+
+  @override
+  String get settingsDefaultPhoneCountry => 'بلد الهاتف الافتراضي';
+
+  @override
+  String get settingsDefaultPhoneCountryDescription =>
+      'يُستخدم للأرقام الجديدة والسجلات المستوردة ما لم تختر بلداً آخر أو تُدخل بادئة دولية +/00.';
+
+  @override
+  String get settingsPhoneCountrySaved => 'تم حفظ بلد الهاتف الافتراضي.';
+
+  @override
   String get settingsSectionAccount => 'الحساب';
 
   @override
@@ -2563,4 +2573,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get whatsNewLoadFailed =>
       'تعذر فتح ملاحظات الإصدار. أعد المحاولة من الإعدادات.';
+
+  @override
+  String get importStagedMissingClientContact =>
+      'بيانات اتصال العميل غير متوفرة';
 }

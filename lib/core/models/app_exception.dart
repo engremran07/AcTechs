@@ -194,6 +194,22 @@ class NetworkException extends AppException {
   );
 }
 
+class SettingsException extends AppException {
+  const SettingsException(
+    super.code,
+    super.messageEn,
+    super.messageUr,
+    super.messageAr,
+  );
+
+  factory SettingsException.invalidPhoneCountry() => const SettingsException(
+    'settings_invalid_phone_country',
+    'Select a supported default phone country.',
+    'فون کے لیے ایک معاون ملک منتخب کریں۔',
+    'اختر دولة مدعومة كبلد افتراضي لأرقام الهاتف.',
+  );
+}
+
 class JobException extends AppException {
   const JobException(
     super.code,

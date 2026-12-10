@@ -7,10 +7,7 @@ enum MappingIssueType {
   missingRequired(isError: true),
 
   /// The same field is assigned to more than one column.
-  duplicateField(isError: true),
-
-  /// No client-name column: the importer will use a placeholder name.
-  clientNameUnmapped(isError: false);
+  duplicateField(isError: true);
 
   const MappingIssueType({required this.isError});
 
@@ -72,7 +69,8 @@ class MappingValidator {
   ];
 
   /// [defaults] are the preset's literal fallbacks (field key → value); a
-  /// non-blank default satisfies a required field that has no column.
+  /// non-blank default satisfies a required field that has no column, except
+  /// client contact, which must come from a mapped source column.
   MappingValidation validate(
     Map<int, ImportField?> mapping, {
     Map<String, String> defaults = const {},
@@ -103,6 +101,14 @@ class MappingValidator {
         );
       }
     }
+    if (!columnsByField.containsKey(ImportField.clientContact)) {
+      issues.add(
+        const MappingIssue(
+          MappingIssueType.missingRequired,
+          field: ImportField.clientContact,
+        ),
+      );
+    }
     if (requireUnits && !unitFields.any(covered)) {
       issues.add(
         const MappingIssue(MappingIssueType.missingRequired, group: unitsGroup),
@@ -118,14 +124,6 @@ class MappingValidator {
           ),
         );
       }
-    }
-    if (!covered(ImportField.clientName)) {
-      issues.add(
-        const MappingIssue(
-          MappingIssueType.clientNameUnmapped,
-          field: ImportField.clientName,
-        ),
-      );
     }
     return MappingValidation(issues);
   }

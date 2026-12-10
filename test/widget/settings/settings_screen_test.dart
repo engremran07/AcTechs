@@ -1,12 +1,9 @@
-import 'package:firebase_auth/firebase_auth.dart' show User;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/providers/app_build_provider.dart';
-import 'package:ac_techs/core/providers/locale_provider.dart';
-import 'package:ac_techs/core/providers/theme_provider.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/features/settings/presentation/settings_screen.dart';
@@ -21,40 +18,7 @@ import '../../helpers/pump_app.dart';
 // Intended location: test/widget/settings/settings_screen_test.dart; this
 // session could not create the subfolder.
 
-class _FakeThemeNotifier extends ThemeModeNotifier {
-  final List<AppThemeMode> modes = [];
-
-  @override
-  AppThemeMode build() => AppThemeMode.dark;
-
-  @override
-  Future<void> setMode(AppThemeMode mode) async {
-    modes.add(mode);
-    state = mode;
-  }
-}
-
-class _FakeLocaleNotifier extends LocaleNotifier {
-  final List<String> locales = [];
-
-  @override
-  String build() => 'en';
-
-  @override
-  Future<void> setLocale(String locale) async {
-    locales.add(locale);
-    state = locale;
-  }
-}
-
-const _user = UserModel(uid: 'u1', name: 'Owner', email: 'owner@acme.com');
-
-/// The screen falls back to the Auth account when the profile doc is blank;
-/// these tests provide a full profile doc, so a null Auth user suffices.
-class _FakeAuthRepository extends Fake implements AuthRepository {
-  @override
-  User? get currentUser => null;
-}
+class _FakeAuthRepository extends Fake implements AuthRepository {}
 
 const _branding = AppBrandingConfig(
   companyName: 'Polar AC',
@@ -64,15 +28,13 @@ const _branding = AppBrandingConfig(
 
 void main() {
   List<Override> overrides({
-    required _FakeThemeNotifier theme,
-    required _FakeLocaleNotifier locale,
     Object? brandingError,
+    Object? phoneCountryError,
+    String defaultPhoneCountry = 'PK',
+    Future<void> Function(String country)? saveDefaultPhoneCountry,
   }) {
     return [
       authRepositoryProvider.overrideWithValue(_FakeAuthRepository()),
-      currentUserProvider.overrideWith((ref) => Stream.value(_user)),
-      appThemeModeProvider.overrideWith(() => theme),
-      appLocaleProvider.overrideWith(() => locale),
       appVersionLabelProvider.overrideWith((ref) async => '2.9.0+209'),
       updateInfoProvider.overrideWith(
         (ref) async => PlayUpdateInfo.unsupported,
@@ -81,59 +43,70 @@ void main() {
         if (brandingError != null) throw brandingError;
         return _branding;
       }),
+      defaultPhoneCountryProvider.overrideWith((ref) async {
+        if (phoneCountryError != null) throw phoneCountryError;
+        return defaultPhoneCountry;
+      }),
+      saveDefaultPhoneCountryProvider.overrideWithValue(
+        saveDefaultPhoneCountry ?? (country) async {},
+      ),
     ];
   }
 
   AppLocalizations l10nOf(WidgetTester tester) =>
       AppLocalizations.of(tester.element(find.byType(SettingsScreen)))!;
 
-  testWidgets('renders account, appearance, branding, about and danger zone', (
-    tester,
-  ) async {
+  testWidgets('keeps profile preferences out of Settings', (tester) async {
     await pumpApp(
       tester,
       const SettingsScreen(),
-      overrides: overrides(
-        theme: _FakeThemeNotifier(),
-        locale: _FakeLocaleNotifier(),
-      ),
+      overrides: overrides(),
       surfaceSize: const Size(900, 2000),
     );
     await tester.pumpAndSettle();
 
     final l = l10nOf(tester);
-    expect(find.text(_user.name), findsOneWidget);
-    expect(find.text(_user.email), findsOneWidget);
-    expect(find.text(l.appearance), findsOneWidget);
+    expect(find.text(l.appearance), findsNothing);
+    expect(find.byKey(const ValueKey('profileThemeDropdown')), findsNothing);
     expect(find.text('Polar AC'), findsOneWidget);
     expect(find.text('2.9.0+209'), findsOneWidget);
     expect(find.text(l.dangerZone), findsOneWidget);
     expect(find.text(l.settingsResetDataTitle), findsOneWidget);
+    expect(find.text(l.settingsDefaultPhoneCountry), findsOneWidget);
+    expect(find.textContaining('+92'), findsOneWidget);
   });
 
-  testWidgets('theme and language selection call the providers', (
+  testWidgets('default phone country is localized and can be changed', (
     tester,
   ) async {
-    final theme = _FakeThemeNotifier();
-    final locale = _FakeLocaleNotifier();
-    await pumpApp(
-      tester,
-      const SettingsScreen(),
-      overrides: overrides(theme: theme, locale: locale),
-      surfaceSize: const Size(900, 2000),
-    );
-    await tester.pumpAndSettle();
-    final l = l10nOf(tester);
-
-    await tester.tap(find.byKey(const ValueKey('settingsThemeDropdown')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(l.themeLight).last);
-    await tester.pumpAndSettle();
-    expect(theme.modes, [AppThemeMode.light]);
-
-    await tester.tap(find.text(l.urdu));
-    await tester.pumpAndSettle();
-    expect(locale.locales, ['ur']);
+    String? savedCountry;
+    for (final locale in const [Locale('en'), Locale('ur'), Locale('ar')]) {
+      await pumpApp(
+        tester,
+        const SettingsScreen(),
+        locale: locale,
+        overrides: overrides(
+          saveDefaultPhoneCountry: (country) async => savedCountry = country,
+        ),
+        surfaceSize: const Size(900, 2000),
+      );
+      await tester.pumpAndSettle();
+      final l = l10nOf(tester);
+      expect(find.text(l.settingsDefaultPhoneCountry), findsOneWidget);
+      expect(
+        find.text(l.settingsDefaultPhoneCountryDescription),
+        findsOneWidget,
+      );
+      await tester.tap(
+        find.byKey(const ValueKey('settingsDefaultPhoneCountry')),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, 'saudi');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Saudi Arabia'));
+      await tester.pumpAndSettle();
+      expect(savedCountry, 'SA');
+    }
   });
 
   testWidgets('shows an error card when branding fails to load', (
@@ -142,11 +115,7 @@ void main() {
     await pumpApp(
       tester,
       const SettingsScreen(),
-      overrides: overrides(
-        theme: _FakeThemeNotifier(),
-        locale: _FakeLocaleNotifier(),
-        brandingError: NetworkException.syncFailed(),
-      ),
+      overrides: overrides(brandingError: NetworkException.syncFailed()),
       surfaceSize: const Size(900, 2000),
     );
     await tester.pumpAndSettle();
@@ -154,21 +123,21 @@ void main() {
     expect(find.byType(ErrorCard), findsOneWidget);
   });
 
-  testWidgets('account row pushes the profile route', (tester) async {
+  testWidgets('shows a retryable error when the default country cannot load', (
+    tester,
+  ) async {
     await pumpApp(
       tester,
       const SettingsScreen(),
-      overrides: overrides(
-        theme: _FakeThemeNotifier(),
-        locale: _FakeLocaleNotifier(),
-      ),
+      overrides: overrides(phoneCountryError: NetworkException.syncFailed()),
       surfaceSize: const Size(900, 2000),
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text(_user.email));
-    await tester.pumpAndSettle();
-
-    expect(find.text('route:/profile'), findsOneWidget);
+    expect(find.byType(ErrorCard), findsOneWidget);
+    expect(
+      find.text(NetworkException.syncFailed().message('en')),
+      findsOneWidget,
+    );
   });
 }

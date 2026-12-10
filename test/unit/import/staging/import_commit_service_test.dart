@@ -258,6 +258,24 @@ void main() {
     },
   );
 
+  test('confirmed new technician can be created without a phone', () async {
+    final backend = FakeBackend();
+    final staged = stageFor([parsedRow(2, 'I0', techName: 'New Technician')]);
+
+    final batch = await backend.service().commit(
+      staged: staged,
+      resolutions: [staged.resolutions.single.copyWith(confirmed: true)],
+      fileName: 'f.xlsx',
+    );
+
+    expect(backend.savedTechnicians, hasLength(1));
+    expect(backend.savedTechnicians.single.name, 'New Technician');
+    expect(backend.savedTechnicians.single.phones, isEmpty);
+    final job = backend.jobs[batch.jobIds.single]!;
+    expect(job.technicianId, 'newTech0');
+    expect(job.technicianPhone, isEmpty);
+  });
+
   test(
     'an ambiguous technician resolved to an existing profile is applied',
     () async {

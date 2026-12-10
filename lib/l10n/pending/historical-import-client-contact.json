@@ -1,0 +1,11 @@
+{
+  "en": {
+    "importStagedMissingClientContact": "Client contact is missing"
+  },
+  "ur": {
+    "importStagedMissingClientContact": "کلائنٹ کا رابطہ موجود نہیں"
+  },
+  "ar": {
+    "importStagedMissingClientContact": "بيانات اتصال العميل غير متوفرة"
+  }
+}

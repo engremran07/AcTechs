@@ -964,10 +964,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importIssuesTitle => 'Rows that need attention';
 
   @override
-  String get importMapIssueClientNameUnmapped =>
-      'No client-name column is mapped; rows without a client name cannot be imported';
-
-  @override
   String importMapIssueDuplicateField(String field) {
     return '$field is mapped to more than one column';
   }
@@ -982,7 +978,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importMappingHint =>
-      'Match each spreadsheet column to a job field. Invoice number, date, and at least one units column are required.';
+      'Match each spreadsheet column to a job field. Invoice number, client contact, date, and at least one units column are required. Client name is optional.';
 
   @override
   String importMoreIssues(int count) {
@@ -1015,6 +1011,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importResolutionConfirmCreate => 'Create this technician';
+
+  @override
+  String get importResolutionContactLaterHint =>
+      'You can create this roster profile without a phone and add contact details later.';
 
   @override
   String importResolutionRows(int count) {
@@ -1102,9 +1102,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String importStagedDuplicateInFile(String row) {
     return 'Repeats the invoice on row $row; the first one is imported';
   }
-
-  @override
-  String get importStagedMissingClient => 'Client name is missing';
 
   @override
   String get importStagedMissingInvoice => 'Invoice number is missing';
@@ -1868,6 +1865,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'All data in this account will be permanently deleted';
 
   @override
+  String get settingsPhoneCountrySection => 'Phone numbers';
+
+  @override
+  String get settingsDefaultPhoneCountry => 'Default phone country';
+
+  @override
+  String get settingsDefaultPhoneCountryDescription =>
+      'Used for new phone numbers and imported records unless you choose another country or enter a +/00 international prefix.';
+
+  @override
+  String get settingsPhoneCountrySaved => 'Default phone country saved.';
+
+  @override
   String get settingsSectionAccount => 'Account';
 
   @override
@@ -2570,4 +2580,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsNewLoadFailed =>
       'Couldn\'t open release notes. Try again from Settings.';
+
+  @override
+  String get importStagedMissingClientContact => 'Client contact is missing';
 }

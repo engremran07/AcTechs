@@ -1,4 +1,5 @@
 import 'package:ac_techs/features/import/staging/technician_matcher.dart';
+import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'staging_fixtures.dart';
@@ -11,6 +12,22 @@ void main() {
   ];
 
   group('TechnicianMatcher.match', () {
+    test('uses the owner country default for source phone numbers', () {
+      final saudiProfile = techProfile(
+        'sa',
+        'Saudi Technician',
+        phone: '+966551234567',
+      );
+      final match = TechnicianMatcher(
+        [saudiProfile],
+        defaultCountry: PhoneNormalizer.saudiArabia,
+      ).match(phone: '0551234567');
+
+      expect(match.kind, TechnicianMatchKind.phone);
+      expect(match.profile!.id, 'sa');
+      expect(match.phoneE164, '+966551234567');
+    });
+
     test('phone beats a conflicting name', () {
       final m = TechnicianMatcher(
         roster,
@@ -25,10 +42,12 @@ void main() {
       expect(m.profile!.id, 't3');
     });
 
-    test('token order does not matter and near spelling still matches', () {
+    test('fuzzy name candidate requires owner resolution', () {
       final m = TechnicianMatcher(roster).match(name: 'Raza Ahmad');
-      expect(m.kind, TechnicianMatchKind.name);
-      expect(m.profile!.id, 't2');
+      expect(m.kind, TechnicianMatchKind.ambiguous);
+      expect(m.needsResolution, isTrue);
+      expect(m.profile, isNull);
+      expect(m.candidates.map((p) => p.id), ['t2']);
     });
 
     test('dissimilar name is unmatched', () {
@@ -127,6 +146,25 @@ void main() {
       final proposals = matcher.propose([matcher.match(name: 'Ali')]);
       expect(proposals.single.action, TechnicianResolutionAction.unassigned);
       expect(proposals.single.isAmbiguous, isTrue);
+    });
+
+    test('fuzzy candidate can be confirmed as a new technician', () {
+      final matcher = TechnicianMatcher(roster);
+      final proposal = matcher.propose([
+        matcher.match(name: 'Raza Ahmad'),
+      ]).single;
+
+      expect(proposal.action, TechnicianResolutionAction.unassigned);
+      expect(proposal.candidates.map((p) => p.id), ['t2']);
+      expect(
+        proposal
+            .copyWith(
+              action: TechnicianResolutionAction.createNew,
+              confirmed: true,
+            )
+            .willCreate,
+        isTrue,
+      );
     });
   });
 }

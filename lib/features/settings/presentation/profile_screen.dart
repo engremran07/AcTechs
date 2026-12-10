@@ -3,12 +3,15 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/providers/app_build_provider.dart';
+import 'package:ac_techs/core/providers/locale_provider.dart';
+import 'package:ac_techs/core/providers/theme_provider.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
 import 'package:ac_techs/core/widgets/app_scaffold_body.dart';
 import 'package:ac_techs/core/widgets/arctic_card.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
 import 'package:ac_techs/core/widgets/whats_new_dialog.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
+import 'package:ac_techs/l10n/app_localizations.dart';
 import 'package:ac_techs/l10n/l10n.dart';
 
 /// Owner profile: edit the display name, see the sign-in email, and request
@@ -40,6 +43,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final scheme = theme.colorScheme;
     final user = ref.watch(currentUserProvider).value;
     final authUser = ref.watch(authRepositoryProvider).currentUser;
+    final themeMode = ref.watch(appThemeModeProvider);
+    final locale = ref.watch(appLocaleProvider);
     final verified = ref.watch(emailVerifiedProvider).value ?? false;
     // Fall back to the Auth account while the profile doc is missing/stale.
     final email = (user?.email.trim().isNotEmpty ?? false)
@@ -115,6 +120,69 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   color: verified ? scheme.primary : scheme.error,
                 ),
               ),
+            ),
+          ),
+          ArcticCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.appearance, style: theme.textTheme.titleMedium),
+                const SizedBox(height: ArcticSpacing.sm),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.dark_mode_rounded, color: scheme.primary),
+                  title: Text(l.theme),
+                  trailing: DropdownButton<AppThemeMode>(
+                    key: const ValueKey('profileThemeDropdown'),
+                    value: themeMode,
+                    underline: const SizedBox.shrink(),
+                    borderRadius: ArcticRadius.mdAll,
+                    onChanged: (mode) {
+                      if (mode != null) {
+                        ref.read(appThemeModeProvider.notifier).setMode(mode);
+                      }
+                    },
+                    items: [
+                      for (final mode in AppThemeMode.values)
+                        DropdownMenuItem(
+                          value: mode,
+                          child: Text(_themeModeLabel(l, mode)),
+                        ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1),
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    0,
+                    ArcticSpacing.md,
+                    0,
+                    0,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.language, style: theme.textTheme.bodyLarge),
+                      const SizedBox(height: ArcticSpacing.sm),
+                      SizedBox(
+                        width: double.infinity,
+                        child: SegmentedButton<String>(
+                          segments: [
+                            ButtonSegment(value: 'en', label: Text(l.english)),
+                            ButtonSegment(value: 'ur', label: Text(l.urdu)),
+                            ButtonSegment(value: 'ar', label: Text(l.arabic)),
+                          ],
+                          selected: {locale},
+                          showSelectedIcon: false,
+                          onSelectionChanged: (selection) => ref
+                              .read(appLocaleProvider.notifier)
+                              .setLocale(selection.first),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
           ArcticCard(
@@ -203,5 +271,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     } finally {
       if (mounted) setState(() => _sendingReset = false);
     }
+  }
+
+  String _themeModeLabel(AppLocalizations l, AppThemeMode mode) {
+    return switch (mode) {
+      AppThemeMode.auto => l.themeAuto,
+      AppThemeMode.dark => l.themeDark,
+      AppThemeMode.light => l.themeLight,
+      AppThemeMode.highContrast => l.themeHighContrast,
+    };
   }
 }

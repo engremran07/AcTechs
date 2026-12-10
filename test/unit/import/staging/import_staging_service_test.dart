@@ -26,13 +26,59 @@ StagedImport stageRows(
 }
 
 void main() {
+  test('contact mapping is required while client name is optional', () {
+    const contactMapping = {
+      0: ImportField.invoiceNumber,
+      1: ImportField.clientContact,
+    };
+    const nameOnlyMapping = {
+      0: ImportField.invoiceNumber,
+      1: ImportField.clientName,
+    };
+    const validator = MappingValidator();
+
+    expect(
+      validator
+          .validate(contactMapping, requireUnits: false, requireDate: false)
+          .canProceed,
+      isTrue,
+    );
+    final missingContact = validator.validate(
+      nameOnlyMapping,
+      defaults: const {'clientContact': '03001234567'},
+      requireUnits: false,
+      requireDate: false,
+    );
+    expect(missingContact.canProceed, isFalse);
+    expect(
+      missingContact.errors.any(
+        (issue) => issue.field == ImportField.clientContact,
+      ),
+      isTrue,
+    );
+  });
+
   group('ImportStagingService', () {
+    test('matches source phones using the configured owner country', () {
+      final staged = ImportStagingService().stage(
+        companyId: 'c1',
+        companyName: 'Acme',
+        rows: [parsedRow(2, 'INV-9', techPhone: '0551234567')],
+        roster: [techProfile('sa', 'Saudi Technician', phone: '+966551234567')],
+        existingInvoiceKeys: const {},
+        fileName: 'june.xlsx',
+        defaultCountry: 'SA',
+      );
+
+      expect(staged.importableRows.single.job!.technicianId, 'sa');
+    });
+
     test(
       'maintenance needs no units; daily ingestion explicitly dates today',
       () {
         const mapping = {
           0: ImportField.invoiceNumber,
-          1: ImportField.clientName,
+          1: ImportField.clientContact,
         };
         expect(
           const MappingValidator()
@@ -46,7 +92,7 @@ void main() {
               requireUnits: false,
               ingestionDate: DateTime(2026, 12, 8),
             ).parseAll(const [
-              ['INV-30', 'Imran'],
+              ['INV-30', '03001234567'],
             ]);
         final staged = ImportStagingService().stage(
           companyId: 'c1',
@@ -65,6 +111,23 @@ void main() {
       },
     );
 
+    test('contact-only rows import; blank contacts are blocked', () {
+      final staged = stageRows([
+        parsedRow(2, 'INV-30', client: '', clientContact: '03001234567'),
+        parsedRow(3, 'INV-31', clientContact: ''),
+      ]);
+
+      expect(staged.rows[0].status, StagedStatus.ready);
+      expect(staged.rows[0].job!.clientName, isEmpty);
+      expect(staged.rows[0].job!.clientContact, '03001234567');
+      expect(staged.rows[1].status, StagedStatus.invalid);
+      expect(staged.rows[1].job, isNull);
+      expect(
+        staged.rows[1].messages,
+        contains(StagedMessages.missingClientContact),
+      );
+    });
+
     test('Excel preserves duct/cassette units and customer geography', () {
       final rows =
           RowParser(
@@ -76,9 +139,19 @@ void main() {
               4: ImportField.cassetteUnits,
               5: ImportField.customerCity,
               6: ImportField.customerArea,
+              7: ImportField.clientContact,
             },
           ).parseAll(const [
-            ['INV-20', 'Imran', '2026-12-08', '2', '3', 'Lahore', 'DHA'],
+            [
+              'INV-20',
+              'Imran',
+              '2026-12-08',
+              '2',
+              '3',
+              'Lahore',
+              'DHA',
+              '03001234567',
+            ],
           ]);
       final staged = stageRows(rows);
       final job = staged.importableRows.single.job!;

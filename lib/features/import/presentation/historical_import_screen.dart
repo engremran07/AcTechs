@@ -26,6 +26,7 @@ import 'package:ac_techs/features/import/staging/import_commit_service.dart';
 import 'package:ac_techs/features/import/staging/import_staging_service.dart';
 import 'package:ac_techs/features/import/staging/technician_matcher.dart';
 import 'package:ac_techs/features/import/staging/write_budget.dart';
+import 'package:ac_techs/features/settings/providers/settings_providers.dart';
 import 'package:ac_techs/features/technicians/providers/technician_providers.dart';
 import 'package:ac_techs/l10n/l10n.dart';
 
@@ -256,11 +257,13 @@ class _HistoricalImportScreenState
     if (!mounted) return;
 
     try {
+      final defaultCountry = await ref.read(defaultPhoneCountryProvider.future);
       final parser = RowParser(
         mapping: _mapping,
         preset: _appliedPreset,
         requireUnits: _jobType == JobType.installation,
         ingestionDate: _ingestionDate,
+        defaultCountry: defaultCountry,
       );
       final rows = parser.parseSheet(sheet);
       final scan = await ref
@@ -282,6 +285,7 @@ class _HistoricalImportScreenState
             existingInvoiceKeys: scan.keys,
             fileName: _fileName ?? '',
             jobType: _jobType,
+            defaultCountry: defaultCountry,
           );
       setState(() {
         _staged = staged;

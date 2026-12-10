@@ -3,14 +3,12 @@
 ## Snapshot
 
 - Project: AC Techs (solo model, decision [D-008](docs/governance/DECISION_REGISTER.md))
-- Date: 2026-12-09
-- Current app version: 2.11.3+138
-- Version status: 2.11.3+138 is the current release candidate and has not been
-  built or installed. The previous 2.11.1+136 arm64 APK remains installed on
-  the test phone. The candidate adds Profile access to release history, keeps
-  the drawer identity concise, compacts phone-width navigation, restores the
-  bar after pushed-route returns, and guards statement navigation. Release
-  evidence is recorded in [session evidence](SESSION_LOG.md).
+- Date: 2026-12-10
+- Current app version: 2.11.6+2139
+- Version status: Split-ABI APKs for 2.11.6+2139 are built; imported-contact
+  rules are deployed to `actechs-d415e`. The arm64 APK was installed in place
+  on `R5GL22RGT9V`, copied to Downloads with a matching SHA-256, and launched
+  as version 2.11.6/versionCode 4139. See [session evidence](SESSION_LOG.md).
 - Release surfaces: Android (signed AAB via Google Play, split-ABI APK for
   side-load) and Flutter web on Firebase Hosting
 - Backend: Firebase Auth, Cloud Firestore, Hosting, App Check (Spark plan; no

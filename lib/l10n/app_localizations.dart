@@ -1906,12 +1906,6 @@ abstract class AppLocalizations {
   /// **'Rows that need attention'**
   String get importIssuesTitle;
 
-  /// No description provided for @importMapIssueClientNameUnmapped.
-  ///
-  /// In en, this message translates to:
-  /// **'No client-name column is mapped; rows without a client name cannot be imported'**
-  String get importMapIssueClientNameUnmapped;
-
   /// No description provided for @importMapIssueDuplicateField.
   ///
   /// In en, this message translates to:
@@ -1933,7 +1927,7 @@ abstract class AppLocalizations {
   /// No description provided for @importMappingHint.
   ///
   /// In en, this message translates to:
-  /// **'Match each spreadsheet column to a job field. Invoice number, date, and at least one units column are required.'**
+  /// **'Match each spreadsheet column to a job field. Invoice number, client contact, date, and at least one units column are required. Client name is optional.'**
   String get importMappingHint;
 
   /// No description provided for @importMoreIssues.
@@ -1989,6 +1983,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create this technician'**
   String get importResolutionConfirmCreate;
+
+  /// No description provided for @importResolutionContactLaterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can create this roster profile without a phone and add contact details later.'**
+  String get importResolutionContactLaterHint;
 
   /// No description provided for @importResolutionRows.
   ///
@@ -2127,12 +2127,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Repeats the invoice on row {row}; the first one is imported'**
   String importStagedDuplicateInFile(String row);
-
-  /// No description provided for @importStagedMissingClient.
-  ///
-  /// In en, this message translates to:
-  /// **'Client name is missing'**
-  String get importStagedMissingClient;
 
   /// No description provided for @importStagedMissingInvoice.
   ///
@@ -3538,6 +3532,30 @@ abstract class AppLocalizations {
   /// **'All data in this account will be permanently deleted'**
   String get settingsResetDataWarningTitle;
 
+  /// No description provided for @settingsPhoneCountrySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers'**
+  String get settingsPhoneCountrySection;
+
+  /// No description provided for @settingsDefaultPhoneCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Default phone country'**
+  String get settingsDefaultPhoneCountry;
+
+  /// No description provided for @settingsDefaultPhoneCountryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for new phone numbers and imported records unless you choose another country or enter a +/00 international prefix.'**
+  String get settingsDefaultPhoneCountryDescription;
+
+  /// No description provided for @settingsPhoneCountrySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Default phone country saved.'**
+  String get settingsPhoneCountrySaved;
+
   /// No description provided for @settingsSectionAccount.
   ///
   /// In en, this message translates to:
@@ -4845,6 +4863,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open release notes. Try again from Settings.'**
   String get whatsNewLoadFailed;
+
+  /// No description provided for @importStagedMissingClientContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Client contact is missing'**
+  String get importStagedMissingClientContact;
 }
 
 class _AppLocalizationsDelegate

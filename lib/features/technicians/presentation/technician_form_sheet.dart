@@ -7,6 +7,8 @@ import 'package:ac_techs/core/theme/design_tokens.dart';
 import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:ac_techs/core/widgets/phone_input_field.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
+import 'package:ac_techs/core/widgets/error_card.dart';
+import 'package:ac_techs/features/settings/providers/settings_providers.dart';
 import 'package:ac_techs/features/technicians/providers/technician_providers.dart';
 import 'package:ac_techs/l10n/l10n.dart';
 
@@ -156,6 +158,9 @@ class _TechnicianFormSheetState extends ConsumerState<TechnicianFormSheet> {
     final l = context.l10n;
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final phoneCountry = ref.watch(defaultPhoneCountryProvider);
+    final defaultCountry = phoneCountry.value ?? PhoneNormalizer.pakistan;
+    final phoneCountryError = phoneCountry.error;
 
     return Padding(
       padding: EdgeInsetsDirectional.only(
@@ -170,6 +175,14 @@ class _TechnicianFormSheetState extends ConsumerState<TechnicianFormSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (phoneCountry.hasError)
+                ErrorCard(
+                  exception: phoneCountryError is AppException
+                      ? phoneCountryError
+                      : NetworkException.syncFailed(),
+                  locale: Localizations.localeOf(context).languageCode,
+                  onRetry: () => ref.invalidate(defaultPhoneCountryProvider),
+                ),
               Text(
                 widget.initial == null ? l.addTechnician : l.editTechnician,
                 style: theme.textTheme.titleLarge,
@@ -191,12 +204,13 @@ class _TechnicianFormSheetState extends ConsumerState<TechnicianFormSheet> {
               const SizedBox(height: ArcticSpacing.lg),
               PhoneInputField(
                 initialValue: _pkInitial,
+                defaultCountry: defaultCountry,
                 onChanged: (phone) => _pkPhone = phone,
               ),
               const SizedBox(height: ArcticSpacing.lg),
               PhoneInputField(
                 initialValue: _saInitial,
-                defaultCountry: PhoneNormalizer.saudiArabia,
+                defaultCountry: defaultCountry,
                 onChanged: (phone) => _saPhone = phone,
               ),
               const SizedBox(height: ArcticSpacing.lg),

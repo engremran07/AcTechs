@@ -146,7 +146,8 @@ service cloud.firestore {
         validShares(d.get('technicianShares', []), d.get('payoutsVersioned', false) == true) &&
         visits is list && visits.size() <= 50 &&
         assignments is list && assignments.size() <= 50 &&
-        meta is map && meta.size() <= 30;
+        meta is map && meta.size() <= 30 &&
+        validImportedJobContact(meta, d.get('clientContact', ''));
     }
 
     function validJobLists(d, changed) {
@@ -158,7 +159,8 @@ service cloud.firestore {
           validShares(d.get('technicianShares', []), d.get('payoutsVersioned', false) == true)) &&
         (!changed.hasAny(['visits']) || (visits is list && visits.size() <= 50)) &&
         (!changed.hasAny(['assignmentLog']) || (assignments is list && assignments.size() <= 50)) &&
-        (!changed.hasAny(['importMeta']) || (meta is map && meta.size() <= 30));
+        (!changed.hasAny(['importMeta']) || (meta is map && meta.size() <= 30)) &&
+        validImportedJobContact(meta, d.get('clientContact', ''));
     }
 
     function payoutTimestampTail(v) {
@@ -357,6 +359,11 @@ service cloud.firestore {
           'companyReceivedAt', 'companyReceiptReference', 'updatedAt'
         ])
         ? validJobKeys(d) &&
+          d.keys().hasAll(['invoiceNumber', 'clientName', 'date', 'status',
+            'paymentStatus', 'createdAt']) &&
+          validJobCustomerIdentity(d) &&
+          validImportedJobContact(
+            d.get('importMeta', {}), d.get('clientContact', '')) &&
           (d.get('updatedAt', null) == null || d.get('updatedAt', null) is timestamp) &&
           validJobPayments(d, changed) && keepsJobPayments(changed)
         : validJobCore(d) &&
@@ -385,6 +392,8 @@ service cloud.firestore {
         (deleted == null || deleted is timestamp) && archived is bool;
     }
 
+    // Complete jobs already passed the full required-key check in validJobCore.
+    // Sparse and payment-only paths enforce their smaller required set directly.
     function validJobKeys(d) {
       return d.keys().hasOnly(['companyId', 'companyName', 'invoiceNumber',
           'clientName', 'clientContact', 'customerCity', 'customerArea',
@@ -395,9 +404,20 @@ service cloud.firestore {
           'sourceDailyInvoiceId', 'importMeta', 'createdAt', 'updatedAt',
           'isDeleted', 'deletedAt', 'technicianPayouts', 'paidTechnicianIds',
           'activeTechnicianPayouts', 'payoutsVersioned', 'companyReceivedAt',
-          'companyReceiptReference']) &&
-        d.keys().hasAll(['invoiceNumber', 'clientName', 'date', 'status',
-          'paymentStatus', 'createdAt']);
+          'companyReceiptReference']);
+    }
+
+    function validJobCustomerIdentity(d) {
+      let name = d.get('clientName', '');
+      let contact = d.get('clientContact', '');
+      return name is string && name.size() <= 200 &&
+        (name.size() > 0 ||
+          (contact is string && contact.size() > 0 &&
+           d.get('importMeta', {}).get('source', '') == 'import'));
+    }
+
+    function validImportedJobContact(meta, contact) {
+      return meta.get('source', '') != 'import' || contact.size() > 0;
     }
 
     function validCompleteJobOptional(d) {
@@ -419,7 +439,7 @@ service cloud.firestore {
     function validCompleteJob(d) {
       return validJobKeys(d) && [
         d.companyId is string, d.companyName is string,
-        d.invoiceNumber is string, d.clientName is string,
+        d.invoiceNumber is string, validJobCustomerIdentity(d),
         d.clientContact is string, d.customerCity is string,
         d.customerArea is string,
         d.jobType in ['installation', 'maintenance'],
@@ -436,7 +456,6 @@ service cloud.firestore {
       ].hasOnly([true]) && [
         d.companyId.size() <= 128, d.companyName.size() <= 200,
         d.invoiceNumber.size() >= 1, d.invoiceNumber.size() <= 200,
-        d.clientName.size() >= 1, d.clientName.size() <= 200,
         d.clientContact.size() <= 200,
         d.customerCity.size() <= 120, d.customerArea.size() <= 120,
         d.technicianId.size() <= 128, d.technicianName.size() <= 200,
@@ -461,7 +480,8 @@ service cloud.firestore {
           'customerArea', 'jobType', 'technicianId', 'technicianName',
           'technicianPhone', 'paidAt', 'unitsPending', 'pendingReason',
           'expenses', 'expenseNote', 'note', 'sourceDailyInvoiceId',
-          'updatedAt', 'deletedAt', 'isDeleted'
+          'updatedAt', 'deletedAt', 'isDeleted', 'invoiceNumber',
+          'clientName', 'date', 'status', 'paymentStatus', 'createdAt'
         ]) ? validCompleteJob(d) : validSparseJob(d);
     }
 
@@ -477,12 +497,13 @@ service cloud.firestore {
       let contact = d.get('clientContact', '');
       let sourceId = d.get('sourceDailyInvoiceId', '');
       return validJobKeys(d) &&
+        d.keys().hasAll(['invoiceNumber', 'clientName', 'date', 'status',
+          'paymentStatus', 'createdAt']) &&
         companyId is string && companyId.size() <= 128 &&
         companyName is string && companyName.size() <= 200 &&
         d.invoiceNumber is string &&
         d.invoiceNumber.size() >= 1 && d.invoiceNumber.size() <= 200 &&
-        d.clientName is string &&
-        d.clientName.size() >= 1 && d.clientName.size() <= 200 &&
+        validJobCustomerIdentity(d) &&
         contact is string && contact.size() <= 200 &&
         city is string && city.size() <= 120 &&
         area is string && area.size() <= 120 &&
@@ -659,6 +680,15 @@ service cloud.firestore {
         optStr(d, 'phoneNumber', 40) &&
         optStr(d, 'logoBase64', 300000) &&
         optTs(d, 'updatedAt');
+    }
+
+    function validPhoneCountryPreference(d) {
+      return d.keys().hasOnly(['defaultPhoneCountry', 'updatedAt']) &&
+        d.keys().hasAll(['defaultPhoneCountry', 'updatedAt']) &&
+        reqStr(d, 'defaultPhoneCountry', 2) &&
+        optMatch(d, 'defaultPhoneCountry',
+            '^(AE|AF|AL|AM|AR|AT|AU|AZ|BA|BD|BE|BG|BH|BO|BR|BY|CA|CH|CL|CM|CN|CO|CU|CZ|DE|DK|DZ|EC|EG|ES|ET|FI|FR|GB|GE|GH|GR|GT|HR|HU|ID|IE|IL|IN|IQ|IR|IT|JO|JP|KE|KH|KR|KW|KZ|LB|LK|LY|MA|MM|MX|MY|NG|NL|NO|NP|NZ|OM|PE|PH|PK|PL|PS|PT|QA|RO|RS|RU|RW|SA|SD|SE|SG|SK|SO|SY|TH|TN|TR|TW|TZ|UA|UG|US|UZ|VE|VN|YE|ZA|ZM|ZW)$') &&
+        reqTs(d, 'updatedAt');
     }
 
     // ---- settings/invoice_profile ------------------------------------------
@@ -964,7 +994,7 @@ service cloud.firestore {
       }
 
       // Reads and deletes cover the whole settings collection (list + wipe);
-      // writes are limited to the three known documents below.
+      // writes are limited to the known documents below.
       match /settings/{docId} {
         allow read: if isOwner(uid);
         allow delete: if isOwner(uid);
@@ -983,6 +1013,11 @@ service cloud.firestore {
         allow create: if canWrite(uid) && validInvoiceSequence(request.resource.data);
         allow update: if canWrite(uid) && validInvoiceSequence(request.resource.data) &&
           sequenceAdvances(request.resource.data, resource.data);
+      }
+
+      match /settings/phone_country_preference {
+        allow create, update: if canWrite(uid) &&
+          validPhoneCountryPreference(request.resource.data);
       }
     }
 

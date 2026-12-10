@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
-import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
+import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
+import 'package:ac_techs/core/widgets/phone_input_field.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
 import 'package:ac_techs/features/settings/presentation/branding_logo_preview.dart';
 import 'package:ac_techs/features/settings/presentation/branding_logo_processor.dart';
@@ -98,6 +99,7 @@ class _BrandingEditDialog extends ConsumerStatefulWidget {
 }
 
 class _BrandingEditDialogState extends ConsumerState<_BrandingEditDialog> {
+  final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController = TextEditingController(
     text: widget.config.companyName,
   );
@@ -138,37 +140,51 @@ class _BrandingEditDialogState extends ConsumerState<_BrandingEditDialog> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final phoneCountry = ref.watch(defaultPhoneCountryProvider);
+    final defaultCountry = phoneCountry.value ?? PhoneNormalizer.pakistan;
+    final phoneCountryError = phoneCountry.error;
     return AlertDialog(
       title: Text(l.settingsBrandingEdit),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _LogoEditor(
-              logoBase64: _logoBase64,
-              processing: _processingLogo,
-              onPick: _pickLogo,
-              onRemove: () => setState(() => _logoBase64 = ''),
-            ),
-            const SizedBox(height: ArcticSpacing.lg),
-            TextField(
-              controller: _nameController,
-              textCapitalization: TextCapitalization.words,
-              decoration: InputDecoration(
-                labelText: l.settingsBrandingNameLabel,
+      content: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _LogoEditor(
+                logoBase64: _logoBase64,
+                processing: _processingLogo,
+                onPick: _pickLogo,
+                onRemove: () => setState(() => _logoBase64 = ''),
               ),
-            ),
-            const SizedBox(height: ArcticSpacing.lg),
-            TextField(
-              controller: _phoneController,
-              keyboardType: TextInputType.phone,
-              inputFormatters: const [WesternDigitsInputFormatter()],
-              decoration: InputDecoration(
+              const SizedBox(height: ArcticSpacing.lg),
+              TextField(
+                controller: _nameController,
+                textCapitalization: TextCapitalization.words,
+                decoration: InputDecoration(
+                  labelText: l.settingsBrandingNameLabel,
+                ),
+              ),
+              const SizedBox(height: ArcticSpacing.lg),
+              if (phoneCountry.hasError)
+                ErrorCard(
+                  exception: phoneCountryError is AppException
+                      ? phoneCountryError
+                      : NetworkException.syncFailed(),
+                  locale: Localizations.localeOf(context).languageCode,
+                  onRetry: () => ref.invalidate(defaultPhoneCountryProvider),
+                ),
+              PhoneInputField(
+                initialValue: _phoneController.text.trim().isEmpty
+                    ? null
+                    : TechnicianPhone(e164: _phoneController.text.trim()),
+                defaultCountry: defaultCountry,
                 labelText: l.settingsBrandingPhoneLabel,
+                onChanged: (phone) => _phoneController.text = phone?.e164 ?? '',
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
       actions: [
@@ -179,13 +195,16 @@ class _BrandingEditDialogState extends ConsumerState<_BrandingEditDialog> {
         FilledButton(
           onPressed: _processingLogo
               ? null
-              : () => Navigator.of(context).pop(
-                  widget.config.copyWith(
-                    companyName: _nameController.text.trim(),
-                    phoneNumber: _phoneController.text.trim(),
-                    logoBase64: _logoBase64,
-                  ),
-                ),
+              : () {
+                  if (!_formKey.currentState!.validate()) return;
+                  Navigator.of(context).pop(
+                    widget.config.copyWith(
+                      companyName: _nameController.text.trim(),
+                      phoneNumber: _phoneController.text.trim(),
+                      logoBase64: _logoBase64,
+                    ),
+                  );
+                },
           child: Text(l.save),
         ),
       ],

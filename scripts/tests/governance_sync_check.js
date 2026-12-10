@@ -42,6 +42,8 @@ const requiredGovernanceFiles = [
   'docs/governance/CUSTOMIZATION_CATALOG.md',
   'docs/governance/ZERO_TOLERANCE_SIGNOFF.md',
   'REGRESSION_REGISTRY.md',
+  '.github/instructions/release-surface-sync.instructions.md',
+  'scripts/tests/release_install_policy.test.js',
 ];
 
 for (const relativePath of requiredGovernanceFiles) {

@@ -43,9 +43,9 @@ const _oldBatch = ImportBatch(
 );
 
 const _goodRows = [
-  ['Date', 'Invoice No', 'Client Name', 'Split', 'Technician'],
-  ['12/01/2024', 'INV-1', 'Ali Khan', '2', 'Imran'],
-  ['13/01/2024', 'INV-2', 'Sara Bibi', '1', 'Imran'],
+  ['Date', 'Invoice No', 'Client Contact', 'Split', 'Technician'],
+  ['12/01/2024', 'INV-1', '03001234567', '2', 'Imran'],
+  ['13/01/2024', 'INV-2', '03007654321', '1', 'Imran'],
 ];
 
 const _unknownRows = [
@@ -105,6 +105,10 @@ void main() {
       find.text(l.importMapIssueMissingRequired(l.importFieldDate)),
       findsOneWidget,
     );
+    expect(
+      find.text(l.importMapIssueMissingRequired(l.importFieldClientContact)),
+      findsOneWidget,
+    );
     expect(find.text(l.importMapIssueMissingUnits), findsOneWidget);
     expect(_nextButton(tester, l.importNext).onPressed, isNull);
     expect(created, isEmpty);
@@ -139,6 +143,8 @@ void main() {
     expect(created.length, 2);
     // createJob stores the InvoiceUtils-normalized number (frozen contract).
     expect(created.first.invoiceNumber, '1');
+    expect(created.first.clientName, isEmpty);
+    expect(created.first.clientContact, '+923001234567');
     expect(created.first.technicianId, 't1');
     expect(created.first.technicianName, 'Imran');
     expect(created.first.date, DateTime(2024, 1, 12));
@@ -148,6 +154,86 @@ void main() {
     // Recent batches are listed with a rollback action.
     expect(find.text('old.xlsx'), findsOneWidget);
     expect(find.text(l.importRollbackAction), findsWidgets);
+  });
+
+  testWidgets('rows need contact, but do not need a client name', (
+    tester,
+  ) async {
+    final created = <JobModel>[];
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      surfaceSize: const Size(900, 1800),
+      overrides: _overrides(
+        rows: const [
+          ['Date', 'Invoice No', 'Client Contact', 'Split'],
+          ['12/01/2024', 'INV-10', '03001234567', '1'],
+          ['13/01/2024', 'INV-11', '', '1'],
+        ],
+        created: created,
+      ),
+    );
+    await tester.pumpAndSettle();
+    final l = _l10n(tester);
+
+    await _selectCompanyAndFile(tester, l);
+    await _tapNext(tester, l.importNext);
+    await _tapNext(tester, l.importNext);
+
+    expect(find.text(l.importRowsWillImport(1)), findsOneWidget);
+    expect(find.text(l.importStagedMissingClientContact), findsOneWidget);
+    await _tapNext(tester, l.importStartCommit(1));
+
+    expect(created, hasLength(1));
+    expect(created.single.clientName, isEmpty);
+    expect(created.single.clientContact, '+923001234567');
+  });
+
+  testWidgets('new technician needs confirmation and can omit phone details', (
+    tester,
+  ) async {
+    final created = <JobModel>[];
+    final savedTechnicians = <TechnicianProfile>[];
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      surfaceSize: const Size(900, 1800),
+      overrides: _overrides(
+        rows: const [
+          [
+            'Date',
+            'Invoice No',
+            'Client Name',
+            'Client Contact',
+            'Split',
+            'Technician',
+          ],
+          ['12/01/2024', 'INV-3', 'Ali Khan', '03001234567', '2', 'Zabe'],
+        ],
+        created: created,
+        savedTechnicians: savedTechnicians,
+      ),
+    );
+    await tester.pumpAndSettle();
+    final l = _l10n(tester);
+
+    await _selectCompanyAndFile(tester, l);
+    await _tapNext(tester, l.importNext);
+    await _tapNext(tester, l.importNext);
+
+    expect(find.text(l.importResolutionContactLaterHint), findsOneWidget);
+    expect(savedTechnicians, isEmpty);
+
+    await tester.tap(find.byKey(const ValueKey('import-resolution-n:zabe')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l.importResolutionConfirmCreate).last);
+    await tester.pumpAndSettle();
+    await _tapNext(tester, l.importStartCommit(1));
+
+    expect(savedTechnicians, hasLength(1));
+    expect(savedTechnicians.single.name, 'Zabe');
+    expect(savedTechnicians.single.phones, isEmpty);
+    expect(created.single.technicianId, 'new-tech-1');
   });
 
   for (final todayOnly in [true, false]) {
@@ -164,8 +250,8 @@ void main() {
         surfaceSize: const Size(900, 1800),
         overrides: _overrides(
           rows: const [
-            ['Date', 'Invoice No', 'Client Name', 'Technician'],
-            ['12/01/2024', 'INV-1', 'Ali Khan', 'Imran'],
+            ['Date', 'Invoice No', 'Client Contact', 'Technician'],
+            ['12/01/2024', 'INV-1', '03001234567', 'Imran'],
           ],
           created: created,
         ),
@@ -242,6 +328,7 @@ ScannedSheet _scan(List<List<String>> rows) {
 List<Override> _overrides({
   required List<List<String>> rows,
   required List<JobModel> created,
+  List<TechnicianProfile>? savedTechnicians,
   List<ImportBatch> recent = const [],
 }) {
   final sheet = _scan(rows);
@@ -270,7 +357,13 @@ List<Override> _overrides({
           created.add(job);
           return 'job-${created.length}';
         },
-        saveTechnician: (profile) async => profile,
+        saveTechnician: (profile) async {
+          final saved = profile.copyWith(
+            id: 'new-tech-${(savedTechnicians?.length ?? 0) + 1}',
+          );
+          savedTechnicians?.add(saved);
+          return saved;
+        },
         saveBatch: (batch) async =>
             batch.id.isEmpty ? batch.copyWith(id: 'batch-1') : batch,
       ),

@@ -118,7 +118,8 @@ first or ''), `displayName`, `hasPhone`. Names may repeat; `id` unique.
 **TechnicianShare** `{technicianId, technicianName, technicianPhone, units: List<AcUnit>, bracketCount=0}`.
 
 **JobModel** `{id, companyId='', companyName='', invoiceNumber (required),
-clientName (required), clientContact='', customerCity='', customerArea='',
+clientName (required string; may be empty only for imported jobs with a
+nonblank contact), clientContact='', customerCity='', customerArea='',
 jobType=installation (installation|maintenance), acUnits: List<AcUnit>, charges:
 InvoiceCharges?, date, technicianId='', technicianName='', technicianPhone='',
 status=open, paymentStatus=unpaid, paidAt, companyReceivedAt,
@@ -136,7 +137,8 @@ name/phone on the job are **snapshots**; reports default to the job's current
 technician. Maintenance accepts no units and no shared allotment. Manual
 ingestion uses `createJob(recordIntake: true)` to atomically create the
 converted daily invoice, claim and job. The same canonical form serves
-ingestion and editing. See [operations flow](OPERATIONS_FLOW.md).
+ingestion and editing. Every imported job must have a nonblank contact, whether
+or not its client name is present. See [operations flow](OPERATIONS_FLOW.md).
 
 Under [D-009](DECISION_REGISTER.md), company receipt is independent of payout
 and must already be persisted before recording a new payout.
@@ -308,6 +310,12 @@ createdAt, rolledBackAt?`. Import commits write jobs through
 `JobRepository.createJob`-compatible claim logic in chunks of ≤200 per
 transaction group and record the batch so a rollback deletes exactly those jobs
 and releases their claims.
+
+Historical-import mappings must include a client-contact source column, and
+each imported row must contain a nonblank contact. Client name is optional;
+leave it empty rather than fabricating a placeholder. Contact-only jobs remain
+eligible to seed a customer-invoice draft, where the owner supplies a name
+before issuing the invoice.
 
 ### 7.1 ZATCA compliance posture (verified against zatca.gov.sa, 2026-12-08)
 

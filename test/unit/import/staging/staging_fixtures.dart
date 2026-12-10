@@ -8,6 +8,7 @@ ParsedImportRow parsedRow(
   int rowNumber,
   String invoice, {
   String client = 'Client',
+  String clientContact = '03001234567',
   int units = 1,
   String? techName,
   String? techPhone,
@@ -19,6 +20,7 @@ ParsedImportRow parsedRow(
     values: <ImportField, Object?>{
       ImportField.invoiceNumber: invoice,
       ImportField.clientName: client,
+      ImportField.clientContact: clientContact,
       ImportField.date: DateTime(2026, 3, 5),
       ImportField.status: JobStatus.completed,
       ImportField.technicianName: ?techName,

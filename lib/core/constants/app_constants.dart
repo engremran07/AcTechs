@@ -29,6 +29,7 @@ class AppConstants {
   static const String importBatchesCollection = 'import_batches';
   static const String invoiceProfileDocId = 'invoice_profile';
   static const String invoiceSequenceDocId = 'invoice_sequence';
+  static const String phoneCountryPreferenceDocId = 'phone_country_preference';
 
   // Data caps (mirrored in firestore.rules).
   static const int maxInvoiceLines = 200;

@@ -31,17 +31,22 @@ const OWNER = 'owner-1';
 const OTHER = 'owner-2';
 const T0 = new Date('2026-09-18T08:00:00Z');
 const T1 = new Date('2026-09-19T08:00:00Z');
+const traceRules = process.env.AC_TECHS_RULES_TRACE === '1';
 
 let testEnv;
 let passed = 0;
 const failures = [];
 
 async function check(name, fn) {
+  if (traceRules) console.error(`[rules-test:start] ${name}`);
   try {
     await fn();
     passed += 1;
+    if (traceRules) console.error(`[rules-test:pass] ${name}`);
   } catch (error) {
-    failures.push(`${name}: ${String(error.message || error).split('\n')[0]}`);
+    const message = String(error.message || error).split('\n')[0];
+    failures.push(`${name}: ${message}`);
+    if (traceRules) console.error(`[rules-test:fail] ${name}: ${message}`);
   }
 }
 
@@ -729,6 +734,100 @@ async function runCollectionSpec(spec) {
   }
 }
 
+async function runImportContactCases() {
+  const col = 'jobs';
+  await ok('jobs: maximal valid job fits expression budget', () => verified(OWNER).doc(docPath(OWNER, col, 'max')).set(maxJob()));
+  for (const key of ['invoiceNumber', 'clientName', 'date', 'status', 'paymentStatus', 'createdAt']) {
+    const incomplete = makeJob();
+    delete incomplete[key];
+    await denied(`jobs: complete-schema document without ${key} is rejected`, () =>
+      verified(OWNER).doc(docPath(OWNER, col, `missing-${key}`)).set(incomplete));
+  }
+  await ok('jobs: sparse contact-only import remains valid', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'sparse-contact-only')).set({
+      invoiceNumber: 'sparse-import',
+      clientName: '',
+      clientContact: '+966500000001',
+      importMeta: { source: 'import' },
+      date: T0,
+      status: 'open',
+      paymentStatus: 'unpaid',
+      createdAt: T0,
+    }));
+  await denied('jobs: sparse named import still requires contact', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'sparse-named-import-no-contact')).set({
+      invoiceNumber: 'sparse-import-no-contact',
+      clientName: 'Client',
+      clientContact: '',
+      importMeta: { source: 'import' },
+      date: T0,
+      status: 'open',
+      paymentStatus: 'unpaid',
+      createdAt: T0,
+    }));
+  const contactOnlyJob = {
+    ...makeJob(),
+    clientName: '',
+    clientContact: '+966500000001',
+    importMeta: { source: 'import' },
+  };
+  await ok('jobs: owner can create a contact-only historical job', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'contact-only')).set(contactOnlyJob));
+  await denied('jobs: another owner cannot create a contact-only historical job', () =>
+    verified(OTHER).doc(docPath(OWNER, col, 'contact-only-other')).set(contactOnlyJob));
+  await denied('jobs: contact-only name requires imported source metadata', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'contact-only-manual')).set({
+      ...contactOnlyJob,
+      importMeta: { source: 'manual' },
+    }));
+  await denied('jobs: contact-only import still requires contact', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'contact-only-no-contact')).set({
+      ...contactOnlyJob,
+      clientContact: '',
+    }));
+  await ok('jobs: manual named job can omit contact', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'manual-no-contact')).set({
+      ...makeJob(),
+      clientContact: '',
+    }));
+  await denied('jobs: named import still requires contact', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'named-import-no-contact')).set({
+      ...makeJob(),
+      clientContact: '',
+      importMeta: { source: 'import' },
+    }));
+  await ok('jobs: named import with contact remains valid', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'named-import-with-contact')).set({
+      ...makeJob(),
+      importMeta: { source: 'import' },
+    }));
+  await ok('jobs: general update preserves named import contact', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'named-import-with-contact')).update({
+      note: 'reviewed',
+      updatedAt: T1,
+    }));
+  const legacyNamedImportWithoutContact = {
+    ...makeJob(),
+    clientContact: '',
+    importMeta: { source: 'import' },
+  };
+  await seed(docPath(OWNER, col, 'legacy-named-import-no-contact-general'), legacyNamedImportWithoutContact);
+  await denied('jobs: general update cannot preserve a contactless import', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'legacy-named-import-no-contact-general')).update({
+      note: 'reviewed',
+      updatedAt: T1,
+    }));
+  await seed(docPath(OWNER, col, 'legacy-named-import-no-contact'), legacyNamedImportWithoutContact);
+  await denied('jobs: payment-only update cannot preserve a contactless import', () =>
+    verified(OWNER).doc(docPath(OWNER, col, 'legacy-named-import-no-contact')).update({
+      paymentStatus: 'paid',
+      paidAt: T1,
+      updatedAt: T1,
+    }));
+  await ok('jobs: append visit by partial update', () => verified(OWNER).doc(docPath(OWNER, col, 'max')).update({ visits: arr(50, () => ({ at: T1 })) }));
+  await denied('jobs: partial update exceeding the visits cap', () => verified(OWNER).doc(docPath(OWNER, col, 'max')).update({ visits: arr(51, () => ({ at: T1 })) }));
+}
+
 async function runExtraJobCases() {
   const col = 'jobs';
   await require('./company_payment_rules_cases')({
@@ -752,10 +851,10 @@ async function runExtraJobCases() {
     assert.strictEqual(after.logoBase64, 'logo');
     assert.strictEqual(after.createdAt.toMillis(), T0.getTime());
   });
-  await ok('jobs: maximal valid job fits expression budget', () => verified(OWNER).doc(docPath(OWNER, col, 'max')).set(maxJob()));
   await ok('jobs: minimal required-only job', () => verified(OWNER).doc(docPath(OWNER, col, 'min')).set({
     invoiceNumber: '5', clientName: 'C', date: T0, status: 'open', paymentStatus: 'unpaid', createdAt: T0,
   }));
+  await runImportContactCases();
   for (const status of ['open', 'completed', 'partial', 'postponed', 'cancelled']) {
     await ok(`jobs: status ${status}`, () => verified(OWNER).doc(docPath(OWNER, col, `s-${status}`)).set({ ...makeJob(), status }));
   }
@@ -770,8 +869,6 @@ async function runExtraJobCases() {
   await ok('jobs: invoice lookup query', () => verified(OWNER).collection(colPath(OWNER, col)).where('invoiceNumber', '==', '1001').limit(5).get());
   await ok('jobs: technician filtered query', () => verified(OWNER).collection(colPath(OWNER, col)).where('technicianId', '==', 'tech-1').orderBy('date', 'desc').limit(5).get());
   await ok('jobs: unpaid filtered query', () => verified(OWNER).collection(colPath(OWNER, col)).where('paymentStatus', '==', 'unpaid').orderBy('date', 'desc').limit(5).get());
-  await ok('jobs: append visit by partial update', () => verified(OWNER).doc(docPath(OWNER, col, 'max')).update({ visits: arr(50, () => ({ at: T1 })) }));
-  await denied('jobs: partial update exceeding the visits cap', () => verified(OWNER).doc(docPath(OWNER, col, 'max')).update({ visits: arr(51, () => ({ at: T1 })) }));
 }
 
 async function runInvoiceCases() {
@@ -878,7 +975,36 @@ async function runInvoiceCases() {
 async function runSettingsCases() {
   const profile = docPath(OWNER, 'settings', 'invoice_profile');
   const sequence = docPath(OWNER, 'settings', 'invoice_sequence');
+  const phoneCountry = docPath(OWNER, 'settings', 'phone_country_preference');
   const own = () => verified(OWNER);
+
+  await ok('phone country preference: owner creates', () => own().doc(phoneCountry).set({
+    defaultPhoneCountry: 'SA', updatedAt: serverTimestamp(),
+  }));
+  await ok('phone country preference: other supported country', () => own().doc(phoneCountry).set({
+    defaultPhoneCountry: 'US', updatedAt: serverTimestamp(),
+  }));
+  await ok('phone country preference: owner updates', () => own().doc(phoneCountry).set({
+    defaultPhoneCountry: 'PK', updatedAt: serverTimestamp(),
+  }));
+  await ok('phone country preference: owner reads', () => own().doc(phoneCountry).get());
+  await denied('phone country preference: anonymous read', () => anonymous().doc(phoneCountry).get());
+  await denied('phone country preference: cross-user read', () => verified(OTHER).doc(phoneCountry).get());
+  await denied('phone country preference: cross-user write', () => verified(OTHER).doc(phoneCountry).set({
+    defaultPhoneCountry: 'PK', updatedAt: serverTimestamp(),
+  }));
+  await denied('phone country preference: unverified write', () => unverified(OWNER).doc(phoneCountry).set({
+    defaultPhoneCountry: 'PK', updatedAt: serverTimestamp(),
+  }));
+  await denied('phone country preference: invalid country shape', () => own().doc(phoneCountry).set({
+    defaultPhoneCountry: 'pk', updatedAt: serverTimestamp(),
+  }));
+  await denied('phone country preference: unsupported country code', () => own().doc(phoneCountry).set({
+    defaultPhoneCountry: 'ZZ', updatedAt: serverTimestamp(),
+  }));
+  await denied('phone country preference: unknown key', () => own().doc(phoneCountry).set({
+    defaultPhoneCountry: 'PK', updatedAt: serverTimestamp(), rawPhone: '5551234',
+  }));
 
   await ok('invoice_profile: owner creates', () => own().doc(profile).set(makeProfile()));
   await ok('invoice_profile: owner merge update', () => own().doc(profile).set({ termsEn: 'Net 30', updatedAt: serverTimestamp() }, { merge: true }));
@@ -1097,6 +1223,10 @@ async function runWipeCases() {
     await db.doc(docPath(uid, 'settings', 'branding')).set(makeBranding());
     await db.doc(docPath(uid, 'settings', 'invoice_profile')).set(makeProfile());
     await db.doc(docPath(uid, 'settings', 'invoice_sequence')).set(makeSequence());
+    await db.doc(docPath(uid, 'settings', 'phone_country_preference')).set({
+      defaultPhoneCountry: 'PK',
+      updatedAt: T1,
+    });
     for (const { col, make } of cols) {
       for (let i = 0; i < 3; i += 1) await db.doc(docPath(uid, col, `w${i}`)).set(make());
     }
@@ -1113,6 +1243,7 @@ async function runWipeCases() {
     batch.delete(db.doc(docPath('wipe-1', 'settings', 'branding')));
     batch.delete(db.doc(docPath('wipe-1', 'settings', 'invoice_profile')));
     batch.delete(db.doc(docPath('wipe-1', 'settings', 'invoice_sequence')));
+    batch.delete(db.doc(docPath('wipe-1', 'settings', 'phone_country_preference')));
     await batch.commit();
   });
   await check('wipe: owner subtree is empty afterwards', async () => {
@@ -1121,7 +1252,7 @@ async function runWipeCases() {
         if (await exists(docPath('wipe-1', col, `w${i}`))) throw new Error(`${col}/w${i} still exists`);
       }
     }
-    for (const id of ['branding', 'invoice_profile', 'invoice_sequence']) {
+    for (const id of ['branding', 'invoice_profile', 'invoice_sequence', 'phone_country_preference']) {
       if (await exists(docPath('wipe-1', 'settings', id))) throw new Error(`settings/${id} still exists`);
     }
   });
@@ -1148,7 +1279,10 @@ async function runWipeCases() {
   });
 
   try {
-    if (process.argv.includes('--payments-only') ||
+    if (process.argv.includes('--import-contact-only')) {
+      await testEnv.clearFirestore();
+      await runImportContactCases();
+    } else if (process.argv.includes('--payments-only') ||
         process.env.AC_TECHS_RULES_SCOPE === 'payments') {
       await testEnv.clearFirestore();
       await runCollectionSpec(specs.find((spec) => spec.col === 'jobs'));

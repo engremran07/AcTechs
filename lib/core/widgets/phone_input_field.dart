@@ -6,6 +6,18 @@ import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
+Future<CountryDialCode?> showCountryDialCodePicker(
+  BuildContext context, {
+  required String selectedIso,
+}) {
+  return showModalBottomSheet<CountryDialCode>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => _CountryPickerSheet(selectedIso: selectedIso),
+  );
+}
+
 /// Worldwide phone field (default Pakistan, +92).
 ///
 /// The country selector opens a searchable list of every supported country.
@@ -37,6 +49,7 @@ class PhoneInputField extends StatefulWidget {
 class _PhoneInputFieldState extends State<PhoneInputField> {
   late String _country;
   late final TextEditingController _controller;
+  bool _countryOverridden = false;
 
   @override
   void initState() {
@@ -58,6 +71,19 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
       }
     }
     _controller = TextEditingController(text: text);
+  }
+
+  @override
+  void didUpdateWidget(covariant PhoneInputField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_countryOverridden &&
+        widget.initialValue == null &&
+        _controller.text.isEmpty &&
+        oldWidget.defaultCountry != widget.defaultCountry) {
+      _country = PhoneNormalizer.dialCodes.containsKey(widget.defaultCountry)
+          ? widget.defaultCountry
+          : PhoneNormalizer.pakistan;
+    }
   }
 
   @override
@@ -100,15 +126,16 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
     _ => _countryData.localPattern ?? '',
   };
 
-  Future<void> _pickCountry(AppLocalizations l) async {
-    final selected = await showModalBottomSheet<CountryDialCode>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => _CountryPickerSheet(selectedIso: _country),
+  Future<void> _pickCountry() async {
+    final selected = await showCountryDialCodePicker(
+      context,
+      selectedIso: _country,
     );
     if (selected == null || !mounted) return;
-    setState(() => _country = selected.isoCode);
+    setState(() {
+      _country = selected.isoCode;
+      _countryOverridden = true;
+    });
     _notify();
   }
 
@@ -129,7 +156,7 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
           label: l.selectCountryCode,
           child: InkWell(
             borderRadius: BorderRadius.circular(8),
-            onTap: () => _pickCountry(l),
+            onTap: _pickCountry,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
               decoration: BoxDecoration(

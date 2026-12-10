@@ -963,10 +963,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get importIssuesTitle => 'جن قطاروں پر توجہ درکار ہے';
 
   @override
-  String get importMapIssueClientNameUnmapped =>
-      'گاہک کے نام کا کوئی کالم منتخب نہیں؛ بغیر نام والی قطاریں امپورٹ نہیں ہو سکتیں';
-
-  @override
   String importMapIssueDuplicateField(String field) {
     return '$field ایک سے زیادہ کالم سے منسلک ہے';
   }
@@ -982,7 +978,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get importMappingHint =>
-      'ہر کالم کو کام کی فیلڈ سے ملائیں۔ انوائس نمبر، تاریخ اور کم از کم ایک یونٹس کالم ضروری ہیں۔';
+      'ہر کالم کو کام کی فیلڈ سے ملائیں۔ انوائس نمبر، کلائنٹ کا رابطہ، تاریخ اور کم از کم ایک یونٹس کالم ضروری ہیں۔ کلائنٹ کا نام اختیاری ہے۔';
 
   @override
   String importMoreIssues(int count) {
@@ -1015,6 +1011,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get importResolutionConfirmCreate => 'یہ ٹیکنیشن بنائیں';
+
+  @override
+  String get importResolutionContactLaterHint =>
+      'آپ یہ پروفائل فون نمبر کے بغیر بنا سکتے ہیں اور رابطہ معلومات بعد میں شامل کر سکتے ہیں۔';
 
   @override
   String importResolutionRows(int count) {
@@ -1102,9 +1102,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String importStagedDuplicateInFile(String row) {
     return 'قطار $row کی انوائس دہرائی گئی ہے؛ پہلی قطار امپورٹ ہوگی';
   }
-
-  @override
-  String get importStagedMissingClient => 'کلائنٹ کا نام موجود نہیں';
 
   @override
   String get importStagedMissingInvoice => 'انوائس نمبر موجود نہیں';
@@ -1871,6 +1868,19 @@ class AppLocalizationsUr extends AppLocalizations {
       'اس اکاؤنٹ کا تمام ڈیٹا مستقل طور پر حذف ہو جائے گا';
 
   @override
+  String get settingsPhoneCountrySection => 'فون نمبر';
+
+  @override
+  String get settingsDefaultPhoneCountry => 'فون کا طے شدہ ملک';
+
+  @override
+  String get settingsDefaultPhoneCountryDescription =>
+      'نئے فون نمبروں اور درآمد شدہ ریکارڈز کے لیے استعمال ہوگا، جب تک آپ دوسرا ملک نہ چنیں یا +/00 کا بین الاقوامی سابقہ درج نہ کریں۔';
+
+  @override
+  String get settingsPhoneCountrySaved => 'فون کا طے شدہ ملک محفوظ ہو گیا۔';
+
+  @override
   String get settingsSectionAccount => 'اکاؤنٹ';
 
   @override
@@ -2580,4 +2590,7 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get whatsNewLoadFailed =>
       'ریلیز کی تفصیلات نہیں کھل سکیں۔ ترتیبات سے دوبارہ کوشش کریں۔';
+
+  @override
+  String get importStagedMissingClientContact => 'کلائنٹ کا رابطہ موجود نہیں';
 }

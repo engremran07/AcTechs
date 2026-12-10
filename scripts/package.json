@@ -4,10 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "npm run check:governance && npm run test:work-queue && npm run test:feature-test-matrix && npm run test:coverage-contract && npm run test:cutover-safety && npm run check:test-environment && npm run test:firestore-rules",
+    "test": "npm run check:governance && npm run test:release-install-policy && npm run test:work-queue && npm run test:feature-test-matrix && npm run test:coverage-contract && npm run test:cutover-safety && npm run check:test-environment && npm run test:firestore-rules",
     "check:governance": "node tests/governance_sync_check.js && node tests/feature_test_matrix_check.js",
     "check:feature-test-matrix-release": "node tests/feature_test_matrix_check.js --strict",
     "test:work-queue": "node --test tests/work_queue_validator.test.js",
+    "test:release-install-policy": "node --test tests/release_install_policy.test.js",
     "test:feature-test-matrix": "node --test tests/feature_test_matrix_validator.test.js",
     "test:coverage-contract": "node --test tests/coverage_scope_contract.test.js",
     "test:cutover-safety": "node --test tests/cutover_safety_tools.test.js",

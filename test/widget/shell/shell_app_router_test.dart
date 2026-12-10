@@ -64,6 +64,7 @@ Future<ProviderContainer> pumpRouterApp(
   WidgetTester tester,
   List<Override> overrides, {
   bool showReleaseNotes = false,
+  Locale? locale,
 }) async {
   PackageInfo.setMockInitialValues(
     appName: 'AC Techs',
@@ -88,6 +89,7 @@ Future<ProviderContainer> pumpRouterApp(
       container: container,
       child: MaterialApp.router(
         routerConfig: router,
+        locale: locale,
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
       ),

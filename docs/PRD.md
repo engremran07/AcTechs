@@ -1,8 +1,8 @@
 # AC Techs — Product Requirements Document (PRD)
 
-**Version:** 2.11.3+138
-**Last Updated:** 2026-12-09
-**Status:** Solo model (D-008) implemented · unbuilt release candidate · cutover gates per plan §10
+**Version:** 2.11.6+2139 candidate
+**Last Updated:** 2026-12-10
+**Status:** Solo model (D-008) implemented · Android 2.11.6+2139 arm64 build installed and running on the test phone · updated imported-contact rules deployed · cutover gates per plan §10
 
 > The solo model described below replaces the multi-role, single-workspace
 > product of 2.8.5. Production reset and cutover stay behind the
@@ -58,8 +58,9 @@ roster, tracks end-of-day job status, and tallies payments manually.
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| Roster profiles | 🟡 Specified | Name, note, archive/restore; names may repeat, the id is unique; at most 200 per owner |
-| Phone numbers | 🟡 Specified | One primary plus up to 4 numbers; any country via a searchable global dial-code picker (defaults to Pakistan); PK (+92) and SA (+966) validated strictly; stored as E.164 |
+| Roster profiles | 🟡 Specified | Name, note, archive/restore; names may repeat, the id is unique; at most 200 per owner. Exact normalized names and unique phones can match automatically; fuzzy import candidates require owner review, and a confirmed new profile may start without a phone |
+| Phone numbers | 🟡 Specified | One primary plus up to 4 numbers; any country via a searchable global dial-code picker; the owner can set an app-wide default (Pakistan until changed), override it per field, and explicit +/00 prefixes take precedence; PK (+92) and SA (+966) validated strictly; stored as E.164 |
+| Owner default phone country | 🟡 Implemented | Stored under the owner settings subtree; applies to new phone inputs and local import parsing, while existing international numbers and explicit +/00 prefixes retain their country |
 | Duplicate-phone warning | 🟡 Specified | Warn, never silently merge |
 | Technician picker | 🟡 Specified | One searchable picker reused by job entry, ingestion, and reassignment |
 | Contact shortcuts | 🟡 Specified | Call, and a free WhatsApp button that opens `wa.me` with the normalized number; WhatsApp icon, never an SMS icon; no live number validation |
@@ -72,7 +73,7 @@ roster, tracks end-of-day job status, and tallies payments manually.
 | Atomic intake and source-invoice links | 🟡 Specified | Jobs, claims and linked `daily_invoices` records are created together; Ingest is entry-only, not a second job list |
 | Manual intake entry | 🟡 Specified | One Ingest Jobs form for Today or Historical; installation solo/shared or maintenance; manual entry or Excel; historical manual dates persist for repeated entries |
 | Convert to job | 🟡 Specified | Manual ingestion atomically writes converted intake, job and exclusive claim; existing pending records may still be converted; no orphan intake after duplicate rejection |
-| Historical import | 🟡 Specified | Excel wizard inside Ingest, no separate Import menu; carries Today/Historical and installation/maintenance choice; historical mode preserves mapped dates, daily mode dates rows today; dry run, duplicates, rollback and shared allocation editing retained; source payment columns are reference metadata, never payout confirmation |
+| Historical import | 🟡 Specified | Excel wizard inside Ingest, no separate Import menu; carries Today/Historical and installation/maintenance choice; historical mode preserves mapped dates, daily mode dates rows today; client contact must be mapped and present, while client name is optional and never synthesized; dry run, duplicates, rollback and shared allocation editing retained; source payment columns are reference metadata, never payout confirmation |
 | Company payment reconciliation | 🟡 Specified | Company payment Excel or manual references matched against the company's installed jobs across dates; review duplicate, unmatched and ambiguous references before confirming receipt |
 | Per-technician payouts | 🟡 Specified | Company Payments records each assigned technician paid separately; a shared job is paid out only when everyone is paid; reassignment preserves payout evidence |
 
@@ -110,6 +111,7 @@ roster, tracks end-of-day job status, and tallies payments manually.
 | Owner data isolation | 🟡 Specified | All data under `users/{uid}/…`; rules need no `get()` calls |
 | Multilingual (EN/UR/AR) | ✅ Shipped | RTL support, locale-aware fonts, ARB parity gate |
 | What's New dialog | ✅ Shipped | Source integration now invokes once per installed build from the real shell, records only after dismissal, and adds localized emoji/icon highlights and expandable release history; current changes are not yet released |
+| Profile language and appearance | ✅ Shipped | Language and theme controls are in Profile; Settings no longer duplicates them |
 | Offline persistence | ✅ Shipped | Firestore local cache |
 | Legal and compliance pages | 🟡 Specified | About (A3onisLabs), privacy policy, and account-deletion info pages reachable from Settings; required for Play listing |
 | Business branding logo | 🟡 Specified | Base64 logo upload with intelligent resize/compression (≤ 200k chars) stored on `settings/branding` |
@@ -128,6 +130,8 @@ roster, tracks end-of-day job status, and tallies payments manually.
 **As an owner**, I want to confirm company receipts, then mark each assigned technician paid separately, without changing job lifecycle status.
 
 **As an owner**, I want a WhatsApp button next to a technician's number that opens the chat without an extra app or fee.
+
+**As an owner**, I want to choose a default phone country for new phone entries and imported numbers, while keeping existing numbers unchanged.
 
 **As an owner**, I want to export a statement for a technician or company for a month.
 

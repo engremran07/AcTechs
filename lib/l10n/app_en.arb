@@ -382,7 +382,6 @@
   "importFileTooLarge": "This sheet is too large to import.",
   "importIgnoreColumn": "Ignore this column",
   "importIssuesTitle": "Rows that need attention",
-  "importMapIssueClientNameUnmapped": "No client-name column is mapped; rows without a client name cannot be imported",
   "importMapIssueDuplicateField": "{field} is mapped to more than one column",
   "@importMapIssueDuplicateField": {
     "placeholders": {
@@ -396,7 +395,7 @@
     }
   },
   "importMapIssueMissingUnits": "Map at least one AC units column",
-  "importMappingHint": "Match each spreadsheet column to a job field. Invoice number, date, and at least one units column are required.",
+  "importMappingHint": "Match each spreadsheet column to a job field. Invoice number, client contact, date, and at least one units column are required. Client name is optional.",
   "importMoreIssues": "+{count} more rows",
   "@importMoreIssues": {
     "placeholders": {
@@ -416,6 +415,7 @@
   "importRecentTitle": "Recent imports",
   "importReplaceFile": "Choose another file",
   "importResolutionConfirmCreate": "Create this technician",
+  "importResolutionContactLaterHint": "You can create this roster profile without a phone and add contact details later.",
   "importResolutionRows": "{count} rows",
   "@importResolutionRows": {
     "placeholders": {
@@ -469,7 +469,6 @@
       "row": { "type": "String" }
     }
   },
-  "importStagedMissingClient": "Client name is missing",
   "importStagedMissingInvoice": "Invoice number is missing",
   "importStagedNoUnits": "No AC units found on this row",
   "importStagedStatusDuplicate": "Duplicate",
@@ -759,6 +758,10 @@
   },
   "settingsResetDataWarningBody": "Everything listed below is erased from the cloud and cannot be recovered. Your sign-in stays, so you can start again from scratch.",
   "settingsResetDataWarningTitle": "All data in this account will be permanently deleted",
+  "settingsPhoneCountrySection": "Phone numbers",
+  "settingsDefaultPhoneCountry": "Default phone country",
+  "settingsDefaultPhoneCountryDescription": "Used for new phone numbers and imported records unless you choose another country or enter a +/00 international prefix.",
+  "settingsPhoneCountrySaved": "Default phone country saved.",
   "settingsSectionAccount": "Account",
   "settingsSignOutFailed": "Couldn't sign out. Please try again.",
   "settingsWhatsNewSubtitle": "See what changed in this version",
@@ -1019,5 +1022,6 @@
   "ingestTodayHint": "Enter today's installation or maintenance job, or upload the company's Excel.",
   "ingestTodayMode": "Today",
   "whatsNewHistory": "Release history",
-  "whatsNewLoadFailed": "Couldn't open release notes. Try again from Settings."
+  "whatsNewLoadFailed": "Couldn't open release notes. Try again from Settings.",
+  "importStagedMissingClientContact": "Client contact is missing"
 }

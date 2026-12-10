@@ -85,6 +85,38 @@ void main() {
     expect(find.text('+966'), findsOneWidget);
   });
 
+  testWidgets('applies a loaded default while the field is still empty', (
+    tester,
+  ) async {
+    var defaultCountry = PhoneNormalizer.pakistan;
+    late StateSetter update;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: StatefulBuilder(
+          builder: (context, setState) {
+            update = setState;
+            return Scaffold(
+              body: PhoneInputField(defaultCountry: defaultCountry),
+            );
+          },
+        ),
+      ),
+    );
+
+    expect(find.text('+92'), findsOneWidget);
+    update(() => defaultCountry = PhoneNormalizer.saudiArabia);
+    await tester.pump();
+
+    expect(find.text('+966'), findsOneWidget);
+  });
+
   testWidgets('initial value selects its country and strips the dial code', (
     tester,
   ) async {

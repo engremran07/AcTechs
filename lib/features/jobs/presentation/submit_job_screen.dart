@@ -11,6 +11,7 @@ import 'package:ac_techs/core/theme/design_tokens.dart';
 import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/utils/category_translator.dart';
 import 'package:ac_techs/core/utils/numeral_normalizer.dart';
+import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/widgets/app_scaffold_body.dart';
 import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
@@ -26,6 +27,7 @@ import 'package:ac_techs/features/jobs/presentation/submit_job_shares_editor.dar
 import 'package:ac_techs/features/jobs/presentation/job_type_selector.dart';
 import 'package:ac_techs/features/jobs/presentation/ingestion_period_selector.dart';
 import 'package:ac_techs/features/jobs/providers/job_providers.dart';
+import 'package:ac_techs/features/settings/providers/settings_providers.dart';
 import 'package:ac_techs/features/technicians/providers/technician_providers.dart';
 import 'package:ac_techs/l10n/l10n.dart';
 
@@ -484,6 +486,9 @@ class _SubmitJobScreenState extends ConsumerState<SubmitJobScreen> {
 
   Widget _buildForm(BuildContext context) {
     final l = context.l10n;
+    final phoneCountry = ref.watch(defaultPhoneCountryProvider);
+    final defaultPhoneCountry = phoneCountry.value ?? PhoneNormalizer.pakistan;
+    final phoneCountryError = phoneCountry.error;
     return PopScope(
       canPop: _leaving || !_dirty,
       onPopInvokedWithResult: _onPopInvoked,
@@ -600,8 +605,18 @@ class _SubmitJobScreenState extends ConsumerState<SubmitJobScreen> {
                             (value ?? '').trim().isEmpty ? l.required : null,
                       ),
                       const SizedBox(height: ArcticSpacing.md),
+                      if (phoneCountry.hasError)
+                        ErrorCard(
+                          exception: phoneCountryError is AppException
+                              ? phoneCountryError
+                              : NetworkException.syncFailed(),
+                          locale: Localizations.localeOf(context).languageCode,
+                          onRetry: () =>
+                              ref.invalidate(defaultPhoneCountryProvider),
+                        ),
                       PhoneInputField(
                         key: const Key('submit-job-client-contact'),
+                        defaultCountry: defaultPhoneCountry,
                         initialValue: _clientContactController.text.isEmpty
                             ? null
                             : TechnicianPhone(

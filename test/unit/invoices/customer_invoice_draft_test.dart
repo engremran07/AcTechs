@@ -22,7 +22,7 @@ void main() {
     for (final invalid in [
       job.copyWith(id: ''),
       job.copyWith(isDeleted: true),
-      job.copyWith(clientName: ' '),
+      job.copyWith(clientName: ' ', clientContact: ' '),
     ]) {
       expect(CustomerInvoiceDraft.canSelect(invalid), isFalse);
       expect(
@@ -45,6 +45,15 @@ void main() {
       expect(draft.language, 'ar');
     },
   );
+
+  test('contact-only jobs can seed a draft; the owner can enter a name', () {
+    final contactOnly = job.copyWith(clientName: ' ');
+
+    expect(CustomerInvoiceDraft.canSelect(contactOnly), isTrue);
+    final draft = CustomerInvoiceDraft.fromJob(contactOnly);
+    expect(draft.customerName, isEmpty);
+    expect(draft.customerPhone, '+966500000001');
+  });
 
   test('changing a job preserves customized extra-service lines', () {
     const line = InvoiceLine(

@@ -139,9 +139,29 @@
       "status": "covered",
       "tests": [
         "test/unit/utils/phone_normalizer_test.dart",
-        "test/widget/phone_input_field_test.dart"
+        "test/widget/phone_input_field_test.dart",
+        "test/unit/import/mapping/row_parser_phone_test.dart",
+        "test/unit/import/staging/technician_matcher_test.dart"
       ],
       "emulatorTests": []
+    },
+    {
+      "id": "owner-default-phone-country",
+      "feature": "Owner default phone country",
+      "boundary": "firebase",
+      "status": "covered",
+      "tests": [
+        "test/unit/settings/phone_country_preference_repository_test.dart",
+        "test/widget/settings/settings_screen_test.dart",
+        "test/widget/settings/branding_section_test.dart",
+        "test/widget/billing/invoice_profile_screen_test.dart",
+        "test/widget/phone_input_field_test.dart",
+        "test/unit/import/mapping/row_parser_phone_test.dart",
+        "test/unit/import/staging/import_staging_service_test.dart"
+      ],
+      "emulatorTests": [
+        "scripts/tests/firestore_rules_test.js"
+      ]
     },
     {
       "id": "duplicate-phone-warning",
@@ -238,6 +258,7 @@
       "tests": [
         "test/unit/import/staging/import_commit_service_test.dart",
         "test/unit/import/staging/import_staging_service_test.dart",
+        "test/unit/import/staging/technician_matcher_test.dart",
         "test/unit/import/mapping/column_matcher_test.dart",
         "test/widget/import/historical_import_screen_test.dart",
         "test/widget/invoices/invoices_screen_test.dart",
@@ -427,6 +448,17 @@
       "emulatorTests": [
         "scripts/tests/firestore_rules_test.js"
       ]
+    },
+    {
+      "id": "profile-preferences",
+      "feature": "Profile language and appearance",
+      "boundary": "local",
+      "status": "covered",
+      "tests": [
+        "test/widget/settings/profile_screen_test.dart",
+        "test/widget/settings/settings_screen_test.dart"
+      ],
+      "emulatorTests": []
     },
     {
       "id": "multilingual",

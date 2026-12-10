@@ -1,6 +1,52 @@
 # CHANGELOG
 
-## 2.11.3+138
+## 2.11.6+2139
+
+- Historical Excel imports require a mapped, nonblank client contact instead
+  of a client name. Blank names remain blank; missing-contact rows are held for
+  review. Contact-only imported jobs can seed invoice drafts, where a name is
+  still required before issuing the invoice.
+- Firestore validates the imported-contact requirement on create and all job
+  update paths. Fixed complete-schema selection so missing required fields are
+  rejected safely before direct field validation.
+- Analyzer, formatting, 1,179 Flutter tests, 86.06% application coverage,
+  release checks, and 1,069 Firestore emulator assertions passed. Updated
+  rules were deployed to `actechs-d415e`.
+- Built split-ABI APKs: arm64-v8a 44.8 MB (versionCode 4139),
+  armeabi-v7a 39.5 MB (3139), and x86_64 46.7 MB (6139). The arm64 APK signer
+  matched the installed app. Installed in place on `R5GL22RGT9V`, preserving
+  local app data, and copied to
+  `/sdcard/Download/AcTechs-2.11.6+2139-arm64.apk`. Device and local SHA-256
+  hashes match. Version 2.11.6/versionCode 4139 is running in `MainActivity`.
+
+## 2.11.5+2138
+
+- Moved language and appearance preferences into Profile and removed their
+  redundant Settings sections.
+- Fuzzy technician-name matches now require owner review; confirmed new roster
+  profiles may be created without phone details and updated later.
+- Built split-ABI APKs: arm64-v8a 44.8 MB, armeabi-v7a 39.5 MB, and x86_64
+  46.7 MB. Package metadata is version 2.11.5/versionCode 4138. The APKs use
+  the configured `AC Techs Test` signing certificate, which matched the
+  previously installed app. The arm64 APK was installed after owner-approved
+  uninstall under the then-current checklist; that uninstall was unnecessary
+  and cleared local app data, while cloud data was not affected. The corrected
+  procedure uses an in-place update when package, signer, and version checks
+  pass. Play signing identity was not checked. No rules deployment, Play upload,
+  Hosting deployment, commit, or push is part of this request.
+
+## 2.11.4+2137
+
+- Added an owner-level default phone country in Settings and applied it across
+  phone fields and workbook parsing; explicit field choices and international
+  prefixes continue to take precedence.
+- Kept Profile release-history access and display-name-only side-menu identity.
+- Improved compact phone navigation, route-return visibility, and invalid
+  statement-argument handling.
+- Split-ABI APKs were built and the arm64 APK was installed on the test phone
+  as version 2.11.4/versionCode 4137. No Play or Hosting release is included.
+
+## 2.11.3+138 — superseded, not built
 
 - Kept the Profile release-history entry and display-name-only drawer header
   while carrying the candidate forward.

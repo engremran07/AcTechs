@@ -1,5 +1,156 @@
 # SESSION_LOG
 
+## 2026-12-10 - Preparing Android 2.11.6+2139
+
+- Bumped the release candidate beyond the connected test phone's installed
+  2.11.5/versionCode 4138 so an in-place update is possible. What's New,
+  CHANGELOG, PRD, and MASTER_BLUEPRINT carry the same candidate version.
+- Release checks passed: strict analyzer, formatter (387 Dart files, unchanged),
+  1,179 serial Flutter tests, 86.06% handwritten-Dart coverage (16,278/18,914),
+  strict rules lint, governance, 42/42 release feature matrix, and the full
+  Firestore emulator suite (1,069 passed, 0 failed). The new release-note tests
+  passed 24/24 across English, Urdu, and Arabic. Updated Firestore rules were
+  deployed to `actechs-d415e` before the build.
+- Built split-ABI APKs in `build/app/outputs/flutter-apk/`: arm64-v8a 44.8 MB
+  (versionCode 4139), armeabi-v7a 39.5 MB (3139), and x86_64 46.7 MB (6139).
+  The arm64 APK is `app-arm64-v8a-release.apk`, package `com.actechs.pk`,
+  version 2.11.6, and its signing certificate SHA-256
+  `b10d497bec21f4802c910e697215c1a1dcd79e5120f9903ec6b6c22b5edb5140`
+  matches the installed package. The APK SHA-256 is
+  `99fc87bcb5bd6a2dddb44ce766bb061dbd80eee91cbc55ade5297e474faaca385`.
+- The phone disconnected from ADB after the build, then reconnected as
+  `R5GL22RGT9V`. Before installation it still reported 2.11.5/versionCode
+  4138; candidate package, higher versionCode 4139, and signing-certificate
+  digest were checked. Installed with `adb install -r`, without uninstalling
+  or clearing local data, and copied the arm64 APK to
+  `/sdcard/Download/AcTechs-2.11.6+2139-arm64.apk`. The local and device
+  SHA-256 values match
+  `99fcb87ce5bd6a2dddb44ce766bb061dbd80eee91cbc55ade5297e474faaca385`.
+  Installed metadata reports version 2.11.6/versionCode 4139; `MainActivity`
+  is resumed with a live process, and the recent log buffer contains no
+  `FATAL EXCEPTION` or `PERMISSION_DENIED`. No Hosting deployment, AAB/Play
+  upload, commit, or push is part of this device request.
+
+## 2026-12-10 - Enforcing imported contact in Firestore rules
+
+- Preserved the stricter server-side requirement: every job with
+  `importMeta.source == 'import'` needs a nonblank contact even when its client
+  name is present. The guard covers create, general update, and the separate
+  payment-only update path. Existing manual jobs with a name may still omit a
+  contact; contact-only imported jobs remain valid.
+- Audited the expression path after the first strict validator exceeded the
+  1,000-expression ceiling on maximal jobs. Kept the contact-only exception in
+  the identity validator, moved the imported-contact check alongside the
+  already-bounded `importMeta` validation, and factored the required-key check
+  into the complete-schema selector so no duplicate check runs on full records.
+  Sparse and payment-only paths retain their required-key checks. No field
+  caps or schema allow-lists were weakened.
+- Added emulator regressions for missing-contact named imports, named and
+  contact-only valid imports, manual jobs without contact, and invalid legacy
+  imports on general and payment-only updates. The focused Firestore emulator
+  run passed 21/21, including all common required-key omissions, sparse and
+  complete imports, maximal-schema create, and visit-update cases. Per-test
+  tracing localized the former full-suite stall to a create missing
+  `paymentStatus`: the complete-schema selector had not guaranteed all common
+  required keys before direct field access. Adding those keys to the selector
+  restored safe short-circuiting without restoring a duplicate check.
+- The traced full Firestore emulator suite passed 1,069 cases with zero
+  failures; strict rules lint, governance synchronization, work-queue tests,
+  and feature matrix checks passed. No rules deployment, production Firebase
+  access, APK build/install, commit, or push.
+
+## 2026-12-10 - Requiring contact, not name, for historical imports
+
+- Fixed generic Excel mapping and staging: client contact must come from a
+  mapped source column and be nonblank per row; client name is optional and is
+  never filled with a placeholder. Missing contacts are invalid with localized
+  English/Urdu/Arabic feedback.
+- Firestore accepts a blank job name only when `importMeta.source` is `import`
+  and contact is nonblank, preserving the manual-job rule. Contact-only jobs
+  can seed customer-invoice drafts; the owner still enters a name before issue.
+- Read local workbook structure only and printed no customer names or contact
+  values. In Amoudi AIO 2025, the February sheet has contact in 24/505 rows;
+  November 362/364; December 449/452. The separate February workbook's first
+  sheet has 0/313 contacts, while its second-half sheet has 51/51. Tamkeen's
+  November sheet has 311/311, its Missing sheet 9/10, and its maintenance
+  sheet 0/1. The repeated February files are byte-identical; none were changed
+  or deleted.
+- Validation: 1,179 serial Flutter tests passed; aggregate handwritten Dart
+  coverage is 86.06% (16,277/18,914); strict analyzer clean; Firestore rules
+  lint passed; 1,055 emulator cases passed; governance and feature-test matrix
+  checks passed. Focused import/widget/invoice tests passed.
+- Multi-sheet discovery/repair, duplicate-file confirmation, and quota-aware
+  resumable imports remain open under `centralize-daily-historical-ingestion`
+  and `harden-unified-daily-historical-workbooks`. No production database
+  access, rules deployment, APK build/install, Hosting deployment, commit, or
+  push was performed. The current installed/build baseline remains 2.11.5+2138;
+  updated rules must be deployed before a client build that depends on them.
+
+## 2026-12-10 - Validating candidate 2.11.5+2138
+
+- Moved language and appearance controls from Settings into Profile. Fuzzy
+  technician-name candidates now require owner resolution; exact normalized
+  names and unique phone matches remain automatic. Confirmed roster creation
+  without a phone remains available, with contact details addable later.
+- Focused matcher/import/Profile/Settings/What's New tests passed. The full
+  serial Flutter suite passed 1,175 tests; strict analyzer reported no issues;
+  handwritten Dart line coverage is 86.02% (16,270/18,915).
+- The supplied report attachment is 957 lines and labels itself Report 01/11;
+  the remaining ten sections and referenced scripts are unavailable. Its A25
+  workbook size (257,225 bytes) differs from the checked-in
+  `historical/amoudi/Amoudi AIO 2025.xlsx` (211,017 bytes), so report totals
+  cannot be treated as verified for this local workbook. The active GCP project
+  does not match `actechs-d415e`, so current production database inspection was
+  not performed. Historical workbooks and production data were not modified.
+- Version metadata and localized What's New entries are synchronized to
+  2.11.5+2138. Feature matrix, governance sync, strict Firestore rules lint,
+  and the Firestore emulator suite passed (1,051 passed, 0 failed). The full
+  serial Flutter suite passed 1,175 tests and the coverage gate passed at
+  86.02%.
+- Built split-ABI APKs at `build/app/outputs/flutter-apk/`: arm64-v8a 44.8 MB,
+  armeabi-v7a 39.5 MB, and x86_64 46.7 MB. `apkanalyzer` reports versionName
+  2.11.5/versionCode 4138; `apksigner` verification passed using the configured
+  `AC Techs Test` certificate. The signing identity was not compared with Play.
+- At the owner's explicit confirmation, uninstalled 2.11.4/versionCode 4137
+  and installed the arm64 APK on `R5GL22RGT9V`. Installed metadata reports
+  2.11.5/versionCode 4138, and the app process launched successfully. The
+  signing certificate matched the previous installation. Uninstall cleared
+  local app session, preferences, and cache; cloud data was not affected.
+- Follow-up investigation found uninstalling was not technically required:
+  the old/new package IDs matched, their signer SHA-256 digests matched, and
+  4138 is greater than 4137. An in-place `adb install -r` would have preserved
+  local app data. The old release instructions were incorrect; they now require
+  in-place update when compatible and explicit separate consent before any
+  uninstall. The already-cleared local state cannot be restored by this change.
+- No rules deployment, Play upload, Hosting deployment, commit, or push was
+  performed.
+
+## 2026-12-10 - Building Android candidate 2.11.4+2137
+
+- Completed the explicitly requested Android APK release work. The
+  owner-scoped default phone-country feature changes `firestore.rules`; strict
+  lint and 1,051 Firestore emulator cases passed before deployment.
+- Bumped the unbuilt 2.11.3+138 candidate to 2.11.4+2137. The test-phone record
+  reports installed versionCode 2136, so build number 2137 is required even
+  though the older version suffix in release notes was `+136`.
+- Added English, Urdu and Arabic What's New highlights and synchronized the
+  PRD, changelog, and blueprint. Strict analyzer, format, 1,170 Flutter tests,
+  85.56% coverage, 41/41 release matrix, and governance checks passed.
+- Deployed updated Firestore rules to `actechs-d415e`; indexes were unchanged.
+  The web release build passed locally and was not deployed to Hosting.
+- Built split-ABI APKs: arm64-v8a 44.8 MB, armeabi-v7a 39.5 MB, and x86_64
+  46.7 MB. `aapt` reports versionName 2.11.4 and Android versionCode 4137;
+  APK signature verification passed. The arm64 APK was copied to
+  `/sdcard/Download/AcTechs-2.11.4+2137-arm64.apk` on `R5GL22RGT9V`; local and
+  device SHA-256 both equal
+  `30e4bb594512060bbf634b1615f0ee52c369c69900e6e289f019e6026fd9f15f`.
+- Uninstalled the existing version 2.11.1/versionCode 2136, then installed the
+  arm64 APK as version 2.11.4/versionCode 4137. The app process is running in
+  `MainActivity`; the recent logcat buffer has no `FATAL EXCEPTION` or
+  `PERMISSION_DENIED`. As expected, uninstall cleared the app's local session,
+  preferences, and cache; cloud data was not targeted. No AAB/Play upload,
+  Hosting deployment, screenshot, commit, or push occurred.
+
 ## 2026-12-10 - Validated source commit pushed to main
 
 - Following the owner's explicit request to publish source before Play delivery,

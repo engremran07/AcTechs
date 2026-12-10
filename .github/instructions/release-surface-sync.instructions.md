@@ -33,8 +33,17 @@ upload, or install without explicit authorization and passed gates.
 5. Build the release artifact for Android: an App Bundle for Play delivery
    (`flutter build appbundle --release`) or split-ABI APKs for sideloading.
    Never claim a build exists without its output path and size.
-6. For a sideload install, uninstall first, then install, so the new
-   versionCode is genuinely accepted (never `install -r`).
+6. For an authorized sideload update, inspect the candidate application ID and
+   versionCode with `apkanalyzer`, then compare its certificate digest from
+   `apksigner verify --print-certs <apk>` with the installed package. If needed,
+   get the installed APK path from `adb shell pm path <package>` and pull that
+   APK for the same certificate check. If the application ID matches, the
+   signer matches, and the candidate versionCode is higher, update in place
+   with `adb install -r <apk>`; this preserves local app data. If no app is
+   installed, use `adb install <apk>`. If the signing certificate differs or
+   the APK would downgrade the package, stop and report the blocker. Never
+   uninstall by default: that clears the app's local data. Only uninstall after
+   separate explicit owner consent to that data loss.
 7. Commit or push only after validation and every build/deploy step succeed.
 
 ## Solo release checks

@@ -55,6 +55,9 @@ jobs:
       - name: Gate — keystore steps, compileSdk == targetSdk, untracked secrets, gated Play upload
         run: node scripts/tests/release_safety_check.js
 
+      - name: Gate — sideload updates preserve local app data
+        run: node --test scripts/tests/release_install_policy.test.js
+
       # ── Analyse, tests, coverage, rules ─────────────────────────────────────
       - name: Install Flutter dependencies
         run: flutter pub get

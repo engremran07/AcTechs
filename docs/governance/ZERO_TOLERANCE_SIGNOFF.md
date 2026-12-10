@@ -72,7 +72,7 @@ this is expected and handled by the update prompt (gate 29).
 | 27 | Hosting deploy | `firebase deploy --only hosting --project actechs-d415e` | success; served version matches source |
 | 28 | Android build | `flutter build appbundle --release` for Play; `flutter build apk --release --split-per-abi --no-tree-shake-icons` for device verification | exit 0; APK size not larger than the v2.8.5 baseline |
 | 29 | Play In-App Update check | Install an older Play-delivered build, publish the new one to an internal or closed track | Flexible update prompt appears and completes; a release marked critical forces the immediate flow; sideloaded builds are not prompted |
-| 30 | Device install | `adb uninstall com.actechs.pk` then `adb install app-arm64-v8a-release.apk` | uninstall→install (NEVER `install -r`); app launches without PERMISSION_DENIED in logcat |
+| 30 | Device install | After explicit authorization, verify package ID, signer, and version; use `adb install -r <apk>` for a same-signer higher-version update, or `adb install <apk>` if not installed | In-place update preserves local data; verify installed version and launch without PERMISSION_DENIED. On signer mismatch/downgrade, stop; uninstall only after separate explicit consent acknowledging local app-data loss |
 | 31 | Version visible | Settings → About on device | shows the new versionName+build |
 
 ## Phase 7 — Cutover and wipe verification (only when the release includes the cutover)

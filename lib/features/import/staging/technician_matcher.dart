@@ -151,12 +151,15 @@ class TechnicianMatcher {
     Iterable<TechnicianProfile> roster, {
     this.threshold = defaultThreshold,
     this.ambiguityMargin = 0.05,
+    this.defaultCountry = PhoneNormalizer.pakistan,
   }) : _active = roster.where((p) => !p.archived).toList(growable: false),
        _archived = roster.where((p) => p.archived).toList(growable: false);
 
   static const double defaultThreshold = 0.85;
 
   final double threshold;
+
+  final String defaultCountry;
 
   /// Two name candidates closer than this are reported as ambiguous.
   final double ambiguityMargin;
@@ -169,7 +172,7 @@ class TechnicianMatcher {
     final rawPhone = phone.trim();
     final normalizedPhone = rawPhone.isEmpty
         ? null
-        : PhoneNormalizer.normalize(rawPhone);
+        : PhoneNormalizer.normalize(rawPhone, defaultCountry: defaultCountry);
     final e164 = normalizedPhone?.e164 ?? '';
     final invalidPhone = rawPhone.isNotEmpty && normalizedPhone == null;
     final nameKey = normalizeName(rawName);
@@ -210,6 +213,32 @@ class TechnicianMatcher {
     }
 
     if (nameKey.isNotEmpty) {
+      final exact = _exactByName(_active, nameKey).isNotEmpty
+          ? _exactByName(_active, nameKey)
+          : _exactByName(_archived, nameKey);
+      if (exact.isNotEmpty) {
+        if (exact.length == 1) {
+          return TechnicianMatch(
+            kind: TechnicianMatchKind.name,
+            key: key,
+            profile: exact.single,
+            score: 1,
+            rawName: rawName,
+            phoneE164: e164,
+            invalidPhone: invalidPhone,
+          );
+        }
+        return TechnicianMatch(
+          kind: TechnicianMatchKind.ambiguous,
+          key: key,
+          candidates: exact,
+          score: 1,
+          rawName: rawName,
+          phoneE164: e164,
+          invalidPhone: invalidPhone,
+        );
+      }
+
       final scored = _scoreByName(_active, nameKey).isNotEmpty
           ? _scoreByName(_active, nameKey)
           : _scoreByName(_archived, nameKey);
@@ -218,17 +247,6 @@ class TechnicianMatcher {
         final tied = scored
             .where((c) => top.score - c.score <= ambiguityMargin)
             .toList(growable: false);
-        if (tied.length == 1) {
-          return TechnicianMatch(
-            kind: TechnicianMatchKind.name,
-            key: key,
-            profile: top.profile,
-            score: top.score,
-            rawName: rawName,
-            phoneE164: e164,
-            invalidPhone: invalidPhone,
-          );
-        }
         return TechnicianMatch(
           kind: TechnicianMatchKind.ambiguous,
           key: key,
@@ -313,12 +331,14 @@ class TechnicianMatcher {
           .where((p) => p.phones.any((phone) => phone.e164 == e164))
           .toList(growable: false);
 
+  List<TechnicianProfile> _exactByName(
+    List<TechnicianProfile> pool,
+    String nameKey,
+  ) => pool
+      .where((p) => normalizeName(p.name) == nameKey)
+      .toList(growable: false);
+
   List<_Scored> _scoreByName(List<TechnicianProfile> pool, String nameKey) {
-    final exact = pool
-        .where((p) => normalizeName(p.name) == nameKey)
-        .map((p) => _Scored(p, 1))
-        .toList(growable: false);
-    if (exact.isNotEmpty) return exact;
     final scored = <_Scored>[];
     for (final profile in pool) {
       final other = normalizeName(profile.name);

@@ -134,6 +134,110 @@ void main() {
 
   for (final locale in _locales) {
     testWidgets(
+      'renders the 2.11.6 release highlights in ${locale.languageCode}',
+      (tester) async {
+        _useTallViewport(tester);
+        await tester.pumpWidget(
+          _host(
+            locale: locale,
+            onPressed: (context) => showDialog<void>(
+              context: context,
+              builder: (_) => const WhatsNewDialog(versionName: '2.11.6'),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+
+        expect(WhatsNewDialog.hasChangelog('2.11.6'), isTrue);
+        final entries = WhatsNewDialog.entriesFor('2.11.6');
+        expect(entries, hasLength(1));
+        expect(
+          find.text(entries.single.forLanguage(locale.languageCode)),
+          findsOneWidget,
+        );
+        expect(find.byIcon(entries.single.icon), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  for (final locale in _locales) {
+    testWidgets(
+      'renders the 2.11.5 release highlights in ${locale.languageCode}',
+      (tester) async {
+        _useTallViewport(tester);
+        await tester.pumpWidget(
+          _host(
+            locale: locale,
+            onPressed: (context) => showDialog<void>(
+              context: context,
+              builder: (_) => const WhatsNewDialog(versionName: '2.11.5'),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+
+        expect(WhatsNewDialog.hasChangelog('2.11.5'), isTrue);
+        final entries = WhatsNewDialog.entriesFor('2.11.5');
+        expect(entries, hasLength(2));
+        for (final entry in entries) {
+          expect(
+            find.text(entry.forLanguage(locale.languageCode)),
+            findsOneWidget,
+          );
+          expect(find.byIcon(entry.icon), findsOneWidget);
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  for (final locale in _locales) {
+    testWidgets(
+      'renders the 2.11.4 release highlights in ${locale.languageCode}',
+      (tester) async {
+        _useTallViewport(tester);
+        await tester.pumpWidget(
+          _host(
+            locale: locale,
+            onPressed: (context) => showDialog<void>(
+              context: context,
+              builder: (_) => const WhatsNewDialog(versionName: '2.11.4'),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+
+        expect(WhatsNewDialog.hasChangelog('2.11.4'), isTrue);
+        final entries = WhatsNewDialog.entriesFor('2.11.4');
+        expect(entries, hasLength(5));
+        expect(
+          entries.first.forLanguage(locale.languageCode),
+          contains(
+            locale.languageCode == 'en'
+                ? 'phone'
+                : locale.languageCode == 'ur'
+                ? 'فون'
+                : 'الهاتف',
+          ),
+        );
+        for (final entry in entries) {
+          expect(
+            find.text(entry.forLanguage(locale.languageCode)),
+            findsOneWidget,
+          );
+          expect(find.byIcon(entry.icon), findsOneWidget);
+        }
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  for (final locale in _locales) {
+    testWidgets(
       'renders the 2.11.3 release highlights in ${locale.languageCode}',
       (tester) async {
         _useTallViewport(tester);

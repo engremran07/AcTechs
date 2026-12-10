@@ -37,6 +37,60 @@ class WhatsNewEntry {
 // Changelog data: add a new version block here whenever you ship a release.
 // Key: versionName (e.g. '2.9.0').
 const Map<String, List<WhatsNewEntry>> _changelog = {
+  '2.11.6': [
+    WhatsNewEntry(
+      icon: Icons.file_upload_rounded,
+      en: '🧾 Import historical jobs with a customer contact even when their name is unavailable; rows without contact stay in review',
+      ur: '🧾 گاہک کا نام نہ ہونے پر بھی فون نمبر کے ساتھ تاریخی کام درآمد کریں؛ فون نمبر کے بغیر قطاریں جائزے میں رہیں گی',
+      ar: '🧾 استورد الأعمال التاريخية بجهة اتصال العميل حتى عند غياب اسمه؛ وتبقى الصفوف بلا جهة اتصال قيد المراجعة',
+    ),
+  ],
+  '2.11.5': [
+    WhatsNewEntry(
+      icon: Icons.tune_rounded,
+      en: '🎨 Manage appearance and language preferences directly from Profile',
+      ur: '🎨 ظاہری شکل اور زبان کی ترجیحات براہِ راست پروفائل سے تبدیل کریں',
+      ar: '🎨 أدر تفضيلات المظهر واللغة مباشرةً من الملف الشخصي',
+    ),
+    WhatsNewEntry(
+      icon: Icons.person_search_rounded,
+      en: '👥 Review fuzzy technician matches before choosing an existing profile or creating one; phone details can be added later',
+      ur: '👥 ملتے جلتے ٹیکنیشن ناموں کا فیصلہ پہلے کریں؛ موجودہ پروفائل منتخب کریں یا نیا بنائیں، فون بعد میں شامل کیا جا سکتا ہے',
+      ar: '👥 راجع تطابقات الفنيين المتشابهة قبل اختيار ملف موجود أو إنشاء ملف جديد؛ ويمكن إضافة الهاتف لاحقًا',
+    ),
+  ],
+  '2.11.4': [
+    WhatsNewEntry(
+      icon: Icons.flag_rounded,
+      en: '🌍 Set your default phone country in Settings; field choices and international prefixes still take precedence',
+      ur: '🌍 سیٹنگز میں اپنا ڈیفالٹ فون ملک منتخب کریں؛ ہر فیلڈ کا انتخاب اور بین الاقوامی نمبر کوڈ مقدم رہیں گے',
+      ar: '🌍 حدّد بلد الهاتف الافتراضي من الإعدادات؛ ويظل اختيار الحقل والبادئات الدولية مقدمًا',
+    ),
+    WhatsNewEntry(
+      icon: Icons.history_rounded,
+      en: '📚 Open the full release history from your Profile; the side menu shows your display name only',
+      ur: '📚 اپنے پروفائل سے مکمل ریلیز ہسٹری کھولیں؛ سائیڈ مینو میں صرف آپ کا نام دکھایا جاتا ہے',
+      ar: '📚 افتح سجل الإصدارات الكامل من ملفك الشخصي؛ تعرض القائمة الجانبية اسم العرض فقط',
+    ),
+    WhatsNewEntry(
+      icon: Icons.navigation_rounded,
+      en: '🧭 Floating tabs fit phone screens with comfortable spacing and full-size tap targets',
+      ur: '🧭 فلوٹنگ ٹیبز مناسب فاصلے اور مکمل ٹچ ٹارگٹس کے ساتھ فون اسکرین پر فٹ ہوتے ہیں',
+      ar: '🧭 تتناسب علامات التبويب العائمة مع شاشات الهاتف بمسافات مريحة وأهداف لمس كاملة',
+    ),
+    WhatsNewEntry(
+      icon: Icons.arrow_back_rounded,
+      en: '↩️ The navigation bar returns when you come back from another screen',
+      ur: '↩️ دوسری اسکرین سے واپس آنے پر نیویگیشن بار دوبارہ دکھائی دیتا ہے',
+      ar: '↩️ يظهر شريط التنقل مجددًا عند العودة من شاشة أخرى',
+    ),
+    WhatsNewEntry(
+      icon: Icons.calendar_month_rounded,
+      en: '📊 Monthly statements return to the summary when required report details are missing',
+      ur: '📊 ماہانہ اسٹیٹمنٹ کی ضروری تفصیلات نہ ہوں تو خلاصہ کھلتا ہے',
+      ar: '📊 تعود البيانات الشهرية إلى الملخص عند غياب تفاصيل التقرير المطلوبة',
+    ),
+  ],
   '2.11.3': [
     WhatsNewEntry(
       icon: Icons.history_rounded,

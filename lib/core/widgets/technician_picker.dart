@@ -8,6 +8,8 @@ import 'package:ac_techs/core/theme/design_tokens.dart';
 import 'package:ac_techs/core/utils/numeral_normalizer.dart';
 import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:ac_techs/core/widgets/phone_input_field.dart';
+import 'package:ac_techs/core/widgets/snackbars.dart';
+import 'package:ac_techs/features/settings/providers/settings_providers.dart';
 import 'package:ac_techs/features/technicians/providers/technician_providers.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
@@ -207,9 +209,22 @@ class _TechnicianPickerSheetState
   }
 
   Future<void> _addTechnician() async {
+    late final String defaultCountry;
+    try {
+      defaultCountry = await ref.read(defaultPhoneCountryProvider.future);
+    } on AppException catch (error) {
+      if (mounted) {
+        AppFeedback.error(
+          context,
+          message: error.message(Localizations.localeOf(context).languageCode),
+        );
+      }
+      return;
+    }
+    if (!mounted) return;
     final created = await showDialog<TechnicianProfile>(
       context: context,
-      builder: (_) => const _AddTechnicianDialog(),
+      builder: (_) => _AddTechnicianDialog(defaultCountry: defaultCountry),
     );
     if (created != null && mounted) Navigator.of(context).pop(_Pick(created));
   }
@@ -446,7 +461,9 @@ class _ErrorState extends StatelessWidget {
 }
 
 class _AddTechnicianDialog extends ConsumerStatefulWidget {
-  const _AddTechnicianDialog();
+  const _AddTechnicianDialog({required this.defaultCountry});
+
+  final String defaultCountry;
 
   @override
   ConsumerState<_AddTechnicianDialog> createState() =>
@@ -523,7 +540,10 @@ class _AddTechnicianDialogState extends ConsumerState<_AddTechnicianDialog> {
             const SizedBox(height: ArcticSpacing.md),
             IgnorePointer(
               ignoring: _saving,
-              child: PhoneInputField(onChanged: (phone) => _phone = phone),
+              child: PhoneInputField(
+                defaultCountry: widget.defaultCountry,
+                onChanged: (phone) => _phone = phone,
+              ),
             ),
             if (_error != null) ...[
               const SizedBox(height: ArcticSpacing.md),

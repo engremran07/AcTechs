@@ -48,8 +48,6 @@ String mappingIssueLabel(AppLocalizations l, MappingIssue issue) {
       final field = issue.field;
       if (field == null) return l.importMapIssueMissingUnits;
       return l.importMapIssueDuplicateField(importFieldLabel(l, field));
-    case MappingIssueType.clientNameUnmapped:
-      return l.importMapIssueClientNameUnmapped;
   }
 }
 
@@ -75,8 +73,8 @@ String stagedMessageLabel(AppLocalizations l, String message) {
   switch (code) {
     case StagedMessages.missingInvoice:
       return l.importStagedMissingInvoice;
-    case StagedMessages.missingClient:
-      return l.importStagedMissingClient;
+    case StagedMessages.missingClientContact:
+      return l.importStagedMissingClientContact;
     case StagedMessages.noUnits:
       return l.importStagedNoUnits;
     case StagedMessages.duplicateExisting:

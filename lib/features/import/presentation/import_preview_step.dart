@@ -170,6 +170,15 @@ class ImportPreviewStep extends StatelessWidget {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
+          if (resolution.phone.trim().isEmpty) ...[
+            const SizedBox(height: ArcticSpacing.xs),
+            Text(
+              l.importResolutionContactLaterHint,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
           const SizedBox(height: ArcticSpacing.md),
           DropdownButtonFormField<String>(
             key: ValueKey('import-resolution-${resolution.key}'),

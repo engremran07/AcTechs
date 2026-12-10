@@ -6,11 +6,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ac_techs/core/models/app_exception.dart';
 import 'package:ac_techs/core/models/invoice_profile.dart';
 import 'package:ac_techs/core/models/invoice_sequence.dart';
+import 'package:ac_techs/core/models/technician_model.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
+import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/widgets/app_scaffold_body.dart';
 import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
+import 'package:ac_techs/core/widgets/phone_input_field.dart';
 import 'package:ac_techs/core/widgets/shell_insets.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
 import 'package:ac_techs/features/invoices/domain/invoice_numbering.dart';
@@ -18,6 +21,7 @@ import 'package:ac_techs/features/invoices/domain/vat_number_validator.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/setup_invoice_sequence_store.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/setup_profile_widgets.dart';
 import 'package:ac_techs/features/invoices/providers/invoice_providers.dart';
+import 'package:ac_techs/features/settings/providers/settings_providers.dart';
 import 'package:ac_techs/l10n/l10n.dart';
 
 /// The configurable invoice header (`/billing/setup`): seller identity,
@@ -443,13 +447,7 @@ class _InvoiceProfileScreenState extends ConsumerState<InvoiceProfileScreen> {
             ltr: true,
           ),
           SetupSectionHeader(l.billingSetupContactSection),
-          _field(
-            _phone,
-            label: l.phone,
-            formatters: [const WesternDigitsInputFormatter()],
-            keyboardType: TextInputType.phone,
-            ltr: true,
-          ),
+          _invoicePhoneField(),
           _field(
             _email,
             label: l.email,
@@ -511,6 +509,33 @@ class _InvoiceProfileScreenState extends ConsumerState<InvoiceProfileScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _invoicePhoneField() {
+    final preference = ref.watch(defaultPhoneCountryProvider);
+    final defaultCountry = preference.value ?? PhoneNormalizer.pakistan;
+    final error = preference.error;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (preference.hasError)
+          ErrorCard(
+            exception: error is AppException
+                ? error
+                : NetworkException.syncFailed(),
+            locale: Localizations.localeOf(context).languageCode,
+            onRetry: () => ref.invalidate(defaultPhoneCountryProvider),
+          ),
+        PhoneInputField(
+          initialValue: _phone.text.trim().isEmpty
+              ? null
+              : TechnicianPhone(e164: _phone.text.trim()),
+          defaultCountry: defaultCountry,
+          labelText: context.l10n.phone,
+          onChanged: (phone) => _phone.text = phone?.e164 ?? '',
+        ),
+      ],
     );
   }
 

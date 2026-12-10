@@ -10,6 +10,7 @@ import 'package:ac_techs/features/invoices/presentation/billing/invoice_profile_
 import 'package:ac_techs/features/invoices/presentation/billing/setup_invoice_sequence_store.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/setup_profile_widgets.dart';
 import 'package:ac_techs/features/invoices/providers/invoice_providers.dart';
+import 'package:ac_techs/features/settings/providers/settings_providers.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -82,6 +83,7 @@ void main() {
         invoiceSequenceProvider.overrideWith((ref) async => _sequence),
         invoiceProfileRepositoryProvider.overrideWithValue(repo),
         invoiceSequenceStoreProvider.overrideWithValue(store),
+        defaultPhoneCountryProvider.overrideWith((ref) async => 'SA'),
       ],
     );
     await tester.pump();
@@ -141,6 +143,21 @@ void main() {
     expect(repo.saved!.vatNumber, '310000000000003');
     expect(store.saved, isNull); // next numbers unchanged
     expect(find.text('Invoice profile saved'), findsOneWidget);
+    await _flushSnackbars(tester);
+  });
+
+  testWidgets('invoice profile phone uses the owner default country', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Phone Number'),
+      '0551234567',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(repo.saved!.phone, '+966551234567');
     await _flushSnackbars(tester);
   });
 

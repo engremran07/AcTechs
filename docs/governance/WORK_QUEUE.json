@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "updatedAt": "2026-12-09",
- "source": "Current prompt plus unresolved items from prior session history and active session todos. The current AC Techs UX catalogue attachment was read at 888 lines and the unified reporting attachment at 973 lines. The 2026-12-09 owner request adds a full screen audit, floating-bar overlap/width fixes, robust multi-sheet daily/historical Excel ingestion, safe deterministic cleanup with ambiguous rows flagged for review, and a Settings-controlled default phone country.",
+ "updatedAt": "2026-12-10",
+ "source": "Current prompts plus unresolved items from prior session history and active session todos. The current AC Techs UX catalogue attachment was read at 888 lines and the unified reporting attachment at 973 lines. The 2026-12-09 owner request adds a full screen audit, floating-bar overlap/width fixes, robust multi-sheet daily/historical Excel ingestion, safe deterministic cleanup with ambiguous rows flagged for review, and a Settings-controlled default phone country. The 2026-12-10 request moves language and appearance controls to Profile, requires confirmation for fuzzy technician identity, and asks to validate the supplied historical-workbook report against available files and the current app database.",
  "deliveryWaves": [
   {
    "id": "wave-0-evidence-and-quality",
@@ -88,13 +88,14 @@
    "title": "Auditing all application screens",
    "priority": "P1",
    "status": "in_progress",
-   "progress": "Source audit of 18 route destinations identified three reproducible defects: the floating bar stayed hidden after pushed-route return, was nearly full-width on phones, and /statement silently guessed a month without required arguments. Regression fixes pass in the 1,146-test full suite; coverage is 85.38%, strict analyzer and governance sync pass. No bottom-content overlap was reproduced; comprehensive device/browser and all-state geometry remains open.",
+   "progress": "Source audit of 18 route destinations identified three reproducible defects: the floating bar stayed hidden after pushed-route return, was nearly full-width on phones, and /statement silently guessed a month without required arguments. Regression fixes and the expanded 3-viewport × 3-locale destination matrix pass; all 344 widget tests pass. The current request also moved language and appearance controls to Profile and removed their redundant Settings sections; focused Profile/Settings tests pass. No bottom-content overlap was reproduced. Actual device/browser behavior and populated/keyboard-state geometry remain open.",
    "source": "2026-12-09 owner requests a full audit of all screens and prioritized, evidence-based quality-of-life improvements before broad implementation.",
    "relatedDecisions": ["D-008", "D-009"],
    "dependsOn": [],
    "acceptanceCriteria": [
     "Review every signed-in route and primary screen across phone, tablet, and web layouts, including en/ur/ar directionality.",
     "Record only reproducible findings with screen/route, evidence, user impact, severity, and a focused regression-test proposal.",
+    "Keep language and appearance controls in Profile, not duplicated in Settings.",
     "Prioritize fixes by usability impact and risk; do not make speculative visual changes or revive retired product concepts."
    ],
    "validation": ["Route/screen inventory", "Focused regression evidence", "Owner-facing prioritized findings"]
@@ -119,7 +120,8 @@
    "id": "configure-owner-default-phone-country",
    "title": "Configuring the owner default phone country",
    "priority": "P1",
-   "status": "pending",
+   "status": "in_progress",
+   "progress": "Implementation is complete for Settings, client/technician/picker-created/branding/invoice-profile phone inputs, and workbook parsing. Pakistan remains the fallback; per-field selection and +/00 international prefixes take precedence. Verified with 1,158 Flutter tests, 85.29% coverage, strict analyzer, governance/matrix checks, and 1,051 Firestore emulator cases (0 failures), including cross-owner denial and country allow-list validation. The durable plan keeps this task dependent on the still-open full-screen audit, so it remains in progress until that prerequisite is closed.",
    "source": "2026-12-09 owner requests a Settings option for the default country code across every phone field.",
    "relatedDecisions": ["D-008"],
    "dependsOn": ["audit-all-screen-quality"],
@@ -128,7 +130,7 @@
     "The selected default is applied consistently to every phone entry/import surface; an explicit international prefix always takes precedence.",
     "Changing owners cannot leak another account's preference, and all supported locales show the selected country correctly."
    ],
-   "validation": ["Settings widget tests", "Phone normalizer and input tests", "Account-isolation tests", "Strict analyzer"]
+   "validation": ["Settings and all phone-field widget tests", "Phone normalizer/import parsing tests", "Owner-isolation Firestore emulator cases", "Strict analyzer and coverage"]
   },
   {
    "id": "offline-persistence-runtime",
@@ -220,7 +222,7 @@
    "title": "Unifying daily and historical job ingestion",
    "priority": "P0",
    "status": "in_progress",
-   "progress": "Reopened 2026-12-09 for a unified workbook processor: the owner expects multi-sheet workbooks (including 12 monthly sheets), robust structure detection, safe deterministic cleanup, and a dry-run review that flags ambiguous records rather than silently guessing. Existing daily/historical manual/Excel routing remains intact.",
+   "progress": "Reopened 2026-12-09 for a unified workbook processor: the owner expects multi-sheet workbooks (including 12 monthly sheets), robust structure detection, safe deterministic cleanup, and a dry-run review that flags ambiguous records rather than silently guessing. 2026-12-10: fixed the staging mismatch: contact must be mapped and nonblank; client name is optional and never synthesized. Contact-only jobs are supported by rules and invoice-draft selection. Firestore now rejects every imported job without contact, including named records and payment-only/general updates; maximal-schema create/update fixtures pass within the 1,000-expression ceiling. A traced full-suite stall was fixed by including all common required keys in the complete-schema selector before direct field validation; the full Firestore emulator suite then passed (1,069 passed, 0 failed). Focused contact/key cases passed (21/21); strict rules lint and governance checks passed. Broader multi-sheet inspection, safe repair, duplicate-file handling and quota-aware resumable import remain open. Existing daily/historical manual/Excel routing remains intact.",
    "source": "2026-12-08 owner: centralize daily and historical ingestion. 2026-12-09 owner: handle multi-sheet yearly workbooks and spreadsheet human errors safely.",
    "relatedDecisions": ["D-003", "D-008", "D-009"],
    "dependsOn": ["audit-all-screen-quality"],
@@ -230,10 +232,125 @@
     "Historical manual entry retains the chosen date for repeated entries; changing modes does not discard other form fields.",
     "The drawer no longer exposes a competing Import Data destination; existing import links resolve to the centralized ingestion flow.",
     "Existing dry-run, duplicate guards, shared allotment, payment separation and rollback safeguards remain intact.",
+    "Historical imports require a mapped client-contact column and nonblank row contact; Firestore rejects every job with importMeta.source == import if contact is blank, even when a client name exists; client name is optional and is never synthesized.",
     "The processor discovers and previews data across workbook sheets, including 12-sheet monthly workbooks, and reports hidden/blank/repeated headers and rows instead of silently dropping content.",
     "Only reversible, deterministic cleanup is auto-applied; ambiguous dates, duplicate candidates, missing required values, and conflicting totals are preserved and flagged for owner review before commit."
    ],
    "validation": ["Daily/historical manual entry and Excel routing widget tests", "Historical/daily staging date tests", "Strict analyzer", "Governance checks"]
+  },
+  {
+   "id": "evaluate-local-workbook-engine",
+   "title": "Evaluating the local workbook engine",
+   "priority": "P0",
+   "status": "pending",
+   "source": "Owner-approved unified import plan and read-only features.txt catalogue.",
+   "relatedDecisions": ["D-006", "D-008", "D-009"],
+   "dependsOn": ["audit-all-screen-quality", "map-import-feature-catalogue"],
+   "acceptanceCriteria": [
+    "Verify the current parser and candidate packages against XLSX/XLS support, streaming, hidden row/column and sheet metadata, formulas, memory bounds, Dart/Flutter compatibility, maintenance and license using primary evidence.",
+    "Benchmark only with anonymized fixtures representative of the stated 10,000-100,000 record range.",
+    "Do not add a package or switch to server processing until compatibility, license and data-boundary evidence supports the choice.",
+    "Keep Cloud Storage, Cloud Functions, workspace/tenant roles, and external workbook processing out under D-008."
+   ],
+   "validation": ["Primary-source package/license review", "Anonymized parser fixtures", "Memory and row-count measurements", "D-008 design check"]
+  },
+  {
+   "id": "map-company-technician-history",
+   "title": "Mapping company and technician history",
+   "priority": "P0",
+   "status": "in_progress",
+   "source": "Owner-approved unified import plan and read-only features.txt company/technician catalogue.",
+   "relatedDecisions": ["D-008", "D-009"],
+   "dependsOn": ["centralize-daily-historical-ingestion", "map-import-feature-catalogue"],
+   "progress": "Exact normalized names and unique phone numbers retain automatic matching; fuzzy name candidates now require owner resolution, with confirmed creation still supported without a phone. Focused matcher, commit-service, and import-wizard tests pass. Full company mapping and the historical identity catalogue remain open.",
+   "acceptanceCriteria": [
+    "Assign an owner-owned company to each workbook or worksheet, with row-level mapping only when a validated source company column exists.",
+    "Group source technician labels by company and map them to owner roster profiles with explicit review for ambiguous or fuzzy matches.",
+    "Never create tenant-scoped technician accounts or merge same-name profiles across companies automatically.",
+    "Preserve company and technician attribution on imported jobs and expose source lineage for review."
+   ],
+   "validation": ["Company/technician mapping unit and widget tests", "Owner-isolation tests", "Ambiguous-match fixtures"]
+  },
+  {
+   "id": "review-workbook-data-safely",
+   "title": "Reviewing and tracing workbook data",
+   "priority": "P0",
+   "status": "in_progress",
+   "source": "Owner-approved unified import plan, read-only features.txt catalogue, and the supplied 2026-12-10 workbook audit attachment.",
+   "relatedDecisions": ["D-007", "D-008", "D-009"],
+   "dependsOn": ["centralize-daily-historical-ingestion", "evaluate-local-workbook-engine"],
+   "progress": "Read the supplied 957-line attachment; it identifies itself as Report 01 of 11, and the other ten sections are unavailable. The report's A25 size (257,225 bytes) does not match the checked-in Amoudi AIO 2025.xlsx (211,017 bytes), so its row totals cannot be attributed to this local copy. No current owner database validation was possible because the active GCP project does not match actechs-d415e. Historical files were not edited.",
+   "acceptanceCriteria": [
+    "Show hidden/empty/repeated/misaligned structures, formulas and source coordinates without silently dropping rows or columns.",
+    "Auto-apply only deterministic reversible normalization; preserve ambiguous dates, numeric formats, amounts, identifiers and identity matches for owner review.",
+    "Keep original workbook bytes and unreviewed raw values local; persist only bounded, necessary owner-scoped import/job metadata.",
+    "Provide localized review states and actionable reasons before any production write."
+   ],
+   "validation": ["Anonymized structure/error fixtures", "Review widget tests", "Lineage and privacy checks", "en/ur/ar key parity"]
+  },
+  {
+   "id": "throttle-month-year-imports",
+   "title": "Throttling month and year imports",
+   "priority": "P0",
+   "status": "pending",
+   "source": "Owner-approved decision to process historical imports in month/year slices as the existing quota permits.",
+   "relatedDecisions": ["D-007", "D-008"],
+   "dependsOn": ["review-workbook-data-safely"],
+   "acceptanceCriteria": [
+    "Estimate all reads and writes for the selected slice, including jobs, invoice claims/intake, technicians and checkpoints.",
+    "Honor the existing maximum of 15 writes per active owner per day; stop safely at the limit and resume later without duplicates.",
+    "Allow month/year slice selection but never bypass the quota; show when the estimate makes the requested import impractical.",
+    "Keep Firestore batches at or below 400 operations, commit chunks at or below 200, and each import batch within the existing 2,000-job-ID cap."
+   ],
+   "validation": ["Write-estimate boundary tests", "Quota pause/resume tests", "Idempotency and rollback tests", "Firestore budget review"]
+  },
+  {
+   "id": "harden-unified-daily-historical-workbooks",
+   "title": "Hardening unified multi-sheet workbook ingestion",
+   "priority": "P0",
+   "status": "pending",
+   "source": "Owner-approved unified import plan and supplied historical workbook structures.",
+   "relatedDecisions": ["D-007", "D-008", "D-009"],
+   "dependsOn": ["audit-all-screen-quality", "centralize-daily-historical-ingestion", "review-workbook-data-safely"],
+   "acceptanceCriteria": [
+    "Inspect every worksheet, including hidden data, empty placeholders, repeated headers, merged areas, formulas, shifted values and hidden rows/columns.",
+    "Detect exact repeat-file candidates and require owner confirmation; never delete or silently skip supplied files or records.",
+    "Preserve source worksheet/row lineage and expose ambiguous corrections for review.",
+    "Keep processing local, bounded and compatible with the approved owner-only data model."
+   ],
+   "validation": ["Workbook-reader and staging tests", "Duplicate-file regression tests", "Anonymized structural fixtures", "Strict analyzer"]
+  },
+  {
+   "id": "add-company-history-filters",
+   "title": "Adding company-scoped history filters",
+   "priority": "P1",
+   "status": "pending",
+   "source": "Owner-approved unified import plan and read-only features.txt dashboard catalogue.",
+   "relatedDecisions": ["D-008", "D-009"],
+   "dependsOn": ["map-company-technician-history"],
+   "acceptanceCriteria": [
+    "Show company attribution and owner-scoped company filters for historical jobs.",
+    "Scope technician choices to the selected company without conflating company filters with tenant authorization.",
+    "Keep queries bounded, paginated and within the Spark read budget; do not add per-day listeners.",
+    "Localize the dashboard and preserve existing job lifecycle and payment semantics."
+   ],
+   "validation": ["Company/technician filter tests", "Bounded query review", "en/ur/ar widget tests"]
+  },
+  {
+   "id": "validate-local-large-workbooks",
+   "title": "Validating large local workbooks",
+   "priority": "P0",
+   "status": "pending",
+   "source": "Owner-approved 10,000-100,000 record local-processing target in features.txt.",
+   "relatedDecisions": ["D-006", "D-007", "D-008"],
+   "dependsOn": ["evaluate-local-workbook-engine", "throttle-month-year-imports", "harden-unified-daily-historical-workbooks"],
+   "acceptanceCriteria": [
+    "Demonstrate bounded local processing for representative XLSX/XLS workbooks through the stated target, or report a measured blocker without claiming support.",
+    "Verify interruption, cancellation, quota pause, resume, retry, idempotency, rollback and accurate row disposition.",
+    "Use anonymized fixtures only; do not upload private workbooks to third-party services.",
+    "Maintain the 85% coverage floor and release feature-matrix evidence."
+   ],
+   "validation": ["Large-workbook stress fixtures", "Memory/progress measurements", "Recovery and idempotency tests", "Coverage and feature-matrix gates"]
   },
   {
    "id": "shared-allocation-all-ac-types",
@@ -379,8 +496,8 @@
    "title": "Verifying and delivering the simplified jobs release",
    "priority": "P0",
    "status": "in_progress",
-   "blocker": "Split-ABI APK build, authorized rules/index deployment, phone copy, and arm64 installation are complete. AAB/Play delivery remains blocked pending verification of the AC Techs Play app identity and required owner declarations; no screenshots were captured.",
-   "progress": "Rechecked 2026-12-09: 1,139 serial Flutter tests pass; handwritten `lib/` coverage is 85.26% (15,970/18,732); strict analyzer prints \"No issues found!\"; formatter reports 383 files/0 changes; strict Firestore rules emulator passes 1,040/0 with lint clean; real-SDK offline runtime passes; strict feature matrix passes 40/40; and the Problems panel reports no errors. Version is 2.11.1+136 and What's New, CHANGELOG, and MASTER_BLUEPRINT are synchronized. The guarded exporter created a private read-only Auth/Firestore backup (11 Firestore documents, 1 Auth account), verified checksums/post-export source counts, and restored it into isolated emulators with matching Firestore content hash/counts and Auth UID set. Password credentials remain in the private Auth export and were intentionally not imported into emulator Auth. With explicit owner approval, the demo-only wipe rehearsal seeded 15 Firestore documents and 3 Auth users, verified interruption left data remaining, resumed cleanup, and reached zero documents/users. Firebase rules/indexes were deployed to `actechs-d415e` before the client build; all eight configured indexes reported READY, with one pre-existing production index retained. Split APKs were built using Kotlin Gradle Plugin 2.5.0: arm64-v8a 44.8 MB, armeabi-v7a 39.5 MB, x86_64 46.7 MB. The arm64 APK was copied to `/sdcard/Download/AcTechs-2.11.1+136-arm64.apk` on `R5GL22RGT9V` and SHA-256 verified; uninstall then install succeeded, and package metadata confirms version 2.11.1/versionCode 2136. No AAB, Play upload, Hosting release, screenshot, commit, or push was performed. Build emitted upstream cloud_firestore unchecked-operation and Java 8 source/target deprecation warnings under JDK 21.",
+   "blocker": "AAB/Play delivery remains separately blocked pending verification of the AC Techs Play app identity and required owner declarations; no screenshots were captured.",
+   "progress": "2026-12-10: 2.11.6+2139 release gates passed: strict analyzer, formatter, 1,179 Flutter tests, 86.06% handwritten Dart coverage, 42/42 release matrix, governance, strict rules lint, and full Firestore emulator suite (1,069/0). Rules deployed to actechs-d415e before building. Split APK metadata: arm64 44.8 MB/versionCode 4139, armeabi-v7a 39.5 MB/3139, x86_64 46.7 MB/6139. Arm64 package com.actechs.pk/versionName 2.11.6; SHA-256 99fc87bcb5bd6a2dddb44ce766bb061dbd80eee91cbc55ade5297e474faaca385. Its AC Techs Test signing digest matched the previous installed app. Installed in place on R5GL22RGT9V from 2.11.5/versionCode 4138 and copied to /sdcard/Download/AcTechs-2.11.6+2139-arm64.apk; device and local hashes match. Version 2.11.6/versionCode 4139 is running in MainActivity. Existing 2.11.4+2137 deployment/install evidence remains below in SESSION_LOG.md. AAB/Play upload, Hosting deploy, screenshots, commit, and push remain out of scope.",
    "source": "2026-12-08 owner requires all rules, complete coverage, offline-test, formatting and stale-editor gates fixed before building AAB and split-ABI APKs; install for screenshots and upload to Play before commit/push to main.",
    "relatedDecisions": ["D-004", "D-007", "D-008", "D-009"],
    "dependsOn": ["simplify-company-creation", "unify-job-ingestion", "separate-today-and-job-history", "stabilize-quality-baseline", "simplify-customer-service-invoices", "company-reconciliation-technician-payouts", "compact-shell-left-navigation", "technician-list-call-action", "shared-allocation-all-ac-types", "centralize-daily-historical-ingestion", "repair-blank-screen-routes", "launch-play-update-check", "whats-new-upgrade", "offline-persistence-runtime", "modernize-dependencies", "solo-data-migration-tooling"],
@@ -698,6 +815,27 @@
    ],
    "validation": [
     "Zero-tolerance release sign-off"
+   ]
+  },
+  {
+   "id": "fix-sideload-update-data-loss",
+   "title": "Preserve local data during sideload updates",
+   "priority": "P1",
+   "status": "done",
+   "source": "2026-12-10 owner asks why the previous APK was uninstalled and requests the root cause fixed.",
+   "relatedDecisions": ["D-003", "D-008"],
+   "dependsOn": [],
+   "progress": "Confirmed the previous release instructions explicitly required uninstalling first and prohibited adb install -r. The installed 2.11.4 and candidate 2.11.5 APKs had matching signing-certificate SHA-256 digests and candidate versionCode 4138 exceeded installed 4137; Android could have updated in place. The uninstall unnecessarily cleared local app data. Corrected the release instructions and device gate to prefer data-preserving adb install -r when package, signer, and version checks pass; added REG-033, a focused policy test, and CI/ npm test wiring.",
+   "acceptanceCriteria": [
+    "Use adb install -r for an authorized same-application-ID, same-signer update with a strictly higher versionCode so local app data is retained.",
+    "Use regular adb install only if the package is absent; stop on signer mismatch or downgrade instead of uninstalling automatically.",
+    "Require separate explicit owner consent before uninstall because it erases local app data.",
+    "A deterministic test fails if release instructions revert to unconditional uninstall-first or forbid install -r."
+   ],
+   "validation": [
+    "Focused Node release-install policy test",
+    "Governance synchronization",
+    "Release safety check"
    ]
   },
   {
