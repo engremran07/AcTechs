@@ -137,7 +137,7 @@
    "id": "offline-persistence-runtime",
    "title": "Verifying actual offline cache and queued writes",
    "priority": "P0",
-   "status": "in_progress",
+   "status": "done",
    "source": "2026-12-08 owner explicitly requires the missing offline-test gate fixed before release builds.",
    "relatedDecisions": ["D-007", "D-008"],
    "dependsOn": [],
@@ -146,7 +146,7 @@
     "The scenario uses only isolated demo Auth/Firestore emulators and includes cross-owner denial; fake Firestore alone does not establish persistence."
    ],
    "validation": ["npm --prefix scripts run test:offline", "Strict analyzer", "Strict feature test matrix"],
-   "progress": "Verified with `npm --prefix scripts run test:offline`: real Flutter Firebase SDK tests passed for cached reads, queued writes, reconnect acknowledgement, a fresh Chrome process with persisted IndexedDB cache and queued-write replay, and cross-owner read/write denial. Only isolated Auth/Firestore emulators were used; no production service or installed phone app was modified."
+   "progress": "Verified twice, including a fresh rerun on 2026-12-11 with exit 0: real Flutter Firebase SDK tests passed for cached reads, queued writes, reconnect acknowledgement, a fresh Chrome process with persisted IndexedDB cache and queued-write replay, and cross-owner read/write denial. Only isolated Auth/Firestore emulators were used; no production service or installed phone app was modified."
   },
   {
    "id": "commit-tested-play-release",
