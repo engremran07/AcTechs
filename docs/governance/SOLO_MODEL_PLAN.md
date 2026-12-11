@@ -376,8 +376,9 @@ warning · ingestion pre-assigns a technician · reassignment at any time with
 history · floating bar hides/shows, never overlaps content or actions, RTL
 correct · account deletion leaves zero documents · reports bilingual with
 Western digits · `flutter analyze --fatal-infos` zero · full tests pass ·
-coverage ≥85% · APK size not larger than v2.8.5 baseline · rules+indexes deployed
-before APK install.
+coverage ≥85% · arm64 APK size does not exceed the immediately preceding
+owner-approved installed baseline ([D-010](DECISION_REGISTER.md)) · rules and
+indexes deployed before APK install when they change.
 
 ## 10. Safety gates (not executed by this plan)
 

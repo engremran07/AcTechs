@@ -146,17 +146,35 @@ healable drift → rerun until exit 0 → add registry rows for `NEW` classes.
 ## Facts snapshot
 
 <!-- harness:facts:begin app-version -->
-- `pubspec.yaml` version: `2.8.5+132`
+- `pubspec.yaml` version: `3.0.9+6142`
 <!-- harness:facts:end -->
 
 <!-- harness:facts:begin queue-counts -->
-- Tasks: 0 (placeholder)
+- Tasks: 72 (blocked 9, done 31, in_progress 18, pending 14)
 <!-- harness:facts:end -->
 
 <!-- harness:facts:begin matrix-counts -->
-- placeholder
+- Features: 42 (covered 42)
+- Retired features: 0; selected user stories: 7
 <!-- harness:facts:end -->
 
 <!-- harness:facts:begin collections -->
-- placeholder
+- `acInstallsCollection` = `ac_installs`
+- `brandingDocId` = `branding`
+- `companiesCollection` = `companies`
+- `dailyInvoicesCollection` = `daily_invoices`
+- `earningsCollection` = `earnings`
+- `expensesCollection` = `expenses`
+- `importBatchesCollection` = `import_batches`
+- `importPresetsCollection` = `import_presets`
+- `invoiceClaimsCollection` = `invoice_claims`
+- `invoiceProfileDocId` = `invoice_profile`
+- `invoicesCollection` = `invoices`
+- `invoiceSequenceDocId` = `invoice_sequence`
+- `jobsCollection` = `jobs`
+- `phoneCountryPreferenceDocId` = `phone_country_preference`
+- `settingsCollection` = `settings`
+- `technicianPayoutHistoryCollection` = `technician_payout_history`
+- `techniciansCollection` = `technicians`
+- `usersCollection` = `users`
 <!-- harness:facts:end -->

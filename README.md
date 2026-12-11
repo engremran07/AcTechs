@@ -1,6 +1,6 @@
 # AC Techs
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.50%20stable-02569B?logo=flutter&logoColor=white)](#stack)
+[![Flutter](https://img.shields.io/badge/Flutter-3.44.0%20stable-02569B?logo=flutter&logoColor=white)](#stack)
 [![Firebase](https://img.shields.io/badge/Firebase-Spark%20Only-FFCA28?logo=firebase&logoColor=black)](#platform-constraints)
 [![Platform](https://img.shields.io/badge/Platforms-Android%20%7C%20Web-0A84FF)](#build-and-release)
 [![State](https://img.shields.io/badge/State-Riverpod%203-00C2B8)](#stack)
@@ -17,10 +17,10 @@ including after completion, with a history of every change. There are no
 workspaces, roles, or approvals. The app is available in English, Urdu (RTL),
 and Arabic (RTL), with Western digits everywhere.
 
-**Status:** the solo model (decision D-008) is the planned 2.9.0+133 release and
-is **not shipped yet**. The last shipped build, 2.8.5+132, is the earlier
-role-based app. See [`MASTER_BLUEPRINT.md`](MASTER_BLUEPRINT.md) and
-[`plan.md`](plan.md) for status.
+**Status:** the solo model (decision D-008) is shipped. The test device runs
+3.0.9+6142, including the compact-screen import and invoice-action fixes. The
+arm64 APK is the current D-010 installed size baseline. See
+[`MASTER_BLUEPRINT.md`](MASTER_BLUEPRINT.md) and [`plan.md`](plan.md).
 
 > [!IMPORTANT]
 > This repository is intentionally Spark-only. Supported backend surface:
@@ -48,7 +48,7 @@ role-based app. See [`MASTER_BLUEPRINT.md`](MASTER_BLUEPRINT.md) and
 
 | Area | Technology |
 | --- | --- |
-| Framework | Flutter 3.50 (stable) |
+| Framework | Flutter 3.44.0 (stable) |
 | Language | Dart 3 |
 | Backend | Firebase Auth + Cloud Firestore + Hosting |
 | App integrity | Firebase App Check |
@@ -152,7 +152,10 @@ the account-wipe path. See [`MASTER_BLUEPRINT.md`](MASTER_BLUEPRINT.md) and
 
 Versioning is centralized in `scripts/versioning.ps1` and shared by
 `scripts/bump_version.ps1` and the pre-commit hook. The build number never
-resets and must always increase (REG-017). Planned release: `2.9.0+133`.
+resets and must always increase (REG-017). Current installed release: 3.0.9+6142;
+the arm64 split APK has manifest versionCode 8142. The next auto-bumped
+pubspec build is at least 6143. APK-size checks compare against the latest
+verified installed arm64 build; see [D-010](docs/governance/DECISION_REGISTER.md).
 
 ## Build and release
 

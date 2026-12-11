@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 3.0.9+6142
+
+- Fixed Customer Invoices' create action overlapping the floating navigation
+  bar and kept Historical Import's mapping Continue action visible on compact
+  screens.
+- Added widget regressions for 360x640 import mapping and Customer Invoices
+  action clearance against the actual AppShell bar.
+- Built split-ABI APKs: arm64-v8a 44.9 MB (manifest versionCode 8142),
+  armeabi-v7a 39.6 MB (7142), and x86_64 46.8 MB (10142). Web build passed.
+- Installed in place on `R5GL22RGT9V`; package `com.actechs.pk` reports
+  version 3.0.9/versionCode 8142 and `MainActivity` resumed. The 47,085,043-byte
+  arm64 APK SHA-256 is
+  `bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d`.
+- Refreshed the D-010 baseline to the newly installed build. No Firestore rules
+  or indexes changed; no Hosting or Play deployment was performed.
+
 ## 3.0.8+4141
 
 - Customer invoices require an explicitly selected roster technician before

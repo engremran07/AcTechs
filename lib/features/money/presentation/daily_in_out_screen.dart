@@ -28,8 +28,7 @@ const AppException _ledgerLoadFailed = ExpenseException(
 
 /// Money tab root — the owner's personal daily cash ledger (In / Out).
 ///
-/// No approvals and no settlement: entries save directly to the owner's own
-/// `expenses` / `earnings` collections.
+/// Entries are recorded directly in the owner's `expenses` / `earnings`.
 class DailyInOutScreen extends ConsumerStatefulWidget {
   const DailyInOutScreen({super.key, this.selectedDate});
 

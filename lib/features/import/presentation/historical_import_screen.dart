@@ -515,14 +515,13 @@ class _HistoricalImportScreenState
         children: [
           _StepIndicator(step: _step),
           Expanded(child: stepBody),
+          if (_step != ImportWizardStep.commit) _bottomBar(context),
         ],
       ),
-      bottomNavigationBar: _bottomBar(context),
     );
   }
 
   Widget _bottomBar(BuildContext context) {
-    if (_step == ImportWizardStep.commit) return const SizedBox.shrink();
     final l = context.l10n;
     final inset = ShellInsets.of(context).bottomInset;
     final devicePad = MediaQuery.viewPaddingOf(context).bottom;

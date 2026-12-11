@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/widgets/whats_new_dialog.dart';
+import 'package:ac_techs/features/invoices/presentation/billing/billing_screen.dart';
+import 'package:ac_techs/features/invoices/providers/invoice_providers.dart';
 import 'package:ac_techs/features/settings/presentation/profile_screen.dart';
 import 'package:ac_techs/features/settings/presentation/settings_screen.dart';
 import 'package:ac_techs/features/shell/presentation/app_shell.dart';
@@ -138,6 +140,30 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(currentLocation(container), '/jobs');
+  });
+
+  testWidgets('customer invoice action stays clear of the floating bar', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final container = await pumpRouterApp(tester, [
+      ...sessionOverrides(uid: 'owner-1'),
+      recentInvoicesProvider.overrideWith(
+        (ref) => Stream.value(const <InvoiceModel>[]),
+      ),
+    ]);
+    container.read(appRouterProvider).go('/billing');
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BillingScreen), findsOneWidget);
+    final action = find.byKey(const ValueKey('customer-invoice-create'));
+    final actionRect = tester.getRect(action);
+    final floatingBarRect = tester.getRect(find.byType(NavigationBar));
+    expect(action.hitTestable(), findsOneWidget);
+    expect(actionRect.bottom, lessThan(floatingBarRect.top));
   });
 
   testWidgets('left menu replaces More and opens secondary destinations', (

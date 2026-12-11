@@ -37,6 +37,14 @@ class WhatsNewEntry {
 // Changelog data: add a new version block here whenever you ship a release.
 // Key: versionName (e.g. '2.9.0').
 const Map<String, List<WhatsNewEntry>> _changelog = {
+  '3.0.9': [
+    WhatsNewEntry(
+      icon: Icons.visibility_rounded,
+      en: '✅ Customer invoice creation and import mapping actions stay visible above the floating navigation bar on compact screens',
+      ur: '✅ چھوٹی اسکرینوں پر کسٹمر انوائس بنانے اور درآمدی کالم میپنگ کے بٹن فلوٹنگ نیویگیشن بار سے اوپر واضح رہتے ہیں',
+      ar: '✅ تظل أزرار إنشاء فاتورة العميل وربط أعمدة الاستيراد ظاهرة فوق شريط التنقل العائم على الشاشات الصغيرة',
+    ),
+  ],
   '3.0.8': [
     WhatsNewEntry(
       icon: Icons.receipt_long_rounded,

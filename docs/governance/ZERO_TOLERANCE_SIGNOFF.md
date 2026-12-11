@@ -64,13 +64,18 @@ A build that depends on undeployed rules WILL fail with silent
 PERMISSION_DENIED. Old builds also fail after the owner-subtree rules cutover;
 this is expected and handled by the update prompt (gate 29).
 
+After an APK is installed and verified, update the D-010 baseline in this
+table and the linked governance/docs records from the installed arm64 APK,
+including its versionName, source build number, manifest versionCode, exact
+byte size, and SHA-256. Do not baseline an uninstalled candidate.
+
 ## Phase 6 — Build, Play, and deploy gates
 
 | # | Gate | Command | Pass criterion |
 | --- | ------ | ------- | ---------------- |
 | 26 | Web build | `flutter build web --release` (with `--dart-define=FIREBASE_APP_CHECK_WEB_KEY=...` for live deploys) | exit 0 |
 | 27 | Hosting deploy | `firebase deploy --only hosting --project actechs-d415e` | success; served version matches source |
-| 28 | Android build | `flutter build appbundle --release` for Play; `flutter build apk --release --split-per-abi --no-tree-shake-icons` for device verification | exit 0; APK size not larger than the v2.8.5 baseline |
+| 28 | Android build | `flutter build appbundle --release` for Play; `flutter build apk --release --split-per-abi --no-tree-shake-icons` for device verification | exit 0; arm64 APK size ≤ the immediately preceding owner-approved installed arm64 baseline ([D-010](DECISION_REGISTER.md)); current baseline: versionName 3.0.9, source build +6142, manifest versionCode 8142, 47,085,043 bytes, SHA-256 `bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d` |
 | 29 | Play In-App Update check | Install an older Play-delivered build, publish the new one to an internal or closed track | Flexible update prompt appears and completes; a release marked critical forces the immediate flow; sideloaded builds are not prompted |
 | 30 | Device install | After explicit authorization, verify package ID, signer, and version; use `adb install -r <apk>` for a same-signer higher-version update, or `adb install <apk>` if not installed | In-place update preserves local data; verify installed version and launch without PERMISSION_DENIED. On signer mismatch/downgrade, stop; uninstall only after separate explicit consent acknowledging local app-data loss |
 | 31 | Version visible | Settings → About on device | shows the new versionName+build |

@@ -83,14 +83,14 @@ void main() {
     expect(_mappingButton(tester).onPressed, isNotNull);
   });
 
-  testWidgets('mapping preview action stays visible above the shell bar', (
+  testWidgets('mapping action stays visible and tappable on a compact phone', (
     tester,
   ) async {
     final created = <JobModel>[];
     await pumpApp(
       tester,
       const HistoricalImportScreen(),
-      surfaceSize: const Size(390, 844),
+      surfaceSize: const Size(360, 640),
       bottomInset: 120,
       overrides: _overrides(rows: _goodRows, created: created),
     );
@@ -104,18 +104,39 @@ void main() {
     expect(find.text(l.importMappingContinue), findsOneWidget);
     expect(button.onPressed, isNotNull);
     expect(find.text(l.importColumnExamples), findsWidgets);
+    final buttonFinder = find.byKey(const ValueKey('import-continue-mapping'));
+    final rect = tester.getRect(buttonFinder);
+    expect(rect.bottom, lessThanOrEqualTo(640 - 120));
+    expect(rect.top, greaterThan(0));
+    await tester.tap(buttonFinder);
+    await tester.pumpAndSettle();
+    expect(find.text(l.importRowsWillImport(2)), findsOneWidget);
+    expect(created, isEmpty);
+  });
+
+  testWidgets('invalid mapping keeps disabled continue action visible', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      surfaceSize: const Size(360, 640),
+      overrides: _overrides(rows: _unknownRows, created: <JobModel>[]),
+    );
+    await tester.pumpAndSettle();
+    final l = _l10n(tester);
+
+    await _selectCompanyAndFile(tester, l);
+    await _tapNext(tester, l.importNext);
+
+    final button = _mappingButton(tester);
+    expect(find.text(l.importMappingContinue), findsOneWidget);
+    expect(button.onPressed, isNull);
     final rect = tester.getRect(
       find.byKey(const ValueKey('import-continue-mapping')),
     );
-    expect(rect.bottom, lessThanOrEqualTo(844 - 120));
+    expect(rect.bottom, lessThanOrEqualTo(640));
     expect(rect.top, greaterThan(0));
-    await tester.scrollUntilVisible(
-      find.text('INV-1'),
-      250,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.text('INV-1'), findsOneWidget);
-    expect(created, isEmpty);
   });
 
   testWidgets('shows workbook structure and formula warnings before mapping', (

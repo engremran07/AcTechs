@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ac_techs/core/models/app_exception.dart';
 import 'package:ac_techs/core/models/invoice_model.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
-import 'package:ac_techs/core/widgets/app_scaffold_body.dart';
 import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
 import 'package:ac_techs/core/widgets/shell_insets.dart';
@@ -47,19 +46,6 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
         leading: const ShellMenuButton(),
         title: Text(l10n.customerInvoicesTitle),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsetsDirectional.fromSTEB(
-          ArcticSpacing.lg,
-          ArcticSpacing.sm,
-          ArcticSpacing.lg,
-          ShellInsets.of(context).bottomInset + ArcticSpacing.md,
-        ),
-        child: FilledButton.icon(
-          onPressed: () => context.push('/billing/new'),
-          icon: const Icon(Icons.add_rounded),
-          label: Text(l10n.customerInvoiceCreate),
-        ),
-      ),
       body: Column(
         children: [
           const SizedBox(height: ArcticSpacing.sm),
@@ -74,6 +60,23 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
               ),
               error: (error, _) => _error(context, error),
               data: (documents) => _list(context, documents),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsetsDirectional.fromSTEB(
+              ArcticSpacing.lg,
+              ArcticSpacing.sm,
+              ArcticSpacing.lg,
+              ShellInsets.of(context).bottomInset + ArcticSpacing.xl,
+            ),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const ValueKey('customer-invoice-create'),
+                onPressed: () => context.push('/billing/new'),
+                icon: const Icon(Icons.add_rounded),
+                label: Text(l10n.customerInvoiceCreate),
+              ),
             ),
           ),
         ],
@@ -149,16 +152,15 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
   }
 
   Widget _error(BuildContext context, Object error) {
-    return AppScaffoldBody(
-      child: Center(
-        child: SingleChildScrollView(
-          child: ErrorCard(
-            exception: error is AppException
-                ? error
-                : InvoiceException.loadFailed(),
-            locale: Localizations.localeOf(context).languageCode,
-            onRetry: () => ref.invalidate(recentInvoicesProvider),
-          ),
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(ArcticSpacing.lg),
+        child: ErrorCard(
+          exception: error is AppException
+              ? error
+              : InvoiceException.loadFailed(),
+          locale: Localizations.localeOf(context).languageCode,
+          onRetry: () => ref.invalidate(recentInvoicesProvider),
         ),
       ),
     );
@@ -178,10 +180,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
       return _BillingEmpty(title: l10n.billingNoMatches);
     }
     return ListView.builder(
-      padding: AppScaffoldBody.listPadding(
-        context,
-        padding: const EdgeInsets.all(ArcticSpacing.lg),
-      ),
+      padding: const EdgeInsets.all(ArcticSpacing.lg),
       itemCount: filtered.length,
       itemBuilder: (context, index) {
         final invoice = filtered[index];
@@ -210,35 +209,33 @@ class _BillingEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return AppScaffoldBody(
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(ArcticSpacing.xl),
-          child: Column(
-            children: [
-              Icon(
-                Icons.receipt_long_outlined,
-                size: 48,
-                color: theme.colorScheme.outline,
-              ),
-              const SizedBox(height: ArcticSpacing.md),
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(ArcticSpacing.xl),
+        child: Column(
+          children: [
+            Icon(
+              Icons.receipt_long_outlined,
+              size: 48,
+              color: theme.colorScheme.outline,
+            ),
+            const SizedBox(height: ArcticSpacing.md),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium,
+            ),
+            if (hint != null) ...[
+              const SizedBox(height: ArcticSpacing.xs),
               Text(
-                title,
+                hint!,
                 textAlign: TextAlign.center,
-                style: theme.textTheme.titleMedium,
-              ),
-              if (hint != null) ...[
-                const SizedBox(height: ArcticSpacing.xs),
-                Text(
-                  hint!,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
-              ],
+              ),
             ],
-          ),
+          ],
         ),
       ),
     );

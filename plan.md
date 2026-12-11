@@ -1,7 +1,9 @@
 # AC Techs - Canonical Continuation Plan
 
-Last updated: 2026-12-08
-Planned version: 2.9.0+133 (not shipped; last shipped build is 2.8.5+132)
+Last updated: 2026-12-11
+Current installed: 3.0.9+6142 (arm64 manifest versionCode 8142)
+Current approved size baseline: 47,085,043 bytes; SHA-256
+`bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d`
 Repository: d:\AcTechs
 Firebase project: actechs-d415e
 Package: com.actechs.pk
@@ -28,17 +30,15 @@ superseded. It is preserved in git history and in the read-only backup
 
 ## Status
 
-IMPLEMENTATION IN PROGRESS - NOT RELEASE SIGNED OFF.
+SOLO MODEL SHIPPED; FOLLOW-UP WORK AND RELEASES REMAIN TRACKED.
 
-- Direction approved 2026-12-08. Owner answers Q1-Q5 are binding: no account
-  is kept and the database is flushed at the cutover, payments are manual,
-  Spark free plan with strict limits (G-1 open for Blaze), PK/KSA phones, free
-  WhatsApp button.
-- Blockers to release: aggregate coverage is 39.98% versus the D-007 floor of
-  85%; the solo rules, models, shell, and flows are not implemented yet; the
-  feature matrix is mostly `missing` for new rows
-  ([`FEATURE_TEST_MATRIX.json`](docs/governance/FEATURE_TEST_MATRIX.json)).
-- Nothing has been built, deployed, wiped, or installed for 2.9.0+133.
+- The solo model, owner-subtree rules, shell, and core workflows have shipped.
+  Decision D-008 remains binding; current open work is in the durable queue.
+- Release 3.0.9+6142 fixes compact-screen import and Customer Invoices actions.
+  It is installed and launch-verified on the test phone. The arm64 APK matches
+  the preceding approved installed APK's size and signer; D-010 now records
+  this installed build as the current size baseline. No Hosting or Play
+  deployment was performed.
 
 ## Waves (from the solo plan, section 7)
 

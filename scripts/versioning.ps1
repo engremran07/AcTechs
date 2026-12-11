@@ -42,9 +42,9 @@ function Format-AcTechsVersion {
         $VersionInfo.Build
 }
 
-# Solo-model floor: the next shipped versionCode is never lower than this
-# (last released code was 132). It only ever moves up.
-$script:AcTechsMinimumNextBuild = 133
+# Solo-model floor: the next pubspec build number must advance beyond the
+# current candidate (6142); Android applies ABI-specific manifest offsets.
+$script:AcTechsMinimumNextBuild = 6143
 
 function Get-AcTechsNextAutoVersion {
     param(

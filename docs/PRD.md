@@ -1,8 +1,8 @@
 # AC Techs — Product Requirements Document (PRD)
 
-**Version:** 3.0.8+4141 release candidate
+**Version:** 3.0.9+6142
 **Last Updated:** 2026-12-11
-**Status:** Solo model (D-008) implemented · test phone updated in place to 3.0.8/versionCode 6141 after rules deployment and release validation · no Hosting or Play deployment · cutover gates per plan §10
+**Status:** Solo model (D-008) implemented · 3.0.9+6142 fixes compact-screen import and invoice action visibility and is installed/launch-verified on the test device · web and Android builds passed · D-010 baseline refreshed to the installed arm64 APK · no rules or indexes changed · no Hosting or Play deployment
 
 > The solo model described below replaces the multi-role, single-workspace
 > product of 2.8.5. Production reset and cutover stay behind the
@@ -152,13 +152,13 @@ roster, tracks end-of-day job status, and tallies payments manually.
 
 ---
 
-## 6. Roadmap (Pending)
+## 6. Roadmap
 
 | Item | Priority | Notes |
 | --- | --- | --- |
-| Solo model implementation (waves W2–W5) | P0 | Models, owner-subtree rules, shell, roster, jobs, payments, reports; see the plan's waves |
-| Cutover | P0 | Every Auth user removed and the database flushed once the new build, rules, and indexes are ready; backup and emulator rehearsal first; no data migration |
-| Release 2.9.0+133 | P0 | Rules and indexes deployed before the APK; Play In-App Update wired; signed AAB to Play Console |
+| Solo model implementation (waves W2–W5) | Shipped | Models, owner-subtree rules, shell, roster, jobs, payments, and reports are implemented; see the plan for remaining follow-ups |
+| APK size baseline | Current | Compare arm64 APK size to the latest owner-approved installed build under [D-010](governance/DECISION_REGISTER.md) |
+| Release 3.0.9+6142 | Local device release verified | Compact-screen import and invoice action fixes; web/Android builds passed; arm64 APK installed and launch-verified; no Play or Hosting release implied |
 | Blaze upgrade decision (G-1) | P1 | Only if Spark quotas prove insufficient; needs an explicit owner decision |
 | Firebase Crashlytics consent and redaction | P2 | Tracked in the work queue |
 | Push notifications | P4 | Requires Blaze (FCM); out of scope |

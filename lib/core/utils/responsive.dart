@@ -10,7 +10,7 @@ class Responsive {
   static const double mobileNormal = 400;
   static const double tablet = 600;
 
-  /// Desktop breakpoints for web interface (admin dashboard, data tables).
+  /// Desktop breakpoints for the web management interface and data tables.
   static const double desktop = 1024;
   static const double desktopWide = 1440;
 

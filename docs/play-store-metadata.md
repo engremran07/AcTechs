@@ -35,8 +35,11 @@
 
 ## Distribution (D-008)
 
-- Deliver a signed Android App Bundle; keep versionCode monotonic (planned
-  2.9.0+133, not shipped yet)
+- Deliver a signed Android App Bundle; keep versionCode monotonic. The latest
+  owner-approved installed arm64 size baseline is 3.0.9+6142 (manifest
+  versionCode 8142, 47,085,043 bytes; SHA-256
+  `bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d`).
+  Local sideload verification does not imply a Play upload.
 - Updates use Play In-App Updates (flexible by default, immediate for critical releases)
 - A new personal developer account may require a closed test (12 testers for
   14 days) before production access; confirm at release

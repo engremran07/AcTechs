@@ -137,14 +137,14 @@ jobs:
           fi
           echo "✅ whats_new_dialog covers $VERSION"
 
-      - name: Gate — versionCode floor (next release >= 133)
+      - name: Gate — versionCode floor (current candidate >= 6142)
         run: |
           CODE=$(grep -m1 '^version:' pubspec.yaml | sed -E 's/.*\+([0-9]+).*/\1/')
-          if [ -z "$CODE" ] || [ "$CODE" -lt 133 ]; then
-            echo "❌ FAIL: pubspec versionCode '$CODE' is below the solo-model floor (133)"
+          if [ -z "$CODE" ] || [ "$CODE" -lt 6142 ]; then
+            echo "❌ FAIL: pubspec versionCode '$CODE' is below the current release baseline (6142)"
             exit 1
           fi
-          echo "✅ versionCode $CODE >= 133"
+          echo "✅ versionCode $CODE >= 6142"
 
       - name: Gate — Centralized coverage checker is wired
         run: |

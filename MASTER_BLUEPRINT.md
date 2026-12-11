@@ -4,11 +4,14 @@
 
 - Project: AC Techs (solo model, decision [D-008](docs/governance/DECISION_REGISTER.md))
 - Date: 2026-12-11
-- Current app version: 3.0.8+4141 (installed on test device)
-- Version status: Updated in place from 3.0.7/versionCode 6140 to
-  3.0.8/versionCode 6141. The arm64 split APK signer matched the installed
-  package; Firestore rules were deployed before the build. No Hosting or Play
-  deployment was performed. Details are in [session evidence](SESSION_LOG.md).
+- Current app version: 3.0.9+6142 (installed and launch-verified)
+- Version status: The test device runs 3.0.9/versionCode 8142. This release
+  addresses compact-screen Customer Invoices and Historical Import action
+  visibility. Its arm64 APK is 47,085,043 bytes and SHA-256
+  `bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d`;
+  D-010 records it as the current owner-approved installed size baseline.
+  Details are in [session evidence](SESSION_LOG.md). Hosting and Play were not
+  deployed.
 - Release surfaces: Android (signed AAB via Google Play, split-ABI APK for
   side-load) and Flutter web on Firebase Hosting
 - Backend: Firebase Auth, Cloud Firestore, Hosting, App Check (Spark plan; no

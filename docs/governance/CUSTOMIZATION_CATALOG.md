@@ -10,6 +10,18 @@ machine-owned and refreshed by the [harness](HARNESS.md) (`node scripts/harness/
 <!-- harness:facts:begin customization-inventory -->
 | Kind | Location | Count |
 | --- | --- | ---: |
+| Copilot file instructions | `.github/instructions/` | 10 |
+| Copilot prompts | `.github/prompts/` | 4 |
+| Copilot custom agents | `.github/agents/` | 1 |
+| Copilot skills | `.github/skills/` | 4 |
+| Claude rules | `.claude/rules/` | 9 |
+| Claude agents | `.claude/agents/` | 6 |
+| Claude skills | `.claude/skills/` | 2 |
+| Claude commands | `.claude/commands/` | 5 |
+| CI/CD workflows | `.github/workflows/` | 5 |
+| Accepted decisions | `DECISION_REGISTER.md` | 10 |
+| Regression entries (REG) | `REGRESSION_REGISTRY.md` | 37 |
+| Solo guards (SOLO-G) | `REGRESSION_REGISTRY.md` | 10 |
 <!-- harness:facts:end -->
 
 ## What exists now
@@ -38,6 +50,20 @@ The harness runs these gates in order; the full list with modes is generated fro
 the catalog so it cannot drift.
 
 <!-- harness:facts:begin gates -->
+| Gate | Mode | Purpose |
+| --- | --- | --- |
+| `governance_sync_check` | default | Decision, work-queue, registry, version and prompt linkage |
+| `work_queue_validator` | default | WORK_QUEUE.json schema and dependency graph |
+| `feature_test_matrix_check` | default | PRD feature to test-evidence matrix integrity |
+| `arb_parity_check` | default | ARB key parity across en/ur/ar |
+| `solo_gates` | default | Solo-model structural gates (owner paths, role words, deleted names, floating bar) |
+| `release_safety_check` | default | Keystore steps, sdk sync, untracked secrets, gated Play upload |
+| `drift` | default | Docs-versus-code fact drift and marker blocks |
+| `rules_lint` | `--full` | Strict Firestore rules lint |
+| `flutter_analyze` | `--full` | flutter analyze --no-pub --fatal-infos |
+| `flutter_test` | `--full` | flutter test --coverage |
+| `coverage_gate` | `--full` | 85% aggregate line coverage over lib/ |
+| `rules_emulator` | `--full` | Firestore rules emulator suite (needs java and scripts/node_modules) |
 <!-- harness:facts:end -->
 
 Supporting automation: [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
@@ -55,7 +81,7 @@ builds, hygiene), `.github/workflows/audit.yml` (weekly drift audit),
 | --- | --- | --- | --- |
 | P0 | Code is mid-migration from the pre-solo model | `solo_gates.js` still reports role words, root collections, and deleted names under `lib/`; the router still declares pre-pivot routes (`drift.routes.contract-missing`) | Finish the solo waves; do not weaken gates or allowlists to pass |
 | P0 | PRD-to-test matrix is out of sync with the solo PRD | `feature_test_matrix_check.js` reports PRD features absent from the matrix and missing test paths | Reconcile the matrix and PRD feature table; keep rows `missing` until tests exist |
-| P0 | Version surfaces disagree | `MASTER_BLUEPRINT.md` plans 2.9.0+133 while `pubspec.yaml` is still 2.8.5+132 (`drift.version.blueprint`) | Bump `pubspec.yaml` with the release surfaces together ([release-surface sync](../../.github/instructions/release-surface-sync.instructions.md)) |
+| P0 (resolved 2026-12-11) | Version surfaces disagree | `MASTER_BLUEPRINT.md` and `pubspec.yaml` previously disagreed on 2.9.0+133 versus 2.8.5+132 (`drift.version.blueprint`) | Synchronized release surfaces on installed 3.0.9+6142; current approved arm64 size baseline is manifest versionCode 8142, 47,085,043 bytes, SHA-256 `bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d`. APK size policy is governed by [D-010](DECISION_REGISTER.md). |
 | P1 | Prose claims are not machine-owned | README states a Flutter minor that differs from `.flutter-version` (`drift.version.readme-flutter`) | Correct the prose or adopt a `harness:facts` block |
 | P1 | Instruction files do not use fact blocks yet | Route and collection lists in `.claude/CLAUDE.md` and `.github/copilot-instructions.md` are hand-written | Owners wrap them in `routes` and `collections` blocks when next editing |
 | P1 | Harness not enforced in CI | `scripts/package.json` and `ci.yml` do not call it | CI owner adds `node scripts/harness/run.js` to the `solo-gates` job |

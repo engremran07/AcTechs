@@ -1,5 +1,51 @@
 # SESSION_LOG
 
+## 2026-12-11 - Fixing import and invoice bottom-action visibility
+
+- Reviewed the owner's two Android screenshots: the Customer Invoices create
+  action sat under the floating bar, while import step 2 showed a blank lower
+  area with no visible Continue action.
+- Moved the import wizard's pinned action into the body column below its
+  independently scrolling step content. On invalid mappings the action remains
+  visible but disabled; valid mappings advance to row preview.
+- Moved Customer Invoices' create action into the body column, increased its
+  clearance above the floating bar, and removed duplicate shell-inset padding
+  from the list/empty/error content.
+- Added regressions for import step 2 at 360x640 (visible, above inset, and
+  tappable; invalid mapping action also remains visible) and for the invoice
+  action's geometry against the actual AppShell floating bar.
+- Focused import/billing/shell widget suite passed (30 tests); strict full
+  `flutter analyze --no-pub --fatal-infos` reports no issues. `npm --prefix
+  scripts test` passed, including governance synchronization, the 42/42
+  feature matrix, and 1,084 Firestore emulator cases.
+- The phone later reconnected as `R5GL22RGT9V`, originally on 3.0.8/versionCode
+  6141. Release 3.0.9+6142 passes `flutter analyze --no-pub
+  --fatal-infos`, formatting, the full serial Flutter suite (1,214 tests),
+  85.92% handwritten Dart coverage, `npm --prefix scripts test` (42/42
+  feature matrix, 1,084 Firestore emulator cases), strict rules lint, ARB
+  parity, solo-model and release-safety checks. The release web build passed.
+- The first Android build ran out of native memory. Retrying with a temporary
+  reduced Gradle heap succeeded; the tracked Gradle settings were restored.
+  Split APKs were built: arm64-v8a 44.9 MB (manifest versionCode 8142),
+  armeabi-v7a 39.6 MB (7142), x86_64 46.8 MB (10142). The arm64 package is
+  `com.actechs.pk`, version 3.0.9, signed by the same certificate as the
+  installed app. Its size matches the prior 3.0.8 APK.
+- Owner approved D-010 to replace the unavailable fixed v2.8.5+132 ceiling
+  with the latest previously installed arm64 build. On device
+  `R5GL22RGT9V`, version 3.0.8 (source build +4141, manifest versionCode
+  6141) measured 47,085,043 bytes. The 3.0.9 arm64 APK is exactly the same
+  size and signer; the old v2.8.2 download was not used as the baseline.
+- The first authorized `adb install -r` attempt found the phone disconnected.
+  After it reconnected, in-place installation succeeded. ADB reports
+  `com.actechs.pk` version 3.0.9, manifest versionCode 8142, and 47,085,043
+  bytes; its SHA-256 is
+  `BC9B96CC6B0923F6819EBF4F4F3362CF27C13882870FBE435573375E631F218D`.
+  `MainActivity` resumed, and the D-010 baseline and current release
+  documentation were refreshed. No new on-device screenshots of the affected
+  screens were captured.
+- No Firestore rules or indexes changed, so no rules deployment was needed.
+  Hosting was not deployed.
+
 ## 2026-12-11 - Preparing APK release 3.0.8+4141
 
 - The owner explicitly requested release-blocker remediation, Firestore rules

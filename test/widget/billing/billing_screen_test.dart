@@ -114,6 +114,32 @@ void main() {
     expect(find.text(l10n.customerInvoiceDesign), findsNothing);
   });
 
+  testWidgets('create action stays above the floating shell bar', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      const BillingScreen(),
+      surfaceSize: const Size(390, 844),
+      bottomInset: 120,
+      overrides: [
+        recentInvoicesProvider.overrideWith(
+          (ref) => Stream.value(const <InvoiceModel>[]),
+        ),
+      ],
+    );
+    await tester.pumpAndSettle();
+
+    final action = find.text(l10n.customerInvoiceCreate);
+    final rect = tester.getRect(action);
+    expect(rect.bottom, lessThanOrEqualTo(844 - 120));
+    expect(action.hitTestable(), findsOneWidget);
+
+    await tester.tap(action);
+    await tester.pumpAndSettle();
+    expect(find.text('route:/billing/new'), findsOneWidget);
+  });
+
   testWidgets('shows the error card with retry', (tester) async {
     await pumpApp(
       tester,

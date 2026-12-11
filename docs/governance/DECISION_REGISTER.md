@@ -165,6 +165,36 @@ and [transition assessment](../audits/saas_transition_assessment_2026-11-11.md).
   and negative owner-isolation emulator cases, bilingual PDF tests, drawer
   navigation/back tests and compact-bar/last-item geometry in en/ur/ar.
 
+### D-010 — APK size is measured against the latest verified installed baseline
+
+- **Status:** Accepted by owner, 2026-12-11.
+- **Decision owner:** Product owner.
+- **Evidence:** The fixed v2.8.5+132 APK artifact and release tag are unavailable.
+  The latest installed Android build was independently measured on device
+  `R5GL22RGT9V`: AC Techs 3.0.8, arm64 manifest versionCode 6141, 47,085,043
+  bytes. The 3.0.9+6142 arm64 APK matched that size and signer, was installed
+  in place, and verified on the same device. The installed APK's SHA-256 is
+  `bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d`.
+- **Decision:** Replace the unreproducible v2.8.5 size ceiling with a
+  reproducible ceiling equal to the immediately preceding owner-approved,
+  installed arm64 APK. Compare the same split-ABI artifact type. The current
+  baseline was the installed 3.0.8+4141 build (manifest versionCode 6141,
+  47,085,043 bytes). It has now been refreshed to installed 3.0.9+6142
+  (arm64 manifest versionCode 8142, 47,085,043 bytes, SHA-256
+  `bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d`).
+  After each future candidate is installed and verified, refresh the recorded
+  baseline to that exact APK's versionName, manifest versionCode, byte size,
+  and SHA-256 before the next release.
+- **Impact and rollback:** This changes only the release size comparison; it
+  does not alter product behavior, data, backend, or package identity. A
+  candidate larger than the recorded baseline remains blocked. Rollback is to
+  restore the last verified baseline record and gate wording; do not install
+  while the comparison is unresolved.
+- **Guard:** `ZERO_TOLERANCE_SIGNOFF.md` records the baseline; the release
+  policy test asserts its version and byte size; every installed release
+  refreshes the baseline from the installed APK and records its SHA-256 in
+  `SESSION_LOG.md`.
+
 ## Decision change protocol
 
 Accepted decisions are not reopened merely because an audit runs again. An

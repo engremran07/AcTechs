@@ -6,11 +6,11 @@ indexes the binding solo-model plan
 (decision D-008) and the agent contract
 [`docs/governance/SOLO_CONTRACT.md`](docs/governance/SOLO_CONTRACT.md).
 
-## Current Status — version 2.9.0+133 (planned, not shipped)
+## Current Status — solo model shipped; 3.0.9+6142 installed
 
-Implementation of the solo model is in progress; see `plan.md` for status and
-`MASTER_BLUEPRINT.md` for the architecture. The earlier content of this file
-(role-based status, audit fix tables, APK build steps for 2.0.6+82) is
-superseded; it remains in git history.
+The solo model has shipped. The test device runs 3.0.9+6142 (arm64 manifest
+versionCode 8142), installed and launch-verified after passing build and
+release checks. See `plan.md` for status and `MASTER_BLUEPRINT.md` for the
+architecture. Earlier role-based content remains superseded history.
 
 Do not add plan content here. Update `plan.md` or the solo plan instead.
