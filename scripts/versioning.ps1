@@ -43,8 +43,8 @@ function Format-AcTechsVersion {
 }
 
 # Solo-model floor: the next pubspec build number must advance beyond the
-# current candidate (6142); Android applies ABI-specific manifest offsets.
-$script:AcTechsMinimumNextBuild = 6143
+# current source version (6143); Android applies ABI-specific manifest offsets.
+$script:AcTechsMinimumNextBuild = 6144
 
 function Get-AcTechsNextAutoVersion {
     param(

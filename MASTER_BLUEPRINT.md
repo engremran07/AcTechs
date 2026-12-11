@@ -4,8 +4,10 @@
 
 - Project: AC Techs (solo model, decision [D-008](docs/governance/DECISION_REGISTER.md))
 - Date: 2026-12-11
-- Current app version: 3.0.9+6142 (installed and launch-verified)
-- Version status: The test device runs 3.0.9/versionCode 8142. This release
+- Current app version: 3.0.10+6143 (source version; not built or installed)
+- Version status: The test device runs 3.0.9/versionCode 8142. The repository
+  source version was advanced to 3.0.10+6143 by the monotonic pre-commit hook;
+  no 3.0.10 build is claimed. The installed release
   addresses compact-screen Customer Invoices and Historical Import action
   visibility. Its arm64 APK is 47,085,043 bytes and SHA-256
   `bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d`;

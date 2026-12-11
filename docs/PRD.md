@@ -1,8 +1,8 @@
 # AC Techs — Product Requirements Document (PRD)
 
-**Version:** 3.0.9+6142
+**Version:** 3.0.10+6143 (source version; not built)
 **Last Updated:** 2026-12-11
-**Status:** Solo model (D-008) implemented · 3.0.9+6142 fixes compact-screen import and invoice action visibility and is installed/launch-verified on the test device · web and Android builds passed · D-010 baseline refreshed to the installed arm64 APK · no rules or indexes changed · no Hosting or Play deployment
+**Status:** Solo model (D-008) implemented · installed release 3.0.9+6142 fixes compact-screen import and invoice action visibility and is launch-verified on the test device · source version 3.0.10+6143 has not been built or installed · D-010 baseline remains the installed arm64 APK · no rules or indexes changed · no Hosting or Play deployment
 
 > The solo model described below replaces the multi-role, single-workspace
 > product of 2.8.5. Production reset and cutover stay behind the

@@ -102,6 +102,36 @@ void main() {
 
   for (final locale in _locales) {
     testWidgets(
+      'renders the 3.0.10 maintenance note in ${locale.languageCode}',
+      (tester) async {
+        _useTallViewport(tester);
+        await tester.pumpWidget(
+          _host(
+            locale: locale,
+            onPressed: (context) => showDialog<void>(
+              context: context,
+              builder: (_) => const WhatsNewDialog(versionName: '3.0.10'),
+            ),
+          ),
+        );
+        await tester.tap(find.text('Open'));
+        await tester.pumpAndSettle();
+
+        expect(WhatsNewDialog.hasChangelog('3.0.10'), isTrue);
+        final entries = WhatsNewDialog.entriesFor('3.0.10');
+        expect(entries, hasLength(1));
+        expect(
+          find.text(entries.single.forLanguage(locale.languageCode)),
+          findsOneWidget,
+        );
+        expect(find.byIcon(entries.single.icon), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  for (final locale in _locales) {
+    testWidgets(
       'renders the 3.0.7 release highlights in ${locale.languageCode}',
       (tester) async {
         _useTallViewport(tester);

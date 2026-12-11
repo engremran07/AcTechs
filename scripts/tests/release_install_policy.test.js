@@ -59,14 +59,14 @@ test('APK size gate uses the latest verified installed arm64 baseline', () => {
   );
 });
 
-test('current candidate and next auto-bump floors preserve monotonic versioning', () => {
+test('current source and next auto-bump floors preserve monotonic versioning', () => {
   const versioning = read('scripts/versioning.ps1');
   const audit = read('.github/workflows/audit.yml');
   const pubspec = read('pubspec.yaml');
 
-  assert.match(pubspec, /^version:\s*3\.0\.9\+6142$/m);
-  assert.match(versioning, /\$script:AcTechsMinimumNextBuild = 6143/);
-  assert.match(audit, /CODE.*-lt 6142/);
+  assert.match(pubspec, /^version:\s*3\.0\.10\+6143$/m);
+  assert.match(versioning, /\$script:AcTechsMinimumNextBuild = 6144/);
+  assert.match(audit, /CODE.*-lt 6143/);
 });
 
 test('the destructive sideload regression has a permanent registry guard', () => {

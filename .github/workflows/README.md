@@ -37,10 +37,11 @@ See [SOLO_MODEL_PLAN.md](../../docs/governance/SOLO_MODEL_PLAN.md) §9–§10 an
 - Firestore rule changes are not complete until lint and emulator tests pass.
 - Every CI/release path enforces at least 85% aggregate line coverage for all handwritten Dart application code through `scripts/tests/coverage_gate.js`; do not narrow the measured scope to satisfy the gate.
 - Governance continuity files must stay present in the repository root.
-- `versionCode` must always increase. The current installed release uses pubspec
-  build `6142` (arm64 manifest code `8142`); the next auto-bumped pubspec build
-  is at least `6143`. Android's split-ABI manifest offsets are applied by the
-  Flutter build.
+- `versionCode` must always increase. The current installed release uses
+  pubspec build `6142` (arm64 manifest code `8142`). The repository source is
+  `3.0.10+6143` and has not been built or installed; the next auto-bumped
+  pubspec build is at least `6144`. Android's split-ABI manifest offsets are
+  applied by the Flutter build.
 
 ## Local equivalent order
 

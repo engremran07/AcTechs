@@ -43,6 +43,15 @@
   `MainActivity` resumed, and the D-010 baseline and current release
   documentation were refreshed. No new on-device screenshots of the affected
   screens were captured.
+- The source commit's monotonic pre-commit hook advanced `pubspec.yaml` to
+  3.0.10+6143. This is the repository source version only; it has not been
+  built or installed. The device and D-010 size baseline remain 3.0.9+6142.
+- For this source-version sync, strict analysis passed and the What's New
+  widget suite passed all 30 tests across en/ur/ar. Governance and all
+  non-emulator scripts gates passed. A later full scripts-suite rerun stalled
+  in the Firestore emulator step without an active emulator listener; it was
+  stopped after more than 20 minutes. The earlier completed full run passed
+  all 1,084 emulator cases, and no rules or indexes changed in this follow-up.
 - No Firestore rules or indexes changed, so no rules deployment was needed.
   Hosting was not deployed.
 

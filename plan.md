@@ -2,6 +2,7 @@
 
 Last updated: 2026-12-11
 Current installed: 3.0.9+6142 (arm64 manifest versionCode 8142)
+Current source version: 3.0.10+6143 (not built or installed)
 Current approved size baseline: 47,085,043 bytes; SHA-256
 `bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d`
 Repository: d:\AcTechs
@@ -39,6 +40,8 @@ SOLO MODEL SHIPPED; FOLLOW-UP WORK AND RELEASES REMAIN TRACKED.
   the preceding approved installed APK's size and signer; D-010 now records
   this installed build as the current size baseline. No Hosting or Play
   deployment was performed.
+- The repository source version advanced to 3.0.10+6143 through the
+  monotonic pre-commit hook. No 3.0.10 build or installation is claimed.
 
 ## Waves (from the solo plan, section 7)
 

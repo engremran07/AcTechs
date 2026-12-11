@@ -37,6 +37,14 @@ class WhatsNewEntry {
 // Changelog data: add a new version block here whenever you ship a release.
 // Key: versionName (e.g. '2.9.0').
 const Map<String, List<WhatsNewEntry>> _changelog = {
+  '3.0.10': [
+    WhatsNewEntry(
+      icon: Icons.build_circle_outlined,
+      en: 'Maintenance version. No user-visible changes since 3.0.9',
+      ur: 'دیکھ بھال کا ورژن۔ ورژن 3.0.9 کے بعد صارف کے لیے کوئی نئی تبدیلی نہیں',
+      ar: 'إصدار صيانة. لا توجد تغييرات ظاهرة للمستخدم منذ الإصدار 3.0.9',
+    ),
+  ],
   '3.0.9': [
     WhatsNewEntry(
       icon: Icons.visibility_rounded,

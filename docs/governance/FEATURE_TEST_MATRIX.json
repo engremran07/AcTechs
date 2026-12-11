@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "summary": {"byStatus":{"covered":42},"retired":0,"stories":7,"total":42},
   "features": [
     {
       "id": "job-record",

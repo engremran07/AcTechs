@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 3.0.10+6143
+
+- The monotonic pre-commit hook advanced the repository source version after
+  the 3.0.9+6142 release commit. No 3.0.10 build is claimed; the installed
+  release and D-010 APK-size baseline remain 3.0.9+6142.
+
 ## 3.0.9+6142
 
 - Fixed Customer Invoices' create action overlapping the floating navigation

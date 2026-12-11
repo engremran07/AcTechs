@@ -10,7 +10,7 @@
     - patch rolls over to 0 and increments minor after reaching 10
     - minor rolls over to 0 and increments major after reaching 10
     - major/minor/patch explicit overrides are separate release decisions
-    - solo-model floor: next pubspec build number is at least 6143
+    - solo-model floor: next pubspec build number is at least 6144
 
     Examples:
     1.0.8+17 -> 1.0.9+18

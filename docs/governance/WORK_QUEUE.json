@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "updatedAt": "2026-12-11",
+ "summary": {"byPriority":{"P0":48,"P1":22,"P2":2},"byStatus":{"blocked":9,"done":30,"in_progress":19,"pending":14},"total":72},
  "source": "Current prompts plus unresolved items from prior session history and active session todos. The current AC Techs UX catalogue attachment was read at 888 lines and the unified reporting attachment at 973 lines. The 2026-12-09 owner request adds a full screen audit, floating-bar overlap/width fixes, robust multi-sheet daily/historical Excel ingestion, safe deterministic cleanup with ambiguous rows flagged for review, and a Settings-controlled default phone country. The 2026-12-10 request moves language and appearance controls to Profile, requires confirmation for fuzzy technician identity, and asks to validate the supplied historical-workbook report against available files and the current app database.",
  "deliveryWaves": [
   {
@@ -169,7 +170,7 @@
    "id": "release-current-apk-candidate",
    "title": "Deploying and installing the current APK candidate",
    "priority": "P0",
-   "status": "done",
+   "status": "in_progress",
    "source": "2026-12-11 owner explicitly requests fixing release blockers, deploying rules, building and installing the APK, then committing and pushing to main.",
    "relatedDecisions": ["D-004", "D-008", "D-009", "D-010"],
    "dependsOn": [],
@@ -188,7 +189,7 @@
     "adb in-place install and launch verification",
     "Staged-tree review and remote commit-hash verification"
    ],
-   "progress": "2026-12-11: Strict analyzer, formatter, 1,211 Flutter tests, 85.92% coverage, strict feature matrix (42/42), governance, rules lint, and 1,084 Firestore emulator cases (0 failures) passed. Deployed only firestore.rules to actechs-d415e before building. Split APKs built from 3.0.8+4141: arm64 44.9 MB/versionCode 6141, armeabi-v7a 39.6 MB/5141, x86_64 46.8 MB/8141. Arm64 package com.actechs.pk signer matched the installed app; adb install -r updated R5GL22RGT9V in place and MainActivity resumed. Committed as c8055a3b8009406e54e64313df19436d8d0153c1; push to origin/main verified at the same hash. At that release time, exact v2.8.5 APK-size baseline was absent; this historical gap was superseded on 2026-12-11 by owner-approved D-010. The later 3.0.9+6142 release was installed and launch-verified in place on R5GL22RGT9V (manifest versionCode 8142, 47,085,043 bytes, SHA-256 bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d); D-010 and the baseline records now use that build. Hosting and Play were not deployed."
+   "progress": "2026-12-11: Strict analyzer, formatter, 1,211 Flutter tests, 85.92% coverage, strict feature matrix (42/42), governance, rules lint, and 1,084 Firestore emulator cases (0 failures) passed. Deployed only firestore.rules to actechs-d415e before building. Split APKs built from 3.0.8+4141: arm64 44.9 MB/versionCode 6141, armeabi-v7a 39.6 MB/5141, x86_64 46.8 MB/8141. Arm64 package com.actechs.pk signer matched the installed app; adb install -r updated R5GL22RGT9V in place and MainActivity resumed. Committed as c8055a3b8009406e54e64313df19436d8d0153c1; push to origin/main verified at the same hash. At that release time, exact v2.8.5 APK-size baseline was absent; this historical gap was superseded on 2026-12-11 by owner-approved D-010. The later 3.0.9+6142 release was installed and launch-verified in place on R5GL22RGT9V (manifest versionCode 8142, 47,085,043 bytes, SHA-256 bc9b96cc6b0923f6819ebf4f4f3362cf27c13882870fbe435573375e631f218d); D-010 and the baseline records now use that build. The source commit's pre-commit hook advanced pubspec to 3.0.10+6143; that version is not built or installed. Current source and installed release are recorded separately. Hosting and Play were not deployed."
   },
   {
    "id": "repair-blank-screen-routes",
