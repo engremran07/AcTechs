@@ -13,8 +13,11 @@ Contract: [solo contract section 4](../../docs/governance/SOLO_CONTRACT.md) and
   [D-009](../../docs/governance/DECISION_REGISTER.md): tabs `/today`, `/jobs`,
   `/invoices`, `/money`, `/billing`, plus a standard side drawer for secondary
   destinations. Customer Invoices and Company Payments are the two financial
-  domains; invoice setup lives inside Customer Invoices. Tablet/desktop uses
-  a `NavigationRail` at existing breakpoints.
+  domains; invoice documents belong to Customer Invoices, while invoice-profile
+  and header/footer configuration is managed from Settings via the existing
+  `/billing/setup` route. See [the solo contract](../../docs/governance/SOLO_CONTRACT.md)
+  for the canonical route map. Tablet/desktop uses a `NavigationRail` at
+  existing breakpoints.
 - No `TechShell`, `AdminShell`, `/tech/*`, `/admin/*`, role redirects, or zoom
   drawer. Auth redirects only gate on signed-in, verified, and profile state.
 - `context.go` is only for tab changes and auth redirects; detail/edit flows

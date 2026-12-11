@@ -24,6 +24,8 @@ void main() {
     linkedJobId: 'job-1',
     customerName: 'Customer',
     lines: [line],
+    issuerTechnicianId: 'tech-1',
+    issuerTechnicianName: 'Technician One',
   );
 
   setUp(() async {
@@ -45,9 +47,8 @@ void main() {
     );
   });
 
-  test('new customer drafts require an existing active job/customer', () async {
+  test('linked drafts require an existing active job/customer', () async {
     for (final candidate in [
-      draft.copyWith(linkedJobId: ''),
       draft.copyWith(linkedJobId: 'missing'),
       draft.copyWith(customerName: ' '),
       draft.copyWith(kind: InvoiceKind.cashReceipt),
@@ -75,6 +76,32 @@ void main() {
   });
 
   test(
+    'standalone customer invoices save and issue without creating jobs',
+    () async {
+      final saved = await repository.saveCustomerDraft(
+        draft.copyWith(
+          linkedJobId: '',
+          linkedCompanyInvoiceNumber: 'MUST-NOT-LINK',
+          customerPhone: '+923001234567',
+          customerAddress: 'Rawalpindi',
+        ),
+      );
+      expect(saved.linkedJobId, isEmpty);
+      expect(saved.linkedCompanyInvoiceNumber, isEmpty);
+      expect(saved.customerPhone, '+923001234567');
+      expect(saved.customerAddress, 'Rawalpindi');
+
+      final issued = await repository.issue(saved.id);
+      expect(issued.isIssued, isTrue);
+      expect(issued.amountPaid, issued.total);
+      expect(issued.paymentState, InvoicePaymentState.paid);
+      expect(issued.linkedJobId, isEmpty);
+      expect(issued.linkedCompanyInvoiceNumber, isEmpty);
+      expect((await paths.jobs.get()).docs, hasLength(1));
+    },
+  );
+
+  test(
     'VAT extras use existing rounding, numbering and hash-chain safeguards',
     () async {
       final saved = await repository.saveCustomerDraft(draft);
@@ -89,6 +116,7 @@ void main() {
       );
       expect(issued.number, 'CUSTOM-2026-000001');
       expect(issued.linkedCompanyInvoiceNumber, 'SOURCE-1');
+      expect(issued.amountPaid, issued.total);
       expect(issued.icv, 1);
       expect(issued.invoiceHash, isNotEmpty);
       expect(issued.qrBase64, isNotEmpty);
@@ -97,6 +125,68 @@ void main() {
         throwsA(isA<InvoiceException>()),
       );
       expect((await repository.getById(issued.id))!.total, 218.5);
+    },
+  );
+
+  test(
+    'repeat customer and external source numbers remain distinct by job and generated invoice number',
+    () async {
+      await paths.jobs.doc('job-2').set({
+        'clientName': 'Customer',
+        'clientContact': '+966500000010',
+        'invoiceNumber': 'SOURCE-1',
+        'isDeleted': false,
+      });
+      final firstDraft = await repository.saveCustomerDraft(
+        draft.copyWith(
+          customerPhone: '+966500000010',
+          issuerTechnicianId: 'tech-1',
+          issuerTechnicianName: 'Technician One',
+        ),
+      );
+      final secondDraft = await repository.saveCustomerDraft(
+        draft.copyWith(
+          linkedJobId: 'job-2',
+          customerPhone: '+966500000010',
+          issuerTechnicianId: 'tech-2',
+          issuerTechnicianName: 'Technician Two',
+        ),
+      );
+      final first = await repository.issue(firstDraft.id);
+      final second = await repository.issue(secondDraft.id);
+
+      expect(first.customerPhone, second.customerPhone);
+      expect(
+        first.linkedCompanyInvoiceNumber,
+        second.linkedCompanyInvoiceNumber,
+      );
+      expect(first.linkedJobId, 'job-1');
+      expect(second.linkedJobId, 'job-2');
+      expect(first.issuerTechnicianId, 'tech-1');
+      expect(second.issuerTechnicianId, 'tech-2');
+      expect(first.id, isNot(second.id));
+      expect(first.number, isNot(second.number));
+      expect((await paths.jobs.get()).docs, hasLength(2));
+    },
+  );
+
+  test(
+    'customer invoice issue requires an explicitly selected roster issuer',
+    () async {
+      final saved = await repository.saveCustomerDraft(
+        draft.copyWith(issuerTechnicianId: '', issuerTechnicianName: ''),
+      );
+      await expectLater(
+        repository.issue(saved.id),
+        throwsA(
+          isA<InvoiceException>().having(
+            (error) => error.code,
+            'code',
+            InvoiceRules.issuerRequired.code,
+          ),
+        ),
+      );
+      expect((await paths.invoiceSequenceDoc.get()).exists, isFalse);
     },
   );
 

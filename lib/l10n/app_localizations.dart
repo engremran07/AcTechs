@@ -544,6 +544,18 @@ abstract class AppLocalizations {
   /// **'Check the item quantities and amounts.'**
   String get billingItemsInvalid;
 
+  /// No description provided for @billingPreviewInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview invoice'**
+  String get billingPreviewInvoice;
+
+  /// No description provided for @billingPreviewLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Rendering invoice preview…'**
+  String get billingPreviewLoading;
+
   /// No description provided for @billingItemsSection.
   ///
   /// In en, this message translates to:
@@ -4654,6 +4666,12 @@ abstract class AppLocalizations {
   /// **'Bank name'**
   String get customerInvoiceBankName;
 
+  /// No description provided for @customerInvoiceAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer address'**
+  String get customerInvoiceAddress;
+
   /// No description provided for @customerInvoiceBuyerVatOptional.
   ///
   /// In en, this message translates to:
@@ -4671,6 +4689,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create invoice'**
   String get customerInvoiceCreate;
+
+  /// No description provided for @customerInvoiceDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Design invoice'**
+  String get customerInvoiceDesign;
 
   /// No description provided for @customerInvoiceCustomerArabic.
   ///
@@ -4699,7 +4723,7 @@ abstract class AppLocalizations {
   /// No description provided for @customerInvoiceExtraServicesHint.
   ///
   /// In en, this message translates to:
-  /// **'Invoice customer extras such as brackets, extra pipes, tape and labour. Select an existing job first; company installation payments are not included. Every PDF includes English and Arabic together.'**
+  /// **'Invoice customer extras such as brackets, extra pipes, tape and labour. Enter customer details or optionally select an existing job to prefill and link it; company installation payments are not included. Every PDF includes English and Arabic together.'**
   String get customerInvoiceExtraServicesHint;
 
   /// No description provided for @customerInvoiceIban.
@@ -4708,11 +4732,11 @@ abstract class AppLocalizations {
   /// **'IBAN'**
   String get customerInvoiceIban;
 
-  /// No description provided for @customerInvoiceJobRequired.
+  /// No description provided for @customerInvoiceJobOptionalHint.
   ///
   /// In en, this message translates to:
-  /// **'Select an existing job with a customer before adding extra services.'**
-  String get customerInvoiceJobRequired;
+  /// **'Enter customer details below, or select an existing job to prefill and link this invoice.'**
+  String get customerInvoiceJobOptionalHint;
 
   /// No description provided for @customerInvoiceLabour.
   ///
@@ -4869,6 +4893,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Client contact is missing'**
   String get importStagedMissingClientContact;
+
+  /// No description provided for @customerInvoiceActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice actions'**
+  String get customerInvoiceActions;
+
+  /// No description provided for @customerInvoiceAmountReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount received to date'**
+  String get customerInvoiceAmountReceived;
+
+  /// No description provided for @customerInvoiceBadDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Write off as bad debt'**
+  String get customerInvoiceBadDebt;
+
+  /// No description provided for @customerInvoiceBadDebtAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Written-off amount: {amount}'**
+  String customerInvoiceBadDebtAmount(String amount);
+
+  /// No description provided for @customerInvoiceBadDebtDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Written off on {date}'**
+  String customerInvoiceBadDebtDate(String date);
+
+  /// No description provided for @customerInvoiceBadDebtReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Write-off reason'**
+  String get customerInvoiceBadDebtReason;
+
+  /// No description provided for @customerInvoiceBadDebtSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining balance written off.'**
+  String get customerInvoiceBadDebtSaved;
+
+  /// No description provided for @customerInvoiceInvalidPaymentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount. A partial payment must be greater than 0 and less than the invoice total.'**
+  String get customerInvoiceInvalidPaymentAmount;
+
+  /// No description provided for @customerInvoiceIssuerRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the roster technician who requested this invoice.'**
+  String get customerInvoiceIssuerRequired;
+
+  /// No description provided for @customerInvoiceIssuerTechnician.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician requesting this invoice'**
+  String get customerInvoiceIssuerTechnician;
+
+  /// No description provided for @customerInvoiceJobDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Job date: {date}'**
+  String customerInvoiceJobDate(String date);
+
+  /// No description provided for @customerInvoiceJobReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Job ref {reference}'**
+  String customerInvoiceJobReference(String reference);
+
+  /// No description provided for @customerInvoiceJobSourceInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Source company invoice: {invoiceNumber}'**
+  String customerInvoiceJobSourceInvoice(String invoiceNumber);
+
+  /// No description provided for @customerInvoiceJobTechnicians.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned technicians: {names}'**
+  String customerInvoiceJobTechnicians(String names);
+
+  /// No description provided for @customerInvoiceMarkPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get customerInvoiceMarkPaid;
+
+  /// No description provided for @customerInvoiceMarkUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark unpaid'**
+  String get customerInvoiceMarkUnpaid;
+
+  /// No description provided for @customerInvoicePaymentBadDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad debt'**
+  String get customerInvoicePaymentBadDebt;
+
+  /// No description provided for @customerInvoicePaymentNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing payment status replaces the current total received. No payment history is stored, and invoice payments do not update Money.'**
+  String get customerInvoicePaymentNoHistory;
+
+  /// No description provided for @customerInvoicePaymentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get customerInvoicePaymentPaid;
+
+  /// No description provided for @customerInvoicePaymentPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially paid'**
+  String get customerInvoicePaymentPartial;
+
+  /// No description provided for @customerInvoicePaymentState.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment status'**
+  String get customerInvoicePaymentState;
+
+  /// No description provided for @customerInvoicePaymentUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get customerInvoicePaymentUnpaid;
+
+  /// No description provided for @customerInvoicePaymentUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice payment status updated.'**
+  String get customerInvoicePaymentUpdated;
+
+  /// No description provided for @customerInvoiceSetPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Set partial payment'**
+  String get customerInvoiceSetPartial;
+
+  /// No description provided for @customerInvoiceUnlinkJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove job link'**
+  String get customerInvoiceUnlinkJob;
+
+  /// No description provided for @importColumnExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples from rows'**
+  String get importColumnExamples;
+
+  /// No description provided for @importColumnNoExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'No non-empty sample cells found in the preview rows.'**
+  String get importColumnNoExamples;
+
+  /// No description provided for @importMappingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview rows'**
+  String get importMappingContinue;
+
+  /// No description provided for @customerInvoiceBadDebtReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a write-off reason.'**
+  String get customerInvoiceBadDebtReasonRequired;
+
+  /// No description provided for @customerInvoiceInvalidWriteOffAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount received of 0 or more and less than the invoice total.'**
+  String get customerInvoiceInvalidWriteOffAmount;
+
+  /// No description provided for @customerInvoiceLinkJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Link or change linked job'**
+  String get customerInvoiceLinkJob;
+
+  /// No description provided for @importRowIssueFormulaReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Mapped value is a formula or spreadsheet error. Replace it with a reviewed fixed value before import.'**
+  String get importRowIssueFormulaReview;
+
+  /// No description provided for @importRowIssueRepeatedHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'This row repeats the detected column headers and is blocked from import.'**
+  String get importRowIssueRepeatedHeader;
+
+  /// No description provided for @importScanEmptySheets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} empty worksheet(s) found; no records will be imported from them.'**
+  String importScanEmptySheets(int count);
+
+  /// No description provided for @importScanFormulaCells.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} formula/error cell(s) found in this worksheet. Mapped formula cells are blocked for review.'**
+  String importScanFormulaCells(int count);
+
+  /// No description provided for @importScanNoHeaderSheets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} worksheet(s) with content have no detected header and are excluded from import. Review them in the source workbook.'**
+  String importScanNoHeaderSheets(int count);
+
+  /// No description provided for @importScanRepeatedHeaders.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} repeated header row(s) detected and blocked for review.'**
+  String importScanRepeatedHeaders(int count);
+
+  /// No description provided for @importScanVisibilityUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This reader cannot identify hidden sheets, rows, or columns. Check the original workbook before importing.'**
+  String get importScanVisibilityUnavailable;
+
+  /// No description provided for @importRowIssueUnmappedExtraValues.
+  ///
+  /// In en, this message translates to:
+  /// **'This row has values outside the detected headers. Review its column alignment before import.'**
+  String get importRowIssueUnmappedExtraValues;
+
+  /// No description provided for @importScanEmptySheetNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty sheets: {names}'**
+  String importScanEmptySheetNames(String names);
+
+  /// No description provided for @importScanExtraValues.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} row(s) have values beyond the detected headers and are blocked for review.'**
+  String importScanExtraValues(int count);
+
+  /// No description provided for @importScanNoHeaderSheetNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheets needing header review: {names}'**
+  String importScanNoHeaderSheetNames(String names);
 }
 
 class _AppLocalizationsDelegate

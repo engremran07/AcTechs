@@ -245,6 +245,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get billingItemsInvalid => 'تحقق من كميات البنود ومبالغها.';
 
   @override
+  String get billingPreviewInvoice => 'معاينة الفاتورة';
+
+  @override
+  String get billingPreviewLoading => 'جارٍ إعداد معاينة الفاتورة…';
+
+  @override
   String get billingItemsSection => 'البنود';
 
   @override
@@ -2459,6 +2465,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get customerInvoiceBankName => 'اسم البنك';
 
   @override
+  String get customerInvoiceAddress => 'عنوان العميل';
+
+  @override
   String get customerInvoiceBuyerVatOptional =>
       'الرقم الضريبي للعميل (اختياري)';
 
@@ -2467,6 +2476,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get customerInvoiceCreate => 'إنشاء فاتورة';
+
+  @override
+  String get customerInvoiceDesign => 'تصميم الفاتورة';
 
   @override
   String get customerInvoiceCustomerArabic => 'اسم العميل (بالعربية)';
@@ -2482,14 +2494,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get customerInvoiceExtraServicesHint =>
-      'أصدر فاتورة بإضافات العميل مثل الحوامل والأنابيب الإضافية والشريط وأجور العمل. اختر عملاً موجوداً أولاً؛ لا تشمل دفعات التركيب الخاصة بالشركة. يتضمن كل PDF الإنجليزية والعربية معاً.';
+      'أصدر فواتير خدمات إضافية مثل الحوامل والأنابيب الإضافية والشريط وأجور العمل. أدخل بيانات العميل أو اختر عملاً موجوداً اختيارياً لتعبئتها وربطها؛ لا تشمل مدفوعات تركيب الشركة. تتضمن كل ملفات PDF اللغتين الإنجليزية والعربية معاً.';
 
   @override
   String get customerInvoiceIban => 'رقم الآيبان';
 
   @override
-  String get customerInvoiceJobRequired =>
-      'اختر عملاً موجوداً له عميل قبل إضافة الخدمات الإضافية.';
+  String get customerInvoiceJobOptionalHint =>
+      'أدخل بيانات العميل أدناه، أو اختر عملاً موجوداً لتعبئة بياناته وربط الفاتورة به.';
 
   @override
   String get customerInvoiceLabour => 'أجور العمل';
@@ -2577,4 +2589,165 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get importStagedMissingClientContact =>
       'بيانات اتصال العميل غير متوفرة';
+
+  @override
+  String get customerInvoiceActions => 'إجراءات الفاتورة';
+
+  @override
+  String get customerInvoiceAmountReceived => 'إجمالي المبلغ المستلم حتى الآن';
+
+  @override
+  String get customerInvoiceBadDebt => 'شطب الرصيد كدين معدوم';
+
+  @override
+  String customerInvoiceBadDebtAmount(String amount) {
+    return 'المبلغ المشطوب: $amount';
+  }
+
+  @override
+  String customerInvoiceBadDebtDate(String date) {
+    return 'تاريخ الشطب: $date';
+  }
+
+  @override
+  String get customerInvoiceBadDebtReason => 'سبب شطب الرصيد';
+
+  @override
+  String get customerInvoiceBadDebtSaved => 'تم شطب الرصيد المتبقي.';
+
+  @override
+  String get customerInvoiceInvalidPaymentAmount =>
+      'أدخل مبلغاً صحيحاً. يجب أن تكون الدفعة الجزئية أكبر من 0 وأقل من إجمالي الفاتورة.';
+
+  @override
+  String get customerInvoiceIssuerRequired =>
+      'اختر الفني من القائمة الذي طلب هذه الفاتورة.';
+
+  @override
+  String get customerInvoiceIssuerTechnician => 'الفني الذي طلب هذه الفاتورة';
+
+  @override
+  String customerInvoiceJobDate(String date) {
+    return 'تاريخ العمل: $date';
+  }
+
+  @override
+  String customerInvoiceJobReference(String reference) {
+    return 'مرجع العمل $reference';
+  }
+
+  @override
+  String customerInvoiceJobSourceInvoice(String invoiceNumber) {
+    return 'فاتورة الشركة المصدر: $invoiceNumber';
+  }
+
+  @override
+  String customerInvoiceJobTechnicians(String names) {
+    return 'الفنيون المعيّنون: $names';
+  }
+
+  @override
+  String get customerInvoiceMarkPaid => 'تحديد كمدفوعة';
+
+  @override
+  String get customerInvoiceMarkUnpaid => 'تحديد كغير مدفوعة';
+
+  @override
+  String get customerInvoicePaymentBadDebt => 'ديون معدومة';
+
+  @override
+  String get customerInvoicePaymentNoHistory =>
+      'يؤدي تغيير حالة الدفع إلى استبدال إجمالي المبلغ المستلم الحالي. لا يُحفظ سجل للدفعات، كما أن مدفوعات الفواتير لا تُضاف إلى قسم الأموال.';
+
+  @override
+  String get customerInvoicePaymentPaid => 'مدفوعة';
+
+  @override
+  String get customerInvoicePaymentPartial => 'مدفوعة جزئياً';
+
+  @override
+  String get customerInvoicePaymentState => 'حالة الدفع';
+
+  @override
+  String get customerInvoicePaymentUnpaid => 'غير مدفوعة';
+
+  @override
+  String get customerInvoicePaymentUpdated => 'تم تحديث حالة دفع الفاتورة.';
+
+  @override
+  String get customerInvoiceSetPartial => 'تسجيل دفعة جزئية';
+
+  @override
+  String get customerInvoiceUnlinkJob => 'إزالة ربط العمل';
+
+  @override
+  String get importColumnExamples => 'أمثلة من الصفوف';
+
+  @override
+  String get importColumnNoExamples =>
+      'لم يتم العثور على خلايا غير فارغة في صفوف المعاينة.';
+
+  @override
+  String get importMappingContinue => 'معاينة الصفوف';
+
+  @override
+  String get customerInvoiceBadDebtReasonRequired => 'أدخل سبب شطب الرصيد.';
+
+  @override
+  String get customerInvoiceInvalidWriteOffAmount =>
+      'أدخل مبلغاً مستلماً صحيحاً لا يقل عن 0 ولا يتجاوز إجمالي الفاتورة.';
+
+  @override
+  String get customerInvoiceLinkJob => 'ربط العمل أو تغييره';
+
+  @override
+  String get importRowIssueFormulaReview =>
+      'القيمة المرتبطة بحقل مستورد صيغة أو خطأ في جدول البيانات. استبدلها بقيمة ثابتة تمت مراجعتها قبل الاستيراد.';
+
+  @override
+  String get importRowIssueRepeatedHeader =>
+      'يكرر هذا الصف عناوين الأعمدة المكتشفة، ولذلك مُنع من الاستيراد.';
+
+  @override
+  String importScanEmptySheets(int count) {
+    return 'تم العثور على $count من أوراق العمل الفارغة؛ لن تُستورد منها سجلات.';
+  }
+
+  @override
+  String importScanFormulaCells(int count) {
+    return 'تم العثور على $count من خلايا الصيغ/الأخطاء في هذه الورقة. ستُمنع خلايا الصيغ المرتبطة بحقول مستوردة للمراجعة.';
+  }
+
+  @override
+  String importScanNoHeaderSheets(int count) {
+    return 'تحتوي $count من أوراق العمل على بيانات دون عنوان مكتشف، لذا استُبعدت من الاستيراد. راجعها في المصنف الأصلي.';
+  }
+
+  @override
+  String importScanRepeatedHeaders(int count) {
+    return 'تم اكتشاف $count من صفوف العناوين المكررة ومنعها للمراجعة.';
+  }
+
+  @override
+  String get importScanVisibilityUnavailable =>
+      'لا يستطيع هذا القارئ تحديد الأوراق أو الصفوف أو الأعمدة المخفية. راجع المصنف الأصلي قبل الاستيراد.';
+
+  @override
+  String get importRowIssueUnmappedExtraValues =>
+      'يحتوي هذا الصف على قيم خارج العناوين المكتشفة. راجع ترتيب الأعمدة قبل الاستيراد.';
+
+  @override
+  String importScanEmptySheetNames(String names) {
+    return 'الأوراق الفارغة: $names';
+  }
+
+  @override
+  String importScanExtraValues(int count) {
+    return 'تحتوي $count من الصفوف على قيم بعد العناوين المكتشفة، ولذلك مُنعت للمراجعة.';
+  }
+
+  @override
+  String importScanNoHeaderSheetNames(String names) {
+    return 'أوراق العمل التي تحتاج إلى مراجعة العناوين: $names';
+  }
 }

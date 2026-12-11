@@ -71,6 +71,7 @@ class _HistoricalImportScreenState
   String? _fileName;
   List<ScannedSheet> _sheets = const [];
   ScannedSheet? _sheet;
+  WorkbookScanResult? _scanResult;
   bool _loadingFile = false;
 
   Map<int, ImportField?> _mapping = const {};
@@ -132,20 +133,21 @@ class _HistoricalImportScreenState
     try {
       final file = await picker();
       if (file == null) return;
-      final sheets = await scanner(file.bytes);
+      final result = await scanner(file.bytes);
       if (!mounted) return;
-      if (sheets.isEmpty) {
+      setState(() {
+        _fileName = file.name;
+        _scanResult = result;
+        _sheets = result.sheets;
+        _sheet = result.sheets.isEmpty ? null : result.sheets.first;
+      });
+      if (result.sheets.isEmpty) {
         _showError(
           ImportException.noHeaderRow(),
           ImportException.noHeaderRow(),
         );
         return;
       }
-      setState(() {
-        _fileName = file.name;
-        _sheets = sheets;
-        _sheet = sheets.first;
-      });
     } catch (error) {
       _showError(error, ImportException.unreadableFile());
     } finally {
@@ -284,6 +286,7 @@ class _HistoricalImportScreenState
             roster: roster,
             existingInvoiceKeys: scan.keys,
             fileName: _fileName ?? '',
+            sheetName: sheet.sheetName,
             jobType: _jobType,
             defaultCountry: defaultCountry,
           );
@@ -421,6 +424,7 @@ class _HistoricalImportScreenState
       _fileName = null;
       _sheets = const [];
       _sheet = null;
+      _scanResult = null;
       _mapping = const {};
       _appliedPreset = null;
       _presetId = '';
@@ -460,6 +464,7 @@ class _HistoricalImportScreenState
         onCompanyChanged: (value) => setState(() => _company = value),
         fileName: _fileName,
         sheets: _sheets,
+        scanResult: _scanResult,
         sheet: _sheet,
         loadingFile: _loadingFile,
         onPickFile: _pickFile,
@@ -510,9 +515,9 @@ class _HistoricalImportScreenState
         children: [
           _StepIndicator(step: _step),
           Expanded(child: stepBody),
-          _bottomBar(context),
         ],
       ),
+      bottomNavigationBar: _bottomBar(context),
     );
   }
 
@@ -530,7 +535,7 @@ class _HistoricalImportScreenState
             : null,
       ),
       ImportWizardStep.mapping => (
-        l.importNext,
+        l.importMappingContinue,
         _validation.canProceed ? _goToPreview : null,
       ),
       _ => (
@@ -552,7 +557,11 @@ class _HistoricalImportScreenState
             const SizedBox(width: ArcticSpacing.md),
           ],
           Expanded(
-            child: FilledButton(onPressed: onNext, child: Text(label)),
+            child: FilledButton(
+              key: ValueKey('import-continue-${_step.name}'),
+              onPressed: onNext,
+              child: Text(label),
+            ),
           ),
         ],
       ),

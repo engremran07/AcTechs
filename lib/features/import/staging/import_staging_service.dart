@@ -101,12 +101,14 @@ class StagedImport {
     required this.companyName,
     required this.fileName,
     required this.rows,
+    this.sheetName = '',
     this.resolutions = const <TechnicianResolution>[],
   });
 
   final String companyId;
   final String companyName;
   final String fileName;
+  final String sheetName;
   final List<StagedRow> rows;
 
   /// Unmatched / ambiguous technicians for the owner to resolve.
@@ -148,6 +150,7 @@ class StagedImport {
       companyId: companyId,
       companyName: companyName,
       fileName: fileName,
+      sheetName: sheetName,
       resolutions: resolutions,
       rows: rows
           .map((r) {
@@ -173,6 +176,7 @@ class StagedImport {
       companyId: companyId,
       companyName: companyName,
       fileName: fileName,
+      sheetName: sheetName,
       rows: rows,
       resolutions: next,
     );
@@ -197,6 +201,7 @@ class ImportStagingService {
     required List<TechnicianProfile> roster,
     required Set<String> existingInvoiceKeys,
     required String fileName,
+    String sheetName = '',
     JobType jobType = JobType.installation,
     String defaultCountry = PhoneNormalizer.pakistan,
   }) {
@@ -308,6 +313,7 @@ class ImportStagingService {
           'source': 'import',
           'rowNumber': row.rowNumber,
           'fileName': fileName,
+          if (sheetName.isNotEmpty) 'sheetName': sheetName,
           if (values.containsKey(ImportField.paymentStatus))
             'sourcePaymentStatus': payment.name,
           if (_date(values[ImportField.paidAt]) case final sourcePaidAt?)
@@ -367,6 +373,7 @@ class ImportStagingService {
       companyId: companyId,
       companyName: companyName,
       fileName: fileName,
+      sheetName: sheetName,
       rows: List.unmodifiable(staged),
       resolutions: resolutions,
     );

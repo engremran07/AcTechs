@@ -1,5 +1,202 @@
 # SESSION_LOG
 
+## 2026-12-11 - Preparing APK release 3.0.8+4141
+
+- The owner explicitly requested release-blocker remediation, Firestore rules
+  deployment, APK build and phone installation, followed by commit and push to
+  `main`.
+- Bumped the candidate from `3.0.7+4140` to `3.0.8+4141`, above the last
+  verified arm64 manifest versionCode `6140`; synchronized the What's New,
+  CHANGELOG, PRD, and MASTER_BLUEPRINT entries.
+- Strict analyzer, format, 1,211 Flutter tests, 85.92% coverage, strict
+  feature matrix (42/42), and `npm --prefix scripts test` passed, including
+  1,084 Firestore emulator cases with 0 failures. The editor Problems check
+  found no errors.
+- Deployed only the tested Firestore rules to `actechs-d415e`; indexes were
+  unchanged. The first APK build hit Dart compiler OOM; after stopping only the
+  idle Gradle/Kotlin daemons created by that failed build, the retry succeeded.
+- Built split APKs under `build/app/outputs/flutter-apk/`: arm64-v8a 44.9 MB
+  (versionCode 6141), armeabi-v7a 39.6 MB (5141), and x86_64 46.8 MB (8141).
+  The arm64 APK SHA-256 is
+  `30515055D823EE24C48877A9BD8DFFCD0FBE349BE78D632057F5FF8968E07C94`.
+- Verified package `com.actechs.pk`, version `3.0.8`, arm64 versionCode 6141,
+  and signing certificate SHA-256
+  `b10d497bec21f4802c910e697215c1a1dcd79e5120f9903ec6b6c22b5edb5140`,
+  matching the previously installed package. `adb install -r` succeeded on
+  `R5GL22RGT9V`; the device reports versionCode 6141 and `MainActivity` resumed.
+- Hosting and Play were not deployed. Source commit and push remain pending.
+- The exact v2.8.5 APK-size baseline is not present in the available evidence,
+  so that specific size comparison is unverified. Hidden-workbook detection,
+  large-file/resume validation, and ZATCA Phase 2 prerequisites also remain
+  open in the durable queue; this release does not claim the entire queue is
+  complete.
+- Added `/historical/` to `.gitignore` so owner-supplied workbooks and source
+  proposals stay local and cannot be pushed with the implementation.
+
+## 2026-12-11 - Adding workbook import safety review
+
+- The import reader now retains formula-cell coordinates. Mapped formula/error
+  cells are blanked from parsed values and block the row; repeated headers and
+  non-empty values beyond detected headers are also retained but blocked for
+  review.
+- The source step names empty and unrecognized worksheets, reports formula and
+  structure warnings, and discloses that the current reader cannot identify
+  hidden sheets, rows, or columns. Imported jobs now retain the source sheet
+  name alongside the existing source row and file metadata.
+- Added en/ur/ar strings, workbook-reader/parser/source-step tests, PRD and
+  feature-matrix references, and regression guard REG-036 / SOLO-G10.
+- Added `docs/governance/HISTORICAL_IMPORT_FEATURE_CATALOGUE.md`, mapping the
+  source's A-I groups to current evidence, accepted queue work, and D-008
+  rejections. The claimed 136-ID total remains unverified; the source's missing
+  reports and full line-by-line inventory are not reconstructed.
+- Verification: focused import safety tests passed (28); full serial Flutter
+  suite passed (1,211); strict analyzer reports no issues; production Dart
+  coverage is 85.92% (16,741/19,485); `npm --prefix scripts test` passed,
+  including 42/42 feature-matrix checks and 1,084/0 Firestore emulator cases.
+- The workbook and ZATCA queue items remain in progress. Hidden-structure
+  detection, exact repeat-file review, shifted-value inference, 10k-100k scale
+  validation, and ZATCA Phase 2 remain open. ZATCA hash canonicalization is
+  explicitly not C14N11; no certification/clearance is claimed.
+- No APK was built: `firestore.rules` is modified, and the zero-tolerance
+  release gate requires a successful rules deployment before a release build.
+  No production rules deployment was authorized in this task. No version bump,
+  install, commit, or push was performed.
+
+## 2026-12-11 - Resuming invoice workflow and repairing import mapping
+
+- Completed the in-progress persistence slice for customer invoices: roster
+  issuer snapshots are required for new customer invoices, and payment status
+  and bad-debt write-offs remain separate from legal invoice lifecycle/totals.
+- Added manual roster technician selection before issue, explicit job/date/source
+  invoice/technician details for distinguishing repeat visits, and draft-only
+  link/unlink controls. Issuer attribution remains internal and is not added to
+  invoice output.
+- Added long-press and visible overflow actions for paid, unpaid, partial, and
+  bad-debt statuses, including received amount/reason prompts and the disclosure
+  that payment-state changes replace the cumulative amount, keep no history,
+  and do not post to Money.
+- Reopened `solo-import-column-mapping` after the owner reported no visible
+  continue action after column matching and insufficient sample-row examples.
+  The mapping-to-preview action is now pinned in the scaffold bottom bar with
+  required mapping validation, and each column displays up to five non-empty
+  row examples or a clear empty-sample state.
+- Added focused coverage for draft-link navigation and automatic opening of
+  the job picker. Focused invoice/import tests passed (98); strict
+  `flutter analyze --no-pub --fatal-infos` reports no issues.
+- Full serial Flutter suite passed (1,205 tests) and the coverage gate passed
+  at 85.85% (16,609/19,347 handwritten production lines). `npm test --prefix
+  scripts` passed, including strict rules lint, governance and feature-matrix
+  checks, and 1,084 Firestore emulator tests (0 failures).
+- The broader ZATCA invoice and historical-import queue items remain open;
+  this batch closes the reported mapping action/examples and the invoice
+  implementation/verification todos. No rules deployment, APK build/install,
+  commit, or push was performed.
+
+## 2026-12-11 - Moving invoice design access to Settings
+
+- The owner clarified that invoice design belongs in Settings and requested
+  reuse of the pre-existing setup rather than another invoice system. Source
+  audit confirmed `InvoiceProfileScreen`, `InvoiceProfile`, its repository,
+  and the full form were still present: seller identity, VAT/CR, address and
+  contact, bank/IBAN, terms/footer text, numbering, and preview. The Settings
+  `BrandingSection` is separate report branding and was left untouched.
+- The side-drawer entry was already localized as **Customer Invoices** and its
+  existing navigation test confirms that label. Moved only the entrypoint:
+  Settings now opens the existing `/billing/setup` screen, and the Customer
+  Invoices list no longer contains the design action. No duplicate data layer,
+  model, route, or Firestore change was added. Updated shell-navigation guidance
+  to match the Settings-based configuration location.
+- Focused invoice-list, Settings, existing-profile, shell-clearance, and drawer
+  tests pass (37), including English, Urdu and Arabic. `flutter analyze
+  --no-pub --fatal-infos` reports no issues, and Dart formatting is clean. This
+  UI-only change does not touch invoice persistence or rules. No APK was built
+  or installed for this change; the device remains on 3.0.7+4140.
+
+## 2026-12-11 - Verifying navigation and building 3.0.7+4140
+
+- Added a floating-navigation geometry test for all five destinations in LTR
+  and RTL at a compact phone viewport. The bar is horizontally centered, and
+  each icon and label center aligns with its destination center within 1dp.
+  No production navigation-width change was warranted by the test.
+- Regenerated localization/model outputs, ran strict analysis and formatting,
+  and passed the full Flutter suite (1,194 tests), feature matrix (42/42), and
+  coverage gate (86.03%, 16,339/18,992 handwritten production lines).
+- Built split-ABI APKs from `3.0.7+4140`: arm64-v8a 44.8 MB (manifest
+  versionCode 6140), armeabi-v7a 39.5 MB (5140), and x86_64 46.7 MB (8140).
+  The arm64 APK SHA-256 is
+  `87C002F7AB2AE8F4E1F355590FB247606044669D366E398D1BF40F48526ACDB4`.
+- Verified package `com.actechs.pk` and signing certificate SHA-256
+  `b10d497bec21f4802c910e697215c1a1dcd79e5120f9903ec6b6c22b5edb5140`;
+  this matches the connected phone's installed 2.11.6/versionCode 4139 build.
+- The first `adb install -r` attempt reported no connected devices. After the
+  owner reconnected/unlocked the phone, in-place installation succeeded without
+  uninstalling. The device reports versionName 3.0.7/versionCode 6140, and
+  `com.actechs.pk/.MainActivity` resumed. No app-data removal occurred.
+- Firestore rules and indexes were unchanged, so nothing was deployed. No
+  Hosting release, commit, or push was performed. No post-install screenshot
+  was captured; visual alignment is covered by the LTR/RTL geometry test.
+
+## 2026-12-11 - Implementing invoice and release-history UX
+
+- Moved the direct expanded release-history entry from Profile to Settings;
+  retained the existing What's New action. Settings/Profile widget tests cover
+  the placement in English, Urdu and Arabic.
+- Made header/footer design discoverable from Customer Invoices with a
+  labeled action to the existing `/billing/setup` screen.
+- Customer invoice drafts now support manual customer name, optional
+  normalized phone and address, with job selection remaining optional. A
+  selected job prefills and links the invoice; standalone drafts clear any
+  company-invoice reference and never create synthetic jobs or claims.
+- Invoice detail now offers an on-demand image preview of every PDF page
+  rendered from the final invoice layout at preview resolution. PDF and PNG
+  sharing remain available.
+- Updated English/Urdu/Arabic strings, pending localization catalog, PRD,
+  solo contract, work queue and session todos. Firestore schema/rules were
+  already compatible with an empty `linkedJobId`, so none changed.
+- The reported Ingest Save/floating-bar overlap remains unverified on Android:
+  the compact 369×800 widget test passes, but no Android device is connected.
+  No speculative shell-width or padding change was made.
+- Focused invoice/settings tests pass (41 tests), and the shell-safe billing
+  action matrix passes across 3 viewports × 3 locales. The full Flutter suite
+  passes all 1,193 tests; strict Flutter analysis reports no issues; the
+  coverage gate reports 86.01% (16,341/18,999). `npm --prefix scripts test`
+  passes, including 1,069 Firestore rules tests.
+- No APK/AAB build, install, deploy, commit or push was performed.
+
+## 2026-12-11 - Fixing Ingest Save clearance
+
+- Moved the Ingest form's sticky Save action from the body `Column` into
+  `Scaffold.bottomNavigationBar`. Its bottom padding now explicitly uses
+  `ShellInsets.bottomInset` plus spacing, so it remains above the shell's
+  floating bar and device safe area; the form list scrolls independently in
+  the body area reserved above that action.
+- Strengthened the compact-phone regression test to model a 369×800 logical
+  viewport at 3× pixel density with a 24dp bottom safe area. It asserts Save is
+  hit-testable and its lower edge is no lower than the floating bar's top.
+- Targeted shell and job-form tests passed (14 tests) on the final layout,
+  including keyboard clearance; strict Flutter analysis reported no issues.
+  The full Flutter suite passed all 1,193 tests and the coverage gate reported
+  86.01% (16,336/18,993) before the final removal of redundant scroll-list
+  bottom padding; the final focused suite and analyzer passed after that small
+  refinement. `npm --prefix scripts test` passed, including 1,069 Firestore
+  rules tests, and governance synchronization passed.
+- A physical Android device is still unavailable, so the source-level fix is
+  widget-verified but not yet checked against that specific handset screenshot.
+
+## 2026-12-10 - Verifying keyboard clearance in the shell
+
+- Added a focused keyboard-state regression test for the `/invoices` form at
+  390×844 with a bottom safe area. The sticky save action remains above the
+  floating bar and simulated keyboard. After scrolling hides the bar, hiding
+  the keyboard restores it.
+- The shell and floating-bar widget suites passed (75 tests), strict
+  `flutter analyze --no-pub --fatal-infos` reported no issues, and
+  `git diff --check` passed. No production layout defect was reproduced, so no
+  production widget code was changed.
+- The broader screen audit remains open for populated tablet/web behavior and
+  real device/browser clearance checks. No build, deployment, installation,
+  commit, or push was performed.
+
 ## 2026-12-10 - Recording the post-commit version candidate
 
 - The pre-commit hook automatically advanced `pubspec.yaml` from the built and

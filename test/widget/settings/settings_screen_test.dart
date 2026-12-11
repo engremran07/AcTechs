@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/providers/app_build_provider.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
+import 'package:ac_techs/core/widgets/whats_new_dialog.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/features/settings/presentation/settings_screen.dart';
 import 'package:ac_techs/features/settings/providers/settings_providers.dart';
@@ -12,6 +13,7 @@ import 'package:ac_techs/features/auth/data/auth_repository.dart';
 import 'package:ac_techs/features/update/data/play_update_service.dart';
 import 'package:ac_techs/features/update/providers/update_providers.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -36,6 +38,15 @@ void main() {
     return [
       authRepositoryProvider.overrideWithValue(_FakeAuthRepository()),
       appVersionLabelProvider.overrideWith((ref) async => '2.9.0+209'),
+      appPackageInfoProvider.overrideWith(
+        (ref) async => PackageInfo(
+          appName: 'AC Techs',
+          packageName: 'com.actechs.pk',
+          version: '2.11.3',
+          buildNumber: '137',
+          buildSignature: '',
+        ),
+      ),
       updateInfoProvider.overrideWith(
         (ref) async => PlayUpdateInfo.unsupported,
       ),
@@ -74,6 +85,50 @@ void main() {
     expect(find.text(l.settingsResetDataTitle), findsOneWidget);
     expect(find.text(l.settingsDefaultPhoneCountry), findsOneWidget);
     expect(find.textContaining('+92'), findsOneWidget);
+  });
+
+  testWidgets('opens expanded release history from Settings', (tester) async {
+    for (final locale in const [Locale('en'), Locale('ur'), Locale('ar')]) {
+      await pumpApp(
+        tester,
+        const SettingsScreen(),
+        locale: locale,
+        overrides: overrides(),
+        surfaceSize: const Size(900, 2000),
+      );
+      await tester.pumpAndSettle();
+      final l = l10nOf(tester);
+
+      await tester.tap(find.text(l.whatsNewHistory));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(WhatsNewDialog), findsOneWidget);
+      expect(find.text('v2.11.1'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('opens the existing invoice design from Settings', (
+    tester,
+  ) async {
+    for (final locale in const [Locale('en'), Locale('ur'), Locale('ar')]) {
+      await pumpApp(
+        tester,
+        const SettingsScreen(),
+        locale: locale,
+        overrides: overrides(),
+        surfaceSize: const Size(900, 2000),
+      );
+      await tester.pumpAndSettle();
+      final l = l10nOf(tester);
+
+      expect(find.text(l.billingSetupProfileTitle), findsOneWidget);
+      await tester.tap(find.text(l.customerInvoiceDesign));
+      await tester.pumpAndSettle();
+
+      expect(find.text('route:/billing/setup'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('default phone country is localized and can be changed', (

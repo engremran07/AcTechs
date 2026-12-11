@@ -247,6 +247,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get billingItemsInvalid => 'آئٹمز کی مقدار اور رقوم درست کریں۔';
 
   @override
+  String get billingPreviewInvoice => 'انوائس کا پیش نظارہ';
+
+  @override
+  String get billingPreviewLoading => 'انوائس کا پیش نظارہ تیار ہو رہا ہے…';
+
+  @override
   String get billingItemsSection => 'آئٹمز';
 
   @override
@@ -2473,6 +2479,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get customerInvoiceBankName => 'بینک کا نام';
 
   @override
+  String get customerInvoiceAddress => 'کسٹمر کا پتہ';
+
+  @override
   String get customerInvoiceBuyerVatOptional =>
       'گاہک کا وی اے ٹی نمبر (اختیاری)';
 
@@ -2481,6 +2490,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get customerInvoiceCreate => 'انوائس بنائیں';
+
+  @override
+  String get customerInvoiceDesign => 'انوائس ڈیزائن کریں';
 
   @override
   String get customerInvoiceCustomerArabic => 'گاہک کا نام (عربی)';
@@ -2496,14 +2508,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get customerInvoiceExtraServicesHint =>
-      'بریکٹ، اضافی پائپ، ٹیپ اور مزدوری جیسی اضافی خدمات کی انوائس بنائیں۔ پہلے موجودہ کام منتخب کریں؛ کمپنی کی تنصیب کی ادائیگیاں شامل نہیں ہیں۔ ہر PDF میں انگریزی اور عربی ایک ساتھ شامل ہیں۔';
+      'بریکٹ، اضافی پائپ، ٹیپ اور مزدوری جیسی اضافی خدمات کی انوائس بنائیں۔ کسٹمر کی تفصیلات درج کریں یا پہلے سے پُر کرنے اور منسلک کرنے کے لیے اختیاری طور پر موجودہ کام منتخب کریں؛ کمپنی کی تنصیب کی ادائیگیاں شامل نہیں ہیں۔ ہر PDF میں انگریزی اور عربی ساتھ شامل ہیں۔';
 
   @override
   String get customerInvoiceIban => 'آئی بین';
 
   @override
-  String get customerInvoiceJobRequired =>
-      'اضافی خدمات شامل کرنے سے پہلے گاہک کے ساتھ موجود کام منتخب کریں۔';
+  String get customerInvoiceJobOptionalHint =>
+      'نیچے کسٹمر کی تفصیلات درج کریں، یا اسے پُر کرنے اور اس انوائس سے منسلک کرنے کے لیے موجودہ کام منتخب کریں۔';
 
   @override
   String get customerInvoiceLabour => 'مزدوری';
@@ -2593,4 +2605,168 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get importStagedMissingClientContact => 'کلائنٹ کا رابطہ موجود نہیں';
+
+  @override
+  String get customerInvoiceActions => 'انوائس کے اعمال';
+
+  @override
+  String get customerInvoiceAmountReceived => 'اب تک موصول ہونے والی کل رقم';
+
+  @override
+  String get customerInvoiceBadDebt => 'بقایا رقم ناقابل وصول درج کریں';
+
+  @override
+  String customerInvoiceBadDebtAmount(String amount) {
+    return 'معاف کی گئی رقم: $amount';
+  }
+
+  @override
+  String customerInvoiceBadDebtDate(String date) {
+    return 'معافی کی تاریخ: $date';
+  }
+
+  @override
+  String get customerInvoiceBadDebtReason => 'رقم معاف کرنے کی وجہ';
+
+  @override
+  String get customerInvoiceBadDebtSaved => 'بقایا رقم معاف کر دی گئی۔';
+
+  @override
+  String get customerInvoiceInvalidPaymentAmount =>
+      'درست رقم درج کریں۔ جزوی ادائیگی 0 سے زیادہ اور انوائس کی کل رقم سے کم ہونی چاہیے۔';
+
+  @override
+  String get customerInvoiceIssuerRequired =>
+      'اس انوائس کی درخواست کرنے والے روسٹر ٹیکنیشن کو منتخب کریں۔';
+
+  @override
+  String get customerInvoiceIssuerTechnician =>
+      'اس انوائس کی درخواست کرنے والا ٹیکنیشن';
+
+  @override
+  String customerInvoiceJobDate(String date) {
+    return 'کام کی تاریخ: $date';
+  }
+
+  @override
+  String customerInvoiceJobReference(String reference) {
+    return 'کام کا حوالہ $reference';
+  }
+
+  @override
+  String customerInvoiceJobSourceInvoice(String invoiceNumber) {
+    return 'کمپنی کی اصل انوائس: $invoiceNumber';
+  }
+
+  @override
+  String customerInvoiceJobTechnicians(String names) {
+    return 'مقررہ ٹیکنیشن: $names';
+  }
+
+  @override
+  String get customerInvoiceMarkPaid => 'ادا شدہ نشان زد کریں';
+
+  @override
+  String get customerInvoiceMarkUnpaid => 'غیر ادا شدہ نشان زد کریں';
+
+  @override
+  String get customerInvoicePaymentBadDebt => 'ناقابل وصول قرض';
+
+  @override
+  String get customerInvoicePaymentNoHistory =>
+      'ادائیگی کی حیثیت بدلنے سے موصول شدہ موجودہ کل رقم تبدیل ہوگی۔ ادائیگی کی تاریخ محفوظ نہیں ہوتی اور انوائس کی ادائیگیاں منی میں شامل نہیں ہوتیں۔';
+
+  @override
+  String get customerInvoicePaymentPaid => 'ادا شدہ';
+
+  @override
+  String get customerInvoicePaymentPartial => 'جزوی ادا شدہ';
+
+  @override
+  String get customerInvoicePaymentState => 'ادائیگی کی حیثیت';
+
+  @override
+  String get customerInvoicePaymentUnpaid => 'غیر ادا شدہ';
+
+  @override
+  String get customerInvoicePaymentUpdated =>
+      'انوائس کی ادائیگی کی حیثیت اپ ڈیٹ ہو گئی۔';
+
+  @override
+  String get customerInvoiceSetPartial => 'جزوی ادائیگی درج کریں';
+
+  @override
+  String get customerInvoiceUnlinkJob => 'کام کا لنک ہٹائیں';
+
+  @override
+  String get importColumnExamples => 'قطاروں سے مثالیں';
+
+  @override
+  String get importColumnNoExamples =>
+      'نمونے کی قطاروں میں کوئی غیر خالی سیل نہیں ملا۔';
+
+  @override
+  String get importMappingContinue => 'قطاروں کا پیش نظارہ';
+
+  @override
+  String get customerInvoiceBadDebtReasonRequired =>
+      'رقم معاف کرنے کی وجہ درج کریں۔';
+
+  @override
+  String get customerInvoiceInvalidWriteOffAmount =>
+      'موصول ہونے والی صفر یا اس سے زیادہ اور انوائس کی کل رقم سے کم درست رقم درج کریں۔';
+
+  @override
+  String get customerInvoiceLinkJob => 'کام منسلک کریں یا تبدیل کریں';
+
+  @override
+  String get importRowIssueFormulaReview =>
+      'نقشہ شدہ قدر فارمولہ یا اسپریڈشیٹ کی خرابی ہے۔ درآمد سے پہلے اسے جانچی ہوئی مستقل قدر سے بدلیں۔';
+
+  @override
+  String get importRowIssueRepeatedHeader =>
+      'یہ قطار دریافت شدہ کالم سرخیوں کو دہراتی ہے اور درآمد سے روک دی گئی ہے۔';
+
+  @override
+  String importScanEmptySheets(int count) {
+    return '$count خالی ورک شیٹ(یں) ملیں؛ ان سے کوئی ریکارڈ درآمد نہیں ہوگا۔';
+  }
+
+  @override
+  String importScanFormulaCells(int count) {
+    return 'اس ورک شیٹ میں $count فارمولہ/خرابی والے خانے ملے۔ نقشہ شدہ فارمولہ خانے جائزے کے لیے روک دیے جائیں گے۔';
+  }
+
+  @override
+  String importScanNoHeaderSheets(int count) {
+    return '$count مواد والی ورک شیٹ(وں) کا سرخی والا قطار نہیں ملا، اس لیے انہیں درآمد سے خارج کیا گیا ہے۔ اصل ورک بک میں ان کا جائزہ لیں۔';
+  }
+
+  @override
+  String importScanRepeatedHeaders(int count) {
+    return '$count بار بار آنے والی سرخی کی قطار(یں) ملیں اور جائزے کے لیے روک دی گئیں۔';
+  }
+
+  @override
+  String get importScanVisibilityUnavailable =>
+      'یہ ریڈر چھپی ہوئی شیٹس، قطاروں یا کالموں کی شناخت نہیں کر سکتا۔ درآمد سے پہلے اصل ورک بک چیک کریں۔';
+
+  @override
+  String get importRowIssueUnmappedExtraValues =>
+      'اس قطار میں دریافت شدہ سرخیوں سے باہر اقدار ہیں۔ درآمد سے پہلے کالم کی ترتیب کا جائزہ لیں۔';
+
+  @override
+  String importScanEmptySheetNames(String names) {
+    return 'خالی شیٹس: $names';
+  }
+
+  @override
+  String importScanExtraValues(int count) {
+    return '$count قطار(وں) میں دریافت شدہ سرخیوں سے آگے قدر موجود ہیں، اس لیے انہیں جائزے کے لیے روک دیا گیا ہے۔';
+  }
+
+  @override
+  String importScanNoHeaderSheetNames(String names) {
+    return 'سرخی کے جائزے کی ضرورت والی شیٹس: $names';
+  }
 }

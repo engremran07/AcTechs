@@ -1,9 +1,12 @@
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:ac_techs/core/data/owner_paths.dart';
 import 'package:ac_techs/core/models/app_exception.dart';
 import 'package:ac_techs/core/models/invoice_line.dart';
 import 'package:ac_techs/core/models/invoice_model.dart';
+import 'package:ac_techs/features/invoices/data/invoice_repository.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/billing_screen.dart';
 import 'package:ac_techs/features/invoices/providers/invoice_providers.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
@@ -43,6 +46,26 @@ InvoiceModel _draftReceipt() => InvoiceModel(
   total: 50,
   createdAt: DateTime(2026, 5, 11),
 );
+
+InvoiceModel _customerDraft() => _issuedInvoice().copyWith(
+  status: InvoiceStatus.draft,
+  number: '',
+  amountPaid: 0,
+);
+
+class _ActionInvoiceRepository extends InvoiceRepository {
+  _ActionInvoiceRepository(this.invoice)
+    : super(OwnerPaths(FakeFirebaseFirestore(), 'owner-1'));
+
+  final InvoiceModel invoice;
+  double? amountPaid;
+
+  @override
+  Future<InvoiceModel> setPaymentAmount(String id, double amount) async {
+    amountPaid = amount;
+    return invoice.copyWith(amountPaid: amount);
+  }
+}
 
 void main() {
   late AppLocalizations l10n;
@@ -88,6 +111,7 @@ void main() {
     expect(find.text(l10n.billingEmptyTitle), findsOneWidget);
     expect(find.text(l10n.customerInvoiceExtraServicesHint), findsOneWidget);
     expect(find.text(l10n.customerInvoiceCreate), findsOneWidget);
+    expect(find.text(l10n.customerInvoiceDesign), findsNothing);
   });
 
   testWidgets('shows the error card with retry', (tester) async {
@@ -187,5 +211,61 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('route:/billing/i1'), findsOneWidget);
+  });
+
+  testWidgets('long-press exposes payment actions and saves partial amount', (
+    tester,
+  ) async {
+    final invoice = _issuedInvoice();
+    final repository = _ActionInvoiceRepository(invoice);
+    await pumpApp(
+      tester,
+      const BillingScreen(),
+      overrides: [
+        recentInvoicesProvider.overrideWith((ref) => Stream.value([invoice])),
+        invoiceRepositoryProvider.overrideWithValue(repository),
+      ],
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip(l10n.customerInvoiceActions), findsOneWidget);
+    await tester.longPress(find.text('INV-2026-000001'));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.customerInvoiceMarkPaid), findsOneWidget);
+    expect(find.text(l10n.customerInvoiceMarkUnpaid), findsOneWidget);
+    expect(find.text(l10n.customerInvoiceSetPartial), findsOneWidget);
+    expect(find.text(l10n.customerInvoiceBadDebt), findsOneWidget);
+    expect(find.text(l10n.customerInvoicePaymentNoHistory), findsOneWidget);
+
+    await tester.tap(find.text(l10n.customerInvoiceSetPartial));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), '100');
+    await tester.tap(find.text(l10n.save));
+    await tester.pumpAndSettle();
+    expect(repository.amountPaid, 100);
+  });
+
+  testWidgets('draft actions open the editor directly into job selection', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      const BillingScreen(),
+      overrides: [
+        recentInvoicesProvider.overrideWith(
+          (ref) => Stream.value([_customerDraft()]),
+        ),
+      ],
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip(l10n.customerInvoiceActions));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.customerInvoiceLinkJob));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('route:/billing/new?'), findsOneWidget);
+    expect(find.textContaining('linkJob=true'), findsOneWidget);
+    expect(find.textContaining('draft=i1'), findsOneWidget);
   });
 }

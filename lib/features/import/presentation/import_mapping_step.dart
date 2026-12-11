@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/arctic_theme.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
+import 'package:ac_techs/core/utils/numeral_normalizer.dart';
 import 'package:ac_techs/core/widgets/arctic_card.dart';
 import 'package:ac_techs/features/import/mapping/header_scanner.dart';
 import 'package:ac_techs/features/import/mapping/mapping_validator.dart';
@@ -110,25 +111,45 @@ class ImportMappingStep extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final samples = <String>[
-      for (final row in sheet.sampleRows.take(3))
-        if (column < row.length && row[column].isNotEmpty) row[column],
+      for (final row in sheet.sampleRows.take(5))
+        if (column < row.length && row[column].trim().isNotEmpty)
+          NumeralNormalizer.normalizeForDisplay(row[column].trim()),
     ];
     return ArcticCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(sheet.headers[column], style: theme.textTheme.titleSmall),
+          const SizedBox(height: ArcticSpacing.xs),
+          Text(
+            l.importColumnExamples,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
           if (samples.isNotEmpty) ...[
             const SizedBox(height: ArcticSpacing.xs),
+            for (final sample in samples)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  bottom: ArcticSpacing.xs,
+                ),
+                child: Text(
+                  sample,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+          ] else
             Text(
-              samples.join(' · '),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              l.importColumnNoExamples,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-          ],
           const SizedBox(height: ArcticSpacing.md),
           DropdownButtonFormField<ImportField?>(
             key: ValueKey('import-column-$column-${mapping[column]?.key}'),

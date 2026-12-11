@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,6 +16,7 @@ import '../../helpers/pump_app.dart';
 
 const _profile = InvoiceProfile(
   sellerNameEn: 'AC Techs',
+  sellerNameAr: 'شركة التكييف',
   vatRegistered: true,
   vatNumber: '300000000000003',
   phone: '+966500000001',
@@ -97,6 +100,8 @@ void main() {
     expect(find.text(l10n.billingQrTitle), findsOneWidget);
     expect(find.text(l10n.billingSharePdf), findsOneWidget);
     expect(find.text(l10n.billingShareImage), findsOneWidget);
+    expect(find.text(l10n.billingPreviewInvoice), findsOneWidget);
+    expect(find.text(l10n.customerInvoicePaymentPartial), findsOneWidget);
     expect(actionWithLabel('Duplicate'), findsNothing);
     expect(actionWithLabel(l10n.billingKindCreditNote), findsNothing);
     // Line total and document total are both 230.00 for the single line.
@@ -112,6 +117,27 @@ void main() {
     expect(find.text(l10n.billingNotFound), findsOneWidget);
   });
 
+  testWidgets('renders Arabic-only invoice names right-to-left', (
+    tester,
+  ) async {
+    await pumpView(
+      tester,
+      invoice: _issuedVatInvoice().copyWith(
+        customerName: '',
+        customerNameAr: 'شركة العميل',
+      ),
+    );
+
+    expect(
+      tester.widget<Text>(find.text('شركة التكييف')).textDirection,
+      TextDirection.rtl,
+    );
+    expect(
+      tester.widget<Text>(find.text('شركة العميل')).textDirection,
+      TextDirection.rtl,
+    );
+  });
+
   testWidgets('shows the error card', (tester) async {
     await pumpView(tester, error: InvoiceException.loadFailed());
 
@@ -119,6 +145,38 @@ void main() {
       find.text(InvoiceException.loadFailed().message('en')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('image preview fits pages and supports zoom and paging', (
+    tester,
+  ) async {
+    final png = base64Decode(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC',
+    );
+    await pumpApp(
+      tester,
+      InvoiceImagePreviewDialog(pages: Future.value([png, png])),
+      surfaceSize: const Size(360, 640),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.billingPreviewInvoice), findsOneWidget);
+    final dialogRect = tester.getRect(find.byType(Dialog));
+    expect(dialogRect.top, greaterThanOrEqualTo(0));
+    expect(dialogRect.bottom, lessThanOrEqualTo(640));
+    final zoom = tester.widget<InteractiveViewer>(
+      find.byType(InteractiveViewer),
+    );
+    expect(zoom.minScale, 1);
+    expect(zoom.maxScale, greaterThan(zoom.minScale));
+
+    await tester.drag(find.byType(PageView), const Offset(-300, 0));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('invoice-preview-page-1')),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(

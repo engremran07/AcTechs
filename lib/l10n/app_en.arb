@@ -89,6 +89,8 @@
   "billingItemUnitPrice": "Unit price",
   "billingItemVatRate": "VAT %",
   "billingItemsInvalid": "Check the item quantities and amounts.",
+  "billingPreviewInvoice": "Preview invoice",
+  "billingPreviewLoading": "Rendering invoice preview…",
   "billingItemsSection": "Items",
   "billingKindCashReceipt": "Cash receipt",
   "billingKindCreditNote": "Credit note",
@@ -988,16 +990,18 @@
   "companyPaymentsWorkbook": "Received-payment workbook",
   "companyPaymentsWorkbookHelp": "Choose the sheet, header row and invoice column. Only invoice numbers are imported; amounts and payout columns are ignored. Maximum 2,000 non-empty data rows and 5 MB; larger files are rejected, never truncated. Match and confirm 5 reference rows at a time.",
   "customerInvoiceBankName": "Bank name",
+  "customerInvoiceAddress": "Customer address",
   "customerInvoiceBuyerVatOptional": "Customer VAT number (optional)",
   "customerInvoiceCountryCode": "Country code (2 letters)",
   "customerInvoiceCreate": "Create invoice",
+  "customerInvoiceDesign": "Design invoice",
   "customerInvoiceCustomerArabic": "Customer name (Arabic)",
   "customerInvoiceDescriptionArabic": "Description (Arabic)",
   "customerInvoiceEditDraft": "Edit draft",
   "customerInvoiceExtraServices": "Extra services",
-  "customerInvoiceExtraServicesHint": "Invoice customer extras such as brackets, extra pipes, tape and labour. Select an existing job first; company installation payments are not included. Every PDF includes English and Arabic together.",
+  "customerInvoiceExtraServicesHint": "Invoice customer extras such as brackets, extra pipes, tape and labour. Enter customer details or optionally select an existing job to prefill and link it; company installation payments are not included. Every PDF includes English and Arabic together.",
   "customerInvoiceIban": "IBAN",
-  "customerInvoiceJobRequired": "Select an existing job with a customer before adding extra services.",
+  "customerInvoiceJobOptionalHint": "Enter customer details below, or select an existing job to prefill and link this invoice.",
   "customerInvoiceLabour": "Labour",
   "customerInvoiceSelectJob": "Select existing job / customer",
   "customerInvoiceTermsArabic": "Terms (Arabic)",
@@ -1023,5 +1027,112 @@
   "ingestTodayMode": "Today",
   "whatsNewHistory": "Release history",
   "whatsNewLoadFailed": "Couldn't open release notes. Try again from Settings.",
-  "importStagedMissingClientContact": "Client contact is missing"
+  "importStagedMissingClientContact": "Client contact is missing",
+  "customerInvoiceActions": "Invoice actions",
+  "customerInvoiceAmountReceived": "Total amount received to date",
+  "customerInvoiceBadDebt": "Write off as bad debt",
+  "customerInvoiceBadDebtAmount": "Written-off amount: {amount}",
+  "@customerInvoiceBadDebtAmount": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "customerInvoiceBadDebtDate": "Written off on {date}",
+  "@customerInvoiceBadDebtDate": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "customerInvoiceBadDebtReason": "Write-off reason",
+  "customerInvoiceBadDebtSaved": "Remaining balance written off.",
+  "customerInvoiceInvalidPaymentAmount": "Enter a valid amount. A partial payment must be greater than 0 and less than the invoice total.",
+  "customerInvoiceIssuerRequired": "Select the roster technician who requested this invoice.",
+  "customerInvoiceIssuerTechnician": "Technician requesting this invoice",
+  "customerInvoiceJobDate": "Job date: {date}",
+  "@customerInvoiceJobDate": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "customerInvoiceJobReference": "Job ref {reference}",
+  "@customerInvoiceJobReference": {
+    "placeholders": {
+      "reference": { "type": "String" }
+    }
+  },
+  "customerInvoiceJobSourceInvoice": "Source company invoice: {invoiceNumber}",
+  "@customerInvoiceJobSourceInvoice": {
+    "placeholders": {
+      "invoiceNumber": { "type": "String" }
+    }
+  },
+  "customerInvoiceJobTechnicians": "Assigned technicians: {names}",
+  "@customerInvoiceJobTechnicians": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "customerInvoiceMarkPaid": "Mark paid",
+  "customerInvoiceMarkUnpaid": "Mark unpaid",
+  "customerInvoicePaymentBadDebt": "Bad debt",
+  "customerInvoicePaymentNoHistory": "Changing payment status replaces the current total received. No payment history is stored, and invoice payments do not update Money.",
+  "customerInvoicePaymentPaid": "Paid",
+  "customerInvoicePaymentPartial": "Partially paid",
+  "customerInvoicePaymentState": "Payment status",
+  "customerInvoicePaymentUnpaid": "Unpaid",
+  "customerInvoicePaymentUpdated": "Invoice payment status updated.",
+  "customerInvoiceSetPartial": "Set partial payment",
+  "customerInvoiceUnlinkJob": "Remove job link",
+  "importColumnExamples": "Examples from rows",
+  "importColumnNoExamples": "No non-empty sample cells found in the preview rows.",
+  "importMappingContinue": "Preview rows",
+  "customerInvoiceBadDebtReasonRequired": "Enter a write-off reason.",
+  "customerInvoiceInvalidWriteOffAmount": "Enter an amount received of 0 or more and less than the invoice total.",
+  "customerInvoiceLinkJob": "Link or change linked job",
+  "importRowIssueFormulaReview": "Mapped value is a formula or spreadsheet error. Replace it with a reviewed fixed value before import.",
+  "importRowIssueRepeatedHeader": "This row repeats the detected column headers and is blocked from import.",
+  "importScanEmptySheets": "{count} empty worksheet(s) found; no records will be imported from them.",
+  "@importScanEmptySheets": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "importScanFormulaCells": "{count} formula/error cell(s) found in this worksheet. Mapped formula cells are blocked for review.",
+  "@importScanFormulaCells": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "importScanNoHeaderSheets": "{count} worksheet(s) with content have no detected header and are excluded from import. Review them in the source workbook.",
+  "@importScanNoHeaderSheets": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "importScanRepeatedHeaders": "{count} repeated header row(s) detected and blocked for review.",
+  "@importScanRepeatedHeaders": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "importScanVisibilityUnavailable": "This reader cannot identify hidden sheets, rows, or columns. Check the original workbook before importing.",
+  "importRowIssueUnmappedExtraValues": "This row has values outside the detected headers. Review its column alignment before import.",
+  "importScanEmptySheetNames": "Empty sheets: {names}",
+  "@importScanEmptySheetNames": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "importScanExtraValues": "{count} row(s) have values beyond the detected headers and are blocked for review.",
+  "@importScanExtraValues": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "importScanNoHeaderSheetNames": "Sheets needing header review: {names}",
+  "@importScanNoHeaderSheetNames": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  }
 }

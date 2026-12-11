@@ -257,6 +257,8 @@ const makeInvoice = () => ({
   customerVat: '300000000000003',
   customerPhone: '+966500000010',
   customerAddress: 'Riyadh',
+  issuerTechnicianId: 'tech-1',
+  issuerTechnicianName: 'Tech One',
   linkedJobId: 'job-1',
   linkedCompanyInvoiceNumber: '1001',
   referenceInvoiceId: '',
@@ -268,6 +270,9 @@ const makeInvoice = () => ({
   vatAmount: 45,
   total: 345,
   amountPaid: 0,
+  writtenOffAmount: 0,
+  writtenOffAt: null,
+  writeOffReason: '',
   paymentMethod: 'cash',
   language: 'ar',
   uuid: '11111111-1111-4111-8111-111111111111',
@@ -582,6 +587,12 @@ const specs = [
       ['number too long', (d) => ({ ...d, number: str(41) })],
       ['note too long', (d) => ({ ...d, note: str(2001) })],
       ['customerName too long', (d) => ({ ...d, customerName: str(201) })],
+      ['issuerTechnicianId wrong type', (d) => ({ ...d, issuerTechnicianId: 1 })],
+      ['issuerTechnicianName too long', (d) => ({ ...d, issuerTechnicianName: str(201) })],
+      ['writtenOffAmount negative', (d) => ({ ...d, writtenOffAmount: -1 })],
+      ['writtenOffAmount wrong type', (d) => ({ ...d, writtenOffAmount: '10' })],
+      ['writtenOffAt wrong type', (d) => ({ ...d, writtenOffAt: 'today' })],
+      ['writeOffReason too long', (d) => ({ ...d, writeOffReason: str(501) })],
       ['uuid too long', (d) => ({ ...d, uuid: str(65) })],
       ['qrBase64 too long', (d) => ({ ...d, qrBase64: str(2001) })],
       ['invoiceHash too long', (d) => ({ ...d, invoiceHash: str(89) })],
@@ -919,6 +930,13 @@ async function runInvoiceCases() {
   await seed(at(issuedId), makeIssued());
   const issued = () => own().doc(at(issuedId));
   await ok('invoices: issued -> amountPaid update', () => issued().update({ amountPaid: 345, updatedAt: T1 }));
+  await ok('invoices: issued -> bad-debt write-off fields update', () => issued().update({
+    amountPaid: 100,
+    writtenOffAmount: 245,
+    writtenOffAt: T1,
+    writeOffReason: 'Uncollectible balance',
+    updatedAt: T1,
+  }));
   await ok('invoices: issued -> zatcaStatus update', () => issued().update({ zatcaStatus: 'cleared', updatedAt: T1 }));
   await ok('invoices: issued -> note update', () => issued().update({ note: 'paid by transfer', updatedAt: T1 }));
   await ok('invoices: issued -> archive flags', () => issued().update({ isDeleted: true, deletedAt: T1, updatedAt: T1 }));
@@ -938,6 +956,8 @@ async function runInvoiceCases() {
     customerName: 'Someone else',
     customerVat: '300000000000004',
     customerAddress: 'Elsewhere',
+    issuerTechnicianId: 'tech-2',
+    issuerTechnicianName: 'Other Tech',
     lines: [{ ...makeLine(), unitPrice: 1 }],
     uuid: '22222222-2222-4222-8222-222222222222',
     icv: 2,

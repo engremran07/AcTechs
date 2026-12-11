@@ -7,13 +7,16 @@ abstract interface class SheetSource {
   List<String> get sheetNames;
 
   List<List<String>> rowsOf(String sheetName);
+
+  List<SourceCellPosition> formulaCellsOf(String sheetName);
 }
 
 /// A [SheetSource] backed by plain lists (CSV adapters and tests).
 class MemorySheetSource implements SheetSource {
-  const MemorySheetSource(this.sheets);
+  const MemorySheetSource(this.sheets, {this.formulaCells = const {}});
 
   final Map<String, List<List<String>>> sheets;
+  final Map<String, List<SourceCellPosition>> formulaCells;
 
   @override
   List<String> get sheetNames => sheets.keys.toList(growable: false);
@@ -21,6 +24,31 @@ class MemorySheetSource implements SheetSource {
   @override
   List<List<String>> rowsOf(String sheetName) =>
       sheets[sheetName] ?? const <List<String>>[];
+
+  @override
+  List<SourceCellPosition> formulaCellsOf(String sheetName) =>
+      formulaCells[sheetName] ?? const <SourceCellPosition>[];
+}
+
+/// Zero-based worksheet cell coordinate.
+class SourceCellPosition {
+  const SourceCellPosition({required this.rowIndex, required this.columnIndex});
+
+  final int rowIndex;
+  final int columnIndex;
+}
+
+/// Scanned workbook results, including sheets that cannot be mapped yet.
+class WorkbookScanResult {
+  const WorkbookScanResult({
+    required this.sheets,
+    required this.emptySheetNames,
+    required this.sheetsWithoutHeaders,
+  });
+
+  final List<ScannedSheet> sheets;
+  final List<String> emptySheetNames;
+  final List<String> sheetsWithoutHeaders;
 }
 
 const Map<String, String> _latinFolds = {
@@ -157,6 +185,9 @@ class ScannedSheet {
     required this.headers,
     required this.sampleRows,
     required this.totalRows,
+    this.formulaCells = const <SourceCellPosition>[],
+    this.repeatedHeaderRows = const <int>[],
+    this.rowsWithExtraValues = const <int>[],
     this.rows = const <List<String>>[],
   });
 
@@ -174,6 +205,15 @@ class ScannedSheet {
 
   /// Number of non-empty data rows below the header.
   final int totalRows;
+
+  /// Formula/error cells, by zero-based worksheet coordinates.
+  final List<SourceCellPosition> formulaCells;
+
+  /// 1-based data-row numbers that repeat the detected header.
+  final List<int> repeatedHeaderRows;
+
+  /// 1-based data-row numbers with non-empty values beyond detected headers.
+  final List<int> rowsWithExtraValues;
 
   /// Every raw row of the sheet (banner rows included).
   final List<List<String>> rows;
@@ -198,13 +238,31 @@ class HeaderScanner {
   static final RegExp _numericLike = RegExp(r'^[\d\s.,:/\-+%]+$');
 
   /// Every sheet that has a detectable header row, in workbook order.
-  List<ScannedSheet> scanAll(SheetSource source) {
+  List<ScannedSheet> scanAll(SheetSource source) => scanWorkbook(source).sheets;
+
+  /// Scans every worksheet and accounts for empty/unrecognized sheets.
+  WorkbookScanResult scanWorkbook(SheetSource source) {
     final sheets = <ScannedSheet>[];
+    final emptySheetNames = <String>[];
+    final sheetsWithoutHeaders = <String>[];
     for (final name in source.sheetNames) {
-      final sheet = scan(name, source.rowsOf(name));
-      if (sheet != null) sheets.add(sheet);
+      final rows = source.rowsOf(name);
+      if (rows.isEmpty || rows.every(_isBlankRow)) {
+        emptySheetNames.add(name);
+        continue;
+      }
+      final sheet = scan(name, rows, formulaCells: source.formulaCellsOf(name));
+      if (sheet == null) {
+        sheetsWithoutHeaders.add(name);
+      } else {
+        sheets.add(sheet);
+      }
     }
-    return sheets;
+    return WorkbookScanResult(
+      sheets: List.unmodifiable(sheets),
+      emptySheetNames: List.unmodifiable(emptySheetNames),
+      sheetsWithoutHeaders: List.unmodifiable(sheetsWithoutHeaders),
+    );
   }
 
   /// Scans [rows]; [headerRowIndex] (zero-based) overrides detection. Returns
@@ -213,6 +271,7 @@ class HeaderScanner {
     String sheetName,
     List<List<String>> rows, {
     int? headerRowIndex,
+    List<SourceCellPosition> formulaCells = const <SourceCellPosition>[],
   }) {
     final index = headerRowIndex != null
         ? (headerRowIndex >= 0 && headerRowIndex < rows.length
@@ -236,6 +295,17 @@ class HeaderScanner {
     if (width == 0) return null;
 
     final headers = _buildHeaders(rows[index], width);
+    final repeatedHeaderRows = <int>[
+      for (var i = index + 1; i < rows.length; i++)
+        if (_isRepeatedHeader(rows[index], rows[i])) i + 1,
+    ];
+    final rowsWithExtraValues = <int>[
+      for (var i = index + 1; i < rows.length; i++)
+        if (rows[i].asMap().entries.any(
+          (entry) => entry.key >= width && cleanCell(entry.value).isNotEmpty,
+        ))
+          i + 1,
+    ];
     final samples = nonEmpty
         .take(sampleCount)
         .map((r) => [for (var c = 0; c < width; c++) _cellAt(r, c)])
@@ -247,8 +317,26 @@ class HeaderScanner {
       headers: headers,
       sampleRows: samples,
       totalRows: nonEmpty.length,
+      formulaCells: List.unmodifiable(formulaCells),
+      repeatedHeaderRows: List.unmodifiable(repeatedHeaderRows),
+      rowsWithExtraValues: List.unmodifiable(rowsWithExtraValues),
       rows: rows,
     );
+  }
+
+  bool _isRepeatedHeader(List<String> header, List<String> candidate) {
+    var nonEmptyHeaders = 0;
+    for (var c = 0; c < header.length; c++) {
+      final expected = c < header.length ? cleanCell(header[c]) : '';
+      final actual = c < candidate.length ? cleanCell(candidate[c]) : '';
+      if (expected.isEmpty && actual.isEmpty) continue;
+      if (expected.isEmpty || actual.isEmpty) return false;
+      nonEmptyHeaders++;
+      if (normalizeHeaderText(expected) != normalizeHeaderText(actual)) {
+        return false;
+      }
+    }
+    return nonEmptyHeaders >= 3;
   }
 
   /// First row with at least three distinct text cells that is followed by a

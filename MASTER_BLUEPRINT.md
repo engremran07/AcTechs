@@ -3,12 +3,12 @@
 ## Snapshot
 
 - Project: AC Techs (solo model, decision [D-008](docs/governance/DECISION_REGISTER.md))
-- Date: 2026-12-10
-- Current app version: 3.0.7+2140 (unbuilt candidate)
-- Version status: The pre-commit hook advanced the source version after the
-  verified 2.11.6+2139 release. The 2.11.6 arm64 APK remains installed and
-  running on `R5GL22RGT9V`; no 3.0.7 APK has been built or installed. See
-  [session evidence](SESSION_LOG.md).
+- Date: 2026-12-11
+- Current app version: 3.0.8+4141 (installed on test device)
+- Version status: Updated in place from 3.0.7/versionCode 6140 to
+  3.0.8/versionCode 6141. The arm64 split APK signer matched the installed
+  package; Firestore rules were deployed before the build. No Hosting or Play
+  deployment was performed. Details are in [session evidence](SESSION_LOG.md).
 - Release surfaces: Android (signed AAB via Google Play, split-ABI APK for
   side-load) and Flutter web on Firebase Hosting
 - Backend: Firebase Auth, Cloud Firestore, Hosting, App Check (Spark plan; no
@@ -21,8 +21,9 @@
 Anyone registers with email and password and owns a **private account**. The
 owner ingests today's or historical installation/maintenance jobs through one
 manual/Excel entry, updates today's job statuses, browses filtered job history,
-issues bilingual customer extra-service invoices, and confirms company receipts
-before per-technician payouts ([D-009](docs/governance/DECISION_REGISTER.md)).
+creates bilingual customer invoices for manually entered customers or selected
+jobs, and confirms company receipts before per-technician payouts
+([D-009](docs/governance/DECISION_REGISTER.md)).
 There are no workspaces,
 roles, approvals, supervisors, or platform superadmin.
 
@@ -77,6 +78,10 @@ technician and state which mode they use.
 - Detail and edit routes use `context.push`; only tab changes and auth redirects
   use `context.go`. `ShellBackNavigationScope` keeps double-back exit on the
   shell root. The zoom drawer and the role shells are retired.
+- The side drawer labels the invoice-document area **Customer Invoices**.
+  Its existing invoice profile (seller/header, VAT/CR, address/contact,
+  footer/bank/terms, numbering and preview) is opened from Settings; the
+  separate `BrandingSection` remains report branding.
 - Auth routes: `/splash`, `/login`, `/register`, `/verify-email`,
   `/forgot-password`.
 

@@ -61,6 +61,8 @@ void main() {
     customerVat: customerVat,
     lines: lines,
     linkedJobId: linkedJobId,
+    issuerTechnicianId: 'tech-1',
+    issuerTechnicianName: 'Technician One',
   );
 
   Future<void> seedProfile({bool vatRegistered = true}) async {
@@ -354,6 +356,8 @@ void main() {
 
     test('recordPayment touches only payment fields', () async {
       final issued = await draftAndIssue(draft());
+      expect(issued.amountPaid, issued.total);
+      await repo.setPaymentAmount(issued.id, 0);
       final before = (await paths.invoices.doc(issued.id).get()).data()!;
       await repo.recordPayment(issued.id, 100, 'bank');
       final after = (await paths.invoices.doc(issued.id).get()).data()!;
@@ -379,6 +383,46 @@ void main() {
       );
     });
 
+    test(
+      'setPaymentAmount replaces state and clears a previous write-off',
+      () async {
+        final issued = await draftAndIssue(draft());
+        final partial = await repo.setPaymentAmount(issued.id, 100);
+        expect(partial.amountPaid, 100);
+        expect(partial.paymentState, InvoicePaymentState.partiallyPaid);
+        final unpaid = await repo.setPaymentAmount(issued.id, 0);
+        expect(unpaid.paymentState, InvoicePaymentState.unpaid);
+        final paid = await repo.setPaymentAmount(issued.id, issued.total);
+        expect(paid.paymentState, InvoicePaymentState.paid);
+        expect(paid.isPaid, isTrue);
+      },
+    );
+
+    test(
+      'bad-debt write-off records actual receipt and leaves legal total',
+      () async {
+        final issued = await draftAndIssue(draft());
+        final writtenOff = await repo.writeOffBadDebt(
+          issued.id,
+          amountPaid: 100,
+          reason: 'Customer balance is uncollectible',
+          now: when,
+        );
+        expect(writtenOff.total, issued.total);
+        expect(writtenOff.amountPaid, 100);
+        expect(writtenOff.writtenOffAmount, 130);
+        expect(writtenOff.writtenOffAt, when);
+        expect(writtenOff.writeOffReason, 'Customer balance is uncollectible');
+        expect(writtenOff.balanceDue, 130);
+        expect(writtenOff.receivableBalanceDue, 0);
+        expect(writtenOff.paymentState, InvoicePaymentState.badDebt);
+        await expectLater(
+          repo.recordPayment(issued.id, 1, 'cash'),
+          throwsA(isA<InvoiceException>()),
+        );
+      },
+    );
+
     test('recordPayment rejects drafts', () async {
       final saved = await repo.saveDraft(draft());
       await expectLater(
@@ -398,6 +442,7 @@ void main() {
         'deletedAt',
       };
       final issued = await draftAndIssue(draft());
+      await repo.setPaymentAmount(issued.id, 0);
       final before = (await paths.invoices.doc(issued.id).get()).data()!;
       await repo.recordPayment(issued.id, 50, 'card');
       await repo.cancelIssued(issued.id);

@@ -9,10 +9,16 @@ import 'package:ac_techs/l10n/l10n.dart';
 
 /// One sales document row on the billing list.
 class DocListTile extends StatelessWidget {
-  const DocListTile({super.key, required this.invoice, this.onTap});
+  const DocListTile({
+    super.key,
+    required this.invoice,
+    this.onTap,
+    this.onActions,
+  });
 
   final InvoiceModel invoice;
   final VoidCallback? onTap;
+  final VoidCallback? onActions;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +37,7 @@ class DocListTile extends StatelessWidget {
     );
     return ArcticCard(
       onTap: onTap,
+      onLongPress: onActions,
       child: Row(
         children: [
           Container(
@@ -82,6 +89,12 @@ class DocListTile extends StatelessWidget {
               DocStatusPill(status: invoice.status),
             ],
           ),
+          if (onActions != null)
+            IconButton(
+              tooltip: l10n.customerInvoiceActions,
+              onPressed: onActions,
+              icon: const Icon(Icons.more_vert_rounded),
+            ),
         ],
       ),
     );

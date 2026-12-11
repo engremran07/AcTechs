@@ -199,15 +199,30 @@ class XlsxReader {
     excel_pkg.Sheet sheet, {
     int maxRows = XlsxReader.maxRows,
     int maxColumns = XlsxReader.maxColumns,
+  }) => readGrid(sheet, maxRows: maxRows, maxColumns: maxColumns).rows;
+
+  /// Converts [sheet] to normalized rows and records formula-derived cells.
+  ///
+  /// Formula values are not calculated by this reader. Callers must not treat
+  /// them as verified source values.
+  static XlsxGrid readGrid(
+    excel_pkg.Sheet sheet, {
+    int maxRows = XlsxReader.maxRows,
+    int maxColumns = XlsxReader.maxColumns,
   }) {
     final resolved = resolvedRows(sheet);
     final grid = <List<String>>[];
+    final formulaCells = <XlsxCellPosition>[];
     for (var r = 0; r < resolved.length; r++) {
       final row = resolved[r];
       final cells = <String>[];
       for (var c = 0; c < row.length; c++) {
+        final value = row[c]?.value;
+        if (value is excel_pkg.FormulaCellValue) {
+          formulaCells.add(XlsxCellPosition(rowIndex: r, columnIndex: c));
+        }
         final text = NumeralNormalizer.normalizeForDisplay(
-          row[c]?.value?.toString().trim() ?? '',
+          value?.toString().trim() ?? '',
         );
         if (text.isNotEmpty) {
           if (r >= maxRows) {
@@ -228,7 +243,7 @@ class XlsxReader {
       if (r < maxRows) grid.add(cells);
     }
     _trimTrailingEmpty(grid);
-    return grid;
+    return XlsxGrid(rows: grid, formulaCells: formulaCells);
   }
 
   static void _trimTrailingEmpty(List<List<String>> grid) {
@@ -250,6 +265,23 @@ class XlsxReader {
       }
     }
   }
+}
+
+/// Zero-based source position of a formula-derived cell.
+class XlsxCellPosition {
+  const XlsxCellPosition({required this.rowIndex, required this.columnIndex});
+
+  final int rowIndex;
+  final int columnIndex;
+}
+
+/// Normalized workbook rows plus cells whose values are not calculated.
+class XlsxGrid {
+  XlsxGrid({required this.rows, required List<XlsxCellPosition> formulaCells})
+    : formulaCells = List.unmodifiable(formulaCells);
+
+  final List<List<String>> rows;
+  final List<XlsxCellPosition> formulaCells;
 }
 
 /// Why an [XlsxReader] call failed.

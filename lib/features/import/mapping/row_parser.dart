@@ -15,6 +15,9 @@ enum RowIssueType {
   missingInvoice(RowIssueSeverity.error),
   missingDate(RowIssueSeverity.error),
   invalidDate(RowIssueSeverity.error),
+  formulaRequiresReview(RowIssueSeverity.error),
+  repeatedHeader(RowIssueSeverity.error),
+  unmappedExtraValues(RowIssueSeverity.error),
   hijriDate(RowIssueSeverity.error),
   missingUnits(RowIssueSeverity.error),
   invalidNumber(RowIssueSeverity.warning),
@@ -572,8 +575,13 @@ class RowParser {
   }
 
   /// Parses every non-blank data row of [sheet]; row numbers are the sheet's.
-  List<ParsedImportRow> parseSheet(ScannedSheet sheet) =>
-      parseAll(sheet.dataRows, firstRowNumber: sheet.firstDataRowNumber);
+  List<ParsedImportRow> parseSheet(ScannedSheet sheet) => parseAll(
+    sheet.dataRows,
+    firstRowNumber: sheet.firstDataRowNumber,
+    formulaCells: sheet.formulaCells,
+    repeatedHeaderRows: sheet.repeatedHeaderRows,
+    rowsWithExtraValues: sheet.rowsWithExtraValues,
+  );
 
   /// Parses [dataRows]; blank rows (and totals rows when the preset says the
   /// sheet has one) are skipped. Without a fixed date format the day/month
@@ -581,16 +589,28 @@ class RowParser {
   List<ParsedImportRow> parseAll(
     List<List<String>> dataRows, {
     int firstRowNumber = 1,
+    List<SourceCellPosition> formulaCells = const <SourceCellPosition>[],
+    List<int> repeatedHeaderRows = const <int>[],
+    List<int> rowsWithExtraValues = const <int>[],
   }) {
+    final formulaColumnsByRow = <int, Set<int>>{};
+    for (final cell in formulaCells) {
+      formulaColumnsByRow
+          .putIfAbsent(cell.rowIndex, () => <int>{})
+          .add(cell.columnIndex);
+    }
     if (!_orderFixed) {
       final dateColumns = [
         ImportField.date,
         ImportField.paidAt,
       ].map((f) => _columns[f]).whereType<int>();
       _order = ImportValueParsers.detectDateOrder([
-        for (final row in dataRows)
+        for (var i = 0; i < dataRows.length; i++)
           for (final c in dateColumns)
-            if (c < row.length) row[c],
+            if (c < dataRows[i].length &&
+                !(formulaColumnsByRow[firstRowNumber - 1 + i]?.contains(c) ??
+                    false))
+              dataRows[i][c],
       ]);
     }
     final rows = <ParsedImportRow>[];
@@ -598,7 +618,43 @@ class RowParser {
       final cells = dataRows[i];
       if (cells.every((c) => cleanCell(c).isEmpty)) continue;
       if ((preset?.hasTotalsRow ?? false) && _isTotalsRow(cells)) continue;
-      rows.add(parseRow(cells, firstRowNumber + i));
+      final rowNumber = firstRowNumber + i;
+      final formulaColumns =
+          formulaColumnsByRow[rowNumber - 1] ?? const <int>{};
+      final valuesToParse = List<String>.of(cells);
+      for (final column in formulaColumns) {
+        if (column < valuesToParse.length) valuesToParse[column] = '';
+      }
+      final parsed = parseRow(valuesToParse, rowNumber);
+      final issues = List<RowIssue>.of(parsed.issues);
+      for (final entry in _columns.entries) {
+        if (formulaColumns.contains(entry.value)) {
+          final raw = entry.value < cells.length ? cells[entry.value] : '';
+          issues.add(
+            RowIssue(
+              RowIssueType.formulaRequiresReview,
+              field: entry.key,
+              raw: raw,
+            ),
+          );
+        }
+      }
+      if (repeatedHeaderRows.contains(rowNumber)) {
+        issues.add(const RowIssue(RowIssueType.repeatedHeader));
+      }
+      if (rowsWithExtraValues.contains(rowNumber)) {
+        issues.add(const RowIssue(RowIssueType.unmappedExtraValues));
+      }
+      rows.add(
+        issues.length == parsed.issues.length
+            ? parsed
+            : ParsedImportRow(
+                rowNumber: parsed.rowNumber,
+                values: parsed.values,
+                issues: issues,
+                units: parsed.units,
+              ),
+      );
     }
     return rows;
   }

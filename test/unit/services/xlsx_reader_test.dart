@@ -56,5 +56,24 @@ void main() {
       expect(grid.isNotEmpty, isTrue);
       expect(grid.first.first, '123');
     });
+
+    test(
+      'reports formula cell coordinates without treating them as values',
+      () {
+        final excel = Excel.createExcel();
+        final sheet = excel['Sheet1'];
+        sheet.updateCell(
+          CellIndex.indexByString('B3'),
+          const FormulaCellValue('=1+2'),
+        );
+
+        final grid = XlsxReader.readGrid(sheet);
+
+        expect(grid.rows[2][1], '=1+2');
+        expect(grid.formulaCells, hasLength(1));
+        expect(grid.formulaCells.single.rowIndex, 2);
+        expect(grid.formulaCells.single.columnIndex, 1);
+      },
+    );
   });
 }

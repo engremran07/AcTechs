@@ -37,9 +37,16 @@ class InvoiceRules {
 
   static const InvoiceException jobRequired = InvoiceException(
     'invoice_job_required',
-    'Select an existing job with a customer before creating an invoice.',
-    'انوائس بنانے سے پہلے گاہک کے ساتھ موجود کام منتخب کریں۔',
-    'اختر عملاً موجوداً له عميل قبل إنشاء الفاتورة.',
+    'The selected job could not be found. Select another job or enter customer details manually.',
+    'منتخب کردہ کام نہیں ملا۔ دوسرا کام منتخب کریں یا کسٹمر کی تفصیلات دستی طور پر درج کریں۔',
+    'تعذر العثور على العمل المحدد. اختر عملاً آخر أو أدخل بيانات العميل يدوياً.',
+  );
+
+  static const InvoiceException customerNameRequired = InvoiceException(
+    'invoice_customer_name_required',
+    'Enter a customer name.',
+    'کسٹمر کا نام درج کریں۔',
+    'أدخل اسم العميل.',
   );
 
   static const InvoiceException customerRequired = InvoiceException(
@@ -61,6 +68,20 @@ class InvoiceRules {
     'This action is not available for the invoice in its current state.',
     'انوائس کی موجودہ حالت میں یہ عمل دستیاب نہیں۔',
     'هذا الإجراء غير متاح للفاتورة في حالتها الحالية.',
+  );
+
+  static const InvoiceException issuerRequired = InvoiceException(
+    'invoice_issuer_required',
+    'Select the roster technician who requested this invoice.',
+    'اس انوائس کے لیے درخواست کرنے والے ٹیکنیشن کو منتخب کریں۔',
+    'اختر الفني من القائمة الذي طلب هذه الفاتورة.',
+  );
+
+  static const InvoiceException invalidWriteOff = InvoiceException(
+    'invoice_invalid_write_off',
+    'Enter a valid amount received and a reason before writing off the balance.',
+    'بقایا رقم معاف کرنے سے پہلے موصولہ درست رقم اور وجہ درج کریں۔',
+    'أدخل مبلغاً صحيحاً مستلماً وسبباً قبل شطب الرصيد.',
   );
 
   static const InvoiceException referenceRequired = InvoiceException(
@@ -95,25 +116,37 @@ class InvoiceRepository {
   /// New customer billing entry point. Generic saveDraft remains available for
   /// historical documents and legal adjustments; do not migrate issued data.
   Future<InvoiceModel> saveCustomerDraft(InvoiceModel draft) async {
-    if (draft.linkedJobId.trim().isEmpty ||
-        draft.customerName.trim().isEmpty ||
-        !const {
-          InvoiceKind.taxInvoice,
-          InvoiceKind.simplifiedInvoice,
-          InvoiceKind.nonVatInvoice,
-        }.contains(draft.kind)) {
-      throw InvoiceRules.jobRequired;
+    if (draft.customerName.trim().isEmpty) {
+      throw InvoiceRules.customerNameRequired;
     }
+    if (!const {
+      InvoiceKind.taxInvoice,
+      InvoiceKind.simplifiedInvoice,
+      InvoiceKind.nonVatInvoice,
+    }.contains(draft.kind)) {
+      throw InvoiceRules.invalidState;
+    }
+    final jobId = draft.linkedJobId.trim();
     try {
-      final job = await paths.jobs.doc(draft.linkedJobId).get();
-      final name = job.data()?['clientName'];
-      if (!job.exists ||
-          job.data()?['isDeleted'] == true ||
-          name is! String ||
-          name.trim().isEmpty) {
-        throw InvoiceRules.jobRequired;
+      if (jobId.isNotEmpty) {
+        final job = await paths.jobs.doc(jobId).get();
+        final name = job.data()?['clientName'];
+        if (!job.exists ||
+            job.data()?['isDeleted'] == true ||
+            name is! String ||
+            name.trim().isEmpty) {
+          throw InvoiceRules.jobRequired;
+        }
       }
-      return await saveDraft(draft.copyWith(language: 'ar'));
+      return await saveDraft(
+        draft.copyWith(
+          linkedJobId: jobId,
+          linkedCompanyInvoiceNumber: jobId.isEmpty
+              ? ''
+              : draft.linkedCompanyInvoiceNumber,
+          language: 'ar',
+        ),
+      );
     } on FirebaseException {
       throw InvoiceException.saveFailed();
     }
@@ -143,6 +176,9 @@ class InvoiceRepository {
       customerName: draft.customerName.trim(),
       customerNameAr: draft.customerNameAr.trim(),
       amountPaid: 0,
+      writtenOffAmount: 0,
+      writtenOffAt: null,
+      writeOffReason: '',
       uuid: '',
       icv: 0,
       previousHash: '',
@@ -246,6 +282,9 @@ class InvoiceRepository {
           taxableAmount: totals.taxableAmount,
           vatAmount: totals.vatAmount,
           total: totals.total,
+          amountPaid: _isCustomerInvoiceKind(draft.kind)
+              ? totals.total
+              : draft.amountPaid,
           updatedAt: stamp,
         );
         var updatedSequence = allocation.updatedSequence;
@@ -296,6 +335,7 @@ class InvoiceRepository {
           'taxableAmount': issued.taxableAmount,
           'vatAmount': issued.vatAmount,
           'total': issued.total,
+          'amountPaid': issued.amountPaid,
           'uuid': issued.uuid,
           'icv': issued.icv,
           'previousHash': issued.previousHash,
@@ -375,7 +415,9 @@ class InvoiceRepository {
         final snap = await tx.get(ref);
         if (!snap.exists) throw InvoiceException.notFound();
         final invoice = InvoiceModel.fromFirestore(snap);
-        if (!invoice.isIssued) throw InvoiceRules.invalidState;
+        if (!invoice.isIssued || invoice.isBadDebt) {
+          throw InvoiceRules.invalidState;
+        }
         final paid = InvoiceMath.round2(invoice.amountPaid + amount);
         if (paid - invoice.total > 0.005) throw InvoiceRules.invalidPayment;
         tx.update(ref, {
@@ -383,6 +425,94 @@ class InvoiceRepository {
           'updatedAt': FieldValue.serverTimestamp(),
         });
         return invoice.copyWith(amountPaid: paid, updatedAt: DateTime.now());
+      });
+    } on FirebaseException {
+      throw InvoiceException.saveFailed();
+    }
+  }
+
+  /// Replaces the current cumulative paid amount. No payment-event history is
+  /// kept; choosing another state also clears a previous bad-debt write-off.
+  Future<InvoiceModel> setPaymentAmount(String id, double amountPaid) async {
+    if (!amountPaid.isFinite || amountPaid < 0) {
+      throw InvoiceRules.invalidPayment;
+    }
+    final ref = _col.doc(id);
+    try {
+      return await paths.firestore.runTransaction((tx) async {
+        final snap = await tx.get(ref);
+        if (!snap.exists) throw InvoiceException.notFound();
+        final invoice = InvoiceModel.fromFirestore(snap);
+        if (!invoice.isIssued || !_isCustomerInvoiceKind(invoice.kind)) {
+          throw InvoiceRules.invalidState;
+        }
+        final paid = InvoiceMath.round2(amountPaid);
+        if (paid - invoice.total > 0.005) {
+          throw InvoiceRules.invalidPayment;
+        }
+        tx.update(ref, {
+          'amountPaid': paid,
+          'writtenOffAmount': 0,
+          'writtenOffAt': null,
+          'writeOffReason': '',
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        return invoice.copyWith(
+          amountPaid: paid,
+          writtenOffAmount: 0,
+          writtenOffAt: null,
+          writeOffReason: '',
+          updatedAt: DateTime.now(),
+        );
+      });
+    } on FirebaseException {
+      throw InvoiceException.saveFailed();
+    }
+  }
+
+  /// Writes off the unpaid remainder without changing invoice totals. The
+  /// owner supplies the actual amount received because new invoices default
+  /// to Paid and payment events are not stored.
+  Future<InvoiceModel> writeOffBadDebt(
+    String id, {
+    required double amountPaid,
+    required String reason,
+    DateTime? now,
+  }) async {
+    final cleanedReason = reason.trim();
+    if (!amountPaid.isFinite ||
+        amountPaid < 0 ||
+        cleanedReason.isEmpty ||
+        cleanedReason.length > 500) {
+      throw InvoiceRules.invalidWriteOff;
+    }
+    final ref = _col.doc(id);
+    final writtenOffAt = _wholeSeconds(now ?? DateTime.now());
+    try {
+      return await paths.firestore.runTransaction((tx) async {
+        final snap = await tx.get(ref);
+        if (!snap.exists) throw InvoiceException.notFound();
+        final invoice = InvoiceModel.fromFirestore(snap);
+        if (!invoice.isIssued || !_isCustomerInvoiceKind(invoice.kind)) {
+          throw InvoiceRules.invalidState;
+        }
+        final paid = InvoiceMath.round2(amountPaid);
+        final remaining = InvoiceMath.round2(invoice.total - paid);
+        if (remaining < 0.005) throw InvoiceRules.invalidWriteOff;
+        tx.update(ref, {
+          'amountPaid': paid,
+          'writtenOffAmount': remaining,
+          'writtenOffAt': Timestamp.fromDate(writtenOffAt),
+          'writeOffReason': cleanedReason,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        return invoice.copyWith(
+          amountPaid: paid,
+          writtenOffAmount: remaining,
+          writtenOffAt: writtenOffAt,
+          writeOffReason: cleanedReason,
+          updatedAt: DateTime.now(),
+        );
       });
     } on FirebaseException {
       throw InvoiceException.saveFailed();
@@ -544,9 +674,15 @@ class InvoiceRepository {
 
   void _validateForIssue(InvoiceModel invoice, InvoiceProfile profile) {
     if (invoice.lines.isEmpty) throw InvoiceException.emptyLines();
+    if (_isCustomerInvoiceKind(invoice.kind) &&
+        (invoice.issuerTechnicianId.trim().isEmpty ||
+            invoice.issuerTechnicianName.trim().isEmpty)) {
+      throw InvoiceRules.issuerRequired;
+    }
     if (invoice.isCreditOrDebitNote && invoice.referenceInvoiceId.isEmpty) {
       throw InvoiceRules.referenceRequired;
     }
+
     if (!invoice.isVat) return;
     if (!profile.vatRegistered || !profile.hasValidVatNumber) {
       throw InvoiceException.invalidVatNumber();
@@ -561,6 +697,15 @@ class InvoiceRepository {
       }
     }
   }
+
+  bool _isCustomerInvoiceKind(InvoiceKind kind) => switch (kind) {
+    InvoiceKind.taxInvoice ||
+    InvoiceKind.simplifiedInvoice ||
+    InvoiceKind.nonVatInvoice => true,
+    InvoiceKind.creditNote ||
+    InvoiceKind.debitNote ||
+    InvoiceKind.cashReceipt => false,
+  };
 
   InvoiceModel _withTotals(InvoiceModel invoice) {
     if (invoice.lines.isEmpty) {

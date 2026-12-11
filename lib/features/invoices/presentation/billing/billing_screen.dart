@@ -11,13 +11,13 @@ import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
 import 'package:ac_techs/core/widgets/shell_insets.dart';
 import 'package:ac_techs/core/widgets/shell_menu_button.dart';
+import 'package:ac_techs/features/invoices/presentation/billing/customer_invoice_actions.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/doc_kind.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/doc_list_tile.dart';
 import 'package:ac_techs/features/invoices/providers/invoice_providers.dart';
 import 'package:ac_techs/l10n/l10n.dart';
 
-/// Customer invoices and their historical documents. Setup is owned by this
-/// domain; legal legacy kinds are filters, never creation choices.
+/// Customer invoices and historical documents; configuration lives in Settings.
 class BillingScreen extends ConsumerStatefulWidget {
   const BillingScreen({super.key});
 
@@ -46,13 +46,6 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
       appBar: AppBar(
         leading: const ShellMenuButton(),
         title: Text(l10n.customerInvoicesTitle),
-        actions: [
-          IconButton(
-            tooltip: l10n.billingSetupProfileTitle,
-            onPressed: () => context.push('/billing/setup'),
-            icon: const Icon(Icons.tune_rounded),
-          ),
-        ],
       ),
       bottomNavigationBar: Padding(
         padding: EdgeInsetsDirectional.fromSTEB(
@@ -192,10 +185,14 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
       itemCount: filtered.length,
       itemBuilder: (context, index) {
         final invoice = filtered[index];
+        final hasActions = hasCustomerInvoiceActions(invoice);
         final tile = DocListTile(
           key: ValueKey(invoice.id),
           invoice: invoice,
           onTap: () => context.push('/billing/${invoice.id}'),
+          onActions: hasActions
+              ? () => showCustomerInvoiceActions(context, ref, invoice)
+              : null,
         );
         if (!animate) return tile;
         return tile.animate().fadeIn(duration: 200.ms);

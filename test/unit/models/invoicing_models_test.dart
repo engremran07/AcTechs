@@ -127,12 +127,14 @@ void main() {
       String vatMode = 'vat',
       double total = 115,
       double amountPaid = 0,
+      double writtenOffAmount = 0,
     }) => InvoiceModel(
       kind: kind,
       status: status,
       vatMode: vatMode,
       total: total,
       amountPaid: amountPaid,
+      writtenOffAmount: writtenOffAmount,
     );
 
     test('round-trips with lines and timestamps', () async {
@@ -144,6 +146,11 @@ void main() {
         issueDate: DateTime(2026, 4, 5),
         dueDate: DateTime(2026, 5, 5),
         customerName: 'Ali',
+        issuerTechnicianId: 'tech-1',
+        issuerTechnicianName: 'Tech One',
+        writtenOffAmount: 10,
+        writtenOffAt: DateTime(2026, 4, 6, 9),
+        writeOffReason: 'Uncollectible balance',
         lines: const [
           InvoiceLine(description: 'Install', unitPrice: 100, quantity: 2),
           InvoiceLine(
@@ -168,6 +175,11 @@ void main() {
       expect(loaded, invoice.copyWith(id: 'i1'));
       expect(loaded.lines, hasLength(2));
       expect(loaded.dueDate, DateTime(2026, 5, 5));
+      expect(loaded.issuerTechnicianId, 'tech-1');
+      expect(loaded.issuerTechnicianName, 'Tech One');
+      expect(loaded.writtenOffAmount, 10);
+      expect(loaded.writtenOffAt, DateTime(2026, 4, 6, 9));
+      expect(loaded.writeOffReason, 'Uncollectible balance');
     });
 
     test('empty legacy document loads as an empty draft tax invoice', () {
@@ -181,6 +193,11 @@ void main() {
       expect(invoice.lines, isEmpty);
       expect(invoice.isDeleted, isFalse);
       expect(invoice.isDraft, isTrue);
+      expect(invoice.issuerTechnicianId, isEmpty);
+      expect(invoice.issuerTechnicianName, isEmpty);
+      expect(invoice.writtenOffAmount, 0);
+      expect(invoice.writtenOffAt, isNull);
+      expect(invoice.writeOffReason, isEmpty);
     });
 
     test('unknown enum values decode to safe defaults', () {
@@ -225,6 +242,23 @@ void main() {
       expect(sample(amountPaid: 114.999).isPaid, isTrue);
       expect(sample(amountPaid: 114).isPaid, isFalse);
     });
+
+    test(
+      'payment state keeps bad debt separate from payment and lifecycle',
+      () {
+        expect(sample().paymentState, InvoicePaymentState.unpaid);
+        expect(
+          sample(amountPaid: 15).paymentState,
+          InvoicePaymentState.partiallyPaid,
+        );
+        expect(sample(amountPaid: 115).paymentState, InvoicePaymentState.paid);
+        final writtenOff = sample(amountPaid: 15, writtenOffAmount: 100);
+        expect(writtenOff.paymentState, InvoicePaymentState.badDebt);
+        expect(writtenOff.isPaid, isFalse);
+        expect(writtenOff.balanceDue, 100);
+        expect(writtenOff.receivableBalanceDue, 0);
+      },
+    );
   });
 
   group('ImportField', () {

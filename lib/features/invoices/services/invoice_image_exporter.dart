@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 
+import 'package:image/image.dart' as img;
 import 'package:printing/printing.dart';
+
 import 'package:ac_techs/core/models/app_exception.dart';
 
 /// One rasterized PDF page.
@@ -78,7 +80,7 @@ class InvoiceImageExporter {
     try {
       final pages = <Uint8List>[];
       await for (final page in raster(pdfBytes, dpi: effective)) {
-        pages.add(await page.toPng());
+        pages.add(_withWhitePaper(await page.toPng()));
         if (firstOnly) break;
       }
       if (pages.isEmpty) throw InvoiceException.exportFailed();
@@ -88,5 +90,20 @@ class InvoiceImageExporter {
     } on Object {
       throw InvoiceException.exportFailed();
     }
+  }
+
+  static Uint8List _withWhitePaper(Uint8List pngBytes) {
+    final page = img.decodePng(pngBytes);
+    if (page == null) throw InvoiceException.exportFailed();
+    if (!page.hasAlpha) return pngBytes;
+
+    final paper = img.Image(
+      width: page.width,
+      height: page.height,
+      numChannels: 3,
+    );
+    img.fill(paper, color: img.ColorRgb8(255, 255, 255));
+    img.compositeImage(paper, page, blend: img.BlendMode.alpha);
+    return Uint8List.fromList(img.encodePng(paper));
   }
 }

@@ -216,6 +216,50 @@ void main() {
       );
     });
 
+    testWidgets(
+      'centres each icon and label within its destination in LTR and RTL',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+
+        for (final direction in [TextDirection.ltr, TextDirection.rtl]) {
+          await tester.pumpWidget(
+            _host(visible: true, textDirection: direction),
+          );
+          final destinations = tester
+              .widgetList<NavigationDestination>(
+                find.byType(NavigationDestination),
+              )
+              .toList();
+          final bar = tester.getRect(find.byType(NavigationBar));
+          expect(bar.center.dx, closeTo(195, 0.5));
+
+          for (var index = 0; index < destinations.length; index++) {
+            final destination = find.byWidget(destinations[index]);
+            final bounds = tester.getRect(destination);
+            final icon = find
+                .descendant(of: destination, matching: find.byType(Icon))
+                .first;
+            final label = find.descendant(
+              of: destination,
+              matching: find.text(_labels[index]),
+            );
+            expect(
+              tester.getCenter(icon).dx,
+              closeTo(bounds.center.dx, 1),
+              reason: '${_labels[index]} icon in $direction',
+            );
+            expect(
+              tester.getCenter(label).dx,
+              closeTo(bounds.center.dx, 1),
+              reason: '${_labels[index]} label in $direction',
+            );
+          }
+        }
+      },
+    );
+
     testWidgets('keeps phone bar compact and targets at least 48dp', (
       tester,
     ) async {

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
+import 'package:ac_techs/core/utils/numeral_normalizer.dart';
 import 'package:ac_techs/core/widgets/arctic_card.dart';
 import 'package:ac_techs/core/widgets/company_selector_field.dart';
 import 'package:ac_techs/features/import/mapping/header_scanner.dart';
@@ -18,6 +19,7 @@ class ImportSourceStep extends StatelessWidget {
     required this.onCompanyChanged,
     required this.fileName,
     required this.sheets,
+    required this.scanResult,
     required this.sheet,
     required this.loadingFile,
     required this.onPickFile,
@@ -31,6 +33,7 @@ class ImportSourceStep extends StatelessWidget {
   final ValueChanged<CompanyModel?> onCompanyChanged;
   final String? fileName;
   final List<ScannedSheet> sheets;
+  final WorkbookScanResult? scanResult;
   final ScannedSheet? sheet;
   final bool loadingFile;
   final VoidCallback onPickFile;
@@ -152,6 +155,78 @@ class ImportSourceStep extends StatelessWidget {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
+          if (selected.formulaCells.isNotEmpty) ...[
+            const SizedBox(height: ArcticSpacing.sm),
+            Text(
+              l.importScanFormulaCells(selected.formulaCells.length),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+          ],
+          if (selected.repeatedHeaderRows.isNotEmpty) ...[
+            const SizedBox(height: ArcticSpacing.sm),
+            Text(
+              l.importScanRepeatedHeaders(selected.repeatedHeaderRows.length),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+          ],
+          if (selected.rowsWithExtraValues.isNotEmpty) ...[
+            const SizedBox(height: ArcticSpacing.sm),
+            Text(
+              l.importScanExtraValues(selected.rowsWithExtraValues.length),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+          ],
+        ],
+        if (scanResult != null) ...[
+          const SizedBox(height: ArcticSpacing.md),
+          Text(
+            l.importScanVisibilityUnavailable,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.tertiary,
+            ),
+          ),
+          if (scanResult!.emptySheetNames.isNotEmpty) ...[
+            const SizedBox(height: ArcticSpacing.sm),
+            Text(
+              l.importScanEmptySheets(scanResult!.emptySheetNames.length),
+              style: theme.textTheme.bodySmall,
+            ),
+            Text(
+              l.importScanEmptySheetNames(
+                scanResult!.emptySheetNames
+                    .map(NumeralNormalizer.normalizeForDisplay)
+                    .join(', '),
+              ),
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+          if (scanResult!.sheetsWithoutHeaders.isNotEmpty) ...[
+            const SizedBox(height: ArcticSpacing.sm),
+            Text(
+              l.importScanNoHeaderSheets(
+                scanResult!.sheetsWithoutHeaders.length,
+              ),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+            Text(
+              l.importScanNoHeaderSheetNames(
+                scanResult!.sheetsWithoutHeaders
+                    .map(NumeralNormalizer.normalizeForDisplay)
+                    .join(', '),
+              ),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+          ],
         ],
         const SizedBox(height: ArcticSpacing.md),
         Align(

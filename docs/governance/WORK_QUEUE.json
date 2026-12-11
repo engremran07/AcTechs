@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updatedAt": "2026-12-10",
+ "updatedAt": "2026-12-11",
  "source": "Current prompts plus unresolved items from prior session history and active session todos. The current AC Techs UX catalogue attachment was read at 888 lines and the unified reporting attachment at 973 lines. The 2026-12-09 owner request adds a full screen audit, floating-bar overlap/width fixes, robust multi-sheet daily/historical Excel ingestion, safe deterministic cleanup with ambiguous rows flagged for review, and a Settings-controlled default phone country. The 2026-12-10 request moves language and appearance controls to Profile, requires confirmation for fuzzy technician identity, and asks to validate the supplied historical-workbook report against available files and the current app database.",
  "deliveryWaves": [
   {
@@ -88,7 +88,7 @@
    "title": "Auditing all application screens",
    "priority": "P1",
    "status": "in_progress",
-   "progress": "Source audit of 18 route destinations identified three reproducible defects: the floating bar stayed hidden after pushed-route return, was nearly full-width on phones, and /statement silently guessed a month without required arguments. Regression fixes and the expanded 3-viewport × 3-locale destination matrix pass; all 344 widget tests pass. The current request also moved language and appearance controls to Profile and removed their redundant Settings sections; focused Profile/Settings tests pass. No bottom-content overlap was reproduced. Actual device/browser behavior and populated/keyboard-state geometry remain open.",
+   "progress": "Source audit of 18 route destinations identified three reproducible defects: the floating bar stayed hidden after pushed-route return, was nearly full-width on phones, and /statement silently guessed a month without required arguments. Regression fixes and the expanded 3-viewport × 3-locale destination matrix pass; the full Flutter suite passed 1,194 tests with 86.03% coverage. Language and appearance controls moved to Profile; the reported Ingest Save/floating-bar overlap was fixed by anchoring Save in Scaffold.bottomNavigationBar with ShellInsets clearance and independent form scrolling. A targeted 369x800 logical phone test with 24dp safe area at 3x pixel ratio verifies Save remains hit-testable above the bar; keyboard and job-form tests pass. A new LTR/RTL geometry test confirms each nav icon and label center aligns with its destination center within 1dp at 390x844. The SM A576B reconnected, received 3.0.7/versionCode 6140 in place, and MainActivity resumed. No post-install screenshot was captured. Broader route audit and populated tablet/web checks remain open.",
    "source": "2026-12-09 owner requests a full audit of all screens and prioritized, evidence-based quality-of-life improvements before broad implementation.",
    "relatedDecisions": ["D-008", "D-009"],
    "dependsOn": [],
@@ -104,7 +104,8 @@
    "id": "map-import-feature-catalogue",
    "title": "Mapping the workbook feature catalogue",
    "priority": "P1",
-   "status": "pending",
+   "status": "in_progress",
+   "progress": "2026-12-11: Added docs/governance/HISTORICAL_IMPORT_FEATURE_CATALOGUE.md mapping the source's A-I feature groups to current implementation, queued gaps, test references, and D-008 rejections. A first-pass search found 16 explicit WB-01..WB-16 references; the previously reported 136-ID total remains unverified because the source is narrative and the IDs do not reconcile. Full line-by-line inventory and remaining attached reports are still open.",
    "source": "2026-12-09 owner asks to collect the features from the read-only pasted attachment into one unified ingestion system.",
    "relatedDecisions": ["D-003", "D-008", "D-009"],
    "dependsOn": ["audit-all-screen-quality"],
@@ -136,7 +137,7 @@
    "id": "offline-persistence-runtime",
    "title": "Verifying actual offline cache and queued writes",
    "priority": "P0",
-   "status": "done",
+   "status": "in_progress",
    "source": "2026-12-08 owner explicitly requires the missing offline-test gate fixed before release builds.",
    "relatedDecisions": ["D-007", "D-008"],
    "dependsOn": [],
@@ -163,6 +164,31 @@
     "Track Play AAB upload, Hosting deployment and current-device screenshot/build verification as separate outstanding release work; do not claim them complete."
    ],
    "validation": ["Full Flutter and scripts test evidence", "Staged-tree and secret review", "Commit hash and remote branch verification"]
+  },
+  {
+   "id": "release-current-apk-candidate",
+   "title": "Deploying and installing the current APK candidate",
+   "priority": "P0",
+   "status": "in_progress",
+   "source": "2026-12-11 owner explicitly requests fixing release blockers, deploying rules, building and installing the APK, then committing and pushing to main.",
+   "relatedDecisions": ["D-004", "D-008", "D-009"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Set a versionName/versionCode strictly above the last verified installed build and synchronize What's New, PRD, CHANGELOG, and MASTER_BLUEPRINT.",
+    "Pass strict analyzer, formatting, full Flutter tests, the 85% coverage gate, feature matrix, governance, Firestore rules lint, and emulator authorization tests.",
+    "Deploy only the authorized Firestore rules to actechs-d415e after the rules gates pass and before the release build.",
+    "Build split-ABI APKs and verify package ID, monotonic manifest versionCode, signature, output location, and file sizes.",
+    "Install the matching signed APK in place on the connected phone, preserve app data, and verify installed version and launch.",
+    "Commit and push only intended source/docs/tests to origin/main after validation and device installation; exclude private historical workbooks, credentials, signing files, and generated build artifacts."
+   ],
+   "validation": [
+    "Zero-tolerance release gates",
+    "Rules lint and Firebase emulator suite",
+    "APK manifest and signing-certificate verification",
+    "adb in-place install and launch verification",
+    "Staged-tree review and remote commit-hash verification"
+   ],
+   "progress": "2026-12-11: Strict analyzer, formatter, 1,211 Flutter tests, 85.92% coverage, strict feature matrix (42/42), governance, rules lint, and 1,084 Firestore emulator cases (0 failures) passed. Deployed only firestore.rules to actechs-d415e before building. Split APKs built from 3.0.8+4141: arm64 44.9 MB/versionCode 6141, armeabi-v7a 39.6 MB/5141, x86_64 46.8 MB/8141. Arm64 package com.actechs.pk signer matched the installed app; adb install -r updated R5GL22RGT9V in place and MainActivity resumed. Exact v2.8.5 APK-size baseline is absent from available evidence, so that comparison is unverified. Commit and push are pending. Hosting and Play were not deployed."
   },
   {
    "id": "repair-blank-screen-routes",
@@ -204,14 +230,14 @@
    "title": "Connecting and polishing once-per-build release notes",
    "priority": "P0",
    "status": "in_progress",
-   "progress": "Reopened 2026-12-09 after owner reported release history was difficult to reach: history is currently behind a collapsed What's New expansion and available only through Settings. Add a direct Profile entry that opens history expanded, then verify all locales and small-screen scrolling. Release notes remain unreleased.",
-   "source": "2026-12-08 owner requests enterprise-quality What's New with emojis and polished feature presentation. The existing once-per-build checker has no application caller.",
+   "progress": "Reopened 2026-12-09 after owner reported release history was difficult to reach. Implemented 2026-12-11: the direct expanded-history entry is now in Settings and removed from Profile; locale widget tests pass in English, Urdu and Arabic. Remaining: real-shell once-per-build startup display, history accuracy/accessibility and small-screen scrolling.",
+   "source": "2026-12-08 owner requests enterprise-quality What's New with emojis and polished feature presentation. The existing once-per-build checker has no application caller. 2026-12-11 owner specifies that full release history belongs in Settings, not Profile.",
    "relatedDecisions": ["D-003", "D-008", "D-009"],
    "dependsOn": [],
    "acceptanceCriteria": [
     "The real signed-in shell invokes What's New once per installed build, not only isolated helper tests or a manual Settings action.",
     "Current release highlights are accurate and available in English, Urdu and Arabic, with professional icons/emojis, accessible layout and scrollable release history.",
-    "Profile provides a direct, localized entry to the expanded release history.",
+    "Settings provides a direct, localized entry to expanded release history; Profile has no release-history entry.",
     "The build is recorded only after dismissal; an interrupted display can be retried, and revisiting tabs does not reopen it.",
     "Startup release notes and Play update UI do not launch competing modal flows."
    ],
@@ -222,7 +248,7 @@
    "title": "Unifying daily and historical job ingestion",
    "priority": "P0",
    "status": "in_progress",
-   "progress": "Reopened 2026-12-09 for a unified workbook processor: the owner expects multi-sheet workbooks (including 12 monthly sheets), robust structure detection, safe deterministic cleanup, and a dry-run review that flags ambiguous records rather than silently guessing. 2026-12-10: fixed the staging mismatch: contact must be mapped and nonblank; client name is optional and never synthesized. Contact-only jobs are supported by rules and invoice-draft selection. Firestore now rejects every imported job without contact, including named records and payment-only/general updates; maximal-schema create/update fixtures pass within the 1,000-expression ceiling. A traced full-suite stall was fixed by including all common required keys in the complete-schema selector before direct field validation; the full Firestore emulator suite then passed (1,069 passed, 0 failed). Focused contact/key cases passed (21/21); strict rules lint and governance checks passed. Broader multi-sheet inspection, safe repair, duplicate-file handling and quota-aware resumable import remain open. Existing daily/historical manual/Excel routing remains intact.",
+   "progress": "Reopened 2026-12-09 for a unified workbook processor: the owner expects multi-sheet workbooks (including 12 monthly sheets), robust structure detection, safe deterministic cleanup, and a dry-run review that flags ambiguous records rather than silently guessing. 2026-12-10: fixed the staging mismatch: contact must be mapped and nonblank; client name is optional and never synthesized. Contact-only jobs are supported by rules and invoice-draft selection. Firestore now rejects every imported job without contact, including named records and payment-only/general updates; maximal-schema create/update fixtures pass within the 1,000-expression ceiling. A traced full-suite stall was fixed by including all common required keys in the complete-schema selector before direct field validation; the full Firestore emulator suite then passed (1,069 passed, 0 failed). Focused contact/key cases passed (21/21); strict rules lint and governance checks passed. 2026-12-11 partial safety update: formula coordinates are retained; mapped formula/error cells, repeated headers and values beyond inferred headers are blocked; empty/unrecognized worksheets are named in the review step; imported jobs retain source sheet and row; the UI explicitly discloses that the current reader cannot identify hidden sheet/row/column metadata. Broader multi-sheet structure discovery, exact duplicate-file confirmation, ambiguous repair, quota-aware resume, and 10k-100k validation remain open. Existing daily/historical manual/Excel routing remains intact.",
    "source": "2026-12-08 owner: centralize daily and historical ingestion. 2026-12-09 owner: handle multi-sheet yearly workbooks and spreadsheet human errors safely.",
    "relatedDecisions": ["D-003", "D-008", "D-009"],
    "dependsOn": ["audit-all-screen-quality"],
@@ -242,7 +268,8 @@
    "id": "evaluate-local-workbook-engine",
    "title": "Evaluating the local workbook engine",
    "priority": "P0",
-   "status": "pending",
+   "status": "in_progress",
+   "progress": "Current reader materializes each workbook and enforces 20,000 rows/200 columns per sheet. Research found excel_plus claims streaming and XLS support but its published performance is vendor-authored, its current dependency ranges conflict with the project's pinned spreadsheet/PDF family, and no anonymized 10k-100k benchmark has been run. No dependency or server architecture was adopted; benchmark and complete primary-source/license/compatibility evidence remain open.",
    "source": "Owner-approved unified import plan and read-only features.txt catalogue.",
    "relatedDecisions": ["D-006", "D-008", "D-009"],
    "dependsOn": ["audit-all-screen-quality", "map-import-feature-catalogue"],
@@ -279,7 +306,7 @@
    "source": "Owner-approved unified import plan, read-only features.txt catalogue, and the supplied 2026-12-10 workbook audit attachment.",
    "relatedDecisions": ["D-007", "D-008", "D-009"],
    "dependsOn": ["centralize-daily-historical-ingestion", "evaluate-local-workbook-engine"],
-   "progress": "Read the supplied 957-line attachment; it identifies itself as Report 01 of 11, and the other ten sections are unavailable. The report's A25 size (257,225 bytes) does not match the checked-in Amoudi AIO 2025.xlsx (211,017 bytes), so its row totals cannot be attributed to this local copy. No current owner database validation was possible because the active GCP project does not match actechs-d415e. Historical files were not edited.",
+   "progress": "Read the supplied 957-line attachment; it identifies itself as Report 01 of 11, and the other ten sections are unavailable. The report's A25 size (257,225 bytes) does not match the checked-in Amoudi AIO 2025.xlsx (211,017 bytes), so its row totals cannot be attributed to this local copy. No current owner database validation was possible because the active GCP project does not match actechs-d415e. 2026-12-11 partial code evidence: formula cells, repeated headers and values beyond inferred headers are marked for review; empty and unrecognized sheets are explicitly reported; source sheet/row is kept in import metadata. Hidden visibility is not exposed by the current reader and is disclosed as an unsupported inspection capability. Historical workbooks were not edited or uploaded.",
    "acceptanceCriteria": [
     "Show hidden/empty/repeated/misaligned structures, formulas and source coordinates without silently dropping rows or columns.",
     "Auto-apply only deterministic reversible normalization; preserve ambiguous dates, numeric formats, amounts, identifiers and identity matches for owner review.",
@@ -308,7 +335,8 @@
    "id": "harden-unified-daily-historical-workbooks",
    "title": "Hardening unified multi-sheet workbook ingestion",
    "priority": "P0",
-   "status": "pending",
+   "status": "in_progress",
+   "progress": "Partial 2026-12-11 implementation: mapped formula/error cells, repeated headers, and rows with values beyond inferred headers are blocked for review; empty/unrecognized sheets are named in the source step; imported jobs retain sheet and row lineage. Hidden sheet/row/column detection, exact repeat-file confirmation, shifted-value inference, and 10k-100k scale/recovery remain unimplemented; no engine replacement was selected.",
    "source": "Owner-approved unified import plan and supplied historical workbook structures.",
    "relatedDecisions": ["D-007", "D-008", "D-009"],
    "dependsOn": ["audit-all-screen-quality", "centralize-daily-historical-ingestion", "review-workbook-data-safely"],
@@ -375,17 +403,17 @@
    "title": "Consolidating customer extra-service invoices",
    "priority": "P0",
    "status": "done",
-   "progress": "Job-linked VAT/non-VAT extra-service invoices, English/Arabic PDF output and full header/footer setup pass invoice editor, profile and PDF tests in the complete four-shard suite (1054 executions). Existing invoice rules cases pass; canonical failures are in jobs/payments and remain separate release blockers. Strict analyzer clean; not released.",
-   "source": "2026-12-08 owner: consolidate billing/payment/reconciliation/received-invoice navigation into two domains. Select an ingested customer job and issue VAT or non-VAT invoices for brackets, pipe, tape, labour and other extras. Always render English and Arabic together, with a full header/footer builder.",
+   "progress": "The owner clarified that invoice profile/header-footer design belongs in Settings, not on the Customer Invoices list. Audit confirmed the existing InvoiceProfileScreen, profile model, repository, and full setup form were not deleted; the earlier change only moved its entrypoint. Reused the existing /billing/setup screen, added a localized Settings link, removed the Design invoice action from the invoice list, and corrected shell-navigation guidance. The side-drawer label was already Customer Invoices. Focused invoice-list, Settings, existing profile, 3-locale, shell and drawer tests pass (37); strict analyzer passes. No invoice data model or Firestore changes.",
+   "source": "2026-12-08 owner: consolidate billing/payment/reconciliation/received-invoice navigation into two domains. Select an ingested customer job and issue VAT or non-VAT invoices for brackets, pipe, tape, labour and other extras. Always render English and Arabic together, with a full header/footer builder. 2026-12-11 owner first asked for discoverability from Customer Invoices, then clarified the existing invoice design should be reached from Settings and not duplicated.",
    "relatedDecisions": ["D-001", "D-003", "D-008", "D-009"],
    "dependsOn": [],
    "acceptanceCriteria": [
-    "Customer Invoices is the single entry for job-linked extra-service invoices; invoice setup is inside this domain rather than another More entry.",
-    "Customer details come from a selected ingested job; extra-service lines and VAT/non-VAT behavior remain explicit.",
+    "Customer Invoices remains clearly named in the side drawer and owns invoice documents; Settings links to the existing InvoiceProfileScreen for header/footer, business details, and numbering. Do not create a duplicate invoice configuration system.",
+    "Customer details may be entered manually or prefilled from an optionally selected ingested job; extra-service lines and VAT/non-VAT behavior remain explicit.",
     "Both English and Arabic appear together in every issued customer invoice and PDF, independently of app locale.",
     "Existing issued records remain readable; removed workflows are traced through routes, data consumers, rules, tests and documentation before removal."
    ],
-   "validation": ["Job selection and invoice editor widget tests", "Bilingual PDF and totals tests", "Invoice profile/header/footer tests", "Affected invoice rules emulator cases", "Strict analyzer"]
+   "validation": ["Job selection and invoice editor widget tests", "Bilingual PDF and totals tests", "Settings invoice-profile entry and invoice-list absence tests in en/ur/ar", "Invoice profile/header/footer tests", "Affected invoice rules emulator cases", "Strict analyzer"]
   },
   {
    "id": "company-reconciliation-technician-payouts",
@@ -412,7 +440,7 @@
    "title": "Restoring left navigation and compact floating tabs",
    "priority": "P0",
    "status": "in_progress",
-   "progress": "The drawer groups Profile and Settings under the account and shows the display name only. Fixed phone-width sizing (24dp side spacing with 48dp touch targets) and bar restoration after pushed-route return; missing or invalid statement payloads now redirect to /summary. The 1,146-test suite, 85.38% coverage gate, strict analyzer, formatter, and governance sync pass. No content overlap was reproduced, so broader phone/tablet/web clearance validation remains open.",
+   "progress": "The drawer groups Profile and Settings under the account and shows the display name only. Fixed phone-width sizing (24dp side spacing with 48dp touch targets) and bar restoration after pushed-route return; missing or invalid statement payloads now redirect to /summary. The 1,146-test suite, 85.38% coverage gate, strict analyzer, formatter, and governance sync pass. 2026-12-11 owner screenshot reports the Ingest save action behind the bar; the bar itself appears horizontally centered with equal side margins. A focused 369x800 widget test passes with the save action clear, so real-device/build inset parity remains unverified; no speculative width/layout change made.",
    "source": "2026-12-08 owner: compact floating bar and standard left navigation; latest amendment places profile and Settings under the user/account section.",
    "relatedDecisions": ["D-003", "D-008", "D-009"],
    "dependsOn": ["audit-all-screen-quality"],
@@ -525,6 +553,11 @@
     "Verify Google Drive OAuth and upload/download behavior on a running Android device.",
     "Confirm app branding remains within the documented Base64 size limit.",
     "Record runtime evidence without storing provider tokens in the app or Firestore."
+   ],
+   "progress": "Reopened 2026-12-11 after the owner reported that the import column-mapping action is missing after column matching and that available row examples are not sufficiently visible. Restore a pinned, clearly named mapping-to-preview action, show up to five non-empty sample values per column, and verify on a compact phone viewport with the floating shell inset. Prior import functionality remains otherwise unchanged.",
+   "acceptanceCriteria": [
+    "After mapping required columns, a visible enabled action advances to row preview; when required mappings are invalid, the action remains visible but disabled with actionable validation.",
+    "Each mapping column displays up to five non-empty examples from the scanned data rows, with a clear no-samples state when none are available."
    ],
    "validation": [
     "Flutter device test",
@@ -1545,34 +1578,48 @@
    "id": "solo-invoicing-zatca",
    "title": "Invoice and cash-receipt system with ZATCA-aligned VAT and non-VAT documents",
    "priority": "P0",
-   "status": "done",
-   "source": "2026-12-08 owner request: full invoicing system, configurable header, cash receipts, ZATCA latest phase standards, PDF and high-definition images",
+   "status": "in_progress",
+   "progress": "Implemented 2026-12-11: Create invoice accepts manual customer details with optional normalized contact/address and optional existing-job linking; standalone drafts create no synthetic jobs/claims. The image preview uses opaque white paper, explicit RTL for Arabic-only names, fits the viewport, and supports zoom/pan and paging. Owner confirmed internal-only manual roster issuer attribution, explicit job-document-ID links, default-paid issuance, payment state separate from document lifecycle, no payment event history or Money posting, and bad-debt write-offs without changing legal totals. Long-press and visible overflow actions support payment status and draft-only job linking. Issuer/write-off rules, editor, action UI and localization were verified: focused invoice/import tests 98/98; strict Flutter analysis clean; full Flutter suite 1,205/1,205; coverage 85.85% (16,609/19,347); scripts suite passed including 1,084 Firestore emulator tests. Existing Phase 1-level TLV/UBL generation remains explicitly non-certified; hash canonicalization is not C14N11, and Phase 2 stays disabled pending CSID/API onboarding and key-custody decisions. No claim of ZATCA clearance or certification is made; further official-spec validation and release gates remain open.",
+   "source": "2026-12-08 owner request: full invoicing system, configurable header, cash receipts, ZATCA latest phase standards, PDF and high-definition images. 2026-12-11 owner requests manual customer invoicing or optional job selection and an image-style in-app preview; later reports Arabic image-rendering/theme-dependence and preview overflow, requests zoom, a technician issuer, and long-press payment/link actions.",
    "relatedDecisions": [
     "D-001",
-    "D-008"
+    "D-008",
+    "D-009"
    ],
    "dependsOn": [
     "solo-data-contract-and-rules"
    ],
    "acceptanceCriteria": [
     "Owner-scoped invoices and cash receipts link to a received company invoice (job) or stand alone for extra services, with customer, line items, VAT or non-VAT mode, and sequential gap-free numbering allocated transactionally.",
+    "The Create invoice flow permits either manual customer details with no linked job or optional selection of an existing job; standalone invoices do not create synthetic jobs or invoice claims.",
     "Configurable header and footer (seller name, VAT number, CR, address, logo, bank, terms) with live preview; bilingual English plus Arabic or Urdu.",
     "Tax invoice, simplified invoice, credit and debit notes, and receipts carry the ZATCA Phase 1 TLV QR (Base64, five fields) and a UUID, ICV counter and previous-hash chain; UBL 2.1 XML is generated for every VAT invoice.",
     "Phase 2 clearance and reporting needs an onboarded CSID and ZATCA API access; this is built as an explicit adapter that stays disabled and clearly labelled until onboarding credentials exist, never presented as cleared.",
-    "PDF and lossless high-resolution PNG export render crisply at 300 dpi and share via the native sheet."
+    "The in-app preview renders the invoice as visual image page(s) using the same final layout as output; PDF and lossless high-resolution PNG export render crisply at 300 dpi and share via the native sheet.",
+    "Invoice image pages use an opaque paper background independent of app light, dark, and high-contrast modes; Arabic-only invoice-detail text is explicitly RTL and remains readable.",
+    "Invoice preview stays within the available viewport, shows one fitted page at a time, supports zoom/pan, and allows navigation across all pages.",
+    "Every new customer invoice requires manually selecting a roster technician; persist technician ID and name snapshot internally only and never infer issuer from customer phone, name, or external invoice number.",
+    "A linked job is identified by its owner-scoped job document ID; repeat-customer choices show date, source invoice number, assigned technicians and a short stable job reference. External company invoice number and customer phone are not link keys.",
+    "New customer invoices are marked paid when issued by setting amountPaid to the full total. Paid/unpaid/partial updates remain separate from document lifecycle, overwrite the current cumulative amount without payment-event history, and never write to Money.",
+    "Bad debt writes off the outstanding amount with date and reason without changing the legal invoice total or VAT; the internal payment status is not added to the customer-facing PDF.",
+    "Long-press and a visible accessible action affordance expose payment actions for issued invoices and job-link actions for drafts only."
    ],
    "validation": [
     "Unit tests for TLV, hash chain, VAT math, numbering",
     "Golden/PDF smoke tests in en, ur, ar",
-    "Emulator rules tests for the new collections"
+    "Emulator rules tests for the new collections",
+    "Invoice image exporter test for transparent raster backgrounds, RTL widget test for Arabic-only names, and compact-viewport zoom/paging widget test",
+    "Model/repository tests for manual issuer snapshots, default-paid issuance, unpaid/partial changes and bad-debt write-off; ensure issuer never appears in generated customer PDF",
+    "Editor and repeated-customer job-picker widget tests, plus long-press/overflow action tests in en/ur/ar",
+    "Firestore emulator allow/deny and cross-owner tests for issuer and write-off fields; strict rules lint and governance synchronization"
    ],
-   "resolution": "2026-12-08: shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed)."
+   "resolution": "2026-12-08: Original job-linked invoicing shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed). Reopened 2026-12-11 for standalone-entry and in-app visual-preview gaps."
   },
   {
    "id": "solo-import-column-mapping",
    "title": "Per-company column-mapping import for historical data",
    "priority": "P0",
-   "status": "done",
+   "status": "in_progress",
    "source": "2026-12-08 owner request: each company's Excel differs; scan columns and let the uploader map them to internal columns",
    "relatedDecisions": [
     "D-003",
@@ -1586,14 +1633,17 @@
     "Choosing a company and a file scans every sheet header, auto-suggests matches by synonym and fuzzy score, and lets the uploader confirm or change each mapping to the internal field list.",
     "Mappings are saved per company as presets and reapplied to later files; a layout fingerprint warns when a file no longer matches its preset.",
     "A staging preview shows row-level validation, duplicate detection against existing jobs, technician matching to the roster, and fix-in-place, before a bounded batched commit with an undo-by-batch-id option.",
-    "Imports respect the Spark write budget by chunking and showing the write cost before commit."
+    "Imports respect the Spark write budget by chunking and showing the write cost before commit.",
+    "After mapping required columns, a visible enabled action advances to row preview; when required mappings are invalid, the action remains visible but disabled with actionable validation.",
+    "Each mapping column displays up to five non-empty examples from the scanned data rows, with a clear no-samples state when none are available."
    ],
+   "progress": "Reopened 2026-12-11 after the owner reported that the import column-mapping action is missing after column matching and that available row examples are not sufficiently visible. Restored a pinned, clearly named mapping-to-preview action, up to five non-empty sample values per column, and a clear no-samples state; compact-phone behavior is covered in the import widget suite. Full Flutter suite passed (1,205), strict analysis passed, and the complete scripts suite passed including 1,084 emulator tests. Broader per-company mapping presets and import flow criteria remain open; prior import functionality is otherwise unchanged.",
    "validation": [
     "Parser and mapper unit tests with differently arranged fixtures",
-    "Widget tests for the mapping wizard",
+    "Widget tests for the mapping wizard, including compact-phone action visibility and row examples",
     "Emulator test for batched commit and rollback"
    ],
-   "resolution": "2026-12-08: shipped and verified in-session (analyzer 0, full flutter test green, 950/950 emulator rules tests, rules+indexes deployed)."
+   "resolution": "Original mapping wizard shipped and verified 2026-12-08. Reopened 2026-12-11 for the reported missing mapping-to-preview action and column sample visibility; unrelated import behavior remains unchanged."
   },
   {
    "id": "solo-harness-self-healing",

@@ -77,6 +77,23 @@ void main() {
 
       expect(sheets.map((s) => s.sheetName), ['Dec', 'Arabic']);
     });
+
+    test('accounts for empty and unrecognized worksheets', () {
+      final result = scanner.scanWorkbook(
+        MemorySheetSource({
+          'Dec': companyASheet(),
+          'Blank': const [],
+          'Notes': const [
+            ['company records'],
+            ['no recognizable columns'],
+          ],
+        }),
+      );
+
+      expect(result.sheets.map((s) => s.sheetName), ['Dec']);
+      expect(result.emptySheetNames, ['Blank']);
+      expect(result.sheetsWithoutHeaders, ['Notes']);
+    });
   });
 
   group('header text normalization', () {

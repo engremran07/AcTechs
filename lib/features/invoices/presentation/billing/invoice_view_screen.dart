@@ -14,9 +14,11 @@ import 'package:ac_techs/core/widgets/app_scaffold_body.dart';
 import 'package:ac_techs/core/widgets/arctic_card.dart';
 import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
+import 'package:ac_techs/core/widgets/status_badge.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
 import 'package:ac_techs/features/invoices/domain/invoice_math.dart';
 import 'package:ac_techs/features/invoices/domain/invoice_totals.dart';
+import 'package:ac_techs/features/invoices/presentation/billing/customer_invoice_actions.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/doc_disclaimer_card.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/doc_kind.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/doc_qr_section.dart';
@@ -96,6 +98,16 @@ class _InvoiceViewScreenState extends ConsumerState<InvoiceViewScreen> {
     await const InvoiceShareService().sharePng(pages, invoice, seller);
   });
 
+  Future<void> _preview(InvoiceModel invoice) => _guarded(() async {
+    final (bytes, _) = await _buildPdf(invoice);
+    final pages = InvoiceImageExporter.renderPng(bytes, dpi: 150);
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (_) => InvoiceImagePreviewDialog(pages: pages),
+    );
+  });
+
   Future<void> _issue(InvoiceModel invoice) => _guarded(() async {
     await ref.read(invoiceRepositoryProvider).issue(invoice.id);
     if (!mounted) return;
@@ -114,6 +126,16 @@ class _InvoiceViewScreenState extends ConsumerState<InvoiceViewScreen> {
               ? l10n.billingTitle
               : invoice.number,
         ),
+        actions: [
+          if (invoice != null && hasCustomerInvoiceActions(invoice))
+            IconButton(
+              tooltip: l10n.customerInvoiceActions,
+              onPressed: _busy
+                  ? null
+                  : () => showCustomerInvoiceActions(context, ref, invoice),
+              icon: const Icon(Icons.more_vert_rounded),
+            ),
+        ],
       ),
       body: invoiceAsync.when(
         loading: () => const Padding(
@@ -228,6 +250,27 @@ class _InvoiceViewScreenState extends ConsumerState<InvoiceViewScreen> {
             Text(invoice.number, style: theme.textTheme.titleLarge),
           ],
           const SizedBox(height: ArcticSpacing.sm),
+          if (invoice.isIssued) ...[
+            _paymentState(context, invoice),
+            if (invoice.isBadDebt) ...[
+              const SizedBox(height: ArcticSpacing.xs),
+              Text(
+                l10n.customerInvoiceBadDebtAmount(
+                  docMoney(invoice.writtenOffAmount),
+                ),
+                style: subtle,
+              ),
+              if (invoice.writtenOffAt != null)
+                Text(
+                  l10n.customerInvoiceBadDebtDate(
+                    AppFormatters.date(invoice.writtenOffAt),
+                  ),
+                  style: subtle,
+                ),
+              if (invoice.writeOffReason.isNotEmpty)
+                Text(invoice.writeOffReason, style: subtle),
+            ],
+          ],
           if (invoice.issueDate != null)
             Text(
               '${l10n.billingIssueDateLabel}: '
@@ -265,6 +308,11 @@ class _InvoiceViewScreenState extends ConsumerState<InvoiceViewScreen> {
         spacing: ArcticSpacing.sm,
         runSpacing: ArcticSpacing.sm,
         children: [
+          OutlinedButton.icon(
+            onPressed: _busy ? null : () => _preview(invoice),
+            icon: const Icon(Icons.preview_outlined),
+            label: Text(l10n.billingPreviewInvoice),
+          ),
           if (invoice.isDraft &&
               !invoice.isCreditOrDebitNote &&
               invoice.kind != InvoiceKind.cashReceipt)
@@ -325,9 +373,19 @@ class _InvoiceViewScreenState extends ConsumerState<InvoiceViewScreen> {
         children: [
           Text(l10n.billingSellerSection, style: theme.textTheme.titleSmall),
           const SizedBox(height: ArcticSpacing.xs),
-          Text(name, style: theme.textTheme.bodyLarge),
+          Text(
+            name,
+            textDirection: profile.sellerNameEn.isEmpty
+                ? TextDirection.rtl
+                : TextDirection.ltr,
+            style: theme.textTheme.bodyLarge,
+          ),
           if (profile.sellerNameAr.isNotEmpty && profile.sellerNameAr != name)
-            Text(profile.sellerNameAr, style: subtle),
+            Text(
+              profile.sellerNameAr,
+              textDirection: TextDirection.rtl,
+              style: subtle,
+            ),
           if (showVat && profile.vatNumber.isNotEmpty)
             Text(
               '${l10n.billingVatNumber}: ${profile.vatNumber}',
@@ -356,6 +414,11 @@ class _InvoiceViewScreenState extends ConsumerState<InvoiceViewScreen> {
           const SizedBox(height: ArcticSpacing.xs),
           Text(
             name.isEmpty ? l10n.billingWalkInCustomer : name,
+            textDirection: invoice.customerName.isNotEmpty
+                ? TextDirection.ltr
+                : invoice.customerNameAr.isNotEmpty
+                ? TextDirection.rtl
+                : null,
             style: theme.textTheme.bodyLarge,
           ),
           if (invoice.customerNameAr.isNotEmpty &&
@@ -395,6 +458,7 @@ class _InvoiceViewScreenState extends ConsumerState<InvoiceViewScreen> {
         figures = null;
       }
     }
+
     return ArcticCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -442,6 +506,120 @@ class _InvoiceViewScreenState extends ConsumerState<InvoiceViewScreen> {
         if (net != null)
           Text(docMoney(net + vat), style: theme.textTheme.bodyMedium),
       ],
+    );
+  }
+
+  Widget _paymentState(BuildContext context, InvoiceModel invoice) {
+    final l10n = context.l10n;
+    final palette = StatusPalette.of(context);
+    final (label, icon, color) = switch (invoice.paymentState) {
+      InvoicePaymentState.paid => (
+        l10n.customerInvoicePaymentPaid,
+        Icons.check_circle_outline_rounded,
+        palette.success,
+      ),
+      InvoicePaymentState.unpaid => (
+        l10n.customerInvoicePaymentUnpaid,
+        Icons.money_off_csred_outlined,
+        palette.warning,
+      ),
+      InvoicePaymentState.partiallyPaid => (
+        l10n.customerInvoicePaymentPartial,
+        Icons.paid_outlined,
+        palette.warning,
+      ),
+      InvoicePaymentState.badDebt => (
+        l10n.customerInvoicePaymentBadDebt,
+        Icons.do_not_disturb_on_outlined,
+        palette.error,
+      ),
+    };
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: StatusPill(icon: icon, label: label, color: color),
+    );
+  }
+}
+
+class InvoiceImagePreviewDialog extends StatelessWidget {
+  const InvoiceImagePreviewDialog({super.key, required this.pages});
+
+  final Future<List<Uint8List>> pages;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Dialog(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: 720,
+          maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+        ),
+        child: Column(
+          children: [
+            ListTile(
+              title: Text(l10n.billingPreviewInvoice),
+              trailing: IconButton(
+                tooltip: l10n.cancel,
+                onPressed: () => Navigator.of(context).pop(),
+                icon: const Icon(Icons.close_rounded),
+              ),
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: FutureBuilder<List<Uint8List>>(
+                future: pages,
+                builder: (context, snapshot) {
+                  if (snapshot.hasError) {
+                    final error = snapshot.error;
+                    return Padding(
+                      padding: const EdgeInsets.all(ArcticSpacing.md),
+                      child: ErrorCard(
+                        exception: error is AppException
+                            ? error
+                            : InvoiceException.exportFailed(),
+                        locale: Localizations.localeOf(context).languageCode,
+                      ),
+                    );
+                  }
+                  final images = snapshot.data;
+                  if (images == null) {
+                    return Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const CircularProgressIndicator(),
+                          const SizedBox(height: ArcticSpacing.md),
+                          Text(l10n.billingPreviewLoading),
+                        ],
+                      ),
+                    );
+                  }
+                  return LayoutBuilder(
+                    builder: (context, constraints) => PageView.builder(
+                      itemCount: images.length,
+                      itemBuilder: (context, index) => InteractiveViewer(
+                        minScale: 1,
+                        maxScale: 4,
+                        child: SizedBox(
+                          width: constraints.maxWidth,
+                          height: constraints.maxHeight,
+                          child: Image.memory(
+                            key: ValueKey('invoice-preview-page-$index'),
+                            images[index],
+                            fit: BoxFit.contain,
+                            filterQuality: FilterQuality.high,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

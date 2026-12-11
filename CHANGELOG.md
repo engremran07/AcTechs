@@ -1,14 +1,41 @@
 # CHANGELOG
 
-## 3.0.7+2140
+## 3.0.8+4141
 
-Unbuilt source candidate; no APK has been released at this version.
+- Customer invoices require an explicitly selected roster technician before
+  issue. Issued invoices expose paid, unpaid, partial, and bad-debt actions
+  without changing the legal invoice total or posting to Money.
+- Historical workbook review flags formula-derived values, repeated headers,
+  and values beyond detected columns, while preserving worksheet lineage.
+- Strict analyzer, format, 1,211 Flutter tests, 85.92% coverage, strict feature
+  matrix (42/42), and 1,084 Firestore emulator cases passed.
+- Deployed the updated Firestore rules before building. Split APKs: arm64-v8a
+  44.9 MB/versionCode 6141, armeabi-v7a 39.6 MB/5141, and x86_64 46.8 MB/8141.
+- Installed the arm64 APK in place on `R5GL22RGT9V`; package
+  `com.actechs.pk` reports version 3.0.8/versionCode 6141 and `MainActivity`
+  resumed. The matching signer preserved the existing app installation.
+- No Hosting or Play deployment is included.
 
-- The pre-commit version hook advanced the source candidate from 2.11.6+2139.
-  No 3.0.7 APK was built or installed; 2.11.6+2139 remains the latest verified
-  device release.
-- Candidate notes: historical imports require a nonblank client contact while
-  allowing the client name to be unavailable.
+## 3.0.7+4140
+
+- Supersedes the unbuilt 3.0.7+2140 candidate. The connected test phone was
+  verified on 2.11.6+4139, so this release uses the next higher versionCode.
+- Customer invoices can be created with manual customer details and no
+  ingested job, or linked to a selected job. Invoice detail can render the final
+  pages as images, and Customer Invoices links directly to header/footer design.
+- Full release history is discoverable in Settings. The Ingest Save action is
+  positioned clear of the floating navigation bar and device safe area.
+- Historical imports require a nonblank client contact while allowing the
+  client name to be unavailable.
+- Built split-ABI APKs: arm64-v8a 44.8 MB (manifest versionCode 6140),
+  armeabi-v7a 39.5 MB (5140), and x86_64 46.7 MB (8140). The arm64 package ID
+  is `com.actechs.pk`; its signing certificate matches the installed 2.11.6
+  package (SHA-256 `b10d497bec21f4802c910e697215c1a1dcd79e5120f9903ec6b6c22b5edb5140`).
+- The first install attempt found the phone disconnected. After it reconnected,
+  `adb install -r` succeeded in place; the device reports versionName 3.0.7 and
+  versionCode 6140, and MainActivity resumed. No uninstall or app-data removal
+  occurred. Firestore rules/indexes were unchanged; no deployment, Hosting
+  release, commit, or push was performed.
 
 ## 2.11.6+2139
 

@@ -119,12 +119,14 @@ void main() {
 
         expect(WhatsNewDialog.hasChangelog('3.0.7'), isTrue);
         final entries = WhatsNewDialog.entriesFor('3.0.7');
-        expect(entries, hasLength(1));
-        expect(
-          find.text(entries.single.forLanguage(locale.languageCode)),
-          findsOneWidget,
-        );
-        expect(find.byIcon(entries.single.icon), findsOneWidget);
+        expect(entries, hasLength(4));
+        for (final entry in entries) {
+          expect(
+            find.text(entry.forLanguage(locale.languageCode)),
+            findsOneWidget,
+          );
+          expect(find.byIcon(entry.icon), findsOneWidget);
+        }
         expect(tester.takeException(), isNull);
       },
     );

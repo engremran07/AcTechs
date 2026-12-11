@@ -8,10 +8,14 @@ import 'package:ac_techs/core/models/invoice_line.dart';
 import 'package:ac_techs/core/models/invoice_model.dart';
 import 'package:ac_techs/core/models/invoice_profile.dart';
 import 'package:ac_techs/core/models/job_model.dart';
+import 'package:ac_techs/core/models/technician_model.dart';
+import 'package:ac_techs/core/widgets/technician_picker.dart';
 import 'package:ac_techs/features/invoices/data/invoice_repository.dart';
 import 'package:ac_techs/features/invoices/presentation/billing/invoice_editor_screen.dart';
 import 'package:ac_techs/features/invoices/providers/invoice_providers.dart';
 import 'package:ac_techs/features/jobs/providers/job_providers.dart';
+import 'package:ac_techs/features/settings/providers/settings_providers.dart';
+import 'package:ac_techs/features/technicians/providers/technician_providers.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 
 import '../../helpers/pump_app.dart';
@@ -49,7 +53,7 @@ class _FakeJobQueryRepository extends JobQueryRepository {
     JobQuery q, {
     Object? cursor,
     int pageSize = 30,
-  }) async => const JobPage(jobs: [_job]);
+  }) async => JobPage(jobs: [_job]);
 }
 
 const _profile = InvoiceProfile(
@@ -58,7 +62,7 @@ const _profile = InvoiceProfile(
   vatNumber: '300000000000003',
 );
 
-const _job = JobModel(
+final _job = JobModel(
   id: 'j1',
   invoiceNumber: 'ALF-123',
   clientName: 'Bilal Ahmed',
@@ -68,7 +72,9 @@ const _job = JobModel(
   technicianName: 'Test technician',
   technicianPhone: '+923001111111',
   sourceDailyInvoiceId: 'ingested-1',
+  date: DateTime(2026, 12, 10),
 );
+const _technician = TechnicianProfile(id: 'tech-1', name: 'Test issuer');
 
 void main() {
   late AppLocalizations l10n;
@@ -83,6 +89,7 @@ void main() {
     InvoiceKind? kind,
     InvoiceProfile profile = _profile,
     InvoiceModel? original,
+    bool selectJobOnOpen = false,
   }) async {
     final repository = _FakeInvoiceRepository();
     await pumpApp(
@@ -90,6 +97,7 @@ void main() {
       InvoiceEditorScreen(
         kind: kind,
         jobId: linked ? 'j1' : null,
+        selectJobOnOpen: selectJobOnOpen,
         draftId: original?.id,
       ),
       surfaceSize: const Size(1000, 3600),
@@ -99,6 +107,10 @@ void main() {
         jobDetailProvider.overrideWith((ref, id) => Stream.value(_job)),
         jobQueryRepositoryProvider.overrideWithValue(_FakeJobQueryRepository()),
         invoiceByIdProvider.overrideWith((ref, id) => Stream.value(original)),
+        defaultPhoneCountryProvider.overrideWith((ref) async => 'PK'),
+        techniciansProvider.overrideWith(
+          (ref) => Stream.value(const [_technician]),
+        ),
       ],
     );
     await tester.pumpAndSettle();
@@ -125,29 +137,64 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('requires a selected job before exposing extra-service fields', (
+  Future<void> selectIssuer(WidgetTester tester) async {
+    await tester.tap(find.byType(TechnicianPicker));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(_technician.displayName).last);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('creates a standalone invoice from manual customer details', (
     tester,
   ) async {
     final repository = await pumpEditor(tester, linked: false);
-    expect(find.text(l10n.customerInvoiceJobRequired), findsOneWidget);
-    expect(find.text(l10n.billingItemDescription), findsNothing);
-    expect(
-      tester
-          .widget<OutlinedButton>(
-            find.widgetWithText(OutlinedButton, l10n.billingSaveDraft),
-          )
-          .onPressed,
-      isNull,
+    expect(find.text(l10n.customerInvoiceJobOptionalHint), findsOneWidget);
+    expect(find.text(l10n.billingItemDescription), findsOneWidget);
+
+    await tester.enterText(
+      find.widgetWithText(TextField, l10n.billingCustomerNameLabel),
+      'Walk-in customer',
     );
-    expect(
-      tester
-          .widget<FilledButton>(
-            find.widgetWithText(FilledButton, l10n.billingIssue),
-          )
-          .onPressed,
-      isNull,
+    await tester.enterText(
+      find.widgetWithText(TextField, l10n.clientContact),
+      '3001234567',
     );
+    await tester.enterText(
+      find.widgetWithText(TextField, l10n.customerInvoiceAddress),
+      'Rawalpindi',
+    );
+    await fillLine(tester);
+    await tester.tap(find.text(l10n.billingSaveDraft));
+    await tester.pumpAndSettle();
+
+    final draft = repository.drafts.single;
+    expect(draft.linkedJobId, isEmpty);
+    expect(draft.linkedCompanyInvoiceNumber, isEmpty);
+    expect(draft.customerName, 'Walk-in customer');
+    expect(draft.customerPhone, '+923001234567');
+    expect(draft.customerAddress, 'Rawalpindi');
+    expect(find.text('route:/billing/d1'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('rejects an invalid optional customer phone before saving', (
+    tester,
+  ) async {
+    final repository = await pumpEditor(tester, linked: false);
+    await tester.enterText(
+      find.widgetWithText(TextField, l10n.billingCustomerNameLabel),
+      'Walk-in customer',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextField, l10n.clientContact),
+      '123',
+    );
+    await fillLine(tester);
+    await tester.tap(find.text(l10n.billingSaveDraft));
+    await tester.pumpAndSettle();
+
     expect(repository.drafts, isEmpty);
+    expect(find.text(l10n.technicianPhoneInvalidPk), findsOneWidget);
   });
 
   testWidgets('selects an existing ingested job and prefills its customer', (
@@ -158,8 +205,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ListTile, 'Bilal Ahmed'));
     await tester.pumpAndSettle();
+    expect(find.textContaining('Job ref j1'), findsOneWidget);
+    expect(find.textContaining('10/12/2026'), findsOneWidget);
+    expect(find.textContaining('ALF-123'), findsOneWidget);
     expect(find.text('+923001234567'), findsOneWidget);
-    expect(find.text('Satellite Town, Rawalpindi'), findsOneWidget);
+    expect(find.text('Satellite Town, Rawalpindi'), findsNWidgets(2));
     expect(find.textContaining('Test technician'), findsOneWidget);
     await fillLine(tester);
     await tester.tap(find.text(l10n.billingSaveDraft));
@@ -183,9 +233,12 @@ void main() {
     await fillLine(tester);
     expect(find.text('SAR 30.00'), findsOneWidget);
     expect(find.text('SAR 230.00'), findsOneWidget);
+    await selectIssuer(tester);
     await tester.tap(find.text(l10n.billingIssue));
     await tester.pumpAndSettle();
     expect(repository.drafts.single.kind, InvoiceKind.simplifiedInvoice);
+    expect(repository.drafts.single.issuerTechnicianId, _technician.id);
+    expect(repository.drafts.single.issuerTechnicianName, _technician.name);
     expect(repository.issueCalls, 1);
     await tester.pump(const Duration(seconds: 5));
   });
@@ -256,12 +309,37 @@ void main() {
     final repository = await pumpEditor(tester);
     repository.failIssueOnce = true;
     await fillLine(tester);
+    await selectIssuer(tester);
     await tester.tap(find.text(l10n.billingIssue));
     await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.billingIssue));
     await tester.pumpAndSettle();
     expect(repository.drafts.map((draft) => draft.id), ['', 'd1']);
     expect(repository.issueCalls, 2);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('requires manual technician attribution before issue', (
+    tester,
+  ) async {
+    final repository = await pumpEditor(tester, linked: false);
+    await tester.enterText(
+      find.widgetWithText(TextField, l10n.billingCustomerNameLabel),
+      'Walk-in customer',
+    );
+    await fillLine(tester);
+    await tester.tap(find.text(l10n.billingIssue));
+    await tester.pumpAndSettle();
+
+    expect(repository.drafts, isEmpty);
+    expect(repository.issueCalls, 0);
+    expect(find.text(l10n.customerInvoiceIssuerRequired), findsOneWidget);
+
+    await selectIssuer(tester);
+    await tester.tap(find.text(l10n.billingIssue));
+    await tester.pumpAndSettle();
+    expect(repository.drafts.single.issuerTechnicianId, _technician.id);
+    expect(repository.drafts.single.issuerTechnicianName, _technician.name);
     await tester.pump(const Duration(seconds: 5));
   });
 
@@ -302,4 +380,21 @@ void main() {
       await tester.pump(const Duration(seconds: 5));
     },
   );
+
+  testWidgets('draft link action opens directly into the job picker', (
+    tester,
+  ) async {
+    await pumpEditor(
+      tester,
+      selectJobOnOpen: true,
+      original: const InvoiceModel(
+        id: 'existing',
+        customerName: 'Bilal Ahmed',
+        lines: [InvoiceLine(description: 'Extra pipe', unitPrice: 100)],
+      ),
+    );
+
+    expect(find.text(l10n.customerInvoiceSelectJob), findsWidgets);
+    expect(find.widgetWithText(ListTile, 'Bilal Ahmed'), findsOneWidget);
+  });
 }

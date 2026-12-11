@@ -591,8 +591,8 @@ signed in but email unverified → `/verify-email`; `deletionState == 'wiping'`
   query aliases remain compatibility inputs, not new note-creation workflows.
   `/billing/:id` →
   `InvoiceViewScreen({required String invoiceId})`;
-  `/billing/setup` → `InvoiceProfileScreen()`, with `/invoice-profile`
-  retained as a compatibility route. Files:
+  `/billing/setup` → `InvoiceProfileScreen()`, opened from Settings; `/invoice-profile`
+  remains an alternate compatibility route. Files:
   `features/invoices/presentation/billing/{billing,invoice_editor,invoice_view,invoice_profile}_screen.dart`.
 - `/jobs` query params `tech`, `company`, `payment` map to the `JobsScreen`
   constructor; `/jobs/new?fromInvoice=<dailyInvoiceId>` maps to
@@ -603,8 +603,9 @@ signed in but email unverified → `/verify-email`; `deletionState == 'wiping'`
   redirect preserving the period/type query.
 - The standard side drawer (D-009) lists Technicians, Companies, Customer
   Invoices, Company Payments, Reports, AC installs, Monthly summary
-  and Settings. Profile, update and reset-data are reached from Settings.
-  Invoice setup belongs inside Customer Invoices. Separate reconciliation,
+  and Settings. Profile, update, invoice profile, and reset-data are reached
+  from Settings. Customer Invoices owns invoice documents; its existing
+  header/footer profile is configured from Settings. Separate reconciliation,
   received-invoice and More destinations are removed.
 - Shared widget-test harness: `test/helpers/pump_app.dart` (`pumpApp`).
 - Wave 3 widget tests live under `test/widget/<feature>/`.
@@ -615,7 +616,8 @@ signed in but email unverified → `/verify-email`; `deletionState == 'wiping'`
   `CustomerModel`, `/customers` route, or `customerId` field anywhere.
   Sales documents carry inline customer fields (`customerName`,
   `customerNameAr`, `customerVat`, `customerPhone`, `customerAddress`);
-  the invoice editor snapshots them from a selected ingested job.
+  the invoice editor accepts them manually and can optionally prefill/link an
+  existing ingested job.
 - **Daily intake ↔ jobs interconnect** (see `docs/governance/OPERATIONS_FLOW.md`):
   `DailyInvoiceModel` adds `customerCity`, `customerArea` and a per-type
   `acUnits` breakdown (`totalUnits` derives from it). The canonical Ingest tab

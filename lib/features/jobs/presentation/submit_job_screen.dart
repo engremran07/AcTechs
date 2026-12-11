@@ -18,6 +18,7 @@ import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
 import 'package:ac_techs/core/widgets/company_selector_field.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
 import 'package:ac_techs/core/widgets/phone_input_field.dart';
+import 'package:ac_techs/core/widgets/shell_insets.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
 import 'package:ac_techs/core/widgets/technician_picker.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
@@ -520,240 +521,225 @@ class _SubmitJobScreenState extends ConsumerState<SubmitJobScreen> {
           key: _formKey,
           child: AppScaffoldBody(
             key: ValueKey(_formGeneration),
-            child: Column(
+            includeBottomInset: false,
+            child: ListView(
+              padding: const EdgeInsets.all(ArcticSpacing.lg),
               children: [
-                Expanded(
-                  child: ListView(
-                    padding: const EdgeInsets.all(ArcticSpacing.lg),
-                    children: [
-                      if (!_isEditing)
-                        IngestionPeriodSelector(
-                          historical: _historical,
-                          enabled: !_saving,
-                          onChanged: (historical) => setState(() {
-                            _historical = historical;
-                            if (!historical) {
-                              _date = AppFormatters.startOfDay();
-                            }
-                          }),
-                        ),
-                      JobTypeSelector(
-                        value: _jobType,
-                        onChanged: _saving
-                            ? null
-                            : (value) => setState(() {
-                                _jobType = value;
-                                if (value == JobType.maintenance) {
-                                  _sharedInstall = false;
-                                  _shareRows.clear();
-                                }
-                              }),
-                      ),
-                      _sectionHeader(l.invoiceDetails),
-                      CompanySelectorField(
-                        labelText: l.company,
-                        selectedCompanyId: _companyId.isEmpty
-                            ? null
-                            : _companyId,
-                        enabled: !_saving,
-                        onChanged: (company) => setState(() {
-                          _companyId = company?.id ?? '';
-                          _companyName = company?.name ?? '';
-                        }),
-                        validator: (value) {
-                          final companies =
-                              ref.read(activeCompaniesProvider).value ??
-                              const <CompanyModel>[];
-                          final selected = value ?? '';
-                          if (companies.isNotEmpty && selected.isEmpty) {
-                            return l.required;
+                if (!_isEditing)
+                  IngestionPeriodSelector(
+                    historical: _historical,
+                    enabled: !_saving,
+                    onChanged: (historical) => setState(() {
+                      _historical = historical;
+                      if (!historical) {
+                        _date = AppFormatters.startOfDay();
+                      }
+                    }),
+                  ),
+                JobTypeSelector(
+                  value: _jobType,
+                  onChanged: _saving
+                      ? null
+                      : (value) => setState(() {
+                          _jobType = value;
+                          if (value == JobType.maintenance) {
+                            _sharedInstall = false;
+                            _shareRows.clear();
                           }
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: ArcticSpacing.md),
-                      TextFormField(
-                        key: const Key('submit-job-invoice'),
-                        controller: _invoiceController,
-                        enabled: !_saving,
-                        textInputAction: TextInputAction.next,
-                        inputFormatters: [
-                          const WesternDigitsInputFormatter(),
-                          LengthLimitingTextInputFormatter(40),
-                        ],
-                        decoration: InputDecoration(
-                          labelText: l.invoiceNumber,
-                          prefixIcon: const Icon(Icons.receipt_long_outlined),
-                        ),
-                        validator: (value) =>
-                            (value ?? '').trim().isEmpty ? l.required : null,
-                      ),
-                      const SizedBox(height: ArcticSpacing.md),
-                      _dateField(context),
-                      _sectionHeader(l.client),
-                      TextFormField(
-                        key: const Key('submit-job-client-name'),
-                        controller: _clientNameController,
-                        enabled: !_saving,
-                        textInputAction: TextInputAction.next,
-                        inputFormatters: [LengthLimitingTextInputFormatter(80)],
-                        decoration: InputDecoration(
-                          labelText: l.clientName,
-                          prefixIcon: const Icon(Icons.person_outline_rounded),
-                        ),
-                        validator: (value) =>
-                            (value ?? '').trim().isEmpty ? l.required : null,
-                      ),
-                      const SizedBox(height: ArcticSpacing.md),
-                      if (phoneCountry.hasError)
-                        ErrorCard(
-                          exception: phoneCountryError is AppException
-                              ? phoneCountryError
-                              : NetworkException.syncFailed(),
-                          locale: Localizations.localeOf(context).languageCode,
-                          onRetry: () =>
-                              ref.invalidate(defaultPhoneCountryProvider),
-                        ),
-                      PhoneInputField(
-                        key: const Key('submit-job-client-contact'),
-                        defaultCountry: defaultPhoneCountry,
-                        initialValue: _clientContactController.text.isEmpty
-                            ? null
-                            : TechnicianPhone(
-                                e164: _clientContactController.text,
-                              ),
-                        labelText: l.clientContact,
-                        onChanged: (phone) =>
-                            _clientContactController.text = phone?.e164 ?? '',
-                      ),
-                      const SizedBox(height: ArcticSpacing.md),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: TextFormField(
-                              key: const Key('ingest-customer-city'),
-                              controller: _cityController,
-                              enabled: !_saving,
-                              decoration: InputDecoration(
-                                labelText: l.intakeCustomerCity,
-                              ),
-                              maxLength: 120,
-                            ),
-                          ),
-                          const SizedBox(width: ArcticSpacing.sm),
-                          Expanded(
-                            child: TextFormField(
-                              key: const Key('ingest-customer-area'),
-                              controller: _areaController,
-                              enabled: !_saving,
-                              decoration: InputDecoration(
-                                labelText: l.intakeCustomerArea,
-                              ),
-                              maxLength: 120,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: ArcticSpacing.md),
-                      TechnicianPicker(
-                        key: const Key('submit-job-technician'),
-                        selectedId: _technicianId.isEmpty
-                            ? null
-                            : _technicianId,
-                        enabled: !_saving,
-                        allowNone: true,
-                        onChanged: (technician) => setState(() {
-                          _technicianId = technician?.id ?? '';
                         }),
-                      ),
-                      if (_jobType == JobType.installation) ...[
-                        _sectionHeader(l.units),
-                        _UnitRows(
-                          rows: _unitRows,
-                          enabled: !_saving,
-                          onAdd: () =>
-                              setState(() => _unitRows.add(_UnitRowData())),
-                          onRemove: _removeUnitRow,
-                          onTypeChanged: (index, type) =>
-                              setState(() => _unitRows[index].type = type),
-                        ),
-                        SubmitJobSharesEditor(
-                          shared: _sharedInstall,
-                          rows: _shareRows,
-                          unitsByType: unitsByTypeOf(
-                            _unitRows
-                                .map((row) => row.toUnit())
-                                .whereType<AcUnit>()
-                                .toList(growable: false),
-                          ),
-                          enabled: !_saving,
-                          onSharedChanged: _setSharedInstall,
-                          onChanged: () => setState(() {}),
-                        ),
-                      ],
-                      _sectionHeader(l.additionalCharges),
-                      TextFormField(
-                        key: const Key('submit-job-amount'),
-                        controller: _amountController,
-                        enabled: !_saving,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        textInputAction: TextInputAction.next,
-                        inputFormatters: [
-                          const WesternDigitsInputFormatter(),
-                          FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
-                          LengthLimitingTextInputFormatter(10),
-                        ],
-                        decoration: InputDecoration(
-                          labelText: l.amountSar,
-                          prefixIcon: const Icon(Icons.payments_outlined),
-                        ),
-                        validator: (_) =>
-                            _parsedAmount == null ? l.enterValidAmount : null,
-                      ),
-                      const SizedBox(height: ArcticSpacing.md),
-                      TextFormField(
-                        key: const Key('submit-job-notes'),
-                        controller: _noteController,
-                        enabled: !_saving,
-                        maxLines: 3,
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(500),
-                        ],
-                        decoration: InputDecoration(
-                          labelText: l.notesLabel,
-                          prefixIcon: const Icon(Icons.notes_rounded),
-                        ),
-                      ),
-                      const SizedBox(height: ArcticSpacing.xl),
-                    ],
-                  ),
                 ),
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(
-                    ArcticSpacing.lg,
-                    ArcticSpacing.sm,
-                    ArcticSpacing.lg,
-                    ArcticSpacing.md,
+                _sectionHeader(l.invoiceDetails),
+                CompanySelectorField(
+                  labelText: l.company,
+                  selectedCompanyId: _companyId.isEmpty ? null : _companyId,
+                  enabled: !_saving,
+                  onChanged: (company) => setState(() {
+                    _companyId = company?.id ?? '';
+                    _companyName = company?.name ?? '';
+                  }),
+                  validator: (value) {
+                    final companies =
+                        ref.read(activeCompaniesProvider).value ??
+                        const <CompanyModel>[];
+                    final selected = value ?? '';
+                    if (companies.isNotEmpty && selected.isEmpty) {
+                      return l.required;
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: ArcticSpacing.md),
+                TextFormField(
+                  key: const Key('submit-job-invoice'),
+                  controller: _invoiceController,
+                  enabled: !_saving,
+                  textInputAction: TextInputAction.next,
+                  inputFormatters: [
+                    const WesternDigitsInputFormatter(),
+                    LengthLimitingTextInputFormatter(40),
+                  ],
+                  decoration: InputDecoration(
+                    labelText: l.invoiceNumber,
+                    prefixIcon: const Icon(Icons.receipt_long_outlined),
                   ),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: FilledButton.icon(
-                      key: const Key('submit-job-save'),
-                      onPressed: _saving ? null : _submit,
-                      icon: _saving
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.check_rounded),
-                      label: Text(l.save),
+                  validator: (value) =>
+                      (value ?? '').trim().isEmpty ? l.required : null,
+                ),
+                const SizedBox(height: ArcticSpacing.md),
+                _dateField(context),
+                _sectionHeader(l.client),
+                TextFormField(
+                  key: const Key('submit-job-client-name'),
+                  controller: _clientNameController,
+                  enabled: !_saving,
+                  textInputAction: TextInputAction.next,
+                  inputFormatters: [LengthLimitingTextInputFormatter(80)],
+                  decoration: InputDecoration(
+                    labelText: l.clientName,
+                    prefixIcon: const Icon(Icons.person_outline_rounded),
+                  ),
+                  validator: (value) =>
+                      (value ?? '').trim().isEmpty ? l.required : null,
+                ),
+                const SizedBox(height: ArcticSpacing.md),
+                if (phoneCountry.hasError)
+                  ErrorCard(
+                    exception: phoneCountryError is AppException
+                        ? phoneCountryError
+                        : NetworkException.syncFailed(),
+                    locale: Localizations.localeOf(context).languageCode,
+                    onRetry: () => ref.invalidate(defaultPhoneCountryProvider),
+                  ),
+                PhoneInputField(
+                  key: const Key('submit-job-client-contact'),
+                  defaultCountry: defaultPhoneCountry,
+                  initialValue: _clientContactController.text.isEmpty
+                      ? null
+                      : TechnicianPhone(e164: _clientContactController.text),
+                  labelText: l.clientContact,
+                  onChanged: (phone) =>
+                      _clientContactController.text = phone?.e164 ?? '',
+                ),
+                const SizedBox(height: ArcticSpacing.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        key: const Key('ingest-customer-city'),
+                        controller: _cityController,
+                        enabled: !_saving,
+                        decoration: InputDecoration(
+                          labelText: l.intakeCustomerCity,
+                        ),
+                        maxLength: 120,
+                      ),
                     ),
+                    const SizedBox(width: ArcticSpacing.sm),
+                    Expanded(
+                      child: TextFormField(
+                        key: const Key('ingest-customer-area'),
+                        controller: _areaController,
+                        enabled: !_saving,
+                        decoration: InputDecoration(
+                          labelText: l.intakeCustomerArea,
+                        ),
+                        maxLength: 120,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: ArcticSpacing.md),
+                TechnicianPicker(
+                  key: const Key('submit-job-technician'),
+                  selectedId: _technicianId.isEmpty ? null : _technicianId,
+                  enabled: !_saving,
+                  allowNone: true,
+                  onChanged: (technician) => setState(() {
+                    _technicianId = technician?.id ?? '';
+                  }),
+                ),
+                if (_jobType == JobType.installation) ...[
+                  _sectionHeader(l.units),
+                  _UnitRows(
+                    rows: _unitRows,
+                    enabled: !_saving,
+                    onAdd: () => setState(() => _unitRows.add(_UnitRowData())),
+                    onRemove: _removeUnitRow,
+                    onTypeChanged: (index, type) =>
+                        setState(() => _unitRows[index].type = type),
+                  ),
+                  SubmitJobSharesEditor(
+                    shared: _sharedInstall,
+                    rows: _shareRows,
+                    unitsByType: unitsByTypeOf(
+                      _unitRows
+                          .map((row) => row.toUnit())
+                          .whereType<AcUnit>()
+                          .toList(growable: false),
+                    ),
+                    enabled: !_saving,
+                    onSharedChanged: _setSharedInstall,
+                    onChanged: () => setState(() {}),
+                  ),
+                ],
+                _sectionHeader(l.additionalCharges),
+                TextFormField(
+                  key: const Key('submit-job-amount'),
+                  controller: _amountController,
+                  enabled: !_saving,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  textInputAction: TextInputAction.next,
+                  inputFormatters: [
+                    const WesternDigitsInputFormatter(),
+                    FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+                    LengthLimitingTextInputFormatter(10),
+                  ],
+                  decoration: InputDecoration(
+                    labelText: l.amountSar,
+                    prefixIcon: const Icon(Icons.payments_outlined),
+                  ),
+                  validator: (_) =>
+                      _parsedAmount == null ? l.enterValidAmount : null,
+                ),
+                const SizedBox(height: ArcticSpacing.md),
+                TextFormField(
+                  key: const Key('submit-job-notes'),
+                  controller: _noteController,
+                  enabled: !_saving,
+                  maxLines: 3,
+                  inputFormatters: [LengthLimitingTextInputFormatter(500)],
+                  decoration: InputDecoration(
+                    labelText: l.notesLabel,
+                    prefixIcon: const Icon(Icons.notes_rounded),
                   ),
                 ),
+                const SizedBox(height: ArcticSpacing.xl),
               ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(
+            ArcticSpacing.lg,
+            ArcticSpacing.sm,
+            ArcticSpacing.lg,
+            ShellInsets.of(context).bottomInset + ArcticSpacing.md,
+          ),
+          child: SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              key: const Key('submit-job-save'),
+              onPressed: _saving ? null : _submit,
+              icon: _saving
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.check_rounded),
+              label: Text(l.save),
             ),
           ),
         ),

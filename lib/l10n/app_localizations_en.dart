@@ -246,6 +246,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billingItemsInvalid => 'Check the item quantities and amounts.';
 
   @override
+  String get billingPreviewInvoice => 'Preview invoice';
+
+  @override
+  String get billingPreviewLoading => 'Rendering invoice preview…';
+
+  @override
   String get billingItemsSection => 'Items';
 
   @override
@@ -2468,6 +2474,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customerInvoiceBankName => 'Bank name';
 
   @override
+  String get customerInvoiceAddress => 'Customer address';
+
+  @override
   String get customerInvoiceBuyerVatOptional =>
       'Customer VAT number (optional)';
 
@@ -2476,6 +2485,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerInvoiceCreate => 'Create invoice';
+
+  @override
+  String get customerInvoiceDesign => 'Design invoice';
 
   @override
   String get customerInvoiceCustomerArabic => 'Customer name (Arabic)';
@@ -2491,14 +2503,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customerInvoiceExtraServicesHint =>
-      'Invoice customer extras such as brackets, extra pipes, tape and labour. Select an existing job first; company installation payments are not included. Every PDF includes English and Arabic together.';
+      'Invoice customer extras such as brackets, extra pipes, tape and labour. Enter customer details or optionally select an existing job to prefill and link it; company installation payments are not included. Every PDF includes English and Arabic together.';
 
   @override
   String get customerInvoiceIban => 'IBAN';
 
   @override
-  String get customerInvoiceJobRequired =>
-      'Select an existing job with a customer before adding extra services.';
+  String get customerInvoiceJobOptionalHint =>
+      'Enter customer details below, or select an existing job to prefill and link this invoice.';
 
   @override
   String get customerInvoiceLabour => 'Labour';
@@ -2583,4 +2595,167 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importStagedMissingClientContact => 'Client contact is missing';
+
+  @override
+  String get customerInvoiceActions => 'Invoice actions';
+
+  @override
+  String get customerInvoiceAmountReceived => 'Total amount received to date';
+
+  @override
+  String get customerInvoiceBadDebt => 'Write off as bad debt';
+
+  @override
+  String customerInvoiceBadDebtAmount(String amount) {
+    return 'Written-off amount: $amount';
+  }
+
+  @override
+  String customerInvoiceBadDebtDate(String date) {
+    return 'Written off on $date';
+  }
+
+  @override
+  String get customerInvoiceBadDebtReason => 'Write-off reason';
+
+  @override
+  String get customerInvoiceBadDebtSaved => 'Remaining balance written off.';
+
+  @override
+  String get customerInvoiceInvalidPaymentAmount =>
+      'Enter a valid amount. A partial payment must be greater than 0 and less than the invoice total.';
+
+  @override
+  String get customerInvoiceIssuerRequired =>
+      'Select the roster technician who requested this invoice.';
+
+  @override
+  String get customerInvoiceIssuerTechnician =>
+      'Technician requesting this invoice';
+
+  @override
+  String customerInvoiceJobDate(String date) {
+    return 'Job date: $date';
+  }
+
+  @override
+  String customerInvoiceJobReference(String reference) {
+    return 'Job ref $reference';
+  }
+
+  @override
+  String customerInvoiceJobSourceInvoice(String invoiceNumber) {
+    return 'Source company invoice: $invoiceNumber';
+  }
+
+  @override
+  String customerInvoiceJobTechnicians(String names) {
+    return 'Assigned technicians: $names';
+  }
+
+  @override
+  String get customerInvoiceMarkPaid => 'Mark paid';
+
+  @override
+  String get customerInvoiceMarkUnpaid => 'Mark unpaid';
+
+  @override
+  String get customerInvoicePaymentBadDebt => 'Bad debt';
+
+  @override
+  String get customerInvoicePaymentNoHistory =>
+      'Changing payment status replaces the current total received. No payment history is stored, and invoice payments do not update Money.';
+
+  @override
+  String get customerInvoicePaymentPaid => 'Paid';
+
+  @override
+  String get customerInvoicePaymentPartial => 'Partially paid';
+
+  @override
+  String get customerInvoicePaymentState => 'Payment status';
+
+  @override
+  String get customerInvoicePaymentUnpaid => 'Unpaid';
+
+  @override
+  String get customerInvoicePaymentUpdated => 'Invoice payment status updated.';
+
+  @override
+  String get customerInvoiceSetPartial => 'Set partial payment';
+
+  @override
+  String get customerInvoiceUnlinkJob => 'Remove job link';
+
+  @override
+  String get importColumnExamples => 'Examples from rows';
+
+  @override
+  String get importColumnNoExamples =>
+      'No non-empty sample cells found in the preview rows.';
+
+  @override
+  String get importMappingContinue => 'Preview rows';
+
+  @override
+  String get customerInvoiceBadDebtReasonRequired =>
+      'Enter a write-off reason.';
+
+  @override
+  String get customerInvoiceInvalidWriteOffAmount =>
+      'Enter an amount received of 0 or more and less than the invoice total.';
+
+  @override
+  String get customerInvoiceLinkJob => 'Link or change linked job';
+
+  @override
+  String get importRowIssueFormulaReview =>
+      'Mapped value is a formula or spreadsheet error. Replace it with a reviewed fixed value before import.';
+
+  @override
+  String get importRowIssueRepeatedHeader =>
+      'This row repeats the detected column headers and is blocked from import.';
+
+  @override
+  String importScanEmptySheets(int count) {
+    return '$count empty worksheet(s) found; no records will be imported from them.';
+  }
+
+  @override
+  String importScanFormulaCells(int count) {
+    return '$count formula/error cell(s) found in this worksheet. Mapped formula cells are blocked for review.';
+  }
+
+  @override
+  String importScanNoHeaderSheets(int count) {
+    return '$count worksheet(s) with content have no detected header and are excluded from import. Review them in the source workbook.';
+  }
+
+  @override
+  String importScanRepeatedHeaders(int count) {
+    return '$count repeated header row(s) detected and blocked for review.';
+  }
+
+  @override
+  String get importScanVisibilityUnavailable =>
+      'This reader cannot identify hidden sheets, rows, or columns. Check the original workbook before importing.';
+
+  @override
+  String get importRowIssueUnmappedExtraValues =>
+      'This row has values outside the detected headers. Review its column alignment before import.';
+
+  @override
+  String importScanEmptySheetNames(String names) {
+    return 'Empty sheets: $names';
+  }
+
+  @override
+  String importScanExtraValues(int count) {
+    return '$count row(s) have values beyond the detected headers and are blocked for review.';
+  }
+
+  @override
+  String importScanNoHeaderSheetNames(String names) {
+    return 'Sheets needing header review: $names';
+  }
 }

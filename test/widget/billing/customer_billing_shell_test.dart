@@ -15,7 +15,7 @@ void main() {
       const Size(600, 1000),
       const Size(1200, 900),
     ]) {
-      testWidgets('billing actions clear shell in $locale at $size', (
+      testWidgets('invoice creation clears shell in $locale at $size', (
         tester,
       ) async {
         const inset = 112.0;
@@ -41,17 +41,13 @@ void main() {
           tester.getRect(create).bottom,
           lessThanOrEqualTo(size.height - inset),
         );
-        final setup = find.byTooltip(l10n.billingSetupProfileTitle);
-        expect(tester.getRect(setup).bottom, lessThan(size.height - inset));
+        expect(find.text(l10n.customerInvoiceDesign), findsNothing);
         final direction = Directionality.of(tester.element(create));
         expect(
           direction,
           locale == 'en' ? TextDirection.ltr : TextDirection.rtl,
         );
         expect(tester.takeException(), isNull);
-        await tester.tap(setup);
-        await tester.pumpAndSettle();
-        expect(find.text('route:/billing/setup'), findsOneWidget);
       });
     }
   }

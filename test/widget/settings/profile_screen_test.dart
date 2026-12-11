@@ -3,16 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:ac_techs/core/models/models.dart';
-import 'package:ac_techs/core/providers/app_build_provider.dart';
 import 'package:ac_techs/core/providers/locale_provider.dart';
 import 'package:ac_techs/core/providers/theme_provider.dart';
-import 'package:ac_techs/core/widgets/whats_new_dialog.dart';
 import 'package:ac_techs/features/auth/data/auth_repository.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/features/settings/presentation/profile_screen.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 import 'package:firebase_auth/firebase_auth.dart' show User;
-import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -193,32 +190,16 @@ void main() {
     expect(find.text(l.passwordResetSent(_user.email)), findsOneWidget);
   });
 
-  testWidgets('profile opens release history expanded', (tester) async {
+  testWidgets('release history is not placed in Profile', (tester) async {
     await pumpApp(
       tester,
       const ProfileScreen(),
-      overrides: [
-        ...overrides(_FakeAuthRepository()),
-        appPackageInfoProvider.overrideWith(
-          (ref) async => PackageInfo(
-            appName: 'AC Techs',
-            packageName: 'com.actechs.pk',
-            version: '2.11.3',
-            buildNumber: '137',
-            buildSignature: '',
-          ),
-        ),
-      ],
+      overrides: overrides(_FakeAuthRepository()),
       surfaceSize: const Size(800, 1200),
     );
     await tester.pumpAndSettle();
     final l = l10nOf(tester);
 
-    await tester.tap(find.text(l.whatsNewHistory));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(WhatsNewDialog), findsOneWidget);
-    expect(find.text('v2.11.1'), findsOneWidget);
-    expect(tester.takeException(), isNull);
+    expect(find.text(l.whatsNewHistory), findsNothing);
   });
 }

@@ -7,15 +7,20 @@ import 'package:ac_techs/core/models/invoice_line.dart';
 import 'package:ac_techs/core/models/invoice_model.dart';
 import 'package:ac_techs/core/models/invoice_profile.dart';
 import 'package:ac_techs/core/models/job_model.dart';
+import 'package:ac_techs/core/models/technician_model.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
+import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/utils/numeral_normalizer.dart';
+import 'package:ac_techs/core/utils/phone_normalizer.dart';
 import 'package:ac_techs/core/utils/western_digits_input_formatter.dart';
 import 'package:ac_techs/core/widgets/app_scaffold_body.dart';
 import 'package:ac_techs/core/widgets/arctic_card.dart';
 import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
+import 'package:ac_techs/core/widgets/phone_input_field.dart';
 import 'package:ac_techs/core/widgets/shell_insets.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
+import 'package:ac_techs/core/widgets/technician_picker.dart';
 import 'package:ac_techs/features/invoices/domain/invoice_math.dart';
 import 'package:ac_techs/features/invoices/domain/invoice_totals.dart';
 import 'package:ac_techs/features/invoices/domain/vat_number_validator.dart';
@@ -25,21 +30,24 @@ import 'package:ac_techs/features/invoices/presentation/billing/doc_totals_panel
 import 'package:ac_techs/features/invoices/providers/invoice_providers.dart';
 import 'package:ac_techs/features/invoices/services/customer_invoice_draft.dart';
 import 'package:ac_techs/features/jobs/providers/job_providers.dart';
+import 'package:ac_techs/features/settings/providers/settings_providers.dart';
 import 'package:ac_techs/l10n/l10n.dart';
 
-/// Job-linked extra-service invoices. Legacy document kinds remain readable
-/// through the view/repository, but are not new-document choices here.
+/// Customer extra-service invoices may optionally link to an existing job.
+/// Legacy document kinds remain readable, but are not new-document choices.
 class InvoiceEditorScreen extends ConsumerStatefulWidget {
   const InvoiceEditorScreen({
     super.key,
     this.kind,
     this.jobId,
+    this.selectJobOnOpen = false,
     this.referenceInvoiceId,
     this.draftId,
   });
 
   final InvoiceKind? kind;
   final String? jobId;
+  final bool selectJobOnOpen;
   // Kept for router compatibility; historical notes are not edited here.
   final String? referenceInvoiceId;
   final String? draftId;
@@ -50,14 +58,21 @@ class InvoiceEditorScreen extends ConsumerStatefulWidget {
 }
 
 class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
+  final _formKey = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _nameAr = TextEditingController();
+  final _address = TextEditingController();
   final _vat = TextEditingController();
   final _note = TextEditingController();
   final List<DocLineControllers> _lines = [];
   InvoiceModel? _customer;
   JobModel? _job;
+  String _issuerTechnicianId = '';
+  String _issuerTechnicianName = '';
+  String _phone = '';
+  int _phoneFieldKey = 0;
   String? _seededJobId;
+  bool _jobLinkCleared = false;
   bool _seededProfile = false;
   bool _saving = false;
   bool _vatMode = true;
@@ -65,6 +80,7 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
   // Retain a saved draft if issuing fails, so a retry never creates duplicates.
   String _draftId = '';
   bool _seededDraft = false;
+  bool _requestedJobPicker = false;
 
   @override
   void initState() {
@@ -74,7 +90,7 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
 
   @override
   void dispose() {
-    for (final controller in [_name, _nameAr, _vat, _note]) {
+    for (final controller in [_name, _nameAr, _address, _vat, _note]) {
       controller.dispose();
     }
     for (final line in _lines) {
@@ -89,6 +105,7 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
     _defaultVatRate = profile.defaultVatRate;
     if (widget.kind == null && !_seededDraft) _vatMode = profile.vatRegistered;
     if (_lines.isEmpty) _lines.add(_newLine());
+    _customer ??= const InvoiceModel();
   }
 
   DocLineControllers _newLine() => DocLineControllers(
@@ -99,8 +116,12 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
     _customer = CustomerInvoiceDraft.fromJob(job);
     _job = job;
     _seededJobId = job.id;
+    _jobLinkCleared = false;
     _name.text = _customer!.customerName;
     _nameAr.clear();
+    _phone = _customer!.customerPhone;
+    _phoneFieldKey++;
+    _address.text = _customer!.customerAddress;
     _vat.clear();
     // Keep custom extra-service lines when changing the customer/job.
   }
@@ -110,12 +131,15 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
     _seededDraft = true;
     _draftId = draft.id;
     _vatMode = draft.isVat;
-    _customer = draft.copyWith(
-      linkedJobId: _customer!.linkedJobId,
-      linkedCompanyInvoiceNumber: _customer!.linkedCompanyInvoiceNumber,
-    );
+    if (_job?.id != draft.linkedJobId) _job = null;
+    _issuerTechnicianId = draft.issuerTechnicianId;
+    _issuerTechnicianName = draft.issuerTechnicianName;
+    _customer = draft;
     _name.text = draft.customerName;
     _nameAr.text = draft.customerNameAr;
+    _phone = draft.customerPhone;
+    _phoneFieldKey++;
+    _address.text = draft.customerAddress;
     _vat.text = draft.customerVat;
     _note.text = draft.note;
     final old = _lines.toList();
@@ -128,6 +152,12 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
         line.dispose();
       }
     });
+    if (widget.selectJobOnOpen && !_requestedJobPicker) {
+      _requestedJobPicker = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _pickJob();
+      });
+    }
   }
 
   Future<void> _pickJob() async {
@@ -159,8 +189,14 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
   Future<void> _save({required bool issueAfter}) async {
     if (_saving) return;
     final l10n = context.l10n;
-    if (_customer == null || _job == null) {
-      AppFeedback.warning(context, message: l10n.customerInvoiceJobRequired);
+    if (!(_formKey.currentState?.validate() ?? true)) return;
+    if (_customer == null) {
+      return;
+    }
+    if (issueAfter &&
+        (_issuerTechnicianId.trim().isEmpty ||
+            _issuerTechnicianName.trim().isEmpty)) {
+      AppFeedback.warning(context, message: l10n.customerInvoiceIssuerRequired);
       return;
     }
     if (_name.text.trim().isEmpty) {
@@ -174,6 +210,12 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
     final locale = Localizations.localeOf(context).languageCode;
     final draft = _customer!.copyWith(
       id: _draftId,
+      linkedJobId: _jobLinkCleared ? '' : _job?.id ?? _customer!.linkedJobId,
+      linkedCompanyInvoiceNumber: _jobLinkCleared
+          ? ''
+          : _job?.invoiceNumber ?? _customer!.linkedCompanyInvoiceNumber,
+      issuerTechnicianId: _issuerTechnicianId,
+      issuerTechnicianName: _issuerTechnicianName,
       // Consumers need no VAT number. Providing one explicitly opts into
       // the full tax invoice's existing buyer-VAT validation.
       kind: !_vatMode
@@ -184,6 +226,8 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
       vatMode: _vatMode ? 'vat' : 'nonVat',
       customerName: _name.text.trim(),
       customerNameAr: _nameAr.text.trim(),
+      customerPhone: _phone,
+      customerAddress: _address.text.trim(),
       customerVat: _vatMode ? _vat.text.trim() : '',
       lines: _collectedLines,
       note: _note.text.trim(),
@@ -245,7 +289,12 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
     if (_seededJobId == null &&
         job != null &&
         CustomerInvoiceDraft.canSelect(job)) {
-      _selectJob(job);
+      if (_seededDraft) {
+        _job = job;
+        _seededJobId = job.id;
+      } else {
+        _selectJob(job);
+      }
     }
     if (original != null && editable) _seedDraft(original);
     return Scaffold(
@@ -275,27 +324,34 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
               )
             : AbsorbPointer(
                 absorbing: _saving,
-                child: ListView(
-                  padding: AppScaffoldBody.listPadding(
-                    context,
-                    padding: const EdgeInsets.all(ArcticSpacing.lg),
+                child: Form(
+                  key: _formKey,
+                  child: ListView(
+                    padding: AppScaffoldBody.listPadding(
+                      context,
+                      padding: const EdgeInsets.all(ArcticSpacing.lg),
+                    ),
+                    children: [
+                      Text(l10n.customerInvoiceExtraServicesHint),
+                      const SizedBox(height: ArcticSpacing.md),
+                      if (routeJob?.isLoading == true && _job == null)
+                        const ArcticShimmer(count: 1),
+                      if (routeError != null && _job == null)
+                        ErrorCard(
+                          exception: routeError is AppException
+                              ? routeError
+                              : JobException.loadFailed(),
+                          locale: Localizations.localeOf(context).languageCode,
+                          onRetry: () =>
+                              ref.invalidate(jobDetailProvider(jobId)),
+                        ),
+                      _jobCard(context),
+                      if (_customer != null) ...[
+                        _issuerPicker(context),
+                        ..._invoiceForm(context, profile),
+                      ],
+                    ],
                   ),
-                  children: [
-                    Text(l10n.customerInvoiceExtraServicesHint),
-                    const SizedBox(height: ArcticSpacing.md),
-                    if (routeJob?.isLoading == true && _job == null)
-                      const ArcticShimmer(count: 1),
-                    if (routeError != null && _job == null)
-                      ErrorCard(
-                        exception: routeError is AppException
-                            ? routeError
-                            : JobException.loadFailed(),
-                        locale: Localizations.localeOf(context).languageCode,
-                        onRetry: () => ref.invalidate(jobDetailProvider(jobId)),
-                      ),
-                    _jobCard(context),
-                    if (_customer != null) ..._invoiceForm(context, profile),
-                  ],
                 ),
               ),
       ),
@@ -352,9 +408,19 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
           label: Text(context.l10n.customerInvoiceSelectJob),
         ),
         if (_job case final job?) ...[
+          const SizedBox(height: ArcticSpacing.sm),
           Text(
-            NumeralNormalizer.normalizeForDisplay(
-              '${job.invoiceNumber} • ${job.clientName}',
+            context.l10n.customerInvoiceJobReference(
+              job.id.substring(0, job.id.length < 8 ? job.id.length : 8),
+            ),
+          ),
+          if (job.date != null)
+            Text(
+              context.l10n.customerInvoiceJobDate(AppFormatters.date(job.date)),
+            ),
+          Text(
+            context.l10n.customerInvoiceJobSourceInvoice(
+              job.invoiceNumber.isEmpty ? '-' : job.invoiceNumber,
             ),
           ),
           Text(
@@ -363,24 +429,57 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
           ),
           Text(
             NumeralNormalizer.normalizeForDisplay(
-              _customer?.customerAddress ?? '',
+              context.l10n.customerInvoiceJobTechnicians(_jobTechnicians(job)),
             ),
           ),
-          Text(
-            NumeralNormalizer.normalizeForDisplay(
-              [
-                job.technicianName.trim().isEmpty
-                    ? context.l10n.unassigned
-                    : job.technicianName,
-                job.technicianPhone.trim().isEmpty
-                    ? context.l10n.techContactNoPhone
-                    : job.technicianPhone,
-              ].join(' • '),
+          if (_customer?.customerAddress.trim().isNotEmpty == true)
+            Text(
+              NumeralNormalizer.normalizeForDisplay(_customer!.customerAddress),
+            ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              onPressed: _saving
+                  ? null
+                  : () => setState(() {
+                      _job = null;
+                      _jobLinkCleared = true;
+                      _customer = _customer!.copyWith(
+                        linkedJobId: '',
+                        linkedCompanyInvoiceNumber: '',
+                      );
+                    }),
+              icon: const Icon(Icons.link_off_rounded),
+              label: Text(context.l10n.customerInvoiceUnlinkJob),
             ),
           ),
         ] else
-          Text(context.l10n.customerInvoiceJobRequired),
+          Text(context.l10n.customerInvoiceJobOptionalHint),
       ],
+    ),
+  );
+
+  String _jobTechnicians(JobModel job) {
+    final names = job.technicianShares
+        .map((share) => share.technicianName.trim())
+        .where((name) => name.isNotEmpty)
+        .toSet();
+    if (names.isEmpty && job.technicianName.trim().isNotEmpty) {
+      names.add(job.technicianName.trim());
+    }
+    return names.isEmpty ? context.l10n.unassigned : names.join(', ');
+  }
+
+  Widget _issuerPicker(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: ArcticSpacing.md),
+    child: TechnicianPicker(
+      selectedId: _issuerTechnicianId.isEmpty ? null : _issuerTechnicianId,
+      allowNone: false,
+      labelText: context.l10n.customerInvoiceIssuerTechnician,
+      onChanged: (technician) => setState(() {
+        _issuerTechnicianId = technician?.id ?? '';
+        _issuerTechnicianName = technician?.displayName ?? '';
+      }),
     ),
   );
 
@@ -391,6 +490,14 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
       TextField(
         controller: _name,
         decoration: InputDecoration(labelText: l10n.billingCustomerNameLabel),
+      ),
+      const SizedBox(height: ArcticSpacing.md),
+      _customerPhoneField(),
+      const SizedBox(height: ArcticSpacing.md),
+      TextField(
+        controller: _address,
+        maxLines: 2,
+        decoration: InputDecoration(labelText: l10n.customerInvoiceAddress),
       ),
       const SizedBox(height: ArcticSpacing.md),
       TextField(
@@ -485,6 +592,31 @@ class _InvoiceEditorScreenState extends ConsumerState<InvoiceEditorScreen> {
             : null,
       ),
     ];
+  }
+
+  Widget _customerPhoneField() {
+    final preference = ref.watch(defaultPhoneCountryProvider);
+    final error = preference.error;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (preference.hasError)
+          ErrorCard(
+            exception: error is AppException
+                ? error
+                : NetworkException.syncFailed(),
+            locale: Localizations.localeOf(context).languageCode,
+            onRetry: () => ref.invalidate(defaultPhoneCountryProvider),
+          ),
+        PhoneInputField(
+          key: ValueKey(_phoneFieldKey),
+          initialValue: _phone.isEmpty ? null : TechnicianPhone(e164: _phone),
+          defaultCountry: preference.value ?? PhoneNormalizer.pakistan,
+          labelText: context.l10n.clientContact,
+          onChanged: (phone) => _phone = phone?.e164 ?? '',
+        ),
+      ],
+    );
   }
 
   // Descriptions are document content, not app-locale labels: always seed both

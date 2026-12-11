@@ -19,6 +19,8 @@ enum InvoiceKind {
 
 enum InvoiceStatus { draft, issued, cancelled }
 
+enum InvoicePaymentState { unpaid, partiallyPaid, paid, badDebt }
+
 enum ZatcaStatus {
   notApplicable,
   ready,
@@ -59,6 +61,8 @@ abstract class InvoiceModel with _$InvoiceModel {
     @Default('') String customerVat,
     @Default('') String customerPhone,
     @Default('') String customerAddress,
+    @Default('') String issuerTechnicianId,
+    @Default('') String issuerTechnicianName,
     @Default('') String linkedJobId,
     @Default('') String linkedCompanyInvoiceNumber,
 
@@ -72,6 +76,10 @@ abstract class InvoiceModel with _$InvoiceModel {
     @Default(0.0) double vatAmount,
     @Default(0.0) double total,
     @Default(0.0) double amountPaid,
+    @Default(0.0) double writtenOffAmount,
+    @JsonKey(fromJson: timestampFromJson, toJson: timestampToJson)
+    DateTime? writtenOffAt,
+    @Default('') String writeOffReason,
 
     /// 'cash' | 'bank' | 'card' | 'other'.
     @Default('cash') String paymentMethod,
@@ -121,9 +129,20 @@ extension InvoiceModelX on InvoiceModel {
       kind == InvoiceKind.creditNote || kind == InvoiceKind.debitNote;
 
   double get balanceDue => total - amountPaid;
+  double get receivableBalanceDue =>
+      (balanceDue - writtenOffAmount).clamp(0, double.infinity).toDouble();
 
   /// Fully settled; tolerates floating-point residue below half a cent.
-  bool get isPaid => balanceDue < 0.005;
+  bool get isPaid => balanceDue < 0.005 && writtenOffAmount < 0.005;
+
+  bool get isBadDebt => writtenOffAmount >= 0.005;
+
+  InvoicePaymentState get paymentState {
+    if (isBadDebt) return InvoicePaymentState.badDebt;
+    if (isPaid) return InvoicePaymentState.paid;
+    if (amountPaid > 0) return InvoicePaymentState.partiallyPaid;
+    return InvoicePaymentState.unpaid;
+  }
 
   Map<String, dynamic> toFirestore() {
     final json = toJson();

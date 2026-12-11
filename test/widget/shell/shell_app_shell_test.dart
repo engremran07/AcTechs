@@ -210,6 +210,83 @@ void main() {
     expect(tester.getTopLeft(bar).dy, closeTo(shownTop, 0.5));
   });
 
+  testWidgets('keyboard keeps the form action clear of the floating bar', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    tester.view.viewPadding = const FakeViewPadding(bottom: 34);
+    tester.view.padding = const FakeViewPadding(bottom: 34);
+    addTearDown(tester.view.reset);
+
+    final container = await pumpRouterApp(
+      tester,
+      sessionOverrides(uid: 'owner-1'),
+    );
+    container.read(appRouterProvider).go('/invoices');
+    await tester.pumpAndSettle();
+
+    final bar = find.byType(NavigationBar);
+    final action = find.byKey(const Key('submit-job-save'));
+    final shownBarTop = tester.getTopLeft(bar).dy;
+    await tester.tap(find.byKey(const Key('submit-job-invoice')));
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+
+    final barRect = tester.getRect(bar);
+    final actionRect = tester.getRect(action);
+    expect(
+      actionRect.bottom,
+      lessThanOrEqualTo(barRect.top),
+      reason: 'action=$actionRect bar=$barRect',
+    );
+    expect(actionRect.bottom, lessThanOrEqualTo(844 - 300));
+
+    tester.view.viewInsets = const FakeViewPadding();
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).first, const Offset(0, -600));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(bar).dy, greaterThan(shownBarTop));
+
+    await tester.ensureVisible(find.byKey(const Key('submit-job-notes')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('submit-job-notes')));
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await tester.pumpAndSettle();
+    tester.view.viewInsets = const FakeViewPadding();
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(bar).dy, closeTo(shownBarTop, 0.5));
+  });
+
+  testWidgets('ingest save action clears the floating bar on a compact phone', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1107, 2400);
+    tester.view.devicePixelRatio = 3;
+    tester.view.viewPadding = const FakeViewPadding(bottom: 72);
+    tester.view.padding = const FakeViewPadding(bottom: 72);
+    addTearDown(tester.view.reset);
+
+    final container = await pumpRouterApp(
+      tester,
+      sessionOverrides(uid: 'owner-1'),
+    );
+    container.read(appRouterProvider).go('/invoices');
+    await tester.pumpAndSettle();
+
+    final save = tester.getRect(find.byKey(const Key('submit-job-save')));
+    final bar = tester.getRect(find.byType(NavigationBar));
+    expect(
+      find.byKey(const Key('submit-job-save')).hitTestable(),
+      findsOneWidget,
+    );
+    expect(
+      save.bottom,
+      lessThanOrEqualTo(bar.top),
+      reason: 'save=$save bar=$bar',
+    );
+  });
+
   testWidgets('wide layouts use a navigation rail instead of the bar', (
     tester,
   ) async {

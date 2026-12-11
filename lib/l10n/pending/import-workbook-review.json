@@ -1,0 +1,78 @@
+{
+  "en": {
+    "importScanVisibilityUnavailable": "This reader cannot identify hidden sheets, rows, or columns. Check the original workbook before importing.",
+    "importScanEmptySheets": "{count} empty worksheet(s) found; no records will be imported from them.",
+    "importScanEmptySheetNames": "Empty sheets: {names}",
+    "importScanNoHeaderSheets": "{count} worksheet(s) with content have no detected header and are excluded from import. Review them in the source workbook.",
+    "importScanNoHeaderSheetNames": "Sheets needing header review: {names}",
+    "importScanFormulaCells": "{count} formula/error cell(s) found in this worksheet. Mapped formula cells are blocked for review.",
+    "importScanRepeatedHeaders": "{count} repeated header row(s) detected and blocked for review.",
+    "importScanExtraValues": "{count} row(s) have values beyond the detected headers and are blocked for review.",
+    "importRowIssueFormulaReview": "Mapped value is a formula or spreadsheet error. Replace it with a reviewed fixed value before import.",
+    "importRowIssueRepeatedHeader": "This row repeats the detected column headers and is blocked from import.",
+    "importRowIssueUnmappedExtraValues": "This row has values outside the detected headers. Review its column alignment before import."
+  },
+  "ur": {
+    "importScanVisibilityUnavailable": "یہ ریڈر چھپی ہوئی شیٹس، قطاروں یا کالموں کی شناخت نہیں کر سکتا۔ درآمد سے پہلے اصل ورک بک چیک کریں۔",
+    "importScanEmptySheets": "{count} خالی ورک شیٹ(یں) ملیں؛ ان سے کوئی ریکارڈ درآمد نہیں ہوگا۔",
+    "importScanEmptySheetNames": "خالی شیٹس: {names}",
+    "importScanNoHeaderSheets": "{count} مواد والی ورک شیٹ(وں) کا سرخی والا قطار نہیں ملا، اس لیے انہیں درآمد سے خارج کیا گیا ہے۔ اصل ورک بک میں ان کا جائزہ لیں۔",
+    "importScanNoHeaderSheetNames": "سرخی کے جائزے کی ضرورت والی شیٹس: {names}",
+    "importScanFormulaCells": "اس ورک شیٹ میں {count} فارمولہ/خرابی والے خانے ملے۔ نقشہ شدہ فارمولہ خانے جائزے کے لیے روک دیے جائیں گے۔",
+    "importScanRepeatedHeaders": "{count} بار بار آنے والی سرخی کی قطار(یں) ملیں اور جائزے کے لیے روک دی گئیں۔",
+    "importScanExtraValues": "{count} قطار(وں) میں دریافت شدہ سرخیوں سے آگے قدر موجود ہیں، اس لیے انہیں جائزے کے لیے روک دیا گیا ہے۔",
+    "importRowIssueFormulaReview": "نقشہ شدہ قدر فارمولہ یا اسپریڈشیٹ کی خرابی ہے۔ درآمد سے پہلے اسے جانچی ہوئی مستقل قدر سے بدلیں۔",
+    "importRowIssueRepeatedHeader": "یہ قطار دریافت شدہ کالم سرخیوں کو دہراتی ہے اور درآمد سے روک دی گئی ہے۔",
+    "importRowIssueUnmappedExtraValues": "اس قطار میں دریافت شدہ سرخیوں سے باہر اقدار ہیں۔ درآمد سے پہلے کالم کی ترتیب کا جائزہ لیں۔"
+  },
+  "ar": {
+    "importScanVisibilityUnavailable": "لا يستطيع هذا القارئ تحديد الأوراق أو الصفوف أو الأعمدة المخفية. راجع المصنف الأصلي قبل الاستيراد.",
+    "importScanEmptySheets": "تم العثور على {count} من أوراق العمل الفارغة؛ لن تُستورد منها سجلات.",
+    "importScanEmptySheetNames": "الأوراق الفارغة: {names}",
+    "importScanNoHeaderSheets": "تحتوي {count} من أوراق العمل على بيانات دون عنوان مكتشف، لذا استُبعدت من الاستيراد. راجعها في المصنف الأصلي.",
+    "importScanNoHeaderSheetNames": "أوراق العمل التي تحتاج إلى مراجعة العناوين: {names}",
+    "importScanFormulaCells": "تم العثور على {count} من خلايا الصيغ/الأخطاء في هذه الورقة. ستُمنع خلايا الصيغ المرتبطة بحقول مستوردة للمراجعة.",
+    "importScanRepeatedHeaders": "تم اكتشاف {count} من صفوف العناوين المكررة ومنعها للمراجعة.",
+    "importScanExtraValues": "تحتوي {count} من الصفوف على قيم بعد العناوين المكتشفة، ولذلك مُنعت للمراجعة.",
+    "importRowIssueFormulaReview": "القيمة المرتبطة بحقل مستورد صيغة أو خطأ في جدول البيانات. استبدلها بقيمة ثابتة تمت مراجعتها قبل الاستيراد.",
+    "importRowIssueRepeatedHeader": "يكرر هذا الصف عناوين الأعمدة المكتشفة، ولذلك مُنع من الاستيراد.",
+    "importRowIssueUnmappedExtraValues": "يحتوي هذا الصف على قيم خارج العناوين المكتشفة. راجع ترتيب الأعمدة قبل الاستيراد."
+  },
+  "meta": {
+    "importScanEmptySheets": {
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "importScanEmptySheetNames": {
+      "placeholders": {
+        "names": "String"
+      }
+    },
+    "importScanNoHeaderSheets": {
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "importScanNoHeaderSheetNames": {
+      "placeholders": {
+        "names": "String"
+      }
+    },
+    "importScanFormulaCells": {
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "importScanRepeatedHeaders": {
+      "placeholders": {
+        "count": "int"
+      }
+    },
+    "importScanExtraValues": {
+      "placeholders": {
+        "count": "int"
+      }
+    }
+  }
+}

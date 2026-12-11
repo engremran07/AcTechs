@@ -1,8 +1,8 @@
 # AC Techs — Product Requirements Document (PRD)
 
-**Version:** 3.0.7+2140 candidate (unbuilt)
-**Last Updated:** 2026-12-10
-**Status:** Solo model (D-008) implemented · Android 2.11.6+2139 arm64 build installed and running on the test phone · source version 3.0.7+2140 is an unbuilt pre-commit candidate · updated imported-contact rules deployed · cutover gates per plan §10
+**Version:** 3.0.8+4141 release candidate
+**Last Updated:** 2026-12-11
+**Status:** Solo model (D-008) implemented · test phone updated in place to 3.0.8/versionCode 6141 after rules deployment and release validation · no Hosting or Play deployment · cutover gates per plan §10
 
 > The solo model described below replaces the multi-role, single-workspace
 > product of 2.8.5. Production reset and cutover stay behind the
@@ -73,7 +73,7 @@ roster, tracks end-of-day job status, and tallies payments manually.
 | Atomic intake and source-invoice links | 🟡 Specified | Jobs, claims and linked `daily_invoices` records are created together; Ingest is entry-only, not a second job list |
 | Manual intake entry | 🟡 Specified | One Ingest Jobs form for Today or Historical; installation solo/shared or maintenance; manual entry or Excel; historical manual dates persist for repeated entries |
 | Convert to job | 🟡 Specified | Manual ingestion atomically writes converted intake, job and exclusive claim; existing pending records may still be converted; no orphan intake after duplicate rejection |
-| Historical import | 🟡 Specified | Excel wizard inside Ingest, no separate Import menu; carries Today/Historical and installation/maintenance choice; historical mode preserves mapped dates, daily mode dates rows today; client contact must be mapped and present, while client name is optional and never synthesized; dry run, duplicates, rollback and shared allocation editing retained; source payment columns are reference metadata, never payout confirmation |
+| Historical import | 🟡 Specified | Excel wizard inside Ingest, no separate Import menu; carries Today/Historical and installation/maintenance choice; historical mode preserves mapped dates, daily mode dates rows today; client contact must be mapped and present, while client name is optional and never synthesized; dry run, duplicates, rollback and shared allocation editing retained; source payment columns are reference metadata, never payout confirmation; empty and unrecognized worksheets are reported, repeated headers and mapped formula/error cells are blocked for review, and hidden-sheet/row/column visibility limitations are disclosed |
 | Company payment reconciliation | 🟡 Specified | Company payment Excel or manual references matched against the company's installed jobs across dates; review duplicate, unmatched and ambiguous references before confirming receipt |
 | Per-technician payouts | 🟡 Specified | Company Payments records each assigned technician paid separately; a shared job is paid out only when everyone is paid; reassignment preserves payout evidence |
 
@@ -91,7 +91,7 @@ roster, tracks end-of-day job status, and tallies payments manually.
 | --- | --- | --- |
 | Excel export | 🟡 Specified | Blank cells for null or zero numbers; Western digits |
 | PDF export | 🟡 Specified | RTL-aware; technician, company, and day statements; states whether the current or at-work-time technician is used |
-| Customer extra-service invoices | 🟡 Specified | Select an ingested customer job, add brackets/pipe/tape/labour/custom services and issue VAT/non-VAT; always English and Arabic together, with header/footer builder inside Customer Invoices; historical issued documents remain readable |
+| Customer extra-service invoices | 🟡 Specified | Enter customer details manually or optionally select an ingested customer job, add brackets/pipe/tape/labour/custom services and issue VAT/non-VAT; preview the rendered invoice pages as images; always English and Arabic together; manage the existing header/footer profile in Settings; historical issued documents remain readable |
 
 ### 3.6 Navigation and Shell
 

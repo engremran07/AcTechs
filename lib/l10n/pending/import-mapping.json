@@ -1,0 +1,17 @@
+{
+  "en": {
+    "importColumnExamples": "Examples from rows",
+    "importColumnNoExamples": "No non-empty sample cells found in the preview rows.",
+    "importMappingContinue": "Preview rows"
+  },
+  "ur": {
+    "importColumnExamples": "قطاروں سے مثالیں",
+    "importColumnNoExamples": "نمونے کی قطاروں میں کوئی غیر خالی سیل نہیں ملا۔",
+    "importMappingContinue": "قطاروں کا پیش نظارہ"
+  },
+  "ar": {
+    "importColumnExamples": "أمثلة من الصفوف",
+    "importColumnNoExamples": "لم يتم العثور على خلايا غير فارغة في صفوف المعاينة.",
+    "importMappingContinue": "معاينة الصفوف"
+  }
+}

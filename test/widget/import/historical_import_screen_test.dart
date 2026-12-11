@@ -80,7 +80,84 @@ void main() {
     // The header scan + column matcher pre-filled the dropdowns.
     expect(find.text(l.importFieldInvoiceNumber), findsOneWidget);
     expect(find.text(l.importFieldSplitUnits), findsOneWidget);
-    expect(_nextButton(tester, l.importNext).onPressed, isNotNull);
+    expect(_mappingButton(tester).onPressed, isNotNull);
+  });
+
+  testWidgets('mapping preview action stays visible above the shell bar', (
+    tester,
+  ) async {
+    final created = <JobModel>[];
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      surfaceSize: const Size(390, 844),
+      bottomInset: 120,
+      overrides: _overrides(rows: _goodRows, created: created),
+    );
+    await tester.pumpAndSettle();
+    final l = _l10n(tester);
+
+    await _selectCompanyAndFile(tester, l);
+    await _tapNext(tester, l.importNext);
+
+    final button = _mappingButton(tester);
+    expect(find.text(l.importMappingContinue), findsOneWidget);
+    expect(button.onPressed, isNotNull);
+    expect(find.text(l.importColumnExamples), findsWidgets);
+    final rect = tester.getRect(
+      find.byKey(const ValueKey('import-continue-mapping')),
+    );
+    expect(rect.bottom, lessThanOrEqualTo(844 - 120));
+    expect(rect.top, greaterThan(0));
+    await tester.scrollUntilVisible(
+      find.text('INV-1'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('INV-1'), findsOneWidget);
+    expect(created, isEmpty);
+  });
+
+  testWidgets('shows workbook structure and formula warnings before mapping', (
+    tester,
+  ) async {
+    const rows = [
+      ['Date', 'Invoice No', 'Client Contact', 'Split'],
+      ['12/01/2024', '=CONCAT("INV-",1)', '03001234567', '1'],
+      ['Date', 'Invoice No', 'Client Contact', 'Split'],
+    ];
+    final sheet = _scan(
+      rows,
+      formulaCells: const [SourceCellPosition(rowIndex: 1, columnIndex: 1)],
+    );
+    final created = <JobModel>[];
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      surfaceSize: const Size(900, 1800),
+      overrides: _overrides(
+        rows: rows,
+        created: created,
+        scanResult: WorkbookScanResult(
+          sheets: [sheet],
+          emptySheetNames: const ['Empty'],
+          sheetsWithoutHeaders: const ['Notes'],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final l = _l10n(tester);
+
+    await _selectCompanyAndFile(tester, l);
+
+    expect(find.text(l.importScanVisibilityUnavailable), findsOneWidget);
+    expect(find.text(l.importScanEmptySheets(1)), findsOneWidget);
+    expect(find.text(l.importScanEmptySheetNames('Empty')), findsOneWidget);
+    expect(find.text(l.importScanNoHeaderSheets(1)), findsOneWidget);
+    expect(find.text(l.importScanNoHeaderSheetNames('Notes')), findsOneWidget);
+    expect(find.text(l.importScanFormulaCells(1)), findsOneWidget);
+    expect(find.text(l.importScanRepeatedHeaders(1)), findsOneWidget);
+    expect(created, isEmpty);
   });
 
   testWidgets('mapping step blocks on missing required fields', (tester) async {
@@ -110,7 +187,7 @@ void main() {
       findsOneWidget,
     );
     expect(find.text(l.importMapIssueMissingUnits), findsOneWidget);
-    expect(_nextButton(tester, l.importNext).onPressed, isNull);
+    expect(_mappingButton(tester).onPressed, isNull);
     expect(created, isEmpty);
   });
 
@@ -148,6 +225,8 @@ void main() {
     expect(created.first.technicianId, 't1');
     expect(created.first.technicianName, 'Imran');
     expect(created.first.date, DateTime(2024, 1, 12));
+    expect(created.first.importMeta['sheetName'], 'Sheet1');
+    expect(created.first.importMeta['rowNumber'], 2);
     expect(created.last.date, DateTime(2024, 1, 13));
     expect(find.text(l.importCommitDone(2)), findsOneWidget);
     expect(find.text(l.importBatchLabel('batch-1')), findsOneWidget);
@@ -300,8 +379,19 @@ FilledButton _nextButton(WidgetTester tester, String label) {
   return tester.widget<FilledButton>(find.widgetWithText(FilledButton, label));
 }
 
+FilledButton _mappingButton(WidgetTester tester) {
+  return tester.widget<FilledButton>(
+    find.byKey(const ValueKey('import-continue-mapping')),
+  );
+}
+
 Future<void> _tapNext(WidgetTester tester, String label) async {
-  await tester.tap(find.widgetWithText(FilledButton, label));
+  final mappingContinue = find.byKey(const ValueKey('import-continue-mapping'));
+  await tester.tap(
+    mappingContinue.evaluate().isNotEmpty
+        ? mappingContinue
+        : find.widgetWithText(FilledButton, label),
+  );
   await tester.pumpAndSettle();
 }
 
@@ -313,12 +403,24 @@ Future<void> _selectCompanyAndFile(
   await tester.pumpAndSettle();
   await tester.tap(find.text('Cool Air').last);
   await tester.pumpAndSettle();
+  await tester.scrollUntilVisible(
+    find.text(l.uploadExcel),
+    250,
+    scrollable: find.byType(Scrollable).first,
+  );
   await tester.tap(find.text(l.uploadExcel));
   await tester.pumpAndSettle();
 }
 
-ScannedSheet _scan(List<List<String>> rows) {
-  final sheet = const HeaderScanner().scan('Sheet1', rows);
+ScannedSheet _scan(
+  List<List<String>> rows, {
+  List<SourceCellPosition> formulaCells = const [],
+}) {
+  final sheet = const HeaderScanner().scan(
+    'Sheet1',
+    rows,
+    formulaCells: formulaCells,
+  );
   if (sheet == null) {
     throw StateError('Test sheet has no detectable header row');
   }
@@ -328,10 +430,18 @@ ScannedSheet _scan(List<List<String>> rows) {
 List<Override> _overrides({
   required List<List<String>> rows,
   required List<JobModel> created,
+  WorkbookScanResult? scanResult,
   List<TechnicianProfile>? savedTechnicians,
   List<ImportBatch> recent = const [],
 }) {
   final sheet = _scan(rows);
+  final result =
+      scanResult ??
+      WorkbookScanResult(
+        sheets: [sheet],
+        emptySheetNames: const [],
+        sheetsWithoutHeaders: const [],
+      );
   return [
     companiesProvider.overrideWith(
       (ref) => Stream.value(const <CompanyModel>[_company]),
@@ -345,7 +455,7 @@ List<Override> _overrides({
     excelFilePickerProvider.overrideWithValue(
       () async => PickedExcelFile(name: 'jobs.xlsx', bytes: Uint8List(0)),
     ),
-    workbookScannerProvider.overrideWithValue((bytes) async => [sheet]),
+    workbookScannerProvider.overrideWithValue((bytes) async => result),
     duplicateDetectorProvider.overrideWithValue(
       DuplicateDetector(
         lookup: (invoiceNumber, {companyId}) async => const <JobModel>[],

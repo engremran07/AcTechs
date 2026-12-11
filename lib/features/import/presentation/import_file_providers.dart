@@ -18,9 +18,9 @@ class PickedExcelFile {
 /// Opens the platform picker for one `.xlsx`/`.xls` file; null on cancel.
 typedef ExcelFilePicker = Future<PickedExcelFile?> Function();
 
-/// Decodes a workbook into header-scanned sheets ready for column mapping.
+/// Decodes a workbook into scanned sheets and diagnostic counts.
 /// Throws [XlsxReadException] for unreadable or oversized files.
-typedef WorkbookScanner = Future<List<ScannedSheet>> Function(Uint8List bytes);
+typedef WorkbookScanner = Future<WorkbookScanResult> Function(Uint8List bytes);
 
 /// Injectable so widget tests never open a native dialog.
 final excelFilePickerProvider = Provider<ExcelFilePicker>(
@@ -44,14 +44,25 @@ Future<PickedExcelFile?> _pickExcelFile() async {
   return PickedExcelFile(name: file.name, bytes: bytes);
 }
 
-Future<List<ScannedSheet>> _scanWorkbook(Uint8List bytes) async {
+Future<WorkbookScanResult> _scanWorkbook(Uint8List bytes) async {
   final workbook = XlsxReader.tryDecode(bytes);
   if (workbook == null) {
     throw const XlsxReadException(XlsxReadFailure.unreadable);
   }
-  final sheets = <String, List<List<String>>>{
-    for (final entry in workbook.sheets.entries)
-      entry.key: XlsxReader.stringGrid(entry.value),
-  };
-  return const HeaderScanner().scanAll(MemorySheetSource(sheets));
+  final sheets = <String, List<List<String>>>{};
+  final formulaCells = <String, List<SourceCellPosition>>{};
+  for (final entry in workbook.sheets.entries) {
+    final grid = XlsxReader.readGrid(entry.value);
+    sheets[entry.key] = grid.rows;
+    formulaCells[entry.key] = [
+      for (final cell in grid.formulaCells)
+        SourceCellPosition(
+          rowIndex: cell.rowIndex,
+          columnIndex: cell.columnIndex,
+        ),
+    ];
+  }
+  return const HeaderScanner().scanWorkbook(
+    MemorySheetSource(sheets, formulaCells: formulaCells),
+  );
 }

@@ -37,12 +37,44 @@ class WhatsNewEntry {
 // Changelog data: add a new version block here whenever you ship a release.
 // Key: versionName (e.g. '2.9.0').
 const Map<String, List<WhatsNewEntry>> _changelog = {
+  '3.0.8': [
+    WhatsNewEntry(
+      icon: Icons.receipt_long_rounded,
+      en: '🧾 Select the roster technician issuing each customer invoice, then manage paid, partial, unpaid, or written-off status separately from the invoice total',
+      ur: '🧾 ہر کسٹمر انوائس کے لیے جاری کرنے والا ٹیکنیشن منتخب کریں، پھر ادائیگی یا بقایا کی حالت کو انوائس کی کل رقم سے الگ منظم کریں',
+      ar: '🧾 اختر الفني من القائمة لإصدار كل فاتورة عميل، ثم أدر حالات المدفوع أو الجزئي أو غير المدفوع أو المشطوب بشكل منفصل عن إجمالي الفاتورة',
+    ),
+    WhatsNewEntry(
+      icon: Icons.fact_check_rounded,
+      en: '📋 Historical workbook review flags formula values, repeated headers, and extra cells while keeping worksheet source details',
+      ur: '📋 تاریخی ورک بک کا جائزہ فارمولہ والی قدروں، دہرائے گئے عنوانات اور اضافی خانوں کی نشاندہی کرتا ہے اور شیٹ کا ماخذ محفوظ رکھتا ہے',
+      ar: '📋 يحدد فحص المصنفات التاريخية القيم الناتجة عن صيغ والعناوين المكررة والخلايا الإضافية مع حفظ تفاصيل مصدر الورقة',
+    ),
+  ],
   '3.0.7': [
     WhatsNewEntry(
       icon: Icons.fact_check_rounded,
       en: '🧾 Historical imports require a customer contact, while client names can remain unavailable',
       ur: '🧾 تاریخی ڈیٹا میں گاہک کا رابطہ ضروری ہے، جبکہ نام دستیاب نہ ہو تو خالی رہ سکتا ہے',
       ar: '🧾 تتطلب الاستيرادات التاريخية جهة اتصال للعميل، ويمكن ترك الاسم فارغًا عند عدم توفره',
+    ),
+    WhatsNewEntry(
+      icon: Icons.receipt_long_rounded,
+      en: '🧾 Create a customer invoice without an imported job or link it to a selected job, then preview the final pages as images',
+      ur: '🧾 درآمد شدہ جاب کے بغیر کسٹمر انوائس بنائیں یا منتخب جاب سے منسلک کریں، پھر حتمی صفحات کا تصویری پیش منظر دیکھیں',
+      ar: '🧾 أنشئ فاتورة عميل دون مهمة مستوردة أو اربطها بمهمة مختارة، ثم عاين الصفحات النهائية كصور',
+    ),
+    WhatsNewEntry(
+      icon: Icons.design_services_rounded,
+      en: '🎨 Open invoice header and footer design from Customer Invoices; find full release history in Settings',
+      ur: '🎨 کسٹمر انوائسز سے انوائس کے ہیڈر اور فوٹر کی ڈیزائننگ کھولیں؛ مکمل ریلیز ہسٹری سیٹنگز میں دیکھیں',
+      ar: '🎨 افتح تصميم ترويسة وتذييل الفاتورة من فواتير العملاء، واعثر على سجل الإصدارات الكامل في الإعدادات',
+    ),
+    WhatsNewEntry(
+      icon: Icons.save_rounded,
+      en: '✅ Keep the Ingest Save action clear of the floating navigation bar and device safe area',
+      ur: '✅ انٹیک کا محفوظ کریں بٹن فلوٹنگ نیویگیشن بار اور ڈیوائس کے محفوظ حصے سے اوپر رہتا ہے',
+      ar: '✅ يبقى زر حفظ الإدخال واضحًا فوق شريط التنقل العائم ومنطقة أمان الجهاز',
     ),
   ],
   '2.11.6': [

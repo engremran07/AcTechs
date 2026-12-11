@@ -2,8 +2,8 @@ import 'package:ac_techs/core/models/invoice_model.dart';
 import 'package:ac_techs/core/models/job_model.dart';
 import 'package:ac_techs/features/invoices/data/invoice_repository.dart';
 
-/// Customer identity comes from a real job, never from an unlinked intake row.
-/// Company installation prices/payments are deliberately not invoice lines.
+/// A selected job can seed customer identity; standalone customer details are
+/// also valid. Company installation prices/payments are never invoice lines.
 class CustomerInvoiceDraft {
   const CustomerInvoiceDraft._();
 

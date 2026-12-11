@@ -260,6 +260,9 @@
         "test/unit/import/staging/import_staging_service_test.dart",
         "test/unit/import/staging/technician_matcher_test.dart",
         "test/unit/import/mapping/column_matcher_test.dart",
+        "test/unit/import/mapping/header_scanner_test.dart",
+        "test/unit/import/mapping/row_parser_safety_test.dart",
+        "test/unit/services/xlsx_reader_test.dart",
         "test/widget/import/historical_import_screen_test.dart",
         "test/widget/invoices/invoices_screen_test.dart",
         "test/widget/shell/shell_app_router_test.dart"
@@ -345,7 +348,8 @@
       "boundary": "local",
       "status": "covered",
       "tests": [
-        "test/unit/invoices/render/invoice_pdf_builder_test.dart"
+        "test/unit/invoices/render/invoice_pdf_builder_test.dart",
+        "test/unit/invoices/render/invoice_image_exporter_test.dart"
       ],
       "emulatorTests": []
     },
@@ -360,7 +364,9 @@
         "test/unit/invoices/customer_invoice_repository_test.dart",
         "test/unit/invoices/render/customer_invoice_bilingual_test.dart",
         "test/unit/invoices/zatca/invoice_math_test.dart",
-        "test/widget/billing/billing_invoice_editor_screen_test.dart"
+        "test/widget/billing/billing_invoice_editor_screen_test.dart",
+        "test/widget/billing/billing_invoice_view_screen_test.dart",
+        "test/widget/billing/billing_screen_test.dart"
       ],
       "emulatorTests": [
         "scripts/tests/firestore_rules_test.js"

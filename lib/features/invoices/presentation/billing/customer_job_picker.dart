@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ac_techs/core/models/app_exception.dart';
 import 'package:ac_techs/core/models/job_model.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
+import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/utils/numeral_normalizer.dart';
 import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
@@ -115,19 +116,30 @@ class _CustomerJobSheetState extends ConsumerState<_CustomerJobSheet> {
                       title: Text(
                         NumeralNormalizer.normalizeForDisplay(job.clientName),
                       ),
+                      isThreeLine: true,
                       subtitle: Text(
                         NumeralNormalizer.normalizeForDisplay(
                           [
-                            job.invoiceNumber,
+                            l10n.customerInvoiceJobReference(
+                              _shortJobId(job.id),
+                            ),
+                            l10n.customerInvoiceJobDate(
+                              AppFormatters.date(job.date).isEmpty
+                                  ? '-'
+                                  : AppFormatters.date(job.date),
+                            ),
+                            l10n.customerInvoiceJobSourceInvoice(
+                              job.invoiceNumber.isEmpty
+                                  ? '-'
+                                  : job.invoiceNumber,
+                            ),
                             job.clientContact,
-                            job.customerArea,
-                            job.customerCity,
-                            job.technicianName.trim().isEmpty
-                                ? l10n.unassigned
-                                : job.technicianName,
-                            job.technicianPhone.trim().isEmpty
-                                ? l10n.techContactNoPhone
-                                : job.technicianPhone,
+                            l10n.customerInvoiceJobTechnicians(
+                              _technicianNames(job, l10n.unassigned),
+                            ),
+                            [job.customerArea, job.customerCity]
+                                .where((part) => part.trim().isNotEmpty)
+                                .join(', '),
                           ].where((part) => part.trim().isNotEmpty).join(' • '),
                         ),
                       ),
@@ -156,5 +168,19 @@ class _CustomerJobSheetState extends ConsumerState<_CustomerJobSheet> {
         ),
       ),
     );
+  }
+
+  String _shortJobId(String id) =>
+      id.substring(0, id.length < 8 ? id.length : 8);
+
+  String _technicianNames(JobModel job, String unassigned) {
+    final names = job.technicianShares
+        .map((share) => share.technicianName.trim())
+        .where((name) => name.isNotEmpty)
+        .toSet();
+    if (names.isEmpty && job.technicianName.trim().isNotEmpty) {
+      names.add(job.technicianName.trim());
+    }
+    return names.isEmpty ? unassigned : names.join(', ');
   }
 }

@@ -2,14 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:ac_techs/core/models/models.dart';
-import 'package:ac_techs/core/providers/app_build_provider.dart';
 import 'package:ac_techs/core/providers/locale_provider.dart';
 import 'package:ac_techs/core/providers/theme_provider.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
 import 'package:ac_techs/core/widgets/app_scaffold_body.dart';
 import 'package:ac_techs/core/widgets/arctic_card.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
-import 'package:ac_techs/core/widgets/whats_new_dialog.dart';
 import 'package:ac_techs/features/auth/providers/auth_providers.dart';
 import 'package:ac_techs/l10n/app_localizations.dart';
 import 'package:ac_techs/l10n/l10n.dart';
@@ -186,16 +184,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
           ),
           ArcticCard(
-            child: ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.history_rounded, color: scheme.primary),
-              title: Text(l.whatsNewHistory),
-              subtitle: Text(l.settingsWhatsNewSubtitle),
-              trailing: const Icon(Icons.open_in_new_rounded),
-              onTap: _showReleaseHistory,
-            ),
-          ),
-          ArcticCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -222,18 +210,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Future<void> _showReleaseHistory() async {
-    final info = await ref.read(appPackageInfoProvider.future);
-    if (!mounted) return;
-    await showDialog<void>(
-      context: context,
-      builder: (_) => WhatsNewDialog(
-        versionName: info.version,
-        historyInitiallyExpanded: true,
       ),
     );
   }

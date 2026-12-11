@@ -87,3 +87,6 @@ android/build/
 # Reference clones (temp)
 .tmp/
 docs/*.xlsx
+
+# Owner-supplied historical workbooks and source proposals contain private data.
+/historical/

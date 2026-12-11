@@ -783,9 +783,11 @@ service cloud.firestore {
       return d.keys().hasOnly(['number', 'kind', 'status', 'vatMode', 'issueDate',
           'supplyDate', 'dueDate', 'customerName', 'customerNameAr',
           'customerVat', 'customerPhone', 'customerAddress', 'linkedJobId',
+          'issuerTechnicianId', 'issuerTechnicianName',
           'linkedCompanyInvoiceNumber', 'referenceInvoiceId', 'referenceReason',
           'lines', 'subtotal', 'discountTotal', 'taxableAmount', 'vatAmount',
-          'total', 'amountPaid', 'paymentMethod', 'language', 'uuid', 'icv',
+          'total', 'amountPaid', 'writtenOffAmount', 'writtenOffAt',
+          'writeOffReason', 'paymentMethod', 'language', 'uuid', 'icv',
           'previousHash', 'invoiceHash', 'qrBase64', 'zatcaStatus', 'note',
           'createdAt', 'updatedAt', 'isDeleted', 'deletedAt']) &&
         d.keys().hasAll(['kind', 'status', 'issueDate', 'createdAt']) &&
@@ -802,6 +804,8 @@ service cloud.firestore {
         optStr(d, 'customerVat', 20) &&
         optStr(d, 'customerPhone', 20) &&
         optStr(d, 'customerAddress', 500) &&
+        optStr(d, 'issuerTechnicianId', 128) &&
+        optStr(d, 'issuerTechnicianName', 200) &&
         optStr(d, 'linkedJobId', 128) &&
         optStr(d, 'linkedCompanyInvoiceNumber', 200) &&
         optStr(d, 'referenceInvoiceId', 128) &&
@@ -813,6 +817,9 @@ service cloud.firestore {
         optSigned(d, 'vatAmount') &&
         optSigned(d, 'total') &&
         optSigned(d, 'amountPaid') &&
+        optNumberIn(d, 'writtenOffAmount', 0, 1000000000) &&
+        optTs(d, 'writtenOffAt') &&
+        optStr(d, 'writeOffReason', 500) &&
         optIn(d, 'paymentMethod', ['cash', 'bank', 'card', 'other']) &&
         optIn(d, 'language', ['ar', 'ur']) &&
         optStr(d, 'uuid', 64) &&
@@ -834,8 +841,9 @@ service cloud.firestore {
     function invoiceEditAllowed(d) {
       return !(resource.data.status in ['issued', 'cancelled']) ||
         (request.resource.data.diff(resource.data).affectedKeys().hasOnly(
-            ['status', 'amountPaid', 'zatcaStatus', 'note', 'updatedAt',
-             'isDeleted', 'deletedAt']) &&
+            ['status', 'amountPaid', 'writtenOffAmount', 'writtenOffAt',
+             'writeOffReason', 'zatcaStatus', 'note', 'updatedAt', 'isDeleted',
+             'deletedAt']) &&
           (d.status == 'cancelled' || (resource.data.status == 'issued' &&
             d.status == 'issued')));
     }

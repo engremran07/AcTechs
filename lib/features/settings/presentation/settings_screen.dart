@@ -48,6 +48,20 @@ class SettingsScreen extends ConsumerWidget {
           animated(const BrandingSection(), 1),
           animated(
             SettingsSection(
+              title: l.billingSetupProfileTitle,
+              children: [
+                ListTile(
+                  leading: Icon(Icons.tune_rounded, color: scheme.primary),
+                  title: Text(l.customerInvoiceDesign),
+                  trailing: const SettingsChevron(),
+                  onTap: () => context.push('/billing/setup'),
+                ),
+              ],
+            ),
+            2,
+          ),
+          animated(
+            SettingsSection(
               title: l.about,
               children: [
                 ListTile(
@@ -70,6 +84,13 @@ class SettingsScreen extends ConsumerWidget {
                   title: Text(l.whatsNewTitle),
                   subtitle: Text(l.settingsWhatsNewSubtitle),
                   onTap: () => _showWhatsNew(context, ref),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.history_rounded, color: scheme.primary),
+                  title: Text(l.whatsNewHistory),
+                  trailing: const SettingsChevron(),
+                  onTap: () => _showReleaseHistory(context, ref),
                 ),
                 const Divider(height: 1),
                 ListTile(
@@ -108,7 +129,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            2,
+            3,
           ),
           animated(
             SettingsSection(
@@ -133,7 +154,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            3,
+            4,
           ),
         ],
       ),
@@ -146,6 +167,18 @@ class SettingsScreen extends ConsumerWidget {
     await showDialog<void>(
       context: context,
       builder: (_) => WhatsNewDialog(versionName: info.version),
+    );
+  }
+
+  Future<void> _showReleaseHistory(BuildContext context, WidgetRef ref) async {
+    final info = await ref.read(appPackageInfoProvider.future);
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (_) => WhatsNewDialog(
+        versionName: info.version,
+        historyInitiallyExpanded: true,
+      ),
     );
   }
 

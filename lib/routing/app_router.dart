@@ -229,6 +229,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         kind: _invoiceKindFrom(query['kind']),
                         jobId: query['job'] ?? query['jobId'],
                         draftId: query['draft'],
+                        selectJobOnOpen: query['linkJob'] == 'true',
                         referenceInvoiceId: query['ref'],
                       );
                     },
