@@ -169,7 +169,7 @@
    "id": "release-current-apk-candidate",
    "title": "Deploying and installing the current APK candidate",
    "priority": "P0",
-   "status": "in_progress",
+   "status": "done",
    "source": "2026-12-11 owner explicitly requests fixing release blockers, deploying rules, building and installing the APK, then committing and pushing to main.",
    "relatedDecisions": ["D-004", "D-008", "D-009"],
    "dependsOn": [],
@@ -188,7 +188,7 @@
     "adb in-place install and launch verification",
     "Staged-tree review and remote commit-hash verification"
    ],
-   "progress": "2026-12-11: Strict analyzer, formatter, 1,211 Flutter tests, 85.92% coverage, strict feature matrix (42/42), governance, rules lint, and 1,084 Firestore emulator cases (0 failures) passed. Deployed only firestore.rules to actechs-d415e before building. Split APKs built from 3.0.8+4141: arm64 44.9 MB/versionCode 6141, armeabi-v7a 39.6 MB/5141, x86_64 46.8 MB/8141. Arm64 package com.actechs.pk signer matched the installed app; adb install -r updated R5GL22RGT9V in place and MainActivity resumed. Exact v2.8.5 APK-size baseline is absent from available evidence, so that comparison is unverified. Commit and push are pending. Hosting and Play were not deployed."
+   "progress": "2026-12-11: Strict analyzer, formatter, 1,211 Flutter tests, 85.92% coverage, strict feature matrix (42/42), governance, rules lint, and 1,084 Firestore emulator cases (0 failures) passed. Deployed only firestore.rules to actechs-d415e before building. Split APKs built from 3.0.8+4141: arm64 44.9 MB/versionCode 6141, armeabi-v7a 39.6 MB/5141, x86_64 46.8 MB/8141. Arm64 package com.actechs.pk signer matched the installed app; adb install -r updated R5GL22RGT9V in place and MainActivity resumed. Committed as c8055a3b8009406e54e64313df19436d8d0153c1; push to origin/main verified at the same hash. Exact v2.8.5 APK-size baseline is absent from available evidence, so that comparison is unverified. Hosting and Play were not deployed."
   },
   {
    "id": "repair-blank-screen-routes",

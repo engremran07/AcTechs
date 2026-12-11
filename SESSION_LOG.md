@@ -24,7 +24,9 @@
   `b10d497bec21f4802c910e697215c1a1dcd79e5120f9903ec6b6c22b5edb5140`,
   matching the previously installed package. `adb install -r` succeeded on
   `R5GL22RGT9V`; the device reports versionCode 6141 and `MainActivity` resumed.
-- Hosting and Play were not deployed. Source commit and push remain pending.
+- Committed the validated source set as `c8055a3b8009406e54e64313df19436d8d0153c1`
+  and verified the same hash on `origin/main`. Hosting and Play were not
+  deployed.
 - The exact v2.8.5 APK-size baseline is not present in the available evidence,
   so that specific size comparison is unverified. Hidden-workbook detection,
   large-file/resume validation, and ZATCA Phase 2 prerequisites also remain
