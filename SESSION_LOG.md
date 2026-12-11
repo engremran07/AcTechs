@@ -52,6 +52,8 @@
   in the Firestore emulator step without an active emulator listener; it was
   stopped after more than 20 minutes. The earlier completed full run passed
   all 1,084 emulator cases, and no rules or indexes changed in this follow-up.
+- Commits `eb85aee` and `f12ad9d` were pushed to `origin/main`; `git ls-remote`
+  verified the branch at `f12ad9d23c01e2ac38eabd89dcfd8d9ae2875ce8`.
 - No Firestore rules or indexes changed, so no rules deployment was needed.
   Hosting was not deployed.
 

@@ -150,7 +150,7 @@ healable drift → rerun until exit 0 → add registry rows for `NEW` classes.
 <!-- harness:facts:end -->
 
 <!-- harness:facts:begin queue-counts -->
-- Tasks: 72 (blocked 9, done 30, in_progress 19, pending 14)
+- Tasks: 72 (blocked 9, done 31, in_progress 18, pending 14)
 <!-- harness:facts:end -->
 
 <!-- harness:facts:begin matrix-counts -->
