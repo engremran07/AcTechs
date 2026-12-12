@@ -20,7 +20,7 @@ machine-owned and refreshed by the [harness](HARNESS.md) (`node scripts/harness/
 | Claude commands | `.claude/commands/` | 5 |
 | CI/CD workflows | `.github/workflows/` | 5 |
 | Accepted decisions | `DECISION_REGISTER.md` | 10 |
-| Regression entries (REG) | `REGRESSION_REGISTRY.md` | 37 |
+| Regression entries (REG) | `REGRESSION_REGISTRY.md` | 38 |
 | Solo guards (SOLO-G) | `REGRESSION_REGISTRY.md` | 10 |
 <!-- harness:facts:end -->
 

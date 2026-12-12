@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "updatedAt": "2026-12-11",
- "summary": {"byPriority":{"P0":48,"P1":22,"P2":2},"byStatus":{"blocked":9,"done":31,"in_progress":18,"pending":14},"total":72},
+ "updatedAt": "2026-12-12",
+ "summary": {"byPriority":{"P0":49,"P1":24,"P2":2},"byStatus":{"blocked":11,"done":31,"in_progress":19,"pending":14},"total":75},
  "source": "Current prompts plus unresolved items from prior session history and active session todos. The current AC Techs UX catalogue attachment was read at 888 lines and the unified reporting attachment at 973 lines. The 2026-12-09 owner request adds a full screen audit, floating-bar overlap/width fixes, robust multi-sheet daily/historical Excel ingestion, safe deterministic cleanup with ambiguous rows flagged for review, and a Settings-controlled default phone country. The 2026-12-10 request moves language and appearance controls to Profile, requires confirmation for fuzzy technician identity, and asks to validate the supplied historical-workbook report against available files and the current app database.",
  "deliveryWaves": [
   {
@@ -10,6 +10,7 @@
    "taskIds": [
     "central-work-queue",
     "reconcile-earlier-requirements",
+    "auditing-audit-reports-against-head",
     "coverage-traceability",
     "reports-hub-behavior-tests",
     "stabilize-quality-baseline",
@@ -23,12 +24,9 @@
   },
   {
    "id": "wave-1-product-and-architecture",
-   "title": "Approve SaaS, reporting, and platform contracts",
+   "title": "Review solo-model product, reporting, and platform contracts",
    "taskIds": [
-    "design-saas-migration",
-    "firebase-spark-saas-feasibility",
     "flutter-stable-upgrade",
-    "saas-experience-roadmap",
     "reporting-platform-contract",
     "modernize-dependencies",
     "audit-listener-budget",
@@ -38,22 +36,20 @@
     "competitive-product-research"
    ],
    "exitCriteria": [
-    "Product/security owners resolve tenant, role, identity, reporting, and monetization contracts without bypassing D-001, D-002, or D-006.",
-    "Approved requirements, data boundaries, migration/rollback paths, emulator plans, and test acceptance criteria are recorded."
+    "Product/security scope follows D-008 and accepted decisions; incompatible workspace/role proposals remain blocked.",
+    "Owner-scoped reporting and platform contracts record data boundaries, rollback paths, emulator plans, and test acceptance criteria."
    ]
   },
   {
    "id": "wave-2-approved-implementation",
-   "title": "Implement approved and testable feature batches",
+   "title": "Implement approved and testable solo-model features",
    "taskIds": [
-    "implement-approved-phases",
-    "workspace-bootstrap-tenant-boundary",
-    "admin-image-storage",
     "apk-diagnostic-capture",
     "support-issue-triage",
     "playwright-e2e",
     "vscode-extension-review",
-    "android-delivery-optimization"
+    "android-delivery-optimization",
+    "protect-cutover-backups"
    ],
    "exitCriteria": [
     "Each approved change has behavior-focused tests and Firebase emulator tests for affected rules, schema, or query contracts.",
@@ -72,14 +68,14 @@
    ]
   },
   {
-   "id": "wave-4-authorized-saas-cutover",
-   "title": "Execute the approved production identity and data transition",
+   "id": "wave-4-completed-solo-cutover",
+   "title": "Record historical solo-model cutover evidence",
    "taskIds": [
-    "confirm-database-reset"
+    "solo-release-cutover"
    ],
    "exitCriteria": [
-    "D-004 tenant isolation, complete backup and restore, emulator/nonproduction dry run, exact account-role mapping, and post-migration checks are evidenced.",
-    "Production changes are explicitly authorized and verified without exposing account credentials."
+    "The 2026-12-08 production cutover remains recorded as a historical event, not a claim about current data state.",
+    "Any future destructive production change remains gated by D-004 and separate explicit authorization."
    ]
   }
  ],
@@ -89,7 +85,7 @@
    "title": "Auditing all application screens",
    "priority": "P1",
    "status": "in_progress",
-   "progress": "Source audit of 18 route destinations identified three reproducible defects: the floating bar stayed hidden after pushed-route return, was nearly full-width on phones, and /statement silently guessed a month without required arguments. Regression fixes and the expanded 3-viewport × 3-locale destination matrix pass; the full Flutter suite passed 1,194 tests with 86.03% coverage. Language and appearance controls moved to Profile; the reported Ingest Save/floating-bar overlap was fixed by anchoring Save in Scaffold.bottomNavigationBar with ShellInsets clearance and independent form scrolling. A targeted 369x800 logical phone test with 24dp safe area at 3x pixel ratio verifies Save remains hit-testable above the bar; keyboard and job-form tests pass. A new LTR/RTL geometry test confirms each nav icon and label center aligns with its destination center within 1dp at 390x844. The SM A576B reconnected, received 3.0.7/versionCode 6140 in place, and MainActivity resumed. No post-install screenshot was captured. Broader route audit and populated tablet/web checks remain open.",
+   "progress": "Source audit of 18 route destinations identified three reproducible defects: the floating bar stayed hidden after pushed-route return, was nearly full-width on phones, and /statement silently guessed a month without required arguments. Regression fixes and the expanded 3-viewport × 3-locale destination matrix pass; the full Flutter suite passed 1,194 tests with 86.03% coverage. Language and appearance controls moved to Profile; the reported Ingest Save/floating-bar overlap was fixed by anchoring Save in Scaffold.bottomNavigationBar with ShellInsets clearance and independent form scrolling. A targeted 369x800 logical phone test with 24dp safe area at 3x pixel ratio verifies Save remains hit-testable above the bar; keyboard and job-form tests pass. A new LTR/RTL geometry test confirms each nav icon and label center aligns with its destination center within 1dp at 390x844. The SM A576B reconnected, received 3.0.7/versionCode 6140 in place, and MainActivity resumed. No post-install screenshot was captured. 2026-12-12 inline audit found eight router paths missing from the Section 4 route contract; verified the paths against app_router.dart, synchronized Sections 4-5, and the fast drift gate now passes without the route warning. Populated tablet/web checks remain open.",
    "source": "2026-12-09 owner requests a full audit of all screens and prioritized, evidence-based quality-of-life improvements before broad implementation.",
    "relatedDecisions": ["D-008", "D-009"],
    "dependsOn": [],
@@ -117,6 +113,27 @@
     "Produce a prioritized catalogue with acceptance criteria and source/test links; do not describe unimplemented capabilities as shipped."
    ],
    "validation": ["Attachment completeness cross-check", "D-008 governance check", "Feature-to-test references"]
+  },
+  {
+   "id": "auditing-audit-reports-against-head",
+   "title": "Auditing audit reports against current HEAD",
+   "priority": "P1",
+   "status": "in_progress",
+   "source": "Owner request to read every report in D:\\AcTechs\\audit, validate findings against the current repository, and implement confirmed fixes.",
+   "relatedDecisions": ["D-006", "D-007", "D-008", "D-009"],
+   "dependsOn": [],
+   "acceptanceCriteria": [
+    "Read all 12 supplied text reports and confirm the canonical finding count without treating repeated summaries or package IDs as new findings.",
+    "Record each finding as confirmed current defect, already fixed/stale, accepted existing queue work, proposal/owner decision, rejected under D-008, or blocked by unavailable source evidence.",
+    "Implement supported fixes with focused tests and regression guards; preserve unresolved work in the existing queue.",
+    "Do not claim workbook-specific totals/date repairs, production settings, or legal conclusions without the source workbook or independent evidence."
+   ],
+   "validation": [
+    "Finding-ID inventory and disposition",
+    "Focused tests and strict analyzer",
+    "Governance, release-safety, and applicable emulator gates"
+   ],
+   "progress": "All 12 reports have been read; their index describes 600 canonical findings, excluding feature/work-package IDs and repeated summary mentions. Confirmed and fixed the XLS-only picker mismatch, picker-source deletion risk, cleanup-on-read-failure path, and debug-signing fallback; added three regression IDs and focused tests. Added ERP ORNO header aliases. Current-head checks also found direct tests for RowParser, MappingValidator, DuplicateDetector, and ImportWriteBudget; Android auto-backup is explicitly disabled; and the reported job date indexes exist for the active technician/date and company/date patterns. Removed retired SaaS/workspace work from active delivery waves while preserving its blocked decision history. Reconciled cutover records: the 2026-12-08 production flush is documented, while a 2026-12-09 read-only follow-up observed 11 documents and one Auth account; current production state is not asserted. Confirmed the private backup tooling retains unencrypted Firestore/Auth payloads; a separate task is blocked on the owner's key-management choice, and no existing backup was accessed or changed. Source workbooks and date ground truth are absent, so workbook metrics and repair claims remain unverified. Full one-to-one disposition of all findings and mapping remaining items to existing work-queue entries remain open."
   },
   {
    "id": "configure-owner-default-phone-country",
@@ -231,7 +248,7 @@
    "title": "Connecting and polishing once-per-build release notes",
    "priority": "P0",
    "status": "in_progress",
-   "progress": "Reopened 2026-12-09 after owner reported release history was difficult to reach. Implemented 2026-12-11: the direct expanded-history entry is now in Settings and removed from Profile; locale widget tests pass in English, Urdu and Arabic. Remaining: real-shell once-per-build startup display, history accuracy/accessibility and small-screen scrolling.",
+   "progress": "Reopened 2026-12-09 after owner reported release history was difficult to reach. 2026-12-12 revalidation: AppShell invokes the checker after the first frame; the real-shell test confirms once-per-build dismissal and no repeat on tab changes. Expanded history is in Settings, not Profile; Settings locale tests cover en/ur/ar, and the 360x640 dialog test verifies scrolling in all three locales. The 3.0.10 maintenance entry is localized and tested. Keep this task open for a release-by-release accuracy/accessibility review and full startup-modal interaction validation.",
    "source": "2026-12-08 owner requests enterprise-quality What's New with emojis and polished feature presentation. The existing once-per-build checker has no application caller. 2026-12-11 owner specifies that full release history belongs in Settings, not Profile.",
    "relatedDecisions": ["D-003", "D-008", "D-009"],
    "dependsOn": [],
@@ -249,7 +266,7 @@
    "title": "Unifying daily and historical job ingestion",
    "priority": "P0",
    "status": "in_progress",
-   "progress": "Reopened 2026-12-09 for a unified workbook processor: the owner expects multi-sheet workbooks (including 12 monthly sheets), robust structure detection, safe deterministic cleanup, and a dry-run review that flags ambiguous records rather than silently guessing. 2026-12-10: fixed the staging mismatch: contact must be mapped and nonblank; client name is optional and never synthesized. Contact-only jobs are supported by rules and invoice-draft selection. Firestore now rejects every imported job without contact, including named records and payment-only/general updates; maximal-schema create/update fixtures pass within the 1,000-expression ceiling. A traced full-suite stall was fixed by including all common required keys in the complete-schema selector before direct field validation; the full Firestore emulator suite then passed (1,069 passed, 0 failed). Focused contact/key cases passed (21/21); strict rules lint and governance checks passed. 2026-12-11 partial safety update: formula coordinates are retained; mapped formula/error cells, repeated headers and values beyond inferred headers are blocked; empty/unrecognized worksheets are named in the review step; imported jobs retain source sheet and row; the UI explicitly discloses that the current reader cannot identify hidden sheet/row/column metadata. Broader multi-sheet structure discovery, exact duplicate-file confirmation, ambiguous repair, quota-aware resume, and 10k-100k validation remain open. Existing daily/historical manual/Excel routing remains intact.",
+   "progress": "Reopened 2026-12-09 for a unified workbook processor. 2026-12-12 Easy/Medium implementation complete: contact-required staging, synthetic data-minimized client label, missing/future-date rejection, formula/repeated-header/extra-value review, selected-sheet combined preview, source sheet/row lineage, SHA-256 workbook fingerprint, same-file commit block, historical/daily write split, 8,000-write historical cap, company badges, existing company/technician filters, and staged control totals. On 2026-12-12 the live physical-device mapping hierarchy reproduced a blank lower viewport and missing visible action. Fixed by replacing ad-hoc route padding with SafeArea + an expanded scroll child and pinned bottom action surface; REG-044 and compact/1080×2340 widget tests cover the geometry. Firestore rules and indexes were deployed; rules emulator suite passed 1,086/0. Ambiguous date repair, alias confirmation, exact duplicate displacement, quota-aware resume, backup encryption, PII policy and 10k-100k validation remain in the Hard batch.",
    "source": "2026-12-08 owner: centralize daily and historical ingestion. 2026-12-09 owner: handle multi-sheet yearly workbooks and spreadsheet human errors safely.",
    "relatedDecisions": ["D-003", "D-008", "D-009"],
    "dependsOn": ["audit-all-screen-quality"],
@@ -259,7 +276,7 @@
     "Historical manual entry retains the chosen date for repeated entries; changing modes does not discard other form fields.",
     "The drawer no longer exposes a competing Import Data destination; existing import links resolve to the centralized ingestion flow.",
     "Existing dry-run, duplicate guards, shared allotment, payment separation and rollback safeguards remain intact.",
-    "Historical imports require a mapped client-contact column and nonblank row contact; Firestore rejects every job with importMeta.source == import if contact is blank, even when a client name exists; client name is optional and is never synthesized.",
+    "Historical imports require a mapped client-contact column and nonblank row contact; Firestore rejects every job with importMeta.source == import if contact is blank, even when a client name exists; a missing name may use only a synthetic company-and-last-four label and must mark it as synthetic.",
     "The processor discovers and previews data across workbook sheets, including 12-sheet monthly workbooks, and reports hidden/blank/repeated headers and rows instead of silently dropping content.",
     "Only reversible, deterministic cleanup is auto-applied; ambiguous dates, duplicate candidates, missing required values, and conflicting totals are preserved and flagged for owner review before commit."
    ],
@@ -270,7 +287,7 @@
    "title": "Evaluating the local workbook engine",
    "priority": "P0",
    "status": "in_progress",
-   "progress": "Current reader materializes each workbook and enforces 20,000 rows/200 columns per sheet. Research found excel_plus claims streaming and XLS support but its published performance is vendor-authored, its current dependency ranges conflict with the project's pinned spreadsheet/PDF family, and no anonymized 10k-100k benchmark has been run. No dependency or server architecture was adopted; benchmark and complete primary-source/license/compatibility evidence remain open.",
+   "progress": "Current reader materializes each workbook and enforces 20,000 rows/200 columns per sheet. Research found excel_plus claims streaming and XLS support but its published performance is vendor-authored, its current dependency ranges conflict with the project's pinned spreadsheet/PDF family, and no anonymized 10k-100k benchmark has been run. No dependency or server architecture was adopted; benchmark and complete primary-source/license/compatibility evidence remain open. The active picker no longer offers .xls until a supported reader and tested fixtures are available.",
    "source": "Owner-approved unified import plan and read-only features.txt catalogue.",
    "relatedDecisions": ["D-006", "D-008", "D-009"],
    "dependsOn": ["audit-all-screen-quality", "map-import-feature-catalogue"],
@@ -307,7 +324,7 @@
    "source": "Owner-approved unified import plan, read-only features.txt catalogue, and the supplied 2026-12-10 workbook audit attachment.",
    "relatedDecisions": ["D-007", "D-008", "D-009"],
    "dependsOn": ["centralize-daily-historical-ingestion", "evaluate-local-workbook-engine"],
-   "progress": "Read the supplied 957-line attachment; it identifies itself as Report 01 of 11, and the other ten sections are unavailable. The report's A25 size (257,225 bytes) does not match the checked-in Amoudi AIO 2025.xlsx (211,017 bytes), so its row totals cannot be attributed to this local copy. No current owner database validation was possible because the active GCP project does not match actechs-d415e. 2026-12-11 partial code evidence: formula cells, repeated headers and values beyond inferred headers are marked for review; empty and unrecognized sheets are explicitly reported; source sheet/row is kept in import metadata. Hidden visibility is not exposed by the current reader and is disclosed as an unsupported inspection capability. Historical workbooks were not edited or uploaded.",
+   "progress": "2026-12-12: reconciled all 12 supplied text audit files against HEAD 38c6c4a and the current queue, then extracted all 600 canonical findings from reports 01-10 into a session-workspace disposition ledger. The preliminary split is 25 confirmed-fixed/stale entries and 575 pending categories (272 recommendations/owner decisions and 303 V/I/H observations) at this checkpoint. Pending entries are separated into source-workbook evidence, owner decisions, accepted queue work, security/privacy work, and reproducible code gaps; report 11 contains scripts and no separate finding IDs. No matching source workbooks/ground truth or production database were available, so workbook metrics, repair accuracy, legal applicability, console settings and production-state claims remain unverified. FastAPI/Cloud Run/Cloud Storage and multi-tenant recommendations remain rejected under D-001/D-008. Confirmed and fixed: missing Dolab/ORNO aliases, missing-date and future-year guards, synthetic no-name client labels, 8 omitted router paths, historical imports now omit the daily-invoice intake write, an 8,000-write historical cap is enforced, and source worksheet names are retained across combined-sheet staging. Formula-injection risk was not confirmed for current XLSX output: user text is emitted as TextCellValue, and a serialized round-trip regression verifies formula-like invoice strings remain text. Still open under existing IDs: ambiguous-date repair, alias confirmation, source-row disposition/control totals, PII policy, large-file/recovery evidence and production/console verification. No source workbook was edited or uploaded.",
    "acceptanceCriteria": [
     "Show hidden/empty/repeated/misaligned structures, formulas and source coordinates without silently dropping rows or columns.",
     "Auto-apply only deterministic reversible normalization; preserve ambiguous dates, numeric formats, amounts, identifiers and identity matches for owner review.",
@@ -337,7 +354,7 @@
    "title": "Hardening unified multi-sheet workbook ingestion",
    "priority": "P0",
    "status": "in_progress",
-   "progress": "Partial 2026-12-11 implementation: mapped formula/error cells, repeated headers, and rows with values beyond inferred headers are blocked for review; empty/unrecognized sheets are named in the source step; imported jobs retain sheet and row lineage. Hidden sheet/row/column detection, exact repeat-file confirmation, shifted-value inference, and 10k-100k scale/recovery remain unimplemented; no engine replacement was selected.",
+   "progress": "Partial 2026-12-11 implementation: mapped formula/error cells, repeated headers, and rows with values beyond inferred headers are blocked for review; empty/unrecognized sheets are named in the source step; imported jobs retain sheet and row lineage. 2026-12-12 audit follow-up added the evidenced Dolab synonym for freestanding units and a staging guard that rejects rows without a parsed historical date; focused matcher/staging tests cover both. Formula-like text was round-trip tested as a literal XLSX text cell. Hidden sheet/row/column detection, exact repeat-file confirmation, shifted-value inference, ambiguous-date review, and 10k-100k scale/recovery remain unimplemented; no engine replacement was selected.",
    "source": "Owner-approved unified import plan and supplied historical workbook structures.",
    "relatedDecisions": ["D-007", "D-008", "D-009"],
    "dependsOn": ["audit-all-screen-quality", "centralize-daily-historical-ingestion", "review-workbook-data-safely"],
@@ -874,10 +891,10 @@
   },
   {
    "id": "confirm-database-reset",
-   "title": "Perform approved production data transition",
+   "title": "Recording historical production reset outcome",
    "priority": "P0",
    "status": "done",
-   "source": "Earlier reset authorization, reaffirmed in the current prompt",
+   "source": "Historical 2026-12-08 solo cutover record; current production state is not asserted by this audit.",
    "relatedDecisions": [
     "D-004",
     "D-008"
@@ -886,21 +903,17 @@
     "solo-data-migration-tooling",
     "validate-release-surfaces"
    ],
-   "blocker": "D-008 changes the target to a single kept owner account with other accounts deleted and technicians converted to roster profiles; the owner must still name the kept account (Q1). D-004 cutover gates remain unmet: owner-subtree isolation and authorization are not complete, no complete backup has been exported and restore-verified, no emulator/nonproduction dry run has passed, and exact account identities/role mapping and post-migration checks have not been verified. The reviewed workspace records do not contain verified account emails/UIDs. Production Auth or Firestore data must not be changed or deleted yet.",
    "acceptanceCriteria": [
-    "Keep all production destructive actions disabled until every D-004 gate passes.",
-    "Verify tenant isolation and restore from a complete, validated backup before any reset.",
-    "Reconcile the exact approved account identifiers and role mapping before preserving, creating, or deleting any production account.",
-    "After the authorized cutover, verify the expected workspace and retained account set without exposing credentials."
+    "Preserve the historical cutover result as a completed event; do not repeat it based on this record.",
+    "Keep every future destructive production change gated by D-004 and explicit authorization.",
+    "Do not imply tenant/workspace identity or account roles under the accepted solo model."
    ],
    "validation": [
-    "Authorized change record",
-    "Firestore emulator dry run",
-    "Backup restore verification",
-    "Post-migration account and workspace verification"
+    "Historical session evidence",
+    "D-004 future-operation guard"
    ],
-   "progress": "The user reasserted the intended SaaS cutover. A draft tenant contract is recorded at docs/governance/SAAS_TENANT_MODEL.md. No Firebase Auth accounts or Firestore records were changed or deleted; execution remains blocked by the D-004 safety gates and exact account mapping verification.",
-   "resolution": "2026-12-08: executed with the cutover (production flushed to zero, Auth users deleted, verified)."
+   "progress": "Historical record reconciled 2026-12-12: SESSION_LOG.md records the 2026-12-08 production flush and deletion of eight Auth users; its 2026-12-09 follow-up records a read-only export with 11 Firestore documents and one Auth account. The cutover is historical, but current production state is not asserted or revalidated by this audit. No production service was accessed or changed.",
+   "resolution": "Historical 2026-12-08 production cutover is documented in SESSION_LOG.md and the solo-release-cutover queue record. A 2026-12-09 read-only follow-up later observed 11 documents and one Auth account; do not infer current emptiness or repeat the reset without separate D-004 authorization."
   },
   {
    "id": "central-work-queue",
@@ -1577,6 +1590,32 @@
    ]
   },
   {
+   "id": "protect-cutover-backups",
+   "title": "Protect private cutover backups with recoverable encryption",
+   "priority": "P1",
+   "status": "blocked",
+   "source": "SEC-011 in audit/07_SECURITY_PRIVACY_COMPLIANCE.txt; current scripts/safety/cutover_safety.js writes plaintext Firestore and Auth exports under LOCALAPPDATA.",
+   "relatedDecisions": [
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-migration-tooling"
+   ],
+   "blocker": "Owner requests deleting all backup copies and refused a temporary verified recovery copy. D-004 requires a verified backup before production deletion/deployment; preserve existing backups until a compliant recovery plan is authorized. No backup contents have been accessed.",
+   "acceptanceCriteria": [
+    "New backup payloads are encrypted at rest and restore requires the matching key.",
+    "Backup manifests verify encrypted artifact integrity without exposing credentials or key material.",
+    "Export, failure cleanup, and restore paths have tests proving plaintext staging behavior and recovery.",
+    "Existing backup artifacts remain untouched unless the owner explicitly authorizes a migration."
+   ],
+   "validation": [
+    "Focused encryption/decryption and tamper-detection tests",
+    "Isolated emulator restore from encrypted backup",
+    "Governance and backup safety checks"
+   ]
+  },
+  {
    "id": "solo-invoicing-zatca",
    "title": "Invoice and cash-receipt system with ZATCA-aligned VAT and non-VAT documents",
    "priority": "P0",
@@ -1704,7 +1743,7 @@
   },
   {
    "id": "solo-release-cutover",
-   "title": "Authorized production wipe, rules and index deploy, and release (WP-098..100)",
+   "title": "Recording the completed solo-model production cutover (WP-098..100)",
    "priority": "P0",
    "status": "done",
    "source": "2026-12-08 prompt (delete all users except one); SOLO_MODEL_PLAN.md section 10",
@@ -1719,7 +1758,6 @@
     "solo-shell-floating-nav",
     "solo-play-store-delivery"
    ],
-   "blocker": "Scheduled for W6/W7. The owner authorized on 2026-12-08 deleting every Auth user and flushing the database with no kept account, but it runs only after the new build, rules, and indexes are ready and a backup export is taken (unless waived at that moment). Rules deploy, release build, and Play Console upload each still need an explicit go at that step.",
    "acceptanceCriteria": [
     "No Auth user remains and legacy documents are flushed after the backup export.",
     "Rules and indexes are deployed before the APK; the version is bumped (2.9.0+133 or higher) and What's New exists in three languages.",
@@ -1730,7 +1768,35 @@
     "Post-migration verification checklist",
     "Zero-tolerance release sign-off"
    ],
-   "resolution": "2026-12-08: owner authorized in-session; rules+indexes deployed, production flushed to zero, 8 Auth users deleted, 2.9.0+133 built and installed on device. Play upload remains gated (solo-play-store-delivery)."
+   "resolution": "2026-12-08: owner authorized in-session; rules and indexes deployed, production flushed to zero, eight Auth users deleted, and 2.9.0+133 built and installed on device. Play delivery is separately tracked by solo-play-store-delivery. SESSION_LOG.md records a later 2026-12-09 read-only export observing 11 Firestore documents and one Auth account; this historical cutover record does not assert current production state."
+  },
+  {
+   "id": "selective-production-data-cleanup",
+   "title": "Planning a full Firestore and Auth data wipe",
+   "priority": "P0",
+   "status": "blocked",
+   "source": "2026-12-12 owner follow-up supersedes the selective-retention request: wipe all Firestore documents and Auth users for the repo's configured Firebase project, then purge backup artifacts.",
+   "relatedDecisions": [
+    "D-004",
+    "D-008"
+   ],
+   "dependsOn": [
+    "solo-data-migration-tooling",
+    "protect-cutover-backups"
+   ],
+   "blocker": "Owner confirmed actechs-d415e and authorized a full Firestore/Auth wipe, but refused the temporary verified recovery copy required by D-004 and requests purging all backups. Preserve existing backups and do not query or mutate production, delete backups, or deploy rules/indexes until the required verified-backup and emulator-rehearsal gates are accepted and passed.",
+   "acceptanceCriteria": [
+    "Owner confirms actechs-d415e is the intended target and explicitly authorizes deleting every Auth user and every Firestore document and collection.",
+    "A fresh verified recovery export and an isolated emulator wipe rehearsal pass before any production mutation.",
+    "Only after successful post-wipe verification, delete prior and temporary backup artifacts from explicitly enumerated paths as separately authorized.",
+    "No production service or local backup artifact is accessed or changed before the target and required gates are confirmed."
+   ],
+   "validation": [
+    "Exact all-data wipe scope confirmed",
+    "Verified backup restore",
+    "Isolated emulator rehearsal",
+    "Post-change zero-count verification"
+   ]
   }
  ]
 }

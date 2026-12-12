@@ -8,7 +8,8 @@ import 'package:ac_techs/features/import/staging/technician_matcher.dart';
 
 /// Writes one job through the claim-reserving transaction
 /// (`JobRepository.createJob`); returns the new job id.
-typedef CreateJobFn = Future<String> Function(JobModel job);
+typedef CreateJobFn =
+    Future<String> Function(JobModel job, {bool recordIntake});
 
 /// Creates a roster profile (`TechnicianRepository.save`); returns it with id.
 typedef SaveTechnicianFn =
@@ -140,6 +141,8 @@ class ImportCommitService {
     required List<TechnicianResolution> resolutions,
     required String fileName,
     String presetId = '',
+    String fileSha = '',
+    bool recordIntake = true,
     void Function(ImportProgress progress)? onProgress,
     ImportCancelToken? cancelToken,
     ImportCommitResult? resumeFrom,
@@ -149,6 +152,8 @@ class ImportCommitService {
       resolutions: resolutions,
       fileName: fileName,
       presetId: presetId,
+      fileSha: fileSha,
+      recordIntake: recordIntake,
       onProgress: onProgress,
       cancelToken: cancelToken,
       resumeFrom: resumeFrom,
@@ -164,6 +169,8 @@ class ImportCommitService {
     required List<TechnicianResolution> resolutions,
     required String fileName,
     String presetId = '',
+    String fileSha = '',
+    bool recordIntake = true,
     void Function(ImportProgress progress)? onProgress,
     ImportCancelToken? cancelToken,
     ImportCommitResult? resumeFrom,
@@ -178,6 +185,7 @@ class ImportCommitService {
           companyId: staged.companyId,
           companyName: staged.companyName,
           fileName: fileName,
+          fileSha: fileSha,
           presetId: presetId,
           createdAt: _clock(),
         );
@@ -296,6 +304,7 @@ class ImportCommitService {
         try {
           final id = await createJob(
             _withTechnician(row, resolutions, technicians),
+            recordIntake: recordIntake,
           );
           jobIds.add(id);
           dirty = true;

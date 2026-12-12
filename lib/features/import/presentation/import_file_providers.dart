@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,13 +10,18 @@ import 'package:ac_techs/features/import/mapping/header_scanner.dart';
 
 /// A picked workbook: display name plus its raw bytes.
 class PickedExcelFile {
-  const PickedExcelFile({required this.name, required this.bytes});
+  const PickedExcelFile({
+    required this.name,
+    required this.bytes,
+    this.sha256 = '',
+  });
 
   final String name;
   final Uint8List bytes;
+  final String sha256;
 }
 
-/// Opens the platform picker for one `.xlsx`/`.xls` file; null on cancel.
+/// Opens the platform picker for one `.xlsx` file; null on cancel.
 typedef ExcelFilePicker = Future<PickedExcelFile?> Function();
 
 /// Decodes a workbook into scanned sheets and diagnostic counts.
@@ -35,13 +41,22 @@ final workbookScannerProvider = Provider<WorkbookScanner>(
 Future<PickedExcelFile?> _pickExcelFile() async {
   final file = await FilePicker.pickFile(
     type: FileType.custom,
-    allowedExtensions: const ['xlsx', 'xls'],
+    allowedExtensions: const ['xlsx'],
   );
   if (file == null) return null;
-  final bytes = await loadPickedFileBytes(file);
-  await cleanupPickedFile(file);
+  late final Uint8List? bytes;
+  try {
+    bytes = await loadPickedFileBytes(file);
+  } finally {
+    await cleanupPickerTemporaryFiles();
+  }
   if (bytes == null) return null;
-  return PickedExcelFile(name: file.name, bytes: bytes);
+  final digest = sha256.convert(bytes);
+  return PickedExcelFile(
+    name: file.name,
+    bytes: bytes,
+    sha256: digest.toString(),
+  );
 }
 
 Future<WorkbookScanResult> _scanWorkbook(Uint8List bytes) async {

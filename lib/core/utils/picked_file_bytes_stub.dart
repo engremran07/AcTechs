@@ -6,4 +6,4 @@ Future<Uint8List?> loadPickedFileBytes(PlatformFile source) async {
   return source.readAsBytes();
 }
 
-Future<void> cleanupPickedFile(PlatformFile source) async {}
+Future<void> cleanupPickerTemporaryFiles() async {}

@@ -15,7 +15,7 @@ StagedImport stageRows(
   List<ParsedImportRow> rows, {
   Set<String> existing = const <String>{},
 }) {
-  return ImportStagingService(clock: () => DateTime(2026, 6, 1)).stage(
+  return ImportStagingService().stage(
     companyId: 'c1',
     companyName: 'Acme',
     rows: rows,
@@ -118,8 +118,9 @@ void main() {
       ]);
 
       expect(staged.rows[0].status, StagedStatus.ready);
-      expect(staged.rows[0].job!.clientName, isEmpty);
+      expect(staged.rows[0].job!.clientName, 'Acme customer 4567');
       expect(staged.rows[0].job!.clientContact, '03001234567');
+      expect(staged.rows[0].job!.importMeta['syntheticClientLabel'], isTrue);
       expect(staged.rows[1].status, StagedStatus.invalid);
       expect(staged.rows[1].job, isNull);
       expect(
@@ -214,6 +215,24 @@ void main() {
       expect(staged.rows.map((r) => r.job), everyElement(isNull));
       expect(staged.counts.invalid, 3);
       expect(staged.rows[0].messages.single, 'rowIssue:invalidDate');
+    });
+
+    test('a row without a parsed date is invalid instead of using today', () {
+      const row = ParsedImportRow(
+        rowNumber: 5,
+        values: {
+          ImportField.invoiceNumber: 'A3',
+          ImportField.clientContact: '03001234567',
+        },
+        issues: [],
+        units: [AcUnit(type: AppConstants.unitTypeSplitAc, quantity: 1)],
+      );
+
+      final staged = stageRows([row]);
+
+      expect(staged.rows.single.status, StagedStatus.invalid);
+      expect(staged.rows.single.job, isNull);
+      expect(staged.rows.single.messages, contains(StagedMessages.dateMissing));
     });
 
     test('parser warnings and unmatched technicians make a warning row', () {
@@ -370,6 +389,28 @@ void main() {
       expect(e.total, 453);
       expect(e.exceedsGuideline, isTrue);
       expect(e.messageKey, ImportWriteBudget.keyLarge);
+    });
+
+    test('historical mode omits the daily-invoice intake write', () {
+      final e = ImportWriteBudget.estimate(
+        importable(150),
+        recordIntake: false,
+      );
+      expect(e.jobWrites, 150);
+      expect(e.claimWrites, 150);
+      expect(e.intakeWrites, 0);
+      expect(e.total, 301);
+      expect(e.exceedsGuideline, isFalse);
+    });
+
+    test('historical wave refuses estimates above 8000 writes', () {
+      final e = ImportWriteBudget.estimate(
+        importable(450),
+        newTechnicians: 8000,
+        recordIntake: false,
+      );
+      expect(e.exceedsHistoricalWaveCap, isTrue);
+      expect(e.total, greaterThan(8000));
     });
 
     test('flags imports over 400 writes and chunks the checkpoints', () {

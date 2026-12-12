@@ -1,7 +1,7 @@
 name: ac_techs
-description: "AC Techs - Multi-role AC Technician Management App"
+description: "AC Techs - Solo AC Business Manager"
 publish_to: 'none'
-version: 3.0.10+6143
+version: 3.1.0+6144
 
 environment:
   sdk: ^3.11.0
@@ -72,6 +72,7 @@ dependencies:
   cupertino_ui: ^1.1.8
   # Google Play In-App Updates (Android only; guarded by kIsWeb at call sites).
   in_app_update: ^5.0.0
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:

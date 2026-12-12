@@ -18,8 +18,8 @@ workspaces, roles, or approvals. The app is available in English, Urdu (RTL),
 and Arabic (RTL), with Western digits everywhere.
 
 **Status:** the solo model (decision D-008) is shipped. The test device runs
-3.0.9+6142, including the compact-screen import and invoice-action fixes. The
-repository source version is 3.0.10+6143; it has not been built or installed.
+3.0.10+6143. The repository source version is 3.1.0+6144 with the reproduced
+Historical Import mapping blank-gap fix and fingerprint/control-total updates.
 The installed arm64 APK is the current D-010 size baseline. See
 [`MASTER_BLUEPRINT.md`](MASTER_BLUEPRINT.md) and [`plan.md`](plan.md).
 
@@ -153,9 +153,8 @@ the account-wipe path. See [`MASTER_BLUEPRINT.md`](MASTER_BLUEPRINT.md) and
 
 Versioning is centralized in `scripts/versioning.ps1` and shared by
 `scripts/bump_version.ps1` and the pre-commit hook. The build number never
-resets and must always increase (REG-017). Current installed release: 3.0.9+6142
-(arm64 manifest versionCode 8142). Current source version: 3.0.10+6143 (not
-built or installed). The next auto-bumped pubspec build is at least 6144.
+resets and must always increase (REG-017). Current installed release: 3.0.10+6143
+(arm64 manifest versionCode 8143). Repository source candidate: 3.1.0+6144.
 APK-size checks compare against the latest
 verified installed arm64 build; see [D-010](docs/governance/DECISION_REGISTER.md).
 

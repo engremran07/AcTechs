@@ -1,5 +1,93 @@
 # SESSION_LOG
 
+## 2026-12-12 - Reconciling the supplied audit dossier
+
+- Compared the 12 text reports under `audit/` with repository HEAD
+  `38c6c4a0b9091d27fd41df474a6c18b98f192e8b` and the existing queue. The audit
+  reports are retained as untracked owner inputs. The returned finding-ID
+  ledger contained inconsistent and out-of-range classifications, so this is
+  not represented as a proven one-to-one disposition of every ID.
+- Fixed two confirmed import gaps: `Dolab` now maps to freestanding units, and
+  staging rejects a row without a parsed date rather than assigning today's
+  date. Added focused matcher and staging regressions; daily imports continue
+  using their explicit ingestion date.
+- The inline route-drift gate found eight paths absent from the routing
+  contract. Verified them against `app_router.dart`, synchronized the route
+  summary/table, and reran the fast harness successfully.
+- Validated current XLSX formula-like text handling with an encoded/decoded
+  workbook test: values remain literal `TextCellValue` cells. The report's
+  formula-injection claim is not confirmed for these XLSX exports.
+- Baseline validation before edits: strict analyzer passed; all 1,217 Flutter
+  tests passed with 85.92% coverage; strict Firestore rules lint and all seven
+  fast governance/drift gates passed. Post-edit focused import/export tests
+  passed (64 tests) and strict analyzer passed. Final post-edit validation:
+  all 1,220 Flutter tests passed; coverage gate passed at 85.89%
+  (16,736/19,485); `npm --prefix scripts test` passed 1,084 Firestore cases;
+  strict analyzer, governance synchronization, Dart formatting, `git diff
+  --check`, and all seven fast harness gates passed.
+- Matching source workbooks and ground truth were unavailable, so workbook
+  row counts, repair accuracy, production database state, legal applicability,
+  and Firebase console settings remain unverified. Multi-sheet processing,
+  ambiguous-date review, quota-aware historical commit, PII policy, and
+  large-file/recovery checks remain in their existing queue tasks.
+- Governance reconciliation removed D-008-retired SaaS/workspace proposals
+  from active delivery waves while preserving their blocked queue records.
+  The cutover is documented as executed on 2026-12-08; the 2026-12-09
+  read-only follow-up later observed 11 Firestore documents and one Auth
+  account. Current production state was not revalidated, and no production
+  service was accessed or changed during this audit.
+- Current-head checks ruled out stale findings for missing parser/budget tests,
+  Android auto-backup, and the reported job date indexes. The underlying audit
+  still lacks a defensible one-to-one disposition for every finding.
+- SEC-011 is confirmed in the backup tooling: Firestore and Auth exports are
+  retained as plaintext under the local app-data directory. Added
+  `protect-cutover-backups` as blocked pending an owner choice of portable
+  passphrase versus Windows-profile encryption. No existing backup file was
+  inspected, moved, encrypted, or deleted.
+- The audit's historical-mode write gap was confirmed and fixed:
+  `HistoricalImportScreen(todayOnly: false)` now passes `recordIntake: false`
+  to `ImportCommitService`, while daily imports pass `true`. The write-budget
+  estimator also excludes the daily-invoice document for historical imports.
+  Focused commit/staging tests pass 32/32 and scoped strict analysis is clean.
+  Added REG-042 for the two-mode write contract.
+- Added the audit future-year date guard: ISO and numeric/serial date parsing
+  rejects a year later than the current year instead of accepting it through
+  a fixed 2100 ceiling. Added REG-043 and a focused parser regression.
+- Added a safe synthetic client fallback for contact-only historical rows:
+  `<company> customer <last-4 digits>`, marked in `importMeta` as
+  `syntheticClientLabel`. It never reconstructs a real customer name.
+- Combined selected workbook sheets into one preview and retained
+  `sourceSheetName` and source row lineage on every staged row.
+- Enforced an 8,000-write historical import estimate cap and added a
+  compact-screen mapping scroll regression.
+- Extracted all 600 canonical finding IDs from reports 01-10 into a
+  disposition CSV under the session workspace. It separates source-workbook
+  evidence, owner decisions, accepted queue work, security/privacy work, and
+  confirmed defects; 21 entries are already fixed/stale in the initial pass.
+- The owner then superseded selective retention with a request to delete every
+  Firestore document and Auth user and purge all backups. The configured
+  `actechs-d415e` project is identified as production in code and history,
+  despite the owner's statement that it is not live. The full wipe is blocked
+  pending confirmation of the target and acceptance of the temporary verified
+  backup/emulator rehearsal required by D-004. No production service or backup
+  contents were accessed or changed.
+- Easy/Medium implementation batches added workbook SHA-256 lineage,
+  same-file commit blocking, localized same-file feedback, company badges,
+  and staged control totals. The easy/medium widget suite passed 27/27.
+- Added a repository PII/log guard for the import feature; it passed and
+  rejects future raw `print`, `debugPrint`, `recordError`, or `setCustomKey`
+  calls inside import code.
+- Firestore rules and indexes were deployed to `actechs-d415e`. The rules
+  emulator suite passed 1,086/0; strict Flutter analysis passed; governance
+  synchronization and diff checks passed.
+- Built the final arm64 APK at
+  `build\app\outputs\flutter-apk\app-arm64-v8a-release.apk`: 47,085,043 bytes,
+  SHA-256 `183000f15061f6914bfa6c0ce6e9c483bd72b9b6892d971331bd4877b02e8960`.
+  Installed it in place on `R5GL22RGT9V` with `adb install -r`; signer
+  fingerprints matched and the device reports version 3.0.10 / 8143. The app
+  launch smoke check passed. It was not used for a production wipe.
+  Commit/push and Play upload remain separate owner actions.
+
 ## 2026-12-11 - Fixing import and invoice bottom-action visibility
 
 - Reviewed the owner's two Android screenshots: the Customer Invoices create

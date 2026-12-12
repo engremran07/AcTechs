@@ -10,6 +10,6 @@ Future<Uint8List?> loadPickedFileBytes(PlatformFile source) {
   return impl.loadPickedFileBytes(source);
 }
 
-Future<void> cleanupPickedFile(PlatformFile source) {
-  return impl.cleanupPickedFile(source);
+Future<void> cleanupPickerTemporaryFiles() {
+  return impl.cleanupPickerTemporaryFiles();
 }

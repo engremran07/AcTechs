@@ -228,6 +228,13 @@ en/ur/ar. The startup update notice is not a competing modal.
 | `/installs` | `AcInstallationsScreen()` | `features/money/presentation/ac_installations_screen.dart` |
 | `/summary` | `MonthlySummaryScreen()` | `features/money/presentation/monthly_summary_screen.dart` |
 | `/billing` | `BillingScreen()` (Customer Invoices tab) | `features/invoices/presentation/billing/billing_screen.dart` |
+| `/billing/new` | `InvoiceEditorScreen(...)` | `features/invoices/presentation/billing/invoice_editor_screen.dart` |
+| `/billing/setup` | `InvoiceProfileScreen()` | `features/invoices/presentation/billing/invoice_profile_screen.dart` |
+| `/billing/:id` | `InvoiceViewScreen({required String invoiceId})` | `features/invoices/presentation/billing/invoice_view_screen.dart` |
+| `/invoice-profile` | Compatibility route to `InvoiceProfileScreen()` | `routing/app_router.dart` |
+| `/about` | `AboutScreen()` | `features/settings/presentation/legal/about_screen.dart` |
+| `/privacy-policy` | `PrivacyPolicyScreen()` | `features/settings/presentation/legal/privacy_policy_screen.dart` |
+| `/account-deletion` | `AccountDeletionInfoScreen()` | `features/settings/presentation/legal/account_deletion_info_screen.dart` |
 | `/technicians` | `TechniciansScreen()` | `features/technicians/presentation/technicians_screen.dart` |
 | `/technicians/:id` | `TechnicianDetailScreen({required String technicianId})` | `features/technicians/presentation/technician_detail_screen.dart` |
 | `/companies` | `CompaniesScreen()` | `features/companies/presentation/companies_screen.dart` |
@@ -521,10 +528,12 @@ Shell tabs (StatefulShellRoute, in order): `/today`, `/jobs`, `/invoices`,
 Pushed routes: `/jobs/new`, `/jobs/:id`, `/jobs/:id/edit`,
 `/technicians`, `/technicians/:id`, `/companies`, `/payments`, `/reports`,
 `/statement` (extra: `MonthlyStatementArgs`), `/invoices/import`,
-`/installs`, `/summary`, `/settings`, `/reset-data`,
-`/profile`, `/update`; auth: `/splash`, `/login`, `/register`, `/verify-email`,
-`/forgot-password`. Detail/edit routes use `context.push`; only tab changes
-and auth redirects use `context.go`. Redirects: signed out → `/login`;
+`/installs`, `/summary`, `/settings`, `/reset-data`, `/profile`, `/update`,
+`/billing/new`, `/billing/setup`, `/billing/:id`, `/invoice-profile`,
+`/about`, `/privacy-policy`, `/account-deletion`; `/import` is a compatibility
+redirect to `/invoices/import`. Auth: `/splash`, `/login`, `/register`,
+`/verify-email`, `/forgot-password`. Detail/edit routes use `context.push`;
+only tab changes and auth redirects use `context.go`. Redirects: signed out → `/login`;
 signed in but email unverified → `/verify-email`; `deletionState == 'wiping'`
 → `/reset-data`; otherwise `/today`. The Money tab is `DailyInOutScreen`.
 

@@ -202,6 +202,28 @@ void main() {
       return decoded!;
     }
 
+    test('formula-like job text remains a literal text cell after export', () {
+      for (final value in ['=1+1', '+1+1', '-1+1', '@SUM(A1:A2)']) {
+        final workbook = roundTrip(
+          ExcelExport.buildJobsWorkbook(
+            jobs: [job(invoice: value)],
+            generatedAt: generatedAt,
+          ),
+        );
+        final sheet = workbook['Jobs'];
+        final invoiceColumn = sheetRows(
+          sheet,
+        ).firstWhere((row) => row.contains('Invoice')).indexOf('Invoice');
+        final row = sheet.rows.firstWhere(
+          (cells) => cells.any((cell) => cell?.value.toString() == value),
+        );
+        final cell = row[invoiceColumn]!;
+
+        expect(cell.value, isA<excel_pkg.TextCellValue>());
+        expect(cell.value.toString(), value);
+      }
+    });
+
     test(
       'earnings roundtrip preserves typed amounts and blanks, branding and Western text',
       () {

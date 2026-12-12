@@ -69,8 +69,10 @@ class _HistoricalImportScreenState
   }
 
   String? _fileName;
+  String _fileSha = '';
   List<ScannedSheet> _sheets = const [];
   ScannedSheet? _sheet;
+  Set<String> _selectedSheetNames = <String>{};
   WorkbookScanResult? _scanResult;
   bool _loadingFile = false;
 
@@ -106,6 +108,7 @@ class _HistoricalImportScreenState
     return ImportWriteBudget.estimate(
       staged,
       newTechnicians: _resolutions.where((r) => r.willCreate).length,
+      recordIntake: widget.todayOnly,
     );
   }
 
@@ -137,9 +140,14 @@ class _HistoricalImportScreenState
       if (!mounted) return;
       setState(() {
         _fileName = file.name;
+        _fileSha = file.sha256;
         _scanResult = result;
         _sheets = result.sheets;
         _sheet = result.sheets.isEmpty ? null : result.sheets.first;
+        _selectedSheetNames = result.sheets
+            .where((sheet) => sheet.totalRows > 0)
+            .map((sheet) => sheet.sheetName)
+            .toSet();
       });
       if (result.sheets.isEmpty) {
         _showError(
@@ -267,7 +275,17 @@ class _HistoricalImportScreenState
         ingestionDate: _ingestionDate,
         defaultCountry: defaultCountry,
       );
-      final rows = parser.parseSheet(sheet);
+      final selectedSheets = _sheets
+          .where(
+            (candidate) => _selectedSheetNames.contains(candidate.sheetName),
+          )
+          .toList(growable: false);
+      final sheetsToParse = selectedSheets.isEmpty
+          ? <ScannedSheet>[sheet]
+          : selectedSheets;
+      final rows = <ParsedImportRow>[
+        for (final candidate in sheetsToParse) ...parser.parseSheet(candidate),
+      ];
       final scan = await ref
           .read(duplicateDetectorProvider)
           .scan(
@@ -286,7 +304,8 @@ class _HistoricalImportScreenState
             roster: roster,
             existingInvoiceKeys: scan.keys,
             fileName: _fileName ?? '',
-            sheetName: sheet.sheetName,
+            fileSha: _fileSha,
+            sheetName: sheetsToParse.map((item) => item.sheetName).join(', '),
             jobType: _jobType,
             defaultCountry: defaultCountry,
           );
@@ -318,6 +337,30 @@ class _HistoricalImportScreenState
     final estimate = _estimate;
     if (staged == null || estimate == null || _committing) return;
     final l = context.l10n;
+    if (!resume && _fileSha.isNotEmpty) {
+      final batches = await ref.read(recentImportBatchesProvider.future);
+      final existing = batches.cast<ImportBatch?>().firstWhere(
+        (batch) =>
+            batch != null && !batch.rolledBack && batch.fileSha == _fileSha,
+        orElse: () => null,
+      );
+      if (existing != null) {
+        if (!mounted) return;
+        AppFeedback.error(
+          context,
+          message: l.importSameFileAlreadyCommitted(existing.id),
+        );
+        return;
+      }
+    }
+    if (!mounted) return;
+    if (!resume && estimate.exceedsHistoricalWaveCap) {
+      AppFeedback.error(
+        context,
+        message: l.importBudgetLarge(ImportWriteBudget.historicalWaveWriteCap),
+      );
+      return;
+    }
     if (!resume && estimate.exceedsGuideline) {
       final proceed =
           await showDialog<bool>(
@@ -355,6 +398,8 @@ class _HistoricalImportScreenState
             resolutions: _resolutions,
             fileName: staged.fileName,
             presetId: _presetId,
+            fileSha: _fileSha,
+            recordIntake: widget.todayOnly,
             onProgress: (progress) {
               if (mounted) setState(() => _progress = progress);
             },
@@ -422,8 +467,10 @@ class _HistoricalImportScreenState
     setState(() {
       _step = ImportWizardStep.source;
       _fileName = null;
+      _fileSha = '';
       _sheets = const [];
       _sheet = null;
+      _selectedSheetNames = <String>{};
       _scanResult = null;
       _mapping = const {};
       _appliedPreset = null;
@@ -466,9 +513,12 @@ class _HistoricalImportScreenState
         sheets: _sheets,
         scanResult: _scanResult,
         sheet: _sheet,
+        selectedSheetNames: _selectedSheetNames,
         loadingFile: _loadingFile,
         onPickFile: _pickFile,
         onSheetChanged: (value) => setState(() => _sheet = value),
+        onSelectedSheetNamesChanged: (value) =>
+            setState(() => _selectedSheetNames = value),
         jobType: _jobType,
         onJobTypeChanged: (value) => setState(() => _jobType = value),
         ingestionDate: _ingestionDate,
@@ -511,25 +561,59 @@ class _HistoricalImportScreenState
 
     return Scaffold(
       appBar: AppBar(title: Text(l.importData)),
-      body: Column(
-        children: [
-          _StepIndicator(step: _step),
-          Expanded(child: stepBody),
-          if (_step != ImportWizardStep.commit) _bottomBar(context),
-        ],
+      body: SafeArea(
+        top: false,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Column(
+              children: [
+                _StepIndicator(step: _step),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      bottom: _step == ImportWizardStep.commit
+                          ? 0
+                          : _bottomActionClearance(context),
+                    ),
+                    child: SizedBox.expand(child: stepBody),
+                  ),
+                ),
+              ],
+            ),
+            if (_step != ImportWizardStep.commit)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: _bottomBar(context),
+              ),
+          ],
+        ),
       ),
     );
   }
 
+  double _bottomActionClearance(BuildContext context) {
+    final shellInset = ShellInsets.of(context).bottomInset;
+    final deviceInset = MediaQuery.viewPaddingOf(context).bottom;
+    return 56 +
+        ArcticSpacing.sm * 2 +
+        (shellInset > 0 ? shellInset : deviceInset);
+  }
+
   Widget _bottomBar(BuildContext context) {
     final l = context.l10n;
-    final inset = ShellInsets.of(context).bottomInset;
-    final devicePad = MediaQuery.viewPaddingOf(context).bottom;
+    final shellInset = ShellInsets.of(context).bottomInset;
+    final theme = Theme.of(context);
     final importable = _staged?.counts.importable ?? 0;
     final (String label, VoidCallback? onNext) = switch (_step) {
       ImportWizardStep.source => (
         l.importNext,
-        _company != null && _sheet != null && !_loadingFile
+        _company != null &&
+                _sheet != null &&
+                _selectedSheetNames.isNotEmpty &&
+                !_loadingFile
             ? _goToMapping
             : null,
       ),
@@ -542,27 +626,42 @@ class _HistoricalImportScreenState
         !_staging && importable > 0 ? _startCommit : null,
       ),
     };
-    return Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        ArcticSpacing.lg,
-        ArcticSpacing.sm,
-        ArcticSpacing.lg,
-        ArcticSpacing.sm + (inset > 0 ? inset : devicePad),
+    return SafeArea(
+      top: false,
+      minimum: EdgeInsets.only(
+        left: ArcticSpacing.lg,
+        right: ArcticSpacing.lg,
+        top: ArcticSpacing.sm,
+        bottom: shellInset > 0 ? shellInset : ArcticSpacing.sm,
       ),
-      child: Row(
-        children: [
-          if (_step != ImportWizardStep.source) ...[
-            OutlinedButton(onPressed: _back, child: Text(l.importBack)),
-            const SizedBox(width: ArcticSpacing.md),
-          ],
-          Expanded(
-            child: FilledButton(
-              key: ValueKey('import-continue-${_step.name}'),
-              onPressed: onNext,
-              child: Text(label),
-            ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: theme.scaffoldBackgroundColor,
+          border: Border(
+            top: BorderSide(color: theme.dividerColor, width: 0.5),
           ),
-        ],
+        ),
+        child: Padding(
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: ArcticSpacing.lg,
+            vertical: ArcticSpacing.sm,
+          ),
+          child: Row(
+            children: [
+              if (_step != ImportWizardStep.source) ...[
+                OutlinedButton(onPressed: _back, child: Text(l.importBack)),
+                const SizedBox(width: ArcticSpacing.md),
+              ],
+              Expanded(
+                child: FilledButton(
+                  key: ValueKey('import-continue-${_step.name}'),
+                  onPressed: onNext,
+                  child: Text(label),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

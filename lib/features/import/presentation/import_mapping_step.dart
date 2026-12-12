@@ -40,6 +40,7 @@ class ImportMappingStep extends StatelessWidget {
     final theme = Theme.of(context);
     final preset = appliedPreset;
     return ListView(
+      key: const ValueKey('import-mapping-scroll'),
       padding: const EdgeInsetsDirectional.all(ArcticSpacing.lg),
       children: [
         Text(

@@ -146,6 +146,18 @@ void main() {
         expect(suggestions[0]!.score, lessThan(0.7));
       },
     );
+
+    test('Dolab matches freestanding units', () {
+      final suggestions = matcher.suggest(['Dolab']);
+
+      expect(suggestions[0]!.field, ImportField.freestandingUnits);
+    });
+
+    test('ERP order-number headers map to the invoice claim field', () {
+      for (final header in ['ORNO', 'tdsls855.orno', 'رقم الأمر']) {
+        expect(matcher.suggest([header])[0]!.field, ImportField.invoiceNumber);
+      }
+    });
   });
 
   group('presets', () {

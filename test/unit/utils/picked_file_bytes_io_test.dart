@@ -38,6 +38,15 @@ final class _IoPlatformFile extends PlatformFile {
   Stream<Uint8List> readAsByteStream() => Stream.value(bytes);
 }
 
+final class _PickerPlatform extends FilePickerPlatform {
+  int cleanupCalls = 0;
+
+  @override
+  Future<void> clearTemporaryFiles() async {
+    cleanupCalls++;
+  }
+}
+
 void main() {
   test('loads selected file bytes on IO platforms', () async {
     final expected = Uint8List.fromList([7, 8, 9]);
@@ -46,34 +55,20 @@ void main() {
     expect(await loadPickedFileBytes(source), expected);
   });
 
-  test('cleans up an existing picked-file path', () async {
+  test('clears picker cache without deleting an unrelated temp file', () async {
+    final priorPlatform = FilePickerPlatform.instance;
+    final pickerPlatform = _PickerPlatform();
+    FilePickerPlatform.instance = pickerPlatform;
+    addTearDown(() => FilePickerPlatform.instance = priorPlatform);
+
     final directory = await Directory.systemTemp.createTemp('ac-techs-picker-');
     addTearDown(() => directory.delete(recursive: true));
     final file = File('${directory.path}${Platform.pathSeparator}picked.bin');
     await file.writeAsBytes([1, 2, 3]);
-    final source = _IoPlatformFile(
-      filePath: file.path,
-      bytes: Uint8List.fromList([1, 2, 3]),
-    );
 
-    await cleanupPickedFile(source);
+    await cleanupPickerTemporaryFiles();
 
-    expect(file.existsSync(), isFalse);
+    expect(file.existsSync(), isTrue);
+    expect(pickerPlatform.cleanupCalls, 1);
   });
-
-  test(
-    'skips cleanup when the source has no path or the file is absent',
-    () async {
-      await cleanupPickedFile(
-        _IoPlatformFile(filePath: null, bytes: Uint8List(0)),
-      );
-      await cleanupPickedFile(
-        _IoPlatformFile(
-          filePath:
-              '${Directory.systemTemp.path}${Platform.pathSeparator}missing-picked-file',
-          bytes: Uint8List(0),
-        ),
-      );
-    },
-  );
 }

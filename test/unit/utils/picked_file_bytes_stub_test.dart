@@ -40,12 +40,7 @@ void main() {
     expect(await loadPickedFileBytes(file), expected);
   });
 
-  test(
-    'cleanup is a no-op on platforms without temporary-file paths',
-    () async {
-      final file = _TestPlatformFile(Uint8List(0));
-
-      await expectLater(cleanupPickedFile(file), completes);
-    },
-  );
+  test('cleanup is a no-op on platforms without picker temporary files', () {
+    expect(cleanupPickerTemporaryFiles(), completes);
+  });
 }

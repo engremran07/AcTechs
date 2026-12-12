@@ -108,10 +108,45 @@ void main() {
     final rect = tester.getRect(buttonFinder);
     expect(rect.bottom, lessThanOrEqualTo(640 - 120));
     expect(rect.top, greaterThan(0));
+    await tester.drag(
+      find.byKey(const ValueKey('import-mapping-scroll')),
+      const Offset(0, -1600),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.getRect(buttonFinder).bottom, lessThanOrEqualTo(640 - 120));
     await tester.tap(buttonFinder);
     await tester.pumpAndSettle();
     expect(find.text(l.importRowsWillImport(2)), findsOneWidget);
+    expect(find.text(l.importControlTotalsTitle), findsOneWidget);
     expect(created, isEmpty);
+  });
+
+  testWidgets('large phone mapping keeps the bottom bar pinned and visible', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      const HistoricalImportScreen(),
+      surfaceSize: const Size(1080, 2340),
+      bottomInset: 120,
+      overrides: _overrides(rows: _goodRows, created: <JobModel>[]),
+    );
+    await tester.pumpAndSettle();
+    final l = _l10n(tester);
+
+    await _selectCompanyAndFile(tester, l);
+    await _tapNext(tester, l.importNext);
+
+    final buttonRect = tester.getRect(
+      find.byKey(const ValueKey('import-continue-mapping')),
+    );
+    expect(buttonRect.bottom, lessThanOrEqualTo(2340 - 120));
+    expect(buttonRect.height, greaterThan(40));
+
+    final listRect = tester.getRect(
+      find.byKey(const ValueKey('import-mapping-scroll')),
+    );
+    expect(listRect.bottom, lessThanOrEqualTo(buttonRect.top));
   });
 
   testWidgets('invalid mapping keeps disabled continue action visible', (
@@ -234,14 +269,14 @@ void main() {
     await _tapNext(tester, l.importNext);
 
     expect(find.text(l.importRowsWillImport(2)), findsOneWidget);
-    expect(find.text(l.importBudgetOk(7)), findsOneWidget);
+    expect(find.text(l.importBudgetOk(5)), findsOneWidget);
 
     await _tapNext(tester, l.importStartCommit(2));
 
     expect(created.length, 2);
     // createJob stores the InvoiceUtils-normalized number (frozen contract).
     expect(created.first.invoiceNumber, '1');
-    expect(created.first.clientName, isEmpty);
+    expect(created.first.clientName, 'Cool Air customer 4567');
     expect(created.first.clientContact, '+923001234567');
     expect(created.first.technicianId, 't1');
     expect(created.first.technicianName, 'Imran');
@@ -285,7 +320,7 @@ void main() {
     await _tapNext(tester, l.importStartCommit(1));
 
     expect(created, hasLength(1));
-    expect(created.single.clientName, isEmpty);
+    expect(created.single.clientName, 'Cool Air customer 4567');
     expect(created.single.clientContact, '+923001234567');
   });
 
@@ -429,6 +464,9 @@ Future<void> _selectCompanyAndFile(
     250,
     scrollable: find.byType(Scrollable).first,
   );
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(find.text(l.uploadExcel));
+  await tester.pumpAndSettle();
   await tester.tap(find.text(l.uploadExcel));
   await tester.pumpAndSettle();
 }
@@ -484,7 +522,7 @@ List<Override> _overrides({
     ),
     importCommitServiceProvider.overrideWithValue(
       ImportCommitService(
-        createJob: (job) async {
+        createJob: (job, {bool recordIntake = true}) async {
           created.add(job);
           return 'job-${created.length}';
         },

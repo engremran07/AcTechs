@@ -1106,6 +1106,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String importSameFileAlreadyCommitted(String batch) {
+    return 'تم تسجيل مصنف العمل هذا مسبقًا في دفعة $batch.';
+  }
+
+  @override
+  String get importControlTotalsTitle => 'إجماليات المراجعة';
+
+  @override
   String get importStagedMissingInvoice => 'رقم الفاتورة مفقود';
 
   @override

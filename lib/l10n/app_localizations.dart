@@ -2140,6 +2140,18 @@ abstract class AppLocalizations {
   /// **'Repeats the invoice on row {row}; the first one is imported'**
   String importStagedDuplicateInFile(String row);
 
+  /// No description provided for @importSameFileAlreadyCommitted.
+  ///
+  /// In en, this message translates to:
+  /// **'This workbook was already committed in batch {batch}.'**
+  String importSameFileAlreadyCommitted(String batch);
+
+  /// No description provided for @importControlTotalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Control totals'**
+  String get importControlTotalsTitle;
+
   /// No description provided for @importStagedMissingInvoice.
   ///
   /// In en, this message translates to:

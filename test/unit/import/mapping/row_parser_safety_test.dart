@@ -76,4 +76,29 @@ void main() {
     );
     expect(parsed.last.isValid, isFalse);
   });
+
+  test(
+    'future-year dates are blocked instead of importing drag-fill values',
+    () {
+      final nextYear = DateTime.now().year + 1;
+      final result = ImportValueParsers.parseDate(
+        '$nextYear-01-15',
+        strictOrder: true,
+      );
+
+      expect(result.value, isNull);
+      expect(result.issue, RowIssueType.invalidDate);
+    },
+  );
+
+  test('parsed rows retain the source worksheet name', () {
+    final sheet = scanner.scan('February', const [
+      ['Date', 'Invoice', 'Client Contact', 'Split'],
+      ['12/01/2024', 'INV-1', '03001234567', '1'],
+    ])!;
+
+    final row = RowParser(mapping: mapping).parseSheet(sheet).single;
+
+    expect(row.sourceSheetName, 'February');
+  });
 }

@@ -187,10 +187,18 @@ class StagedImport {
 /// [JobModel] per row, duplicate detection and technician matching. Pure;
 /// performs no I/O.
 class ImportStagingService {
-  ImportStagingService({DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now;
-
-  final DateTime Function() _clock;
+  static String _syntheticClientLabel(
+    String companyName,
+    String normalizedContact,
+  ) {
+    final company = companyName.trim();
+    final digits = normalizedContact.replaceAll(RegExp(r'[^0-9]'), '');
+    final suffix = digits.length >= 4
+        ? digits.substring(digits.length - 4)
+        : '';
+    final base = company.isEmpty ? 'Customer' : '$company customer';
+    return suffix.isEmpty ? base : '$base $suffix';
+  }
 
   /// [existingInvoiceKeys] holds [DuplicateDetector.keyFor] keys of invoices
   /// already saved. A repeat inside the file is a duplicate too (first wins).
@@ -201,6 +209,7 @@ class ImportStagingService {
     required List<TechnicianProfile> roster,
     required Set<String> existingInvoiceKeys,
     required String fileName,
+    String fileSha = '',
     String sheetName = '',
     JobType jobType = JobType.installation,
     String defaultCountry = PhoneNormalizer.pakistan,
@@ -209,17 +218,21 @@ class ImportStagingService {
     final matchCache = <String, TechnicianMatch>{};
     final seenInFile = <String, int>{};
     final staged = <StagedRow>[];
-    final today = _clock();
 
     for (final row in rows) {
       final values = row.values;
       final invoice = InvoiceUtils.normalize(
         _text(values[ImportField.invoiceNumber]),
       );
-      final client = _text(values[ImportField.clientName]);
+      final mappedClient = _text(values[ImportField.clientName]);
       final clientContact = _text(values[ImportField.clientContact]);
+      final syntheticClient = mappedClient.isEmpty
+          ? _syntheticClientLabel(companyName, clientContact)
+          : '';
+      final client = mappedClient.isEmpty ? syntheticClient : mappedClient;
       final messages = <String>[];
       var blocked = false;
+      final date = _date(values[ImportField.date]);
 
       for (final issue in row.issues) {
         messages.add(
@@ -234,6 +247,17 @@ class ImportStagingService {
       if (clientContact.isEmpty) {
         messages.add(StagedMessages.missingClientContact);
         blocked = true;
+      }
+      if (date == null) {
+        blocked = true;
+        final hasDateIssue = row.issues.any(
+          (issue) =>
+              issue.field == ImportField.date ||
+              issue.type == RowIssueType.missingDate ||
+              issue.type == RowIssueType.invalidDate ||
+              issue.type == RowIssueType.hijriDate,
+        );
+        if (!hasDateIssue) messages.add(StagedMessages.dateMissing);
       }
 
       final units = row.units
@@ -267,10 +291,6 @@ class ImportStagingService {
         messages.add(StagedMessages.technicianAmbiguous);
       }
 
-      final date = _date(values[ImportField.date]);
-      if (date == null) messages.add(StagedMessages.dateMissing);
-      final jobDate = date ?? DateTime(today.year, today.month, today.day);
-
       final status = row.status;
       final payment = row.paymentStatus;
       if (payment == JobPaymentStatus.paid ||
@@ -301,7 +321,7 @@ class ImportStagingService {
                 deliveryAmount: delivery,
               )
             : null,
-        date: jobDate,
+        date: date!,
         technicianId: techSnapshot.id,
         technicianName: techSnapshot.name,
         technicianPhone: techSnapshot.phone,
@@ -313,7 +333,12 @@ class ImportStagingService {
           'source': 'import',
           'rowNumber': row.rowNumber,
           'fileName': fileName,
-          if (sheetName.isNotEmpty) 'sheetName': sheetName,
+          if (fileSha.isNotEmpty) 'fileSha': fileSha,
+          if (row.sourceSheetName.isNotEmpty)
+            'sheetName': row.sourceSheetName
+          else if (sheetName.isNotEmpty)
+            'sheetName': sheetName,
+          if (mappedClient.isEmpty) 'syntheticClientLabel': true,
           if (values.containsKey(ImportField.paymentStatus))
             'sourcePaymentStatus': payment.name,
           if (_date(values[ImportField.paidAt]) case final sourcePaidAt?)

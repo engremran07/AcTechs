@@ -109,7 +109,7 @@ class _PaymentsScreenState extends ConsumerState<PaymentsScreen> {
       if (file == null) return;
       final bytes = await loadPickedFileBytes(
         file,
-      ).whenComplete(() => cleanupPickedFile(file));
+      ).whenComplete(cleanupPickerTemporaryFiles);
       if (!mounted) return;
       if (bytes == null || bytes.lengthInBytes > 5 * 1024 * 1024) {
         _error(JobException.loadFailed());

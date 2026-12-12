@@ -18,7 +18,7 @@ See [SOLO_MODEL_PLAN.md](../../docs/governance/SOLO_MODEL_PLAN.md) §9–§10 an
 
 - **Solo gates** (`scripts/tests/solo_gates.js`, allow-list in `solo_gates_allowlist.json`): no root-level Firestore collection access, `collectionGroup`, or string-literal collection names in `lib/` (owner paths only); no admin/supervisor/approval/workspace/tenant language in `lib/` Dart or ARB files; no reference to collections/doc ids deleted by the pivot; a floating-bar widget test exists.
 - **ARB parity** (`scripts/tests/arb_parity_check.js`): `app_en/ur/ar.arb` define identical message keys.
-- **Release safety** (`scripts/tests/release_safety_check.js`): no `continue-on-error` on keystore steps, `compileSdk == targetSdk`, no tracked keystores/`key.properties`/`google-services.json`/`firebase_options.dart`/`.env`, Play upload stays manual and environment-gated, release builds the AAB.
+- **Release safety** (`scripts/tests/release_safety_check.js`): release task graphs fail closed without valid production signing credentials and never use debug signing; no `continue-on-error` on keystore steps, `compileSdk == targetSdk`, no tracked keystores/`key.properties`/`google-services.json`/`firebase_options.dart`/`.env`, Play upload stays manual and environment-gated, release builds the AAB.
 - `flutter analyze --no-pub --fatal-infos` must be clean; `flutter test --coverage` followed by `node scripts/tests/coverage_gate.js` (≥85% across handwritten `lib/**/*.dart`, scope in `scripts/coverage_scope.json`).
 - `npm run lint:firestore-rules` and `npm test` (emulator) from `scripts/`.
 - `FIREBASE_APP_CHECK_WEB_KEY` must be set for web builds (CI enforces it on pushes; PRs do not receive secrets).

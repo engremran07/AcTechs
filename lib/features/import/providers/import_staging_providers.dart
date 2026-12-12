@@ -25,7 +25,8 @@ final importCommitServiceProvider = Provider<ImportCommitService>((ref) {
   final technicians = ref.watch(technicianRepositoryProvider);
   final batches = ref.watch(importBatchRepositoryProvider);
   return ImportCommitService(
-    createJob: (job) => jobs.createJob(job, recordIntake: true),
+    createJob: (job, {bool recordIntake = true}) =>
+        jobs.createJob(job, recordIntake: recordIntake),
     saveTechnician: (profile) => technicians.save(profile),
     saveBatch: batches.save,
   );

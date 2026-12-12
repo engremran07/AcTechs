@@ -58,6 +58,7 @@ class ParsedImportRow {
     required this.values,
     required this.issues,
     this.units = const <AcUnit>[],
+    this.sourceSheetName = '',
   });
 
   /// 1-based row number in the source sheet.
@@ -67,6 +68,15 @@ class ParsedImportRow {
 
   /// Units per AC type (a lone total lands in the parser's default type).
   final List<AcUnit> units;
+  final String sourceSheetName;
+
+  ParsedImportRow copyWith({String? sourceSheetName}) => ParsedImportRow(
+    rowNumber: rowNumber,
+    values: values,
+    issues: issues,
+    units: units,
+    sourceSheetName: sourceSheetName ?? this.sourceSheetName,
+  );
 
   bool get hasErrors => issues.any((i) => i.isError);
   bool get isValid => !hasErrors;
@@ -190,7 +200,11 @@ class ImportValueParsers {
       if (days < 10000 || days > 73415) {
         return const DateParseResult(null, RowIssueType.invalidDate);
       }
-      return DateParseResult(DateTime(1899, 12, 30 + days));
+      final date = DateTime(1899, 12, 30 + days);
+      if (date.year > DateTime.now().year) {
+        return const DateParseResult(null, RowIssueType.invalidDate);
+      }
+      return DateParseResult(date);
     }
 
     final iso = _iso.firstMatch(text);
@@ -242,7 +256,11 @@ class ImportValueParsers {
     if (year >= 1300 && year <= 1500) {
       return const DateParseResult(null, RowIssueType.hijriDate);
     }
-    if (year < 1900 || year > 2100 || month < 1 || month > 12 || day < 1) {
+    if (year < 1900 ||
+        year > DateTime.now().year ||
+        month < 1 ||
+        month > 12 ||
+        day < 1) {
       return const DateParseResult(null, RowIssueType.invalidDate);
     }
     if (day > DateTime(year, month + 1, 0).day) {
@@ -575,13 +593,16 @@ class RowParser {
   }
 
   /// Parses every non-blank data row of [sheet]; row numbers are the sheet's.
-  List<ParsedImportRow> parseSheet(ScannedSheet sheet) => parseAll(
-    sheet.dataRows,
-    firstRowNumber: sheet.firstDataRowNumber,
-    formulaCells: sheet.formulaCells,
-    repeatedHeaderRows: sheet.repeatedHeaderRows,
-    rowsWithExtraValues: sheet.rowsWithExtraValues,
-  );
+  List<ParsedImportRow> parseSheet(ScannedSheet sheet) =>
+      parseAll(
+            sheet.dataRows,
+            firstRowNumber: sheet.firstDataRowNumber,
+            formulaCells: sheet.formulaCells,
+            repeatedHeaderRows: sheet.repeatedHeaderRows,
+            rowsWithExtraValues: sheet.rowsWithExtraValues,
+          )
+          .map((row) => row.copyWith(sourceSheetName: sheet.sheetName))
+          .toList(growable: false);
 
   /// Parses [dataRows]; blank rows (and totals rows when the preset says the
   /// sheet has one) are skipped. Without a fixed date format the day/month

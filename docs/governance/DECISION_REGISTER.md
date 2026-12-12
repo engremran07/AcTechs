@@ -185,6 +185,10 @@ and [transition assessment](../audits/saas_transition_assessment_2026-11-11.md).
   After each future candidate is installed and verified, refresh the recorded
   baseline to that exact APK's versionName, manifest versionCode, byte size,
   and SHA-256 before the next release.
+- **Installed refresh (2026-12-12):** `3.0.10+6143` was installed in place on
+  device `R5GL22RGT9V` from the arm64 split APK. Manifest versionCode is
+  `8143`, exact size is `47,085,043` bytes, and SHA-256 is
+  `183000f15061f6914bfa6c0ce6e9c483bd72b9b6892d971331bd4877b02e8960`.
 - **Impact and rollback:** This changes only the release size comparison; it
   does not alter product behavior, data, backend, or package identity. A
   candidate larger than the recorded baseline remains blocked. Rollback is to
@@ -194,6 +198,53 @@ and [transition assessment](../audits/saas_transition_assessment_2026-11-11.md).
   policy test asserts its version and byte size; every installed release
   refreshes the baseline from the installed APK and records its SHA-256 in
   `SESSION_LOG.md`.
+
+### D-011 — Historical workbook data uses data-minimized review defaults
+
+- **Status:** Accepted implementation policy, 2026-12-12.
+- **Decision owner:** Product owner.
+- **Evidence:** Audit reports 02, 04 and 07, current staging/rules behavior,
+  and the Company-A-style missing-name layout.
+- **Decision:** Historical rows require a valid client contact. A missing
+  customer name is represented only as a synthetic company-name and final-
+  four-contact label marked `syntheticClientLabel`; it must not infer or
+  reconstruct a real customer name. Real customer names remain source data
+  only when an explicit name column is mapped and the owner confirms the PII
+  policy. Payment meaning remains separate from job lifecycle.
+- **Guard:** `ImportStagingService` emits a synthetic label, never an invented
+  identity, and stores source lineage in `importMeta`. Firestore rules continue
+  to require contact for imported jobs. Export and log paths must not add
+  customer data beyond the approved owner policy.
+
+### D-012 — Workbook ambiguity is resolved before commit
+
+- **Status:** Accepted implementation policy, 2026-12-12.
+- **Decision owner:** Product owner.
+- **Evidence:** Audit reports 01, 02, 05 and 08; the current workbook reader
+  and staged-row issue model preserve source values and block unsafe cells.
+- **Decision:** Auto-apply only reversible normalization and deterministic
+  mappings. Future-year dates, missing required dates, formulas, repeated
+  headers, extra unmapped values and unresolved technician matches block or
+  warn for owner review. Never silently infer a customer name, technician
+  merge, paid payment status or duplicate disposition.
+- **Guard:** Row issues and source-sheet lineage remain attached to staged
+  rows; historical commit preserves the source sheet/row; tests cover missing
+  dates, future dates, formula cells, extra values and exact duplicate guards.
+
+### D-013 — Historical waves use a bounded 8,000-write cap
+
+- **Status:** Accepted implementation policy, 2026-12-12.
+- **Decision owner:** Product owner.
+- **Evidence:** Audit report 04 and the existing 20,000-project-write Spark
+  quota/400-operation batch limits.
+- **Decision:** Historical imports use 2 writes per job (job plus claim),
+  never the daily-invoice intake document. A wave estimate above 8,000 writes
+  is blocked; batches remain at 400 operations and commit checkpoints remain
+  bounded by existing constants.
+- **Guard:** `ImportWriteBudget` calculates job, claim and optional intake
+  writes independently and rejects historical estimates above the cap.
+  `ImportCommitService` receives `recordIntake: true` only for today's daily
+  intake and `false` for historical staging.
 
 ## Decision change protocol
 

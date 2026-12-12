@@ -1,10 +1,23 @@
 # CHANGELOG
 
+## 3.1.0+6144
+
+- Fixed the reproduced Historical Import Columns-screen blank lower viewport:
+  pinned bottom action, independent scroll, and live-device 1080×2340 geometry
+  coverage.
+- Added workbook SHA-256 fingerprints and same-file commit blocking, staged
+  control totals, company badges, source-sheet lineage, and historical
+  8,000-write wave caps.
+
 ## 3.0.10+6143
 
 - The monotonic pre-commit hook advanced the repository source version after
   the 3.0.9+6142 release commit. No 3.0.10 build is claimed; the installed
   release and D-010 APK-size baseline remain 3.0.9+6142.
+- Audit-driven source fixes reject staged rows with no parsed date, recognize
+  the `Dolab` freestanding-unit header, and synchronize the route contract.
+  Formula-like invoice text is covered by an XLSX text-cell round-trip test.
+  These changes have not been built or installed.
 
 ## 3.0.9+6142
 

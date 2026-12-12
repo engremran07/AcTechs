@@ -471,6 +471,13 @@
       "row": { "type": "String" }
     }
   },
+  "importSameFileAlreadyCommitted": "This workbook was already committed in batch {batch}.",
+  "@importSameFileAlreadyCommitted": {
+    "placeholders": {
+      "batch": { "type": "String" }
+    }
+  },
+  "importControlTotalsTitle": "Control totals",
   "importStagedMissingInvoice": "Invoice number is missing",
   "importStagedNoUnits": "No AC units found on this row",
   "importStagedStatusDuplicate": "Duplicate",

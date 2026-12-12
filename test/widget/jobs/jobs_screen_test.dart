@@ -106,6 +106,7 @@ void main() {
       expect(find.text('INV-100'), findsOneWidget);
       expect(find.text('Client One'), findsOneWidget);
       expect(find.text('Cool Air Co'), findsOneWidget);
+      expect(find.text('CAC'), findsWidgets);
       expect(find.text('Ahmed Khan'), findsNWidgets(2));
       expect(find.text('2 units'), findsOneWidget);
       expect(find.text('SAR 150'), findsOneWidget);

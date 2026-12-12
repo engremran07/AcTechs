@@ -14,6 +14,7 @@ import 'package:ac_techs/core/utils/app_formatters.dart';
 import 'package:ac_techs/core/widgets/app_scaffold_body.dart';
 import 'package:ac_techs/core/widgets/arctic_card.dart';
 import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
+import 'package:ac_techs/core/widgets/company_badge.dart';
 import 'package:ac_techs/core/widgets/error_card.dart';
 import 'package:ac_techs/core/widgets/gesture_widgets.dart';
 import 'package:ac_techs/core/widgets/list_controls.dart';
@@ -501,14 +502,13 @@ class _JobCard extends StatelessWidget {
             const SizedBox(height: ArcticSpacing.xs),
             Row(
               children: [
-                if (job.companyName.isNotEmpty) ...[
-                  Icon(
-                    Icons.business_rounded,
-                    size: 16,
-                    color: theme.colorScheme.onSurfaceVariant,
+                if (job.companyName.isNotEmpty)
+                  CompanyBadge(
+                    companyId: job.companyId,
+                    companyName: job.companyName,
                   ),
+                if (job.companyName.isNotEmpty)
                   const SizedBox(width: ArcticSpacing.xs),
-                ],
                 Expanded(
                   child: Text(
                     AppFormatters.safeText(job.companyName),

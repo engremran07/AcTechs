@@ -340,6 +340,8 @@
   "importStagedDateMissing": "تاریخ نہیں ہے؛ آج کی تاریخ استعمال ہوگی",
   "importStagedDuplicateExisting": "یہ انوائس اس کمپنی کے لیے پہلے سے موجود ہے",
   "importStagedDuplicateInFile": "قطار {row} کی انوائس دہرائی گئی ہے؛ پہلی قطار امپورٹ ہوگی",
+  "importSameFileAlreadyCommitted": "یہ ورک بک پہلے ہی بیچ {batch} میں امپورٹ ہو چکی ہے۔",
+  "importControlTotalsTitle": "کنٹرول کے مجموعے",
   "importStagedMissingInvoice": "انوائس نمبر موجود نہیں",
   "importStagedNoUnits": "اس قطار میں کوئی اے سی یونٹ نہیں ملا",
   "importStagedStatusDuplicate": "ڈپلیکیٹ",

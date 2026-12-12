@@ -340,6 +340,8 @@
   "importStagedDateMissing": "لا يوجد تاريخ؛ سيتم استخدام تاريخ اليوم",
   "importStagedDuplicateExisting": "هذه الفاتورة موجودة بالفعل لهذه الشركة",
   "importStagedDuplicateInFile": "تكرر رقم الفاتورة في الصف {row}؛ سيتم استيراد الأول فقط",
+  "importSameFileAlreadyCommitted": "تم تسجيل مصنف العمل هذا مسبقًا في دفعة {batch}.",
+  "importControlTotalsTitle": "إجماليات المراجعة",
   "importStagedMissingInvoice": "رقم الفاتورة مفقود",
   "importStagedNoUnits": "لم يتم العثور على وحدات مكيفات في هذا الصف",
   "importStagedStatusDuplicate": "مكرر",

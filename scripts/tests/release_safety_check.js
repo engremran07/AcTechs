@@ -1,7 +1,7 @@
 // Release-safety gates for CI (never runs a build or deploy).
 //
-// 1. keystore-steps   — no `continue-on-error: true` on any workflow step that
-//                       touches a keystore / key.properties (silent debug signing).
+// 1. signing-fail-closed — release tasks require a valid production key; no
+//                          workflow step may silently skip keystore setup.
 // 2. sdk-sync         — compileSdk == targetSdk in android/app/build.gradle.kts.
 // 3. secrets-untracked— signing/Firebase client config is never tracked by git.
 // 4. play-upload-gated— the Play Console upload in release.yml is a manual,
@@ -43,6 +43,18 @@ for (const name of workflows) {
 }
 
 const gradle = read('android/app/build.gradle.kts');
+if (/signingConfig\s*=\s*signingConfigs\.getByName\("debug"\)/.test(gradle)) {
+  failures.push('signing-fail-closed: release build falls back to the debug signing config');
+}
+if (!/gradle\.taskGraph\.whenReady/.test(gradle) ||
+    !/includesReleaseTasks\s*&&\s*!hasReleaseSigning/.test(gradle) ||
+    !/GradleException/.test(gradle)) {
+  failures.push('signing-fail-closed: release task graph is not blocked when release signing is unavailable');
+}
+if (!/requiredSigningProperties\.all/.test(gradle) ||
+    !/releaseStoreFile\?\.isFile\s*==\s*true/.test(gradle)) {
+  failures.push('signing-fail-closed: release signing does not validate all required credentials and keystore file');
+}
 const compileSdk = (gradle.match(/^\s*compileSdk\s*=\s*(\d+)/m) || [])[1];
 const targetSdk = (gradle.match(/^\s*targetSdk\s*=\s*(\d+)/m) || [])[1];
 if (!compileSdk || !targetSdk) {

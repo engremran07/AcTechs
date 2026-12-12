@@ -21,9 +21,11 @@ class ImportSourceStep extends StatelessWidget {
     required this.sheets,
     required this.scanResult,
     required this.sheet,
+    required this.selectedSheetNames,
     required this.loadingFile,
     required this.onPickFile,
     required this.onSheetChanged,
+    required this.onSelectedSheetNamesChanged,
     required this.jobType,
     required this.onJobTypeChanged,
     this.ingestionDate,
@@ -35,9 +37,11 @@ class ImportSourceStep extends StatelessWidget {
   final List<ScannedSheet> sheets;
   final WorkbookScanResult? scanResult;
   final ScannedSheet? sheet;
+  final Set<String> selectedSheetNames;
   final bool loadingFile;
   final VoidCallback onPickFile;
   final ValueChanged<ScannedSheet?> onSheetChanged;
+  final ValueChanged<Set<String>> onSelectedSheetNamesChanged;
   final JobType jobType;
   final ValueChanged<JobType> onJobTypeChanged;
   final DateTime? ingestionDate;
@@ -125,6 +129,22 @@ class ImportSourceStep extends StatelessWidget {
         ),
         if (sheets.length > 1) ...[
           const SizedBox(height: ArcticSpacing.lg),
+          Text(l.importSheetLabel, style: theme.textTheme.titleSmall),
+          for (final s in sheets)
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: selectedSheetNames.contains(s.sheetName),
+              onChanged: (selected) {
+                final next = <String>{...selectedSheetNames};
+                if (selected ?? false) {
+                  next.add(s.sheetName);
+                } else {
+                  next.remove(s.sheetName);
+                }
+                onSelectedSheetNamesChanged(next);
+              },
+              title: Text(s.sheetName, overflow: TextOverflow.ellipsis),
+            ),
           DropdownButtonFormField<String>(
             key: ValueKey('import-sheet-${selected?.sheetName ?? ''}'),
             initialValue: selected?.sheetName,

@@ -18,11 +18,13 @@ class FakeBackend {
   int _next = 0;
   int? failCreateAtCall;
   int createCalls = 0;
+  final List<bool> recordIntakeCalls = <bool>[];
   bool failBatchSave = false;
   void Function(int callNumber)? onCreate;
 
-  Future<String> createJob(JobModel job) async {
+  Future<String> createJob(JobModel job, {bool recordIntake = true}) async {
     createCalls++;
+    recordIntakeCalls.add(recordIntake);
     onCreate?.call(createCalls);
     if (failCreateAtCall == createCalls) {
       throw StateError('boom');
@@ -60,7 +62,7 @@ class FakeBackend {
 }
 
 StagedImport stageFor(List<dynamic> rows) {
-  return ImportStagingService(clock: () => DateTime(2026, 6, 1)).stage(
+  return ImportStagingService().stage(
     companyId: 'c1',
     companyName: 'Acme',
     rows: List.of(rows.cast()),
@@ -101,6 +103,20 @@ void main() {
       expect(progress.last.fraction, 1);
     },
   );
+
+  test('historical commits skip daily-invoice intake recording', () async {
+    final backend = FakeBackend();
+    final staged = stageFor([parsedRow(2, 'I0'), parsedRow(3, 'I1')]);
+
+    await backend.service().commit(
+      staged: staged,
+      resolutions: staged.resolutions,
+      fileName: 'f.xlsx',
+      recordIntake: false,
+    );
+
+    expect(backend.recordIntakeCalls, [false, false]);
+  });
 
   test('a duplicate invoice at commit is skipped, not fatal', () async {
     final backend = FakeBackend()..claims.add('c1-i1');

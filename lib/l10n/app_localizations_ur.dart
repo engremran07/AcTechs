@@ -1110,6 +1110,14 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String importSameFileAlreadyCommitted(String batch) {
+    return 'یہ ورک بک پہلے ہی بیچ $batch میں امپورٹ ہو چکی ہے۔';
+  }
+
+  @override
+  String get importControlTotalsTitle => 'کنٹرول کے مجموعے';
+
+  @override
   String get importStagedMissingInvoice => 'انوائس نمبر موجود نہیں';
 
   @override

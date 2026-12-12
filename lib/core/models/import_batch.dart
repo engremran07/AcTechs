@@ -16,6 +16,7 @@ abstract class ImportBatch with _$ImportBatch {
     @Default('') String companyId,
     @Default('') String companyName,
     @Default('') String fileName,
+    @Default('') String fileSha,
     @Default('') String presetId,
     @Default(0) int rowCount,
     @Default(0) int importedCount,

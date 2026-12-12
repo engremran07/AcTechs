@@ -37,6 +37,20 @@ class WhatsNewEntry {
 // Changelog data: add a new version block here whenever you ship a release.
 // Key: versionName (e.g. '2.9.0').
 const Map<String, List<WhatsNewEntry>> _changelog = {
+  '3.1.0': [
+    WhatsNewEntry(
+      icon: Icons.fact_check_rounded,
+      en: 'Historical import mapping keeps Next visible, scrolls independently, and preserves source-sheet lineage',
+      ur: 'تاریخی امپورٹ میپنگ میں اگلا بٹن ہمیشہ دکھائی دیتا ہے، صفحہ آزادانہ سکرول ہوتا ہے، اور ماخذ شیٹ محفوظ رہتی ہے',
+      ar: 'يحافظ ربط أعمدة الاستيراد التاريخي على ظهور زر التالي، ويتيح تمريرًا مستقلاً، ويحفظ ورقة المصدر',
+    ),
+    WhatsNewEntry(
+      icon: Icons.verified_rounded,
+      en: 'Workbook fingerprints block repeat commits, staged previews show control totals, and historical waves enforce an 8,000-write cap',
+      ur: 'ورک بک فنگرپرنٹ دہرے امپورٹ کو روکتے ہیں، پیش منظر کنٹرول مجموعے دکھاتا ہے، اور تاریخی امپورٹ 8000 تحریروں کی حد مانتے ہیں',
+      ar: 'تمنع بصمات المصنفات التكرار، ويعرض المعاينة الإجماليات الضابطة، ويقيد الاستيراد التاريخي بـ 8000 عملية كتابة',
+    ),
+  ],
   '3.0.10': [
     WhatsNewEntry(
       icon: Icons.build_circle_outlined,

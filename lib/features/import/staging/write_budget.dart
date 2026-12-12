@@ -12,6 +12,7 @@ class ImportWriteEstimate {
     required this.batchWrites,
     required this.technicianWrites,
     required this.exceedsGuideline,
+    required this.exceedsHistoricalWaveCap,
     required this.messageKey,
   });
 
@@ -31,6 +32,7 @@ class ImportWriteEstimate {
   /// True when [total] is over [ImportWriteBudget.guideline]; the UI should
   /// recommend splitting the file across days.
   final bool exceedsGuideline;
+  final bool exceedsHistoricalWaveCap;
 
   /// l10n key for the budget note (`importBudgetOk`, `importBudgetLarge`).
   final String messageKey;
@@ -52,6 +54,9 @@ class ImportWriteBudget {
   /// Imports above this many writes should be split into several days.
   static const int guideline = 400;
 
+  /// Safety cap for one historical import wave.
+  static const int historicalWaveWriteCap = 8000;
+
   static const String keyOk = 'importBudgetOk';
   static const String keyLarge = 'importBudgetLarge';
 
@@ -60,6 +65,7 @@ class ImportWriteBudget {
   static ImportWriteEstimate estimate(
     StagedImport staged, {
     int newTechnicians = 0,
+    bool recordIntake = true,
   }) {
     // A single commit stops at the batch job-id cap; the rest needs a second
     // import, so it is not part of this estimate.
@@ -75,15 +81,20 @@ class ImportWriteBudget {
                     AppConstants.maxImportCommitChunk)
                 .ceil(),
           );
-    final total = jobs * 3 + chunks + newTechnicians;
+    final jobWrites = jobs;
+    final claimWrites = jobs;
+    final intakeWrites = recordIntake ? jobs : 0;
+    final total =
+        jobWrites + claimWrites + intakeWrites + chunks + newTechnicians;
     final key = total > guideline ? keyLarge : keyOk;
     return ImportWriteEstimate(
       jobWrites: jobs,
       claimWrites: jobs,
-      intakeWrites: jobs,
+      intakeWrites: intakeWrites,
       batchWrites: chunks,
       technicianWrites: newTechnicians,
       exceedsGuideline: total > guideline,
+      exceedsHistoricalWaveCap: !recordIntake && total > historicalWaveWriteCap,
       messageKey: key,
     );
   }

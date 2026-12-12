@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:ac_techs/core/theme/design_tokens.dart';
+import 'package:ac_techs/core/constants/app_constants.dart';
 import 'package:ac_techs/core/widgets/arctic_card.dart';
 import 'package:ac_techs/core/widgets/arctic_shimmer.dart';
 import 'package:ac_techs/features/import/presentation/import_strings.dart';
@@ -81,6 +82,7 @@ class ImportPreviewStep extends StatelessWidget {
           ],
         ),
         const SizedBox(height: ArcticSpacing.lg),
+        _controlTotalsCard(context, data),
         if (estimate != null) _budgetCard(context),
         if (resolutions.isNotEmpty) ...[
           Text(l.importTechniciansTitle, style: theme.textTheme.titleSmall),
@@ -112,6 +114,61 @@ class ImportPreviewStep extends StatelessWidget {
     return Chip(
       avatar: Icon(Icons.circle, size: ArcticSpacing.md, color: color),
       label: Text('${stagedStatusLabel(l, status)} · $count'),
+    );
+  }
+
+  Widget _controlTotalsCard(BuildContext context, StagedImport data) {
+    final l = context.l10n;
+    final jobs = [
+      for (final row in data.rows)
+        if (row.job != null) row.job!,
+    ];
+    int units(String type) => jobs
+        .expand((job) => job.acUnits)
+        .where((unit) => unit.type == type)
+        .fold<int>(0, (sum, unit) => sum + unit.quantity);
+    final bracket = jobs.fold<int>(
+      0,
+      (sum, job) => sum + (job.charges?.bracketCount ?? 0),
+    );
+    final delivery = jobs.fold<double>(
+      0,
+      (sum, job) => sum + (job.charges?.deliveryAmount ?? 0),
+    );
+    return ArcticCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.importControlTotalsTitle,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+          const SizedBox(height: ArcticSpacing.sm),
+          Wrap(
+            spacing: ArcticSpacing.lg,
+            runSpacing: ArcticSpacing.sm,
+            children: [
+              Text('Rows · ${jobs.length}'),
+              Text(
+                '${l.importFieldSplitUnits} · ${units(AppConstants.unitTypeSplitAc)}',
+              ),
+              Text(
+                '${l.importFieldWindowUnits} · ${units(AppConstants.unitTypeWindowAc)}',
+              ),
+              Text(
+                '${l.importFieldFreestandingUnits} · ${units(AppConstants.unitTypeFreestandingAc)}',
+              ),
+              Text(
+                '${l.importFieldUninstallUnits} · ${units(AppConstants.unitTypeUninstallOld)}',
+              ),
+              Text('${l.importFieldBracketCount} · $bracket'),
+              Text(
+                '${l.importFieldDeliveryAmount} · ${delivery.toStringAsFixed(2)}',
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

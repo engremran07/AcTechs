@@ -13,8 +13,24 @@ plugins {
 // Load keystore credentials from key.properties (never commit that file).
 val keystorePropertiesFile = rootProject.file("key.properties")
 val keystoreProperties = Properties()
-val hasKeystore = keystorePropertiesFile.exists().also { exists ->
-    if (exists) keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+if (keystorePropertiesFile.isFile) {
+    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
+}
+val requiredSigningProperties = listOf("keyAlias", "keyPassword", "storeFile", "storePassword")
+val releaseStoreFile = keystoreProperties.getProperty("storeFile")
+    ?.takeIf(String::isNotBlank)
+    ?.let { project.file(it) }
+val hasReleaseSigning = keystorePropertiesFile.isFile &&
+    requiredSigningProperties.all { !keystoreProperties.getProperty(it).isNullOrBlank() } &&
+    releaseStoreFile?.isFile == true
+
+gradle.taskGraph.whenReady {
+    val includesReleaseTasks = allTasks.any { it.name.contains("release", ignoreCase = true) }
+    if (includesReleaseTasks && !hasReleaseSigning) {
+        throw org.gradle.api.GradleException(
+            "Release builds require valid android/key.properties and the configured release keystore."
+        )
+    }
 }
 
 android {
@@ -36,7 +52,7 @@ android {
     }
 
     signingConfigs {
-        if (hasKeystore) {
+        if (hasReleaseSigning) {
             create("release") {
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
@@ -48,12 +64,9 @@ android {
 
     buildTypes {
         release {
-            // Use production keystore when key.properties is present,
-            // otherwise fall back to debug signing for local development.
-            signingConfig = if (hasKeystore)
-                signingConfigs.getByName("release")
-            else
-                signingConfigs.getByName("debug")
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             // R8 full mode for smaller APK
             isMinifyEnabled = true
             isShrinkResources = true

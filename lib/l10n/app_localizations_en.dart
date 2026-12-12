@@ -1110,6 +1110,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String importSameFileAlreadyCommitted(String batch) {
+    return 'This workbook was already committed in batch $batch.';
+  }
+
+  @override
+  String get importControlTotalsTitle => 'Control totals';
+
+  @override
   String get importStagedMissingInvoice => 'Invoice number is missing';
 
   @override

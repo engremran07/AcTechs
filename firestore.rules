@@ -870,13 +870,14 @@ service cloud.firestore {
     }
 
     function validImportBatch(d) {
-      return d.keys().hasOnly(['companyId', 'companyName', 'fileName', 'presetId',
+      return d.keys().hasOnly(['companyId', 'companyName', 'fileName', 'fileSha', 'presetId',
           'rowCount', 'importedCount', 'skippedCount', 'jobIds', 'rolledBack',
           'createdAt', 'rolledBackAt']) &&
         d.keys().hasAll(['createdAt']) &&
         optStr(d, 'companyId', 128) &&
         optStr(d, 'companyName', 200) &&
         optStr(d, 'fileName', 300) &&
+        optStr(d, 'fileSha', 64) &&
         optStr(d, 'presetId', 128) &&
         optInt(d, 'rowCount', 100000) &&
         optInt(d, 'importedCount', 100000) &&
