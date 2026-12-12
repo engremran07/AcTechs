@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ac_techs/core/models/models.dart';
 import 'package:ac_techs/core/services/xlsx_reader.dart';
 import 'package:ac_techs/core/theme/design_tokens.dart';
-import 'package:ac_techs/core/widgets/shell_insets.dart';
 import 'package:ac_techs/core/widgets/snackbars.dart';
 import 'package:ac_techs/features/import/mapping/column_matcher.dart';
 import 'package:ac_techs/features/import/mapping/header_scanner.dart';
@@ -561,50 +560,20 @@ class _HistoricalImportScreenState
 
     return Scaffold(
       appBar: AppBar(title: Text(l.importData)),
-      body: SafeArea(
-        top: false,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Column(
-              children: [
-                _StepIndicator(step: _step),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      bottom: _step == ImportWizardStep.commit
-                          ? 0
-                          : _bottomActionClearance(context),
-                    ),
-                    child: SizedBox.expand(child: stepBody),
-                  ),
-                ),
-              ],
-            ),
-            if (_step != ImportWizardStep.commit)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: _bottomBar(context),
-              ),
-          ],
-        ),
+      body: Column(
+        children: [
+          _StepIndicator(step: _step),
+          Expanded(child: SizedBox.expand(child: stepBody)),
+        ],
       ),
+      bottomNavigationBar: _step == ImportWizardStep.commit
+          ? null
+          : _bottomBar(context),
     );
-  }
-
-  double _bottomActionClearance(BuildContext context) {
-    final shellInset = ShellInsets.of(context).bottomInset;
-    final deviceInset = MediaQuery.viewPaddingOf(context).bottom;
-    return 56 +
-        ArcticSpacing.sm * 2 +
-        (shellInset > 0 ? shellInset : deviceInset);
   }
 
   Widget _bottomBar(BuildContext context) {
     final l = context.l10n;
-    final shellInset = ShellInsets.of(context).bottomInset;
     final theme = Theme.of(context);
     final importable = _staged?.counts.importable ?? 0;
     final (String label, VoidCallback? onNext) = switch (_step) {
@@ -628,11 +597,11 @@ class _HistoricalImportScreenState
     };
     return SafeArea(
       top: false,
-      minimum: EdgeInsets.only(
+      minimum: const EdgeInsets.only(
         left: ArcticSpacing.lg,
         right: ArcticSpacing.lg,
         top: ArcticSpacing.sm,
-        bottom: shellInset > 0 ? shellInset : ArcticSpacing.sm,
+        bottom: ArcticSpacing.sm,
       ),
       child: DecoratedBox(
         decoration: BoxDecoration(

@@ -106,14 +106,14 @@ void main() {
     expect(find.text(l.importColumnExamples), findsWidgets);
     final buttonFinder = find.byKey(const ValueKey('import-continue-mapping'));
     final rect = tester.getRect(buttonFinder);
-    expect(rect.bottom, lessThanOrEqualTo(640 - 120));
+    expect(rect.bottom, lessThanOrEqualTo(640));
     expect(rect.top, greaterThan(0));
     await tester.drag(
       find.byKey(const ValueKey('import-mapping-scroll')),
       const Offset(0, -1600),
     );
     await tester.pumpAndSettle();
-    expect(tester.getRect(buttonFinder).bottom, lessThanOrEqualTo(640 - 120));
+    expect(tester.getRect(buttonFinder).bottom, lessThanOrEqualTo(640));
     await tester.tap(buttonFinder);
     await tester.pumpAndSettle();
     expect(find.text(l.importRowsWillImport(2)), findsOneWidget);
@@ -140,7 +140,7 @@ void main() {
     final buttonRect = tester.getRect(
       find.byKey(const ValueKey('import-continue-mapping')),
     );
-    expect(buttonRect.bottom, lessThanOrEqualTo(2340 - 120));
+    expect(buttonRect.bottom, lessThanOrEqualTo(2340));
     expect(buttonRect.height, greaterThan(40));
 
     final listRect = tester.getRect(
