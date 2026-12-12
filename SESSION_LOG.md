@@ -77,6 +77,12 @@
 - Added a repository PII/log guard for the import feature; it passed and
   rejects future raw `print`, `debugPrint`, `recordError`, or `setCustomKey`
   calls inside import code.
+- Added a generic ambiguous-date review warning for numeric dates where both
+  day and month are 1-12. The warning is non-destructive and requires no
+  source workbook ground truth.
+- 3.1.2+6146 is the next source candidate with the live reproduced mapping
+  Stack/Positioned fix and ambiguous-date warning. 3.1.1+6145 remains the
+  installed baseline until 6146 passes build and in-place install verification.
 - Firestore rules and indexes were deployed to `actechs-d415e`. The rules
   emulator suite passed 1,086/0; strict Flutter analysis passed; governance
   synchronization and diff checks passed.

@@ -325,6 +325,7 @@
   "importRollbackDone": "امپورٹ واپس کر دی گئی",
   "importRowIssueHijriDate": "ہجری تاریخیں معاون نہیں؛ عیسوی تاریخ استعمال کریں",
   "importRowIssueInvalidDate": "تاریخ پڑھی نہیں جا سکی",
+  "importRowIssueAmbiguousDate": "اس تاریخ میں دن/مہینہ کے دو معنی ہو سکتے ہیں۔ امپورٹ سے پہلے جائزہ لیں۔",
   "importRowIssueInvalidNumber": "ایک عدد پڑھا نہیں جا سکا",
   "importRowIssueInvalidPhone": "فون نمبر درست پاکستانی/سعودی موبائل نمبر نہیں",
   "importRowIssueMissingDate": "تاریخ موجود نہیں",

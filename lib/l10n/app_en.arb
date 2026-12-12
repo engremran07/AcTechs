@@ -436,6 +436,7 @@
   "importRollbackDone": "Import rolled back",
   "importRowIssueHijriDate": "Hijri dates are not supported; use Gregorian dates",
   "importRowIssueInvalidDate": "The date could not be read",
+  "importRowIssueAmbiguousDate": "This date has two possible day/month meanings. Review it before import.",
   "importRowIssueInvalidNumber": "A number could not be read",
   "importRowIssueInvalidPhone": "The phone number is not a valid PK/SA mobile number",
   "importRowIssueMissingDate": "Date is missing",

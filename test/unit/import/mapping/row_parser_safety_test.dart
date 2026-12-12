@@ -77,6 +77,16 @@ void main() {
     expect(parsed.last.isValid, isFalse);
   });
 
+  test('ambiguous numeric dates are warnings for owner review', () {
+    final result = ImportValueParsers.parseDate(
+      '12/01/2024',
+      order: DateOrder.dayFirst,
+    );
+
+    expect(result.value, DateTime(2024, 1, 12));
+    expect(result.issue, RowIssueType.ambiguousDate);
+  });
+
   test(
     'future-year dates are blocked instead of importing drag-fill values',
     () {

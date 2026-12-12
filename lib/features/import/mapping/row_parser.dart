@@ -20,6 +20,7 @@ enum RowIssueType {
   unmappedExtraValues(RowIssueSeverity.error),
   hijriDate(RowIssueSeverity.error),
   missingUnits(RowIssueSeverity.error),
+  ambiguousDate(RowIssueSeverity.warning),
   invalidNumber(RowIssueSeverity.warning),
   invalidPhone(RowIssueSeverity.warning),
   unknownStatus(RowIssueSeverity.warning),
@@ -223,7 +224,12 @@ class ImportValueParsers {
       final year = _fullYear(numeric.group(3)!);
       final dayFirst = order == DateOrder.dayFirst;
       final primary = _build(year, dayFirst ? b : a, dayFirst ? a : b);
-      if (primary.value != null || strictOrder) return primary;
+      if (primary.value != null || strictOrder) {
+        if (primary.value != null && a <= 12 && b <= 12 && a != b) {
+          return DateParseResult(primary.value, RowIssueType.ambiguousDate);
+        }
+        return primary;
+      }
       final swapped = _build(year, dayFirst ? a : b, dayFirst ? b : a);
       return swapped.value != null ? swapped : primary;
     }

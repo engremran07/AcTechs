@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 3.1.2+6146
+
+- Replaced the Historical Import Columns bottom layout with a pinned
+  `Stack`/`Positioned` action surface and independent scroll clearance.
+- Ambiguous numeric dates now emit review warnings rather than silent choices.
+
+## 3.1.1+6145
+
+- Replaced the Historical Import Columns bottom layout with a pinned
+  `Stack`/`Positioned` action surface and independent scroll clearance.
+- Added 1080×2340 live-size geometry coverage and a REG-044 guard.
+
 ## 3.1.0+6144
 
 - Fixed the reproduced Historical Import Columns-screen blank lower viewport:

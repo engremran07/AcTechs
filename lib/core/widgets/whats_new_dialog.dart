@@ -37,6 +37,28 @@ class WhatsNewEntry {
 // Changelog data: add a new version block here whenever you ship a release.
 // Key: versionName (e.g. '2.9.0').
 const Map<String, List<WhatsNewEntry>> _changelog = {
+  '3.1.2': [
+    WhatsNewEntry(
+      icon: Icons.fit_screen_rounded,
+      en: 'Historical Import mapping is pinned above the safe area with no blank lower screen',
+      ur: 'تاریخی امپورٹ میپنگ محفوظ نیچے کی جگہ کے اوپر پِن کی گئی ہے اور خالی نیچے والا حصہ ختم ہوتا ہے',
+      ar: 'يثبت ربط الاستيراد التاريخي فوق منطقة الجهاز الآمنة ويزيل الفراغ السفلي',
+    ),
+    WhatsNewEntry(
+      icon: Icons.calendar_month_rounded,
+      en: 'Ambiguous numeric dates now appear as review warnings instead of silent choices',
+      ur: 'مشکوک عددی تاریخیں خاموش انتخاب کی بجائے جائزہ انتباہ کے طور پر دکھائی جاتی ہیں',
+      ar: 'تظهر التواريخ الرقمية الملتبسة كتنبيهات مراجعة بدلاً من اختيارات صامتة',
+    ),
+  ],
+  '3.1.1': [
+    WhatsNewEntry(
+      icon: Icons.fit_screen_rounded,
+      en: 'Historical Import mapping now pins Preview above the device safe area and removes the blank lower viewport',
+      ur: 'تاریخی امپورٹ میپنگ میں Preview بٹن محفوظ نیچے کی جگہ پر ثابت رہتا ہے اور خالی نیچے والا حصہ ختم ہوتا ہے',
+      ar: 'يثبت معاينة الاستيراد التاريخي زر المعاينة فوق منطقة الجهاز الآمنة ويزيل الفراغ السفلي',
+    ),
+  ],
   '3.1.0': [
     WhatsNewEntry(
       icon: Icons.fact_check_rounded,

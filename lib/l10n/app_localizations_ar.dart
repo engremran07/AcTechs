@@ -1049,6 +1049,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get importRowIssueInvalidDate => 'تعذرت قراءة التاريخ';
 
   @override
+  String get importRowIssueAmbiguousDate =>
+      'لهذا التاريخ احتمالان لليوم والشهر. راجعه قبل الاستيراد.';
+
+  @override
   String get importRowIssueInvalidNumber => 'تعذرت قراءة أحد الأرقام';
 
   @override

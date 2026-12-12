@@ -1052,6 +1052,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importRowIssueInvalidDate => 'The date could not be read';
 
   @override
+  String get importRowIssueAmbiguousDate =>
+      'This date has two possible day/month meanings. Review it before import.';
+
+  @override
   String get importRowIssueInvalidNumber => 'A number could not be read';
 
   @override

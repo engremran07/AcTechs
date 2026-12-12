@@ -325,6 +325,7 @@
   "importRollbackDone": "تم التراجع عن الاستيراد",
   "importRowIssueHijriDate": "التواريخ الهجرية غير مدعومة؛ استخدم التاريخ الميلادي",
   "importRowIssueInvalidDate": "تعذرت قراءة التاريخ",
+  "importRowIssueAmbiguousDate": "لهذا التاريخ احتمالان لليوم والشهر. راجعه قبل الاستيراد.",
   "importRowIssueInvalidNumber": "تعذرت قراءة أحد الأرقام",
   "importRowIssueInvalidPhone": "رقم الهاتف ليس رقم جوال باكستانيًا/سعوديًا صالحًا",
   "importRowIssueMissingDate": "التاريخ مفقود",

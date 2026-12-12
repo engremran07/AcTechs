@@ -2050,6 +2050,12 @@ abstract class AppLocalizations {
   /// **'The date could not be read'**
   String get importRowIssueInvalidDate;
 
+  /// No description provided for @importRowIssueAmbiguousDate.
+  ///
+  /// In en, this message translates to:
+  /// **'This date has two possible day/month meanings. Review it before import.'**
+  String get importRowIssueAmbiguousDate;
+
   /// No description provided for @importRowIssueInvalidNumber.
   ///
   /// In en, this message translates to:

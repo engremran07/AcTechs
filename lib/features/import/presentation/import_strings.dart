@@ -57,6 +57,7 @@ String rowIssueLabel(AppLocalizations l, RowIssueType type) {
     RowIssueType.missingInvoice => l.importStagedMissingInvoice,
     RowIssueType.missingDate => l.importRowIssueMissingDate,
     RowIssueType.invalidDate => l.importRowIssueInvalidDate,
+    RowIssueType.ambiguousDate => l.importRowIssueAmbiguousDate,
     RowIssueType.formulaRequiresReview => l.importRowIssueFormulaReview,
     RowIssueType.repeatedHeader => l.importRowIssueRepeatedHeader,
     RowIssueType.unmappedExtraValues => l.importRowIssueUnmappedExtraValues,

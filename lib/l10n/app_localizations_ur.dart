@@ -1052,6 +1052,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get importRowIssueInvalidDate => 'تاریخ پڑھی نہیں جا سکی';
 
   @override
+  String get importRowIssueAmbiguousDate =>
+      'اس تاریخ میں دن/مہینہ کے دو معنی ہو سکتے ہیں۔ امپورٹ سے پہلے جائزہ لیں۔';
+
+  @override
   String get importRowIssueInvalidNumber => 'ایک عدد پڑھا نہیں جا سکا';
 
   @override
