@@ -37,6 +37,14 @@ class WhatsNewEntry {
 // Changelog data: add a new version block here whenever you ship a release.
 // Key: versionName (e.g. '2.9.0').
 const Map<String, List<WhatsNewEntry>> _changelog = {
+  '3.1.3': [
+    WhatsNewEntry(
+      icon: Icons.fit_screen_rounded,
+      en: 'Historical Import uses a native pinned bottom action, reserving viewport space and preventing blank overlap',
+      ur: 'تاریخی امپورٹ ایک نیٹو پِن شدہ نیچے کا بٹن استعمال کرتا ہے جو سکرین کی جگہ محفوظ رکھتا ہے',
+      ar: 'يستخدم استيراد السجل زرًا سفليًا مثبتًا أصليًا ويحجز مساحة المعاينة لمنع الفراغ',
+    ),
+  ],
   '3.1.2': [
     WhatsNewEntry(
       icon: Icons.fit_screen_rounded,

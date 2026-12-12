@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 3.1.3+6147
+
+- Replaced the custom import bottom layout with the native
+  `Scaffold.bottomNavigationBar` slot so mapping and review actions reserve
+  viewport space and cannot create a blank lower screen.
+
 ## 3.1.2+6146
 
 - Replaced the Historical Import Columns bottom layout with a pinned

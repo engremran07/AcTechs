@@ -83,6 +83,12 @@
 - 3.1.2+6146 is the next source candidate with the live reproduced mapping
   Stack/Positioned fix and ambiguous-date warning. 3.1.1+6145 remains the
   installed baseline until 6146 passes build and in-place install verification.
+- Replaced the custom import action layout with
+  `Scaffold.bottomNavigationBar`. The native slot reserves body height and
+  places the action below the independently scrolling mapping/review content,
+  preventing the white lower viewport.
+- 3.1.3+6147 is the source candidate for the native bottom action fix and
+  the final live mapping-geometry verification cycle.
 - Firestore rules and indexes were deployed to `actechs-d415e`. The rules
   emulator suite passed 1,086/0; strict Flutter analysis passed; governance
   synchronization and diff checks passed.

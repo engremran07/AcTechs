@@ -1,8 +1,8 @@
 # AC Techs — Product Requirements Document (PRD)
 
-**Version:** 3.1.2+6146 (source candidate)
+**Version:** 3.1.3+6147 (source candidate)
 **Last Updated:** 2026-12-12
-**Status:** Solo model (D-008) implemented · source candidate 3.1.2+6146 fixes pinned Historical Import mapping geometry and adds ambiguous-date review · rules and indexes deployed · no production wipe, Hosting deployment, or Play upload
+**Status:** Solo model (D-008) implemented · source candidate 3.1.3+6147 pins Import actions through Scaffold bottomNavigationBar and adds ambiguous-date review · rules and indexes deployed · no production wipe, Hosting deployment, or Play upload
 
 > The solo model described below replaces the multi-role, single-workspace
 > product of 2.8.5. Production reset and cutover stay behind the
